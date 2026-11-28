@@ -49,6 +49,13 @@ class LeagueMoves:
     moves: dict[str, dict[str, dict]] = field(default_factory=dict)   # user -> season -> {added, dropped, trades}
     faab: dict[str, dict[str, dict]] = field(default_factory=dict)    # user -> season -> {biggest, overpaid}
     bids: list[Bid] = field(default_factory=list)                     # every won and lost claim in a contested or paid run
+    # with ``trade_detail`` (the Trades tab, ``trades.py``): one entry per trade side with its
+    # transaction id, roster, picks' original rosters and each got Player's window and exit, the
+    # completed transactions in order, and the window lookup the Moves card uses
+    trade_sides: list[dict] = field(default_factory=list)
+    transactions: list[tuple[str, dict]] = field(default_factory=list)
+    position: object = None        # (season, week) -> timeline position
+    window_from: object = None     # (user, player, timeline position) -> the added Window starting there, or None
 
 
 def _ordered(weeks: dict[int, list]) -> list[dict]:
@@ -120,9 +127,45 @@ def _move_war(index, tl: _Timeline, war: dict, scored: int, pid: str, kind: str,
     return {"war": None, "pending": True} if start > scored else {"war": None}
 
 
+def _window(index, tl: _Timeline, pid: str, kind: str, start: int, stop: int):
+    """The player's ``kind`` window that ``_move_war`` values (starting in [start, stop)), or None."""
+    for w in index.get((pid, kind), []):
+        pos = tl.at_or_after(*w.start)
+        if start <= pos < stop:
+            return w
+        if pos >= stop:
+            break
+    return None
+
+
+def _exit(ordered: list[tuple[str, dict]], i: int, owners_by_season: dict[str, dict[int, str]], uid: str, pid: str,
+          season: str, carry_over: bool, current: dict[str, str], latest: str) -> dict:
+    """How the player left ``uid`` after transaction ``i``: the first later completed transaction that
+    drops him from that Manager (traded, with the Manager he went to; dropped), else still on the
+    roster; redraft looks within the season and a Player kept to its end is ``kept``."""
+    for s, t in ordered[i + 1:]:
+        if not carry_over and s != season:
+            break
+        owners = owners_by_season.get(s, {})
+        for p, rid in (t.get("drops") or {}).items():
+            if str(p) == pid and owners.get(int(rid)) == uid:
+                week = int(t.get("leg") or 1)
+                if t.get("type") == "trade":
+                    to = next((owners.get(int(r2)) for p2, r2 in (t.get("adds") or {}).items() if str(p2) == pid), None)
+                    return {"type": "traded", "to": to, "season": s, "week": week, "tx": str(t["transaction_id"])}
+                return {"type": "dropped", "season": s, "week": week}
+    if (carry_over or season == latest) and current.get(pid) == uid:
+        return {"type": "roster"}
+    if not carry_over:
+        return {"type": "kept", "season": season}
+    return {"type": "gone"}
+
+
 def league_moves(store: Store, league_key: str, owners_by_season: dict[str, dict[int, str]], timeline: list[tuple[str, int]],
-                 wins_by_user: dict[str, list], war: dict, names: dict[str, str], positions: dict[str, str]) -> LeagueMoves:
-    """Moves, FAAB extras and waiver bids for every manager of one league."""
+                 wins_by_user: dict[str, list], war: dict, names: dict[str, str], positions: dict[str, str],
+                 trade_detail: bool = False, carry_over: bool = True) -> LeagueMoves:
+    """Moves, FAAB extras and waiver bids for every manager of one league. With ``trade_detail`` it
+    also fills ``trade_sides`` and ``transactions`` for the Trades tab (the Moves output is the same)."""
     out = LeagueMoves()
     tl = _Timeline(timeline)
     index = {uid: _window_index(w) for uid, w in wins_by_user.items()}
@@ -153,6 +196,23 @@ def league_moves(store: Store, league_key: str, owners_by_season: dict[str, dict
 
     def player(pid: str) -> dict:
         return {"pid": pid, "name": names.get(pid, pid), "pos": positions.get(pid)}
+
+    ordered: list[tuple[str, dict]] = []
+    order_at: dict[int, int] = {}
+    current: dict[str, str] = {}
+    latest = seasons[-1] if seasons else ""
+    if trade_detail:
+        ordered = [(s, t) for s, rows in parsed for t in rows if t.get("status") == "complete"]
+        order_at = {id(t): i for i, (_, t) in enumerate(ordered)}
+        latest_owners = owners_by_season.get(latest, {})
+        for r in store.read_season(league_key, latest).rosters if latest else []:
+            for key in ("players", "reserve", "taxi"):
+                for pid in r.get(key) or []:
+                    if latest_owners.get(int(r["roster_id"])):
+                        current[str(pid)] = latest_owners[int(r["roster_id"])]
+        out.transactions = ordered
+        out.position = tl.at_or_after
+        out.window_from = lambda uid, pid, start: _window(index.get(uid, {}), tl, pid, "added", start, max(stop_after(uid, pid, start), start + 1))
 
     for season, rows in parsed:
         owners = owners_by_season.get(season, {})
@@ -223,6 +283,21 @@ def league_moves(store: Store, league_key: str, owners_by_season: dict[str, dict
                                  "faab": sum(int(b.get("amount") or 0) for b in budget if int(b.get("sender") or 0) == int(rid))},
                     }
                     _bucket(out, uid, season)["trades"].append(side)
+                    if trade_detail:
+                        i = order_at[id(t)]
+                        detail_players = []
+                        for p, row in zip(got, side["got"]["players"]):
+                            stop = max(stop_after(uid, p, pos), pos + 1)
+                            detail_players.append({**row, "window": _window(index.get(uid, {}), tl, p, "added", pos, stop),
+                                                   "exit": _exit(ordered, i, owners_by_season, uid, p, season, carry_over, current, latest)})
+                        out.trade_sides.append({
+                            "tx": str(t["transaction_id"]), "season": season, "week": week, "order": i,
+                            "ts": int(t.get("status_updated") or t.get("created") or 0),
+                            "roster_id": int(rid), "uid": uid, "with": side["with"], "players": detail_players,
+                            "picks": [{"season": str(k["season"]), "round": int(k["round"]), "from_roster": int(k["roster_id"])}
+                                      for k in picks if int(k.get("owner_id") or 0) == int(rid)],
+                            "faab": side["got"]["faab"],
+                        })
 
         # FAAB extras: the season's biggest winning bid and the overpaid total
         for uid, by_season in out.moves.items():

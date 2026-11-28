@@ -135,6 +135,7 @@ still in their grading windows, so their Hit/Bust and Unlucky counts will move.
 | League: Draft, Managers card | Each Manager's picks, mean Steal/Reach, mean Hit/Bust, total WAR, best pick and unlucky picks, for this draft or all drafts | `site/data/<league>/draft.json` |
 | League: Draft, Keeper Eligible (redraft, latest draft) | Managers by price round, each eligible Player as a position chip, second-year keepers marked; one list per Manager on phones | `site/data/<league>/draft.json` |
 | Managers: Roster card (redraft) | A gold "KE" badge after each keeper-eligible Player's name | `site/data/<league>/managers.json` |
+| League: Trades (redraft) | An unused redraft pick's value: the mean slot WAR of its round's picks, from the same slot-WAR history (Calc 28; see `docs/trades.md`) | `site/data/<league>/trades.json` |
 
 Both views have a Season picker. On phones the board scrolls sideways with the round column pinned,
 and the table becomes one list row per pick.

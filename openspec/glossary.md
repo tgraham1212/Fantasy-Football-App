@@ -59,6 +59,9 @@ Style is APA, with title case for titles and headings.
 - **Draft strength:** a redraft team's rank by preseason points per week, its draft on paper.
 - **Pick value:** the WAR a dynasty rookie pick in its pick group has been worth over its Players' first 8 seasons, from the 2013 classes on; a pick not yet used counts its pick value (`Calculations.txt`, section 27).
 - **Pick group:** the round and third of the round a rookie pick falls in: Early (picks 1 to 4), Middle (5 to 8) or Late (9 to 12).
+- **Initial WAR:** what one side got in a trade, valued as the WAR those assets gave the Manager while on the team, plus the pick value of picks not used yet (`Calculations.txt`, section 28).
+- **Full Chain WAR:** a trade side's Initial WAR plus the Initial WAR of every later trade the Manager made with those assets, and with what those brought back, all the way down; each later trade gets full credit from every chain that leads to it.
+- **Trade tree:** one Manager's side of a trade and every later trade side its assets led to, drawn in generations; dynasty only.
 - **Card state:** which of eleven states a Games page card is in (F1, F2, C, P2, L1, L2, P1, O1, O2, O3, PW), set by whose games have started or finished; defined in the `game-card-states` spec and `docs/games-page-states.md`.
 - **Refresh mode:** how often data is refreshed: offseason, quiet (in season, no games in progress) or live (games in progress).
 - **Hot run:** the quick refresh of the current week (`hot.yml`), which writes the live bundle.

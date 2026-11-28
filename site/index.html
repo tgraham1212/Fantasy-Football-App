@@ -199,6 +199,7 @@
           <button type="button" data-lg-tab="schedule" aria-pressed="false">Strength of Schedule</button>
           <button type="button" data-lg-tab="draft" aria-pressed="false">Draft</button>
           <button type="button" data-lg-tab="preseason" aria-pressed="false">Preseason</button>
+          <button type="button" data-lg-tab="trades" aria-pressed="false">Trades</button>
         </div>
         <div class="lg-views" id="lg-views" role="group" aria-label="Records view">
           <button type="button" data-lg-view="managers" aria-pressed="true">Managers</button>
@@ -224,6 +225,15 @@
         </div>
         <div class="dr-controls" id="ps-controls" hidden>
           <label class="sos-season"><span data-copy="LG-105">Season</span> <select id="ps-season"></select></label>
+        </div>
+        <div class="dr-controls" id="tr-controls" hidden>
+          <div class="lg-views" id="tr-views" role="group" aria-label="Trades view">
+            <button type="button" data-tr-view="rankings" aria-pressed="true">Rankings</button>
+            <button type="button" data-tr-view="history" aria-pressed="false">History</button>
+          </div>
+          <label class="sos-season tr-filter"><span data-copy="LG-125">Season</span> <select id="tr-season"></select></label>
+          <label class="sos-season tr-filter"><span data-copy="LG-126">Manager</span> <select id="tr-manager"></select></label>
+          <label class="sos-season tr-filter"><span data-copy="LG-231">Sort</span> <select id="tr-sort"></select></label>
         </div>
       </div>
       <p data-copy="LG-01" class="explain card" id="lg-unavailable" hidden>League records are not yet available for this league: its records file has not been exported.</p>
@@ -314,6 +324,42 @@
           </div>
           <p class="hint dr-note" data-copy="LG-112">The preseason Forecast is made once, when the draft is complete: each team's drafted roster plays the real schedule 10,000 times, every Player valued from his preseason projected stat line under this league's scoring. In every simulated week any Player can miss the game at his position's injury rate (about 1 in 10), and the best healthy bench Player fills in, so depth counts. Wins Saved: the Forecast wins a team's bench saves over the season. A + or − marks a team near the top or bottom of its band.</p>
           <p class="hint dr-note" id="ps-redraft-note" data-copy="LG-113" hidden>Draft Strength ranks each team by its preseason points per week, its draft on paper. In this league, preseason strength has not lined up with how seasons went so far: in-season injuries, moves and luck have mattered more than the draft.</p>
+        </section>
+      </div>
+      <div id="tr-page" class="lg-stack" hidden>
+        <p data-copy="LG-127" class="explain card" id="tr-unavailable" hidden>The Trades tab is not yet available for this league: its trades file has not been exported.</p>
+        <section class="card lg-section" id="tr-history" aria-labelledby="tr-history-h" hidden>
+          <div class="sos-head">
+            <h2 id="tr-history-h" data-copy="LG-128">Trade History</h2>
+            <span class="hint" id="tr-count"></span>
+          </div>
+          <ul class="tr-rows" id="tr-rows" tabindex="0" role="region" aria-labelledby="tr-history-h"></ul>
+          <p class="hint" id="tr-none" data-copy="LG-129" hidden>No trades match these filters.</p>
+        </section>
+        <section class="card lg-section" id="tr-rankings" aria-labelledby="tr-rankings-h">
+          <div class="sos-head">
+            <h2 id="tr-rankings-h" data-copy="LG-130">Trade Rankings</h2>
+            <span class="hint" data-copy="LG-131">All seasons · Net = what a Manager got minus the mean of what the other sides got · Even = within 0.5 WAR · Choose a Manager to see their trades</span>
+          </div>
+          <div class="tr-sups" id="tr-sups"></div>
+          <div class="table-wrap tr-wide" tabindex="0" role="region" aria-labelledby="tr-rankings-h"></div>
+          <ul class="dr-list tr-rank-list"></ul>
+          <div class="hint dr-note" id="tr-method">
+            <p data-copy="LG-132">Every value is WAR for the team that got the asset, while it was on that team, counted the way the Managers page's Moves card counts it. Initial WAR adds up what a side got in the trade. Full Chain WAR adds the Initial WAR of every later trade the Manager made with those assets, and with what those brought back, all the way down; each later trade gets full credit from every chain that leads to it, so chains can count the same Player more than once.</p>
+            <p data-copy="LG-133">A side wins a trade when its Initial WAR beats every other side's by 0.5 WAR or more; a smaller gap is even. A pick kept to its draft counts as the Player taken with it. A pick not used yet counts its pick value, so it moves as the draft order and the Forecast change; <a href="pick-values.html">How Pick Values Work</a> explains the values. Redraft picks not used yet count the average slot WAR of their round from the Draft tab.</p>
+          </div>
+        </section>
+        <section class="card lg-section tr-panel" id="tr-panel" aria-labelledby="tr-panel-h" hidden>
+          <div class="tr-panel-head">
+            <div class="lg-views" id="tr-panel-views" role="group" aria-label="Trade panel view">
+              <button type="button" data-tr-panel="trade" aria-pressed="true">Trade</button>
+              <button type="button" data-tr-panel="tree" aria-pressed="false">Tree</button>
+            </div>
+            <h2 id="tr-panel-h" class="tr-title"></h2>
+            <p class="hint" id="tr-panel-sub"></p>
+          </div>
+          <div id="tr-trade"></div>
+          <div id="tr-tree" hidden></div>
         </section>
       </div>
     </div>

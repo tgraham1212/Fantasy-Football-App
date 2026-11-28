@@ -376,13 +376,12 @@ def keeper_eligible_ids(store: Store, config, league_key: str) -> set[str]:
     return {pl["player"]["id"] for row in (ke or {}).get("rows", []) for pl in row["players"]}
 
 
-def draft_export(store: Store, config, league_key: str) -> dict:
-    """The draft file for one league: every stored draft, graded, with both Managers summaries (4.11)."""
+def slot_history(store: Store, config, league_key: str):
+    """(seasons with a draft, facts, rules, windows by season, slot-WAR history): the history holds
+    the non-keeper picks of drafts whose window is complete, as ``(pick_no, window WAR)``."""
     seasons = [s for s in store.seasons(league_key) if store.read_draft(league_key, s)]
     facts: dict[str, SeasonFacts | None] = {s: season_facts(store, league_key, s) for s in store.seasons(league_key)}
     rules = rules_for(store.read_league(league_key, seasons[-1])) if seasons else REDRAFT
-
-    # slot-WAR history: non-keeper picks of drafts whose window is complete
     windows_by_season: dict[str, list[tuple[dict, Window]]] = {}
     history: list[tuple[int, float]] = []
     for s in seasons:
@@ -391,6 +390,19 @@ def draft_export(store: Store, config, league_key: str) -> dict:
         windows_by_season[s] = ws
         if ws and all(w.complete for _, w in ws):
             history += [(p["pick_no"], w.war) for p, w in ws if not p.get("is_keeper")]
+    return seasons, facts, rules, windows_by_season, history
+
+
+def round_slot_war(store: Store, config, league_key: str, rnd: int, teams: int = 12) -> float | None:
+    """The mean slot WAR over one round's picks, for an unused redraft pick (4.13.1.3)."""
+    _, _, rules, _, history = slot_history(store, config, league_key)
+    vals = [v for n in range((rnd - 1) * teams + 1, rnd * teams + 1) if (v := slot_war(n, history, rules["slots"])) is not None]
+    return round(mean(vals), 2) if vals else None
+
+
+def draft_export(store: Store, config, league_key: str) -> dict:
+    """The draft file for one league: every stored draft, graded, with both Managers summaries (4.11)."""
+    seasons, facts, rules, windows_by_season, history = slot_history(store, config, league_key)
 
     out_seasons, everything = {}, []
     for s in seasons:

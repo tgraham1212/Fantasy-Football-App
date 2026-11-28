@@ -52,6 +52,10 @@ FEATURE_DOCS = {
         "diagram": "tools/pick_values_diagram.py",
         "code": ("src/ffapp/pick_values.py", "src/ffapp/mizelle.py", "site/pick-values.js"),
     },
+    "trades.md": {
+        "diagram": "tools/trades_diagram.py",
+        "code": ("src/ffapp/trades.py", "site/trades.js"),
+    },
     "preseason.md": {
         "diagram": "tools/preseason_diagram.py",
         "code": ("src/ffapp/preseason.py", "site/preseason.js"),

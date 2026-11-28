@@ -1,4 +1,5 @@
-/* League page: its tabs (Records here; Strength of Schedule in schedule.js; Draft in draft.js) and the Records tab: the
+/* League page: its tabs (Records here; Strength of Schedule in schedule.js; Draft in draft.js; Preseason in
+   preseason.js; Trades in trades.js) and the Records tab: the
    league's bests and worsts in two views. Managers: Champions, All-Time
    Standings, Weekly Records and Season Records. Players: Best Games, Best Bench Games, Career Scoring
    and Championships. Selecting a record opens its top 25. Every figure comes from
@@ -9,6 +10,7 @@ import { crest, escapeHtml, fitNames, headshot, shortName, wireImages } from "./
 import { initSchedule, loadSchedule, scheduleSlug } from "./schedule.js?v=__BUILD__";
 import { draftSlug, initDraft, loadDraft, showDraft } from "./draft.js?v=__BUILD__";
 import { initPreseason, loadPreseason, preseasonSlug } from "./preseason.js?v=__BUILD__";
+import { initTrades, loadTrades, showTrades, tradesSlug } from "./trades.js?v=__BUILD__";
 
 const state = {
   leagueKey: null,
@@ -17,7 +19,9 @@ const state = {
   scheduleEntry: null, // index.leagues[i].schedule
   draftEntry: null, // index.leagues[i].draft
   preseasonEntry: null, // index.leagues[i].preseason
-  tab: "records",   // "records" | "schedule" | "draft" | "preseason"
+  tradesEntry: null, // index.leagues[i].trades
+  colorOf: () => null, // app.js ownerColor: a Manager's team colour token
+  tab: "records",   // "records" | "schedule" | "draft" | "preseason" | "trades"
   data: null,       // data/<league>/records.json
   view: "managers", // "managers" | "players"
   filters: { best_games: "ALL", bench_games: "ALL", career: "ALL", championships: "ALL" },
@@ -77,21 +81,24 @@ async function fetchJson(path) {
    and season, or "draft" with an optional "table" and season. `scheduleEntry` and `draftEntry` are the
    league's Strength of Schedule and draft files. */
 export async function loadRecords(leagueKey, leagueName, entry, route, onChange, scheduleEntry = state.scheduleEntry, draftEntry = state.draftEntry,
-  preseasonEntry = state.preseasonEntry) {
+  preseasonEntry = state.preseasonEntry, tradesEntry = state.tradesEntry, colorOf = state.colorOf) {
   state.leagueKey = leagueKey;
   state.leagueName = leagueName;
   state.entry = entry || null;
   state.scheduleEntry = scheduleEntry || null;
   state.draftEntry = draftEntry || null;
   state.preseasonEntry = preseasonEntry || null;
+  state.tradesEntry = tradesEntry || null;
+  state.colorOf = colorOf || state.colorOf;
   state.onChange = onChange || state.onChange;
   if (route) {
-    state.tab = ["schedule", "draft", "preseason"].includes(route[0]) ? route[0] : "records";
+    state.tab = ["schedule", "draft", "preseason", "trades"].includes(route[0]) ? route[0] : "records";
     if (state.tab === "records") state.view = route[1] === "players" ? "players" : "managers";
   }
   await loadSchedule(leagueKey, state.scheduleEntry, route && state.tab === "schedule" ? route.slice(1) : [], () => state.onChange());
   await loadDraft(leagueKey, state.draftEntry, route && state.tab === "draft" ? route.slice(1) : [], () => state.onChange());
   await loadPreseason(leagueKey, state.preseasonEntry, route && state.tab === "preseason" ? route.slice(1) : [], () => state.onChange());
+  await loadTrades(leagueKey, state.tradesEntry, route && state.tab === "trades" ? route.slice(1) : null, () => state.onChange(), state.colorOf);
   state.data = state.entry ? await fetchJson(`data/${state.entry.file}`) : null;
   if (state.data) render();
   renderTab();
@@ -108,6 +115,7 @@ export function leagueSlug() {
   if (state.tab === "schedule") return `schedule${scheduleSlug()}`;
   if (state.tab === "draft") return `draft${draftSlug()}`;
   if (state.tab === "preseason") return `preseason${preseasonSlug()}`;
+  if (state.tab === "trades") return `trades${tradesSlug()}`;
   return `records${state.view === "players" ? "/players" : ""}`;
 }
 
@@ -125,7 +133,9 @@ function renderTab() {
   $("sos-controls").hidden = $("sos-page").hidden = state.tab !== "schedule";
   $("dr-controls").hidden = $("dr-page").hidden = state.tab !== "draft";
   $("ps-controls").hidden = $("ps-page").hidden = state.tab !== "preseason";
+  $("tr-controls").hidden = $("tr-page").hidden = state.tab !== "trades";
   if (state.tab === "draft") showDraft();
+  if (state.tab === "trades") showTrades();
   $("lg-unavailable").hidden = !records || !!state.data;
   if (!state.data) $("lg-managers").hidden = $("lg-players").hidden = true;
   else renderView();
@@ -134,6 +144,7 @@ function renderTab() {
 export function showLeague() {
   if (state.data) fitNames($("page-league"));
   showDraft();
+  showTrades();
 }
 
 function setView(view) {
@@ -150,6 +161,7 @@ export function initLeague() {
   initSchedule();
   initDraft();
   initPreseason();
+  initTrades();
   $("lg-views").addEventListener("click", (e) => {
     const b = e.target.closest("[data-lg-view]");
     if (b) setView(b.dataset.lgView);

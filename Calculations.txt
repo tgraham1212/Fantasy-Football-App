@@ -723,7 +723,10 @@ Assumptions and decisions:
     does not count as the next bid.
   - Move WAR reuses the window sums of section 19, so it agrees with Best Player All-Time
     and the one that got away.
-  - Picks get no WAR until trade trees follow each pick to the player drafted with it.
+  - Picks carry no WAR on the Moves card; the Trades tab values them (section 28: a pick kept
+    to its draft counts as the Player taken with it, an unused pick counts its pick value).
+  - With trade detail (section 28) each trade side also keeps its transaction id, roster, the
+    original roster of each pick, and each Player's window and exit; the Moves output is the same.
 
 
 ================================================================
@@ -1096,3 +1099,82 @@ Assumptions and decisions:
     levels never use them.
   - The model is rebuilt by hand once a year, after a season ends; it needs no third-party page, so
     a later change can run it automatically.
+
+
+================================================================
+28. TRADE VALUES
+================================================================
+Code:          src/ffapp/trades.py (trade detail from src/ffapp/moves.py; the redraft round slot WAR
+               from src/ffapp/draft.py)
+Data sources:  The stored Sleeper transactions, matchups, rosters and drafts
+               (data/leagues/<league>/<s>/), the league WAR files (section 16) through the move
+               windows of sections 19 and 21, the pick value model (section 27, dynasty) and the
+               latest Forecast (section 27's next-draft thirds). Exported as
+               site/data/<league>/trades.json (derived data), rebuilt every run.
+Depends on:    16, 19, 21, 25, 27
+Formula:
+  side: one per roster of a completed trade, for the Manager who owned it that season
+  asset WAR of a Player got = his move WAR on the Moves card (section 21): the WAR of his added
+    window with that Manager starting at the first matchup week at or after the trade and before
+    his next move with that Manager; no game in it -> no WAR (counts 0)
+  asset line = over that window: seasons ("2022", or "2022-26" for a span), games = weeks with a
+    WAR entry, points per game = mean players_points over those weeks, and WAR, games and points
+    per game by season
+  pick (season, round, original roster):
+    traded on by the Manager before its draft started (a later trade moves it from them) -> no
+      WAR; once drafted it names the Player, his pick (round.pick) and the Manager who drafted him
+    still held at its draft (the drafting roster is the Manager's) -> the drafted Player's added
+      window from week 1 of the draft season, valued as a Player got
+    unused, dynasty -> its pick value from section 27: its group once the draft order is set; the
+      next draft's third from the Forecast; later drafts the round average
+    unused, redraft -> the mean slot WAR (section 25) over the round's picks:
+      mean over n = (round - 1) x teams + 1 .. round x teams of slot WAR(n)
+    no pick value model -> value none, counts 0, flagged ("no pick value yet")
+  Initial WAR of a side = sum of its assets' WAR + sum of its unused picks' values, to 0.01
+  exit of an asset = the first later completed transaction that drops it from that Manager:
+    a trade -> traded (to the Manager who added it, the season and week); waiver, free agent or
+    commissioner -> dropped; none -> on the roster when it is on the Manager's current roster,
+    else gone; redraft looks within the trade's season and a Player held to its end is kept
+  chain edges: side A -> side B when the Manager traded an asset from A in trade B (B is the same
+    Manager's side of that trade); a used pick's Player and a Player got for an asset of the chain
+    are assets of the chain
+  Full Chain WAR of a side = its Initial + the Initial of each distinct side reachable through the
+    edges (depth-first, one visited set per root: a later side fed by several assets of the chain
+    counts once in it, and in full in every other chain that reaches it); redraft has no chains
+  tree of a side = its reachable sides, each with gen = the longest path from the root and its
+    parents (side, asset index) within the tree
+  result: margin of a side = its Initial - the best other side's Initial; the side with
+    margin >= 0.5 won and the others lost; no such side -> even
+  net Initial of a Manager = sum over their sides of (own Initial - mean of the other sides'
+    Initial); net Full Chain the same with Full Chain; ranked by net Initial, then net Full Chain
+  record = won-lost-even over their sides
+  a Manager's trades (the Rankings row): per trade, net Initial = own Initial - mean of the other
+    sides' Initial, and net Full Chain the same with Full Chain; they add up to the Manager's nets
+  History order: newest first, or by most Initial (or Full Chain) WAR, valuing a trade by the
+    picked Manager's side, or by its best side when no Manager is picked; ties newest first
+  superlatives: most lopsided = the largest (best side's Initial - worst side's Initial);
+    largest blockbuster = the largest sum of |Initial| over the sides; longest tree = the most
+    sides in a tree (then Full Chain); biggest Full Chain = the largest Full Chain (then tree
+    size); most one-sided partners = over pairs of Managers with 3 or more trades together, the
+    largest |sum of (one's Initial - the other's)|; most frequent partners = the most trades
+    together (then the smaller net)
+In plain English:
+  Every trade is valued by what each side's new assets did for the team that got them, while they
+  were on it. Picks count as the Player they became, or by their pick value until they are used.
+  Full Chain follows a side's assets into every later trade the Manager made with them, and adds
+  what those trades brought back too.
+Assumptions and decisions:
+  - Asset WAR reuses the Moves card's move windows, so the Trades tab and the Moves card always
+    agree on the same trade.
+  - Bench weeks count, as section 16 does: a Player sitting below replacement level is not helping
+    the team, so a 2nd or 3rd round pick is a risk, not a miscount.
+  - Values are live: every run rebuilds them, so an unused pick's value moves with the draft order
+    and the Forecast; nothing is frozen at the trade date.
+  - Full credit for packages, chosen by the owner and confirmed after the build: a later trade fed by two assets
+    of one chain counts once in that chain, and in full in each other chain that reaches it, so
+    chains can count the same Player more than once.
+  - The 0.5 WAR even margin: a smaller gap is within what one good or bad week moves.
+  - FAAB in a trade is shown as an amount, not valued in WAR (2 dynasty and 2 redraft trades).
+  - Redraft rosters reset each season, so redraft trades have no chains or trees.
+  - A Player flipped before playing shows no games ("Never played for this team"); offseason
+    trades start at week 1 of the next season, as move windows do.

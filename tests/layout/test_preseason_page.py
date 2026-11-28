@@ -30,7 +30,7 @@ def test_preseason_tab_opens(open_page):
     page, _ = open_page(f"index.html#{LEAGUE}/league/records", 1280)
     page.wait_for_function("document.querySelector('#lg-champions .lg-body').children.length > 0")
     tabs = page.eval_on_selector_all("#lg-tabs button", "bs => bs.map(b => b.textContent.trim())")
-    assert tabs == ["Records", "Strength of Schedule", "Draft", "Preseason"]
+    assert tabs[:4] == ["Records", "Strength of Schedule", "Draft", "Preseason"]   # Trades follows (4.9.9)
     page.click("#lg-tabs [data-lg-tab=preseason]")
     page.wait_for_function("document.querySelector('#ps-card table')")
     data = preseason(page)

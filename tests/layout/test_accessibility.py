@@ -15,7 +15,8 @@ from tests.layout.controls import CONTROL_QUERY, VIEWS
 AXE = Path(__file__).resolve().parent / "vendor" / "axe.min.js"
 from tests.layout.conftest import WIDE_FONT  # noqa: E402  (shared with the other layout tests)
 VIEWS_CHECKED = ("predictions", "games", "games-final", "games-states", "positions", "positions-past", "war", "war-all", "war-dialog", "calibration", "pick-values",
-                 "managers", "managers-retired", "managers-redraft")
+                 "managers", "managers-retired", "managers-redraft",
+                 "league-trades-panel", "league-trades-tree", "league-trades-rankings")
 AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 TARGET = 48  # px, Material Design 3 touch target
 

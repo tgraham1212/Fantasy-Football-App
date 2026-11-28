@@ -69,6 +69,9 @@ def _games_states(page):
 
 PAST_SEASON = "2024"
 RETIRED = "TateFM"  # a dynasty manager who left after 2023
+TRADE = "878107333237170176"           # Trades tab: the Sep 21, 2022 dynasty trade (the longest tree)
+TRADE_UID = "785995674914312192"       # alwaysflexin, whose side of it has the tree
+REDRAFT_TRADE = "891498445729611776"   # a redraft trade: the panel has no Tree view
 
 
 def _moves_card(page):
@@ -112,6 +115,11 @@ VIEWS = {
     "league-draft-table": View("league-draft-table", f"index.html#{LEAGUE}/league/draft/table"),
     "league-preseason": View("league-preseason", f"index.html#{LEAGUE}/league/preseason"),
     "league-preseason-redraft": View("league-preseason-redraft", "index.html#redraft/league/preseason"),
+    "league-trades": View("league-trades", f"index.html#{LEAGUE}/league/trades/history"),
+    "league-trades-panel": View("league-trades-panel", f"index.html#{LEAGUE}/league/trades/{TRADE}"),
+    "league-trades-tree": View("league-trades-tree", f"index.html#{LEAGUE}/league/trades/{TRADE}/tree/{TRADE_UID}"),
+    "league-trades-rankings": View("league-trades-rankings", f"index.html#{LEAGUE}/league/trades"),
+    "league-trades-redraft": View("league-trades-redraft", f"index.html#redraft/league/trades/history/{REDRAFT_TRADE}"),
 }
 
 
@@ -351,10 +359,11 @@ CONTROLS: tuple[Control, ...] = (
     # League page (Records)
     Control("league tabs", "league", "#lg-tabs button",
             (State("schedule", click("#lg-tabs [data-lg-tab='schedule']", 600)), State("draft", click("#lg-tabs [data-lg-tab='draft']", 900)),
-             State("preseason", click("#lg-tabs [data-lg-tab='preseason']", 900)), State("records", click("#lg-tabs [data-lg-tab='records']", 600))),
+             State("preseason", click("#lg-tabs [data-lg-tab='preseason']", 900)), State("trades", click("#lg-tabs [data-lg-tab='trades']", 900)),
+             State("records", click("#lg-tabs [data-lg-tab='records']", 600))),
             # the tab swaps the Records view switch for the Strength of Schedule or Draft controls and the page below
             regions=("#lg-managers", "#lg-players", "#sos-page", "#lg-views", "#sos-controls", "#dr-page", "#dr-controls", "#ps-page", "#ps-controls",
-                     "#lg-unavailable"),
+                     "#tr-page", "#tr-controls", "#lg-unavailable"),
             below="#lg-tabs"),
     Control("records view", "league", "#lg-views button",
             (State("players", click("#lg-views [data-lg-view='players']", 500)), State("managers", click("#lg-views [data-lg-view='managers']", 500))),
@@ -425,6 +434,45 @@ CONTROLS: tuple[Control, ...] = (
     Control("manager name links (preseason)", "league-preseason", "#ps-page a.manager-link"),
     Control("manager name links (preseason redraft)", "league-preseason-redraft", "#ps-page a.manager-link"),
     Control("manager name links (swap)", "league-swap", "#sos-swap a.manager-link"),
+
+    # League page (Trades)
+    Control("trades view", "league-trades", "#tr-views button",
+            (State("rankings", click("#tr-views [data-tr-view='rankings']", 600)), State("history", click("#tr-views [data-tr-view='history']", 600))),
+            # Rankings replaces the list and hides the Season and Manager filters
+            regions=("#tr-page", "#tr-controls"), below="#tr-controls"),
+    Control("trades season", "league-trades", "#tr-season",
+            (State("2022", select_value("#tr-season", "2022")),), regions=("#tr-page",), below="#tr-controls"),
+    Control("trades manager", "league-trades", "#tr-manager",
+            (State("alwaysflexin", select_value("#tr-manager", TRADE_UID)),), regions=("#tr-page",), below="#tr-controls"),
+    Control("trades sort", "league-trades", "#tr-sort",
+            (State("full chain", select_value("#tr-sort", "chain")),), regions=("#tr-page",), below="#tr-controls"),
+    Control("trade rows", "league-trades", "#tr-rows .tr-row",
+            (State("open", click("#tr-rows .tr-row", 800)),), regions=("#tr-page",), below="self"),
+    Control("trade panel view", "league-trades-panel", "#tr-panel-views button",
+            (State("tree", click("#tr-panel-views [data-tr-panel='tree']", 800)), State("trade", click("#tr-panel-views [data-tr-panel='trade']", 800))),
+            regions=("#tr-trade", "#tr-tree"), grow=("main section.card",), below="#tr-panel-views"),
+    Control("asset season by season", "league-trades-panel", "#tr-trade .tr-more",
+            (State("opened", click("#tr-trade .tr-more", 300)),), regions=("#tr-trade",), grow=("main section.card",), below="self"),
+    Control("tree side", "league-trades-tree", "#tr-tree [data-tr-tree-uid]",
+            (State("other side", click("#tr-tree [data-tr-tree-uid][aria-pressed='false']", 800)),), regions=("#tr-tree",),
+            grow=("main section.card",), below="self"),
+    Control("tree box", "league-trades-tree", "#tr-tree .tr-tree-desk"),
+    Control("phone tree branch", "league-trades-tree", "#tr-tree [data-tr-branch]",
+            (State("opened", click("#tr-tree .tr-tree-phone [data-tr-branch]", 400)),), regions=("#tr-tree",),
+            grow=("main section.card",), below="self"),
+    Control("trade superlatives", "league-trades-rankings", "#tr-sups .tr-sup",
+            (State("open", click("#tr-sups [data-sup='lopsided']", 800)),), regions=("#tr-page",), below="self"),
+    Control("trade rankings sort", "league-trades-rankings", "#tr-rankings thead button.sort",
+            (State("trades", click("#tr-rankings thead [data-col='trades'] button.sort")), State("flipped", click("#tr-rankings thead [data-col='trades'] button.sort"))),
+            regions=("#tr-rankings .tr-wide",)),
+    Control("trade rankings table", "league-trades-rankings", "#tr-rankings .tr-wide"),
+    Control("manager trades", "league-trades-rankings", "#tr-rankings button[data-tr-mgr]",
+            (State("open", click(f"#tr-rankings button[data-tr-mgr='{TRADE_UID}']", 500)), State("closed", click(f"#tr-rankings button[data-tr-mgr='{TRADE_UID}']", 500))),
+            regions=("#tr-rankings",), grow=("main section.card",), below="self"),
+    Control("manager trade links", "league-trades-rankings", "#tr-rankings .tr-open"),
+    Control("history list", "league-trades", "#tr-rows"),
+    Control("pick values link (trades)", "league-trades-rankings", "#tr-method a"),
+    Control("manager name links (trades)", "league-trades-rankings", "#tr-page a.manager-link"),
     Control("record pop-up close", "league-dialog", "#lg-dialog-close", (State("closed", click("#lg-dialog-close")),),
             regions=("#lg-dialog",), self_moves=True),
 

@@ -183,3 +183,17 @@ def test_preseason_grade_badges():
         for fg, bg in PRESEASON_GRADES:
             assert contrast(blocks[mode][fg], blocks[mode][bg]) >= TEXT_RATIO, f"{mode}: --{fg} on --{bg}"
     assert not [p for p in problems(css) if "grade-" in p or "ps-" in p]
+
+
+def test_trade_outlines():
+    """4.9.9.7: the Trades tab's partner chips, tree box outlines and tree lines wear the team colours
+    (former Managers --former-3): non-text, 3:1 against the card (--surface) and the box and column
+    background (--page), in light and dark modes."""
+    css = CSS.read_text(encoding="utf-8")
+    blocks = token_blocks(css)
+    for mode in ("light", "dark", "dark-toggle"):
+        t = blocks[mode]
+        tokens = [f"team-{k}" for k in range(1, 13)] + ["former-3"]
+        for fg in tokens:
+            for bg in ("surface", "page"):
+                assert contrast(t[fg], t[bg]) >= NON_TEXT_RATIO, f"{mode}: --{fg} on --{bg}"

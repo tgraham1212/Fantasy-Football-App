@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1604 572.0" width="1604" height="572.0" role="img" aria-labelledby="tr-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<style>
+.grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
+.g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
+.gl { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; fill: #4c5058; }
+.gs { font-size: 11.5px; fill: #4c5058; }
+.st { fill: #ffffff; stroke: #2b2f36; stroke-width: 1.4; } .st.rebuilt { stroke-dasharray: 5 3; }
+.stt { font-weight: 700; font-size: 12.5px; fill: #14161a; } .sd { font-size: 11.5px; fill: #4c5058; }
+.ref { font-size: 10.5px; font-weight: 700; fill: #b4530b; font-family: ui-monospace, Consolas, monospace; }
+.path { font-size: 11px; fill: #2b2f36; font-family: ui-monospace, Consolas, monospace; }
+.e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
+.lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
+</style>
+<rect width="1604" height="572.0" fill="#ffffff"/>
+<title id="tr-t">How the trade values are made: their sources, where the data is stored, the calculations in order, the trades file and the tab that shows it</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE TRADE VALUES ARE MADE</text>
+<rect x="24" y="64" width="260" height="380.0" rx="10" class="grp g1"/>
+<text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
+<text x="38" y="106" class="gs" text-anchor="start">Synced by the cold runs</text>
+<rect x="36" y="122" width="236" height="61.0" rx="8" class="st"/>
+<text x="48" y="142" class="stt" text-anchor="start">Sleeper: Transactions</text>
+<text x="262" y="142" class="ref" text-anchor="end">Calc 21</text>
+<text x="48" y="159.5" class="sd" text-anchor="start">Every completed trade, add and drop,</text>
+<text x="48" y="175.0" class="sd" text-anchor="start">with picks and FAAB</text>
+<rect x="36" y="195.0" width="236" height="61.0" rx="8" class="st"/>
+<text x="48" y="215.0" class="stt" text-anchor="start">Matchups and Drafts</text>
+<text x="262" y="215.0" class="ref" text-anchor="end">Calc 19, 25</text>
+<text x="48" y="232.5" class="sd" text-anchor="start">Sleeper weekly rosters and points;</text>
+<text x="48" y="248.0" class="sd" text-anchor="start">each season&#x27;s draft and its order</text>
+<rect x="36" y="268.0" width="236" height="61.0" rx="8" class="st"/>
+<text x="48" y="288.0" class="stt" text-anchor="start">Player WAR</text>
+<text x="262" y="288.0" class="ref" text-anchor="end">Calc 16</text>
+<text x="48" y="305.5" class="sd" text-anchor="start">Weekly WAR of every Player,</text>
+<text x="48" y="321.0" class="sd" text-anchor="start">from the league WAR files</text>
+<rect x="36" y="341.0" width="236" height="61.0" rx="8" class="st"/>
+<text x="48" y="361.0" class="stt" text-anchor="start">Forecast</text>
+<text x="262" y="361.0" class="ref" text-anchor="end">Calc 27</text>
+<text x="48" y="378.5" class="sd" text-anchor="start">The latest Forecast&#x27;s finish order,</text>
+<text x="48" y="394.0" class="sd" text-anchor="start">for next-draft pick thirds</text>
+<rect x="318" y="64" width="270" height="380.0" rx="10" class="grp g2"/>
+<text x="332" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
+<text x="332" y="106" class="gs" text-anchor="start">Records in git</text>
+<rect x="330" y="122" width="246" height="76.5" rx="8" class="st"/>
+<text x="342" y="142" class="stt" text-anchor="start">League Records</text>
+<text x="566" y="142" class="ref" text-anchor="end">Calc 21</text>
+<text x="342" y="159.5" class="path" text-anchor="start">data/leagues/&lt;league&gt;/&lt;s&gt;/</text>
+<text x="342" y="175.0" class="sd" text-anchor="start">Transactions, matchups, rosters</text>
+<text x="342" y="190.5" class="sd" text-anchor="start">and drafts, as synced</text>
+<rect x="330" y="210.5" width="246" height="61.0" rx="8" class="st"/>
+<text x="342" y="230.5" class="stt" text-anchor="start">WAR Files</text>
+<text x="566" y="230.5" class="ref" text-anchor="end">Calc 16</text>
+<text x="342" y="248.0" class="path" text-anchor="start">data/war/&lt;league&gt;/&lt;s&gt;.json</text>
+<text x="342" y="263.5" class="sd" text-anchor="start">Weekly WAR per Player</text>
+<rect x="330" y="283.5" width="246" height="61.0" rx="8" class="st"/>
+<text x="342" y="303.5" class="stt" text-anchor="start">Pick Value Model</text>
+<text x="566" y="303.5" class="ref" text-anchor="end">Calc 27</text>
+<text x="342" y="321.0" class="path" text-anchor="start">data/pick-values/model.json</text>
+<text x="342" y="336.5" class="sd" text-anchor="start">Read only; rebuilt by hand yearly</text>
+<rect x="622" y="64" width="290" height="380.0" rx="10" class="grp g3"/>
+<text x="636" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
+<text x="636" y="106" class="gs" text-anchor="start">In this order, every run</text>
+<rect x="634" y="122" width="266" height="61.0" rx="8" class="st"/>
+<text x="646" y="142" class="stt" text-anchor="start">Asset WAR and Line</text>
+<text x="890" y="142" class="ref" text-anchor="end">Calc 21, 28</text>
+<text x="646" y="159.5" class="sd" text-anchor="start">The Moves card&#x27;s move window:</text>
+<text x="646" y="175.0" class="sd" text-anchor="start">WAR, seasons, games, points per game</text>
+<rect x="634" y="201.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="646" y="221.0" class="stt" text-anchor="start">Picks</text>
+<text x="890" y="221.0" class="ref" text-anchor="end">Calc 28</text>
+<text x="646" y="238.5" class="sd" text-anchor="start">Kept: the Player drafted; traded on:</text>
+<text x="646" y="254.0" class="sd" text-anchor="start">what it became; unused: pick value</text>
+<path d="M767.0 184.0 V198.0" class="e" marker-end="url(#a)"/>
+<rect x="634" y="280.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="646" y="300.0" class="stt" text-anchor="start">Initial and Full Chain</text>
+<text x="890" y="300.0" class="ref" text-anchor="end">Calc 28</text>
+<text x="646" y="317.5" class="sd" text-anchor="start">Initial: a side&#x27;s assets; Full Chain:</text>
+<text x="646" y="333.0" class="sd" text-anchor="start">every later trade, once per chain</text>
+<path d="M767.0 263.0 V277.0" class="e" marker-end="url(#a)"/>
+<rect x="634" y="359.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="646" y="379.0" class="stt" text-anchor="start">Results, Rankings, Trees</text>
+<text x="890" y="379.0" class="ref" text-anchor="end">Calc 28</text>
+<text x="646" y="396.5" class="sd" text-anchor="start">Won by 0.5 or even; net per Manager;</text>
+<text x="646" y="412.0" class="sd" text-anchor="start">six superlatives; generations</text>
+<path d="M767.0 342.0 V356.0" class="e" marker-end="url(#a)"/>
+<rect x="946" y="64" width="300" height="380.0" rx="10" class="grp g4"/>
+<text x="960" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
+<text x="960" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
+<rect x="958" y="122" width="276" height="76.5" rx="8" class="st rebuilt"/>
+<text x="970" y="142" class="stt" text-anchor="start">Trades File</text>
+<text x="1224" y="142" class="ref" text-anchor="end">Calc 28</text>
+<text x="970" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;/trades.json</text>
+<text x="970" y="175.0" class="sd" text-anchor="start">Trades newest first, sides by node,</text>
+<text x="970" y="190.5" class="sd" text-anchor="start">rankings, superlatives, Managers</text>
+<rect x="1280" y="64" width="300" height="380.0" rx="10" class="grp g5"/>
+<text x="1294" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
+<text x="1294" y="106" class="gs" text-anchor="start">fantasyfoosball.net</text>
+<rect x="1292" y="122" width="276" height="76.5" rx="8" class="st"/>
+<text x="1304" y="142" class="stt" text-anchor="start">League: Trades</text>
+<text x="1304" y="159.5" class="sd" text-anchor="start">Rankings (a Manager&#x27;s trades), History</text>
+<text x="1304" y="175.0" class="sd" text-anchor="start">with filters and order, trade panel</text>
+<text x="1304" y="190.5" class="sd" text-anchor="start">with Trade and Tree (dynasty)</text>
+<path d="M287 254.0 H314" class="e" marker-end="url(#a)"/>
+<path d="M591 254.0 H618" class="e" marker-end="url(#a)"/>
+<path d="M915 254.0 H942" class="e" marker-end="url(#a)"/>
+<path d="M1249 254.0 H1276" class="e" marker-end="url(#a)"/>
+<rect x="26" y="463.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="474.0" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="463.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="474.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1580" y="474.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="500.0" class="lg"><tspan class="lgn">Every cold run:</tspan> the export rebuilds the trades file from the records, with live pick values</text>
+<text x="24" y="524.0" class="lg"><tspan class="lgn">By hand:</tspan> python -m ffapp build writes the same file locally</text>
+</svg>
