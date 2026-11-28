@@ -1517,7 +1517,9 @@ table.tr-table td, table.tr-table th { white-space: nowrap; }
 .tr-opens { border: 1.5px solid var(--axis); }
 .tr-branch { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 48px;
   padding: 6px 10px; border-radius: 8px; background: var(--score-f); cursor: pointer; }
-.tr-branch-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.tr-branch-label { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.76rem; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.tr-branch { flex-wrap: wrap; row-gap: 6px; }   /* the label drops under the chip when the two do not fit */
+.tr-tree-phone .tr-chip { white-space: normal; overflow-wrap: anywhere; }
 .tr-arrow { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--surface); font-size: 0.7rem; }
 .tr-ph-kids { margin: 4px 0 0 6px; padding-left: 10px; border-left: 2px solid var(--mc); display: flex; flex-direction: column; gap: 8px; }
 @media (max-width: 767.98px) {

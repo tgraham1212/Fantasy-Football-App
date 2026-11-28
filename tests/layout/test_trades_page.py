@@ -382,3 +382,19 @@ def test_phone_layout(open_page, width):
         return t.getBoundingClientRect().right > v.getBoundingClientRect().left + 0.5;
       }).length""")
     assert overlaps == 0
+
+
+@pytest.mark.parametrize("uid", (TRADE_UID, MATTCYG))
+def test_phone_tree_with_wide_text(open_page, uid):
+    """4.9.9.9: at 360 px with wider text (as Linux draws it) and every branch open, the tree never scrolls
+    the page sideways: a "Traded for" label drops under its exit chip."""
+    from tests.layout.conftest import WIDE_FONT
+    page = open_trades(open_page, f"/{TRADE}/tree/{uid}", 360)
+    page.add_style_tag(content=WIDE_FONT)
+    for _ in range(40):
+        closed = page.locator("#tr-tree .tr-tree-phone [data-tr-branch][aria-expanded='false']")
+        if not closed.count():
+            break
+        closed.first.evaluate("e => e.click()")
+    page.wait_for_timeout(150)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
