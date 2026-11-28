@@ -14,7 +14,7 @@ from tests.layout.controls import CONTROL_QUERY, VIEWS
 
 AXE = Path(__file__).resolve().parent / "vendor" / "axe.min.js"
 from tests.layout.conftest import WIDE_FONT  # noqa: E402  (shared with the other layout tests)
-VIEWS_CHECKED = ("predictions", "games", "games-final", "games-states", "positions", "positions-past", "war", "war-all", "war-dialog", "calibration",
+VIEWS_CHECKED = ("predictions", "games", "games-final", "games-states", "positions", "positions-past", "war", "war-all", "war-dialog", "calibration", "pick-values",
                  "managers", "managers-retired", "managers-redraft")
 AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 TARGET = 48  # px, Material Design 3 touch target
@@ -107,6 +107,8 @@ PROBE_JS = """async ([query, target, describe]) => {
     if (e.matches('a') && e.closest('p, li') && !e.matches('.nav-link')) continue;  // inline links in sentences (WCAG exception)
     if (e.matches('a.manager-link')) continue;  // a manager's name inside a table row: an inline text link (WCAG 2.5.8 inline exception)
     if (modal && !modal.contains(e)) continue;                                   // inert behind an open dialog
+    const shut = e.closest('details:not([open])');                               // Chrome lays out a closed details'
+    if (shut && !e.matches('summary') && e.closest('summary') === null) continue; // content but hides it: not tappable
     e.scrollIntoView({ block: 'center', inline: 'center' });
     await frame();                                                               // let snap scrolling settle
     let fail = probe(e);

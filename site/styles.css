@@ -445,7 +445,7 @@ table.plain tbody th { font-weight: 600; }
 .pv-chart-wrap { height: 340px; }
 .pv-range { color: var(--ink-2); font-size: 0.82em; white-space: nowrap; }
 .pv-table-view { margin-top: 8px; }
-.pv-table-view summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.pv-table-view summary { cursor: pointer; font-weight: 600; min-height: 48px; display: flex; align-items: center; }
 #pv-groups td.num, #pv-total-table td.num, #pv-season-table td.num, #pv-slot-table td.num { font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) {
   #pv-groups th:nth-child(2), #pv-groups td:nth-child(2) { display: none; } /* the pick name already says the third */

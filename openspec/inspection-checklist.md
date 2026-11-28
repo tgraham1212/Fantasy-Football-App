@@ -151,7 +151,7 @@ A spec not yet brought to the standard has no row; its "no standard review" find
 | `player-stats` | 2026-11-23 | Pass | 4 requirements became 6 under 6.4 |
 | `player-projections` | 2026-11-23 | Pass | 7 requirements rewritten under 6.3 |
 | `sleeper-league-sync` | 2026-11-27 | Pass | Re-reviewed: 6.2.9 to 6.2.10.1 added by league-draft, the draft named in each season's settings fetched until complete, ADP once that season's drafts end, failures only warn; earlier: 10 requirements became 16 under 6.2; simulation settings left to the specs that use them |
-| `data-storage-tiers` | 2026-11-28 | Pass | Re-reviewed: 6.1 now also lists preseason Forecasts (league-preseason); earlier: drafts, ADP and nflverse injury reports (league-draft); earlier: 7 requirements became 9 under 6.1 |
+| `data-storage-tiers` | 2026-11-28 | Pass | Re-reviewed: 6.1 now also lists the history records and the pick value records (rookie-pick-values); earlier: preseason Forecasts (league-preseason); earlier: drafts, ADP and nflverse injury reports (league-draft); earlier: 7 requirements became 9 under 6.1 |
 | `manual-refresh` | 2026-11-23 | Pass | 3 requirements became 10 under 5.4 |
 | `site-updates` | 2026-11-23 | Pass | 7 requirements (1 moved from league-odds-site) became 17 under 5.3; update cadence tested |
 | `live-refresh` | 2026-11-23 | Pass | 5 requirements became 9 under 5.2 and 11.2; relay tests now run from pytest |
@@ -181,3 +181,5 @@ A spec not yet brought to the standard has no row; its "no standard review" find
 | `league-draft-page` | 2026-11-27 | Pass | New: 19 requirements under 4.9.7 (league-draft); 4.5:1 badge and WAR text contrast, phone layouts at 360 to 440 px, the Keeper Eligible matrix; terms per the glossary |
 | `preseason-forecast` | 2026-11-28 | Pass | New: 18 requirements under 1.5 (league-preseason); values to 0.01 with a worked line (304.0 / 17 = 17.88), injury rates to 0.1%, shares to 0.001, Wins Saved to 0.01, the grade order and plus/minus bands as exact thresholds; sources by season and the in-season case each their own requirement |
 | `preseason-page` | 2026-11-28 | Pass | New: 10 requirements under 4.9.8 (league-preseason); share bars within 1 px, 13 grade colours at 4.5:1 or better in both modes, redraft Draft Strength column, phone rows at 360 to 440 px; terms per the glossary |
+| `rookie-pick-values` | 2026-11-28 | Pass | New: 14 requirements under 4.12 (rookie-pick-values); groups as exact slot ranges (1–4, 5–8, 9–12), eight seasons, values to 0.01, mock drafts May to August, the next draft's third from the Forecast, picks further away at the round average |
+| `pick-values-page` | 2026-11-28 | Pass | New: 6 requirements under 8.3 (rookie-pick-values); a table view for every chart, 48 px phone touch targets, no sideways scroll at 360 to 440 px, credit to DLF and mizelle.net; terms per the glossary |
