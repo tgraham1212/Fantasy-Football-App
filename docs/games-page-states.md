@@ -90,6 +90,29 @@ starters.
 - **Snapshots, not a feed.** The page shows the state of its latest refresh; the dashed transitions exist only
   because of that.
 
+## Bench, IR and Taxi Rows
+
+Besides its starters, each team in a week file carries a `bench` list for the Week page at `/next/`. The
+current Games page ignores it. Each row covers one rostered non-starter: Player, position, `group`
+(`bench`, `ir` or `taxi`), Projection, points, game status and kickoff. Which fields are filled depends
+on the week:
+
+- **Finished week:** Sleeper's points, status `final`.
+- **Current week:** the Player's NFL game state; points once his game is under way; his kickoff while it
+  is scheduled.
+- **Later week:** his kickoff and Projection only.
+
+Groups come from the week's own record (`groups` in `data/games/`, kept from the last run while the week
+was current), so a Player activated after the week keeps his IR group for it. Weeks 10 and 11 of 2026 were
+filled once from the git history of `rosters.json` (`tools/backfill_roster_groups.py`). Earlier weeks have
+no record:
+- their IR is unknown (`ir_known` is false), and those Players show in the bench group;
+- their taxi group is today's taxi squad, kept to the Players who were on that roster that week. A Player
+  stays on the taxi squad from the day he joins the roster.
+
+A group the league's roster settings do not allow is never listed, so the redraft league has no taxi
+group (`week_groups()` in `src/ffapp/games_export.py`).
+
 ## Gallery
 
 Each image is the state's card from the fixture week (a real finished week edited per state). Redraw them

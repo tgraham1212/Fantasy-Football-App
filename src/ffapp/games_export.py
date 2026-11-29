@@ -11,19 +11,41 @@ players, the full lineup with names, and who is expected not to play. Each card 
 from __future__ import annotations
 
 from ffapp.bracket import BracketRules
-from ffapp.card_states import GAMES_OVER, card_state, impact_ranked
+from ffapp.card_states import GAMES_OVER, POSITION_ORDER, card_state, impact_ranked
 from ffapp.config import Config
-from ffapp.games import game_key, season_weeks
+from ffapp.games import game_key, roster_groups, season_weeks
 from ffapp.injuries import not_playing
 from ffapp.league import resolve_settings
 from ffapp.live import player_team
 from ffapp.odds import completed_weeks, current_season
 from ffapp.schedule import Schedule
+from ffapp.scoring import record_points
 from ffapp.store import Store
 
 FLEX_KEY = ("RB", "WR", "TE")
 IMPACT_STATES = (*GAMES_OVER, "final")   # key players ranked by win probability added; full lineup in the Model view
 EMPTY_SLOTS = {"0", "", "None"}
+GROUP_ORDER = {"bench": 0, "ir": 1, "taxi": 2}
+
+
+def week_groups(recorded: dict | None, current: dict, final: bool, settings: dict) -> tuple[dict, bool]:
+    """``({roster_id: {"ir": set, "taxi": set}}, ir_known)`` for one week (week-files 2.11.2).
+
+    A recorded week uses its record. A later or current week not yet recorded uses today's rosters.
+    A finished week with no record keeps today's taxi squads (a Player stays on the taxi squad from
+    the day he joins the roster; the caller keeps only those on that week's roster) and an unknown IR.
+    Groups the league's roster settings do not allow are dropped (2.11.3)."""
+    if recorded:
+        source, ir_known, use_ir = recorded, True, True
+    elif not final:
+        source, ir_known, use_ir = current, True, True
+    else:
+        source, ir_known, use_ir = current, False, False
+    allow_ir = int(settings.get("reserve_slots") or 0) > 0
+    allow_taxi = int(settings.get("taxi_slots") or 0) > 0
+    out = {rid: {"ir": set(g.get("ir") or []) if use_ir and allow_ir else set(),
+                 "taxi": set(g.get("taxi") or []) if allow_taxi else set()} for rid, g in source.items()}
+    return out, ir_known
 
 
 def player_names(store: Store, season: str, week: int) -> dict[str, str]:
@@ -106,6 +128,7 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
     teams_of = {pid: rec.get("team") for pid, rec in crosswalk.items() if rec.get("team")}
     schedule = Schedule(store, season)
     current_roster = {int(r["roster_id"]): [str(p) for p in (r.get("players") or [])] for r in data.rosters}
+    current_groups = roster_groups(data.rosters)
     weeks_out: dict[int, dict] = {}
     index_weeks = []
     for week in season_weeks(data.league):
@@ -134,6 +157,7 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
         starters_of = {int(r["roster_id"]): {str(p) for p in (r.get("starters") or []) if str(p) not in ("0", "")} for r in data.matchups.get(week, [])}
 
         matchup_rows = {int(r["roster_id"]): r for r in data.matchups.get(week, [])}
+        groups_of, ir_known = week_groups(stored.get("groups"), current_groups, final, data.league.get("settings") or {})
 
         def game_state_of(pid: str, live_status: dict[str, str]) -> str:
             """none / scheduled / in_progress / final for one rostered player (a starter's live row wins)."""
@@ -161,6 +185,43 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                 teams.append({"starters": [game_state_of(p, live_status) for p in starters] or ["scheduled"],
                               "bench": [game_state_of(p, live_status) for p in bench]})
             return card_state(kind, bool(g.get("projected")), teams)
+
+        def bench_of(rid: int, starter_ids: set[str]) -> list[dict]:
+            """Every rostered non-starter with his group, points and game status (week-files 2.11)."""
+            roster = week_rows.get(rid) if final and week_rows.get(rid) else current_roster.get(rid, [])
+            groups = groups_of.get(str(rid), {"ir": set(), "taxi": set()})
+            points = week_points.get(rid, {})
+
+            def kickoff(pid: str) -> str | None:
+                team = player_team(pid, projections.get(pid), crosswalk)  # a defence has no team field
+                game = schedule.game_for(week, team) if team else None
+                return game["kickoff_utc"] if game else None
+
+            out = []
+            for pid in roster:
+                if pid in starter_ids or pid in EMPTY_SLOTS:
+                    continue
+                rec = projections.get(pid)
+                group = "ir" if pid in groups["ir"] else "taxi" if pid in groups["taxi"] else "bench"
+                row = {"player_id": pid, "name": names.get(pid, pid), "group": group,
+                       "position": (rec or {}).get("position") or (crosswalk.get(pid) or {}).get("position"),
+                       "projected": round(record_points(rec, scoring), 2) if rec else None,
+                       "points": None, "status": None, "kickoff": None}
+                if final:
+                    row.update(status="final", points=round(float(points.get(pid, 0.0)), 2))
+                elif kind == "current":
+                    status = game_state_of(pid, {})
+                    row["status"] = None if status == "none" else status
+                    if status in ("in_progress", "final") and pid in points:
+                        row["points"] = round(float(points[pid]), 2)
+                    if status == "scheduled":
+                        row["kickoff"] = kickoff(pid)
+                else:
+                    row["kickoff"] = kickoff(pid)
+                out.append(row)
+            out.sort(key=lambda r: (GROUP_ORDER[r["group"]], -(r["points"] if r["points"] is not None else r["projected"] or 0.0),
+                                    POSITION_ORDER.get(r["position"] or "", 9), r["name"]))
+            return out
 
         def team_out(t: dict, i: int, actual_scores: list | None, view: str, played: bool, state: str) -> dict:
             rid = int(t["roster_id"])
@@ -191,6 +252,8 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                 "lineup_choices": t.get("lineup_choices"),
                 "not_playing": [{"player_id": o["player_id"], "name": names.get(o["player_id"], o["player_id"]), "reason": o["reason"]} for o in out],
                 "actual": (actual_scores or [None, None])[i],
+                "bench": bench_of(rid, starters_of.get(rid) or {r["player_id"] for r in rows if r["player_id"]}),
+                "ir_known": ir_known,
             }
 
         games = []

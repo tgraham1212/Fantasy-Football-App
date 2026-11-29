@@ -81,3 +81,27 @@ def test_records_carry_margins_and_wpa(seeded_store, dynasty_config):
     forecast_game = seeded_store.read_games("dynasty", "2026", AS_OF + 1)["forecast"]["games"][0]
     assert forecast_game["margin_mean"] == pytest.approx(forecast_game["teams"][0]["mean"] - forecast_game["teams"][1]["mean"], abs=0.05)
     assert forecast_game["margin_sd"] > 0
+
+
+def test_finished_week_actual_view_has_every_starters_wpa(seeded_store, dynasty_config):
+    # 2.9.6.1: a week that was live during refreshes carries every scored starter's WPA once it is final
+    from ffapp.games import update_games
+    from tests.test_games import WEEK, final_week_ten, utc
+
+    data = final_week_ten(seeded_store, dynasty_config)
+    stored = seeded_store.read_games("dynasty", "2026", WEEK)
+    for pair in stored["views"].values():
+        pair["actual"]["source"] = "live"
+        for t in pair["actual"]["teams"]:
+            t["wpa"] = {}
+    seeded_store.write_games("dynasty", "2026", WEEK, stored)
+    update_games(seeded_store, dynasty_config, "dynasty", now=utc(2026, 11, 24))
+    rows = {int(r["roster_id"]): r for r in data.matchups[WEEK]}
+    checked = 0
+    for pair in seeded_store.read_games("dynasty", "2026", WEEK)["views"].values():
+        for t in pair["actual"]["teams"]:
+            row = rows[int(t["roster_id"])]
+            for pid in (str(p) for p in row["starters"] if str(p) not in ("0", "")):
+                assert pid in t["wpa"], f"starter {pid} of roster {t['roster_id']} has no WPA"
+                checked += 1
+    assert checked >= 6 * 2 * 5

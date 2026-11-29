@@ -12,7 +12,7 @@ data/
   projections/<season>/week_NN.json                   {player_id: projection record}
   odds/<league_key>/<season>/asof_NN.json             simulation results
   odds/<league_key>/<season>/slates_NN.json           forecast as each slate of week NN went final
-  games/<league_key>/<season>/week_NN.json            game log and prediction of record
+  games/<league_key>/<season>/week_NN.json            game log, roster groups (IR, taxi) and prediction of record
 
 Derived data is rebuilt by every run and never committed (docs/refresh-modes.md, "Where
 Data Lives"); ``DERIVED_PATHS`` lists it, relative to the data root:
@@ -42,7 +42,7 @@ DEFAULT_DATA_ROOT = Path("data")
 # Rebuilt by every run, never committed (glob patterns relative to the data root).
 DERIVED_PATHS = ("projections-future", "games-derived", "nfl-live", "model", "ratings", "replacement", "war", "odds/*/*/live.json", "refresh")
 # The parts of a game file that are records; everything else in it is rebuilt.
-GAME_RECORD_KEYS = ("league_key", "season", "week", "log", "record")
+GAME_RECORD_KEYS = ("league_key", "season", "week", "log", "record", "groups")
 _SEASON_RE = re.compile(r"^\d{4}$")
 _WEEK_RE = re.compile(r"^week_(\d{2})\.json$")
 _ASOF_RE = re.compile(r"^asof_(\d{2})\.json$")
@@ -477,7 +477,7 @@ class Store:
         return merged
 
     def write_games(self, league_key: str, season: str, week: int, payload: dict) -> None:
-        """Split the game file: records (log, prediction of record) to ``games/``, written only
+        """Split the game file: records (log, roster groups, prediction of record) to ``games/``, written only
         when they changed; the forecast, views and baseline to ``games-derived/``."""
         record = {k: payload[k] for k in GAME_RECORD_KEYS if k in payload}
         derived = {k: v for k, v in payload.items() if k not in GAME_RECORD_KEYS}

@@ -79,6 +79,11 @@ Each simulating run does these steps in order.
    separately from the starters each Manager set, with no model picks or free-agent fills (Calc 11,
    `src/ffapp/views.py`).
 
+Once a week is final, its record holds every starter's win probability added (Calc 13). Views
+carried over from the live week by the build cache hold it only for the starters locked at the last live
+refresh. The next run therefore rebuilds them from the record, so every finished week shows it for every
+starter.
+
 The hot run does steps 1 to 6 for the current week only. Cold runs during games skip the simulation
 (the hot runs own the live Forecast), then simulate afresh when a slate goes final.
 
@@ -94,8 +99,8 @@ both brackets run exactly as above.
 | Forecast outcomes (Calc 9): the share of runs in which each team makes the playoffs, gets a bye, reaches the final, wins the title, lands in the losers bracket or finishes last; projected record; for each upcoming regular-season week, every team's mean score and every pair's win share, met or not (the `upcoming` block, used by Strength of Schedule, Calc 24) | `data/odds/<league>/<season>/asof_NN.json`, one per completed week | Record |
 | The current week's Forecast | `data/odds/<league>/<season>/live.json` | Rebuilt |
 | Slate Forecasts: the Forecast after each slate of games goes final | `data/odds/<league>/<season>/slates_NN.json` | Record |
-| Game Forecasts (Calc 10): win probability, projected scores and the score spread per game; a log frozen at kickoff; the Forecast of record per final week | `data/games/` (log and record) and `data/games-derived/` (the rest) | Record, and rebuilt |
-| Lineup views (Calc 11): the model's best lineup against the starters used, and lineup choices in points against the roster's highest Projections | `data/games-derived/` | Rebuilt |
+| Game Forecasts (Calc 10): win probability, projected scores and the score spread per game; a log frozen at kickoff; each team's IR and taxi Players, recorded while the week is current; the Forecast of record per final week | `data/games/` (log, roster groups and record) and `data/games-derived/` (the rest) | Record, and rebuilt |
+| Lineup views (Calc 11): the model's best lineup against the starters used, and lineup choices in points against the roster's highest Projections. A finished week whose views are still the live week's is rebuilt from its record on the next run (`live_views` in `src/ffapp/games.py`) | `data/games-derived/` | Rebuilt |
 | Win probability added (Calc 13): how far each player's score moved the team's win probability | `data/games-derived/` | Rebuilt |
 | The live bundle: the hot run's current-week Forecast and game cards | Cloudflare KV, through the refresh relay | Rebuilt |
 | Calibration (Calc 18): every finished season replayed through the same simulation | `data/calibration/report.json` and `report.md` | Record, run on demand (`python -m ffapp calibrate`) |

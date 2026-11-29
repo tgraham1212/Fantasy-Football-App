@@ -13,7 +13,7 @@ from tests.test_games import AS_OF, THURSDAY, WEEK, bump, jax_player, prepare
 def test_game_file_split_round_trip(tmp_path):
     store = Store(tmp_path / "data")
     payload = {"league_key": "x", "season": "2026", "week": 3, "log": {"1-2": [{"at": "t"}]}, "record": None,
-               "forecast": {"games": []}, "views": {"1-2": {}}, "baseline": {"a": 1}}
+               "groups": {"1": {"ir": ["9"], "taxi": []}}, "forecast": {"games": []}, "views": {"1-2": {}}, "baseline": {"a": 1}}
     store.write_games("x", "2026", 3, payload)
     assert store.read_games("x", "2026", 3) == payload
     assert set(read_json(store.games_path("x", "2026", 3))) == set(GAME_RECORD_KEYS)

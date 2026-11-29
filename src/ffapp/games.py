@@ -380,6 +380,18 @@ def record_from_pre_week(store: Store, league_key: str, data: SeasonData, week: 
     return {"source": "pre-week", "as_of_week": week - 1, "games": out}
 
 
+def roster_groups(rosters: list[dict]) -> dict[str, dict[str, list[str]]]:
+    """``{roster_id: {"ir": [...], "taxi": [...]}}`` from Sleeper's current rosters (``reserve``, ``taxi``)."""
+    return {str(r["roster_id"]): {"ir": sorted(str(p) for p in r.get("reserve") or []),
+                                  "taxi": sorted(str(p) for p in r.get("taxi") or [])} for r in rosters}
+
+
+def live_views(views: dict) -> bool:
+    """True when stored views are still the live week's (the build cache carries them past the week's close):
+    their Actual view holds WPA only for the starters locked at the last live refresh."""
+    return any((pair.get("actual") or {}).get("source") == "live" for pair in views.values())
+
+
 # -- the run ---------------------------------------------------------------------------------------
 
 
@@ -412,6 +424,11 @@ def update_games(store: Store, config: Config, league_key: str, *, now: datetime
     for week in season_weeks(data.league):
         stored = store.read_games(league_key, season, week) or {"league_key": league_key, "season": season, "week": week, "log": {}, "forecast": None, "record": None}
         before = copy.deepcopy(stored)
+        if week == as_of + 1:
+            # the week's IR and taxi Players, caught while it is current and kept once it is final (2.6.3)
+            groups = roster_groups(data.rosters)
+            if stored.get("groups") != groups:
+                stored["groups"] = groups
         if week > as_of and str(week) in forecasts:
             forecast = forecasts[str(week)]
             stored["forecast"] = {"as_of_week": as_of, "generated_at": payload.get("generated_at"), "live": (payload.get("live") or {}).get("week") == week, **forecast}
@@ -437,7 +454,7 @@ def update_games(store: Store, config: Config, league_key: str, *, now: datetime
             nz, _ = models()
             scoring = resolve_settings(config, league_key, data.league, week)
             record_wpa(stored["record"], data, week, store.read_projections(season, week), scoring, crosswalk, nz)
-        if week <= as_of and stored.get("record") and data.matchups.get(week) and (stored.get("views") is None or force_records):
+        if week <= as_of and stored.get("record") and data.matchups.get(week) and (stored.get("views") is None or force_records or live_views(stored["views"])):
             from ffapp.views import build_views
 
             nz, dr = models()

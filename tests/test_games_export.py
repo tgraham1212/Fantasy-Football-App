@@ -153,3 +153,137 @@ def test_export_card_states_and_impact_key_players(seeded_store, dynasty_config,
     seeded_store.write_nfl_week("2026", AS_OF + 1, {**schedule, "games": [{**g, "state": "final"} for g in schedule["games"]]})
     export_site(seeded_store, dynasty_config, out)
     assert {g["state"] for g in read(AS_OF + 1)["games"]} == {"all_done"}
+
+
+# -- bench groups (week-files 2.11) ----------------------------------------------------------------
+
+THURSDAY = datetime(2026, 11, 19, 12, tzinfo=timezone.utc)
+
+
+def roster_setup(store, *, taxi_slots=1, reserve_slots=2):
+    """First roster: one IR and one taxi Player from its own week-9 bench; league slots as given."""
+    data = store.read_season("dynasty", "2026")
+    data.league.setdefault("settings", {}).update(reserve_slots=reserve_slots, taxi_slots=taxi_slots)
+    roster = data.rosters[0]
+    rid = int(roster["roster_id"])
+    row = next(r for r in data.matchups[AS_OF] if int(r["roster_id"]) == rid)
+    bench = [str(p) for p in row["players"] if str(p) not in {str(s) for s in row["starters"]}]
+    roster["reserve"], roster["taxi"] = [bench[0]], [bench[1]]
+    store.write_season("dynasty", data)
+    return rid, bench, row
+
+
+def played_week_ten(store, config):
+    """Week 10 logged while current (so its groups are recorded), then played and scored."""
+    from tests.test_games import WEEK
+
+    update_games(store, config, "dynasty", now=THURSDAY)
+    data = store.read_season("dynasty", "2026")
+    data.matchups[WEEK] = data.matchups[AS_OF]
+    data.league["settings"]["last_scored_leg"] = WEEK
+    store.write_season("dynasty", data)
+    update_games(store, config, "dynasty", now=datetime(2026, 11, 24, tzinfo=timezone.utc))
+    return WEEK
+
+
+def export_week(store, config, tmp_path, week):
+    out = tmp_path / "site-data"
+    export_site(store, config, out)
+    return json.loads((out / "dynasty" / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
+
+
+def team_of(payload, rid):
+    return next(t for g in payload["games"] for t in g["teams"] if t["roster_id"] == rid)
+
+
+def test_week_file_lists_bench_groups(seeded_store, dynasty_config, tmp_path):
+    prepare(seeded_store, dynasty_config)
+    rid, bench, row = roster_setup(seeded_store)
+    week = played_week_ten(seeded_store, dynasty_config)
+    team = team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)
+    assert len(team["bench"]) == len(bench) and team["ir_known"] is True
+    by_id = {r["player_id"]: r for r in team["bench"]}
+    assert by_id[bench[0]]["group"] == "ir" and by_id[bench[1]]["group"] == "taxi"
+    assert all(by_id[p]["group"] == "bench" for p in bench[2:])
+    assert [r["group"] for r in team["bench"]] == sorted((r["group"] for r in team["bench"]), key=["bench", "ir", "taxi"].index)
+    points = {str(k): v for k, v in row["players_points"].items()}
+    assert all(r["points"] == round(float(points.get(r["player_id"], 0.0)), 2) and r["status"] == "final" for r in team["bench"])
+    assert set(team["bench"][0]) == {"player_id", "name", "group", "position", "projected", "points", "status", "kickoff"}
+
+
+def test_bench_rows_follow_the_week_state(seeded_store, dynasty_config, tmp_path):
+    from tests.test_games import WEEK
+
+    prepare(seeded_store, dynasty_config)
+    rid, bench, _ = roster_setup(seeded_store)
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    later = team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK + 2), rid)
+    assert later["bench"] and all(r["points"] is None and r["status"] is None for r in later["bench"])
+    assert any(r["projected"] is not None for r in later["bench"])  # the fixture projects only some Players
+    before = team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK), rid)
+    scheduled = [r for r in before["bench"] if r["status"] == "scheduled"]
+    assert scheduled and all(r["kickoff"] and r["points"] is None for r in scheduled)
+    # games under way: every NFL game in progress, Sleeper's points for the week arriving
+    nfl = seeded_store.read_nfl_week("2026", WEEK)
+    for g in nfl["games"]:
+        g["state"] = "in_progress"
+    seeded_store.write_nfl_week("2026", WEEK, nfl)
+    data = seeded_store.read_season("dynasty", "2026")
+    data.matchups[WEEK] = data.matchups[AS_OF]
+    seeded_store.write_season("dynasty", data)
+    live = team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK), rid)
+    playing = [r for r in live["bench"] if r["status"] == "in_progress"]
+    assert playing and all(r["points"] is not None and r["kickoff"] is None for r in playing)
+
+
+def test_groups_come_from_the_week_record(seeded_store, dynasty_config, tmp_path):
+    prepare(seeded_store, dynasty_config)
+    rid, bench, _ = roster_setup(seeded_store)
+    week = played_week_ten(seeded_store, dynasty_config)
+    data = seeded_store.read_season("dynasty", "2026")
+    data.rosters[0]["reserve"] = []  # activated after week 10
+    seeded_store.write_season("dynasty", data)
+    update_games(seeded_store, dynasty_config, "dynasty", now=datetime(2026, 11, 25, tzinfo=timezone.utc))  # week 11 is current
+    then = {r["player_id"]: r["group"] for r in team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)["bench"]}
+    assert then[bench[0]] == "ir"
+    now = team_of(export_week(seeded_store, dynasty_config, tmp_path, week + 1), rid)
+    assert all(r["group"] != "ir" for r in now["bench"])
+
+
+def test_week_without_groups_marks_ir_unknown(seeded_store, dynasty_config, tmp_path):
+    prepare(seeded_store, dynasty_config)
+    rid, bench, _ = roster_setup(seeded_store)
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    team = team_of(export_week(seeded_store, dynasty_config, tmp_path, AS_OF), rid)  # finished before groups were recorded
+    groups = {r["player_id"]: r["group"] for r in team["bench"]}
+    assert team["ir_known"] is False and groups[bench[0]] == "bench"
+    assert all(g == "bench" for p, g in groups.items() if p != bench[1])
+
+
+def test_current_taxi_players_fill_earlier_weeks(seeded_store, dynasty_config, tmp_path):
+    prepare(seeded_store, dynasty_config)
+    rid, bench, row = roster_setup(seeded_store)
+    data = seeded_store.read_season("dynasty", "2026")
+    # a second taxi Player who joined after week 9: on another roster's week-9 list, on this roster's taxi squad now
+    newcomer = next(str(p) for r in data.matchups[AS_OF] if int(r["roster_id"]) != rid for p in r["players"] if str(p) not in {str(s) for s in r["starters"]})
+    data.rosters[0]["taxi"].append(newcomer)
+    data.rosters[0]["players"].append(newcomer)
+    seeded_store.write_season("dynasty", data)
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    team = team_of(export_week(seeded_store, dynasty_config, tmp_path, AS_OF), rid)
+    groups = {r["player_id"]: r["group"] for r in team["bench"]}
+    assert groups[bench[1]] == "taxi"  # on the taxi squad now and on this roster in week 9
+    assert newcomer not in groups  # not on this roster in week 9
+
+
+def test_redraft_has_no_taxi_group(seeded_store, dynasty_config, tmp_path):
+    from tests.test_games import WEEK
+
+    prepare(seeded_store, dynasty_config)
+    rid, bench, _ = roster_setup(seeded_store, taxi_slots=0, reserve_slots=1)
+    week = played_week_ten(seeded_store, dynasty_config)
+    for w in (AS_OF, week, WEEK + 1):
+        payload = export_week(seeded_store, dynasty_config, tmp_path, w)
+        assert all(r["group"] != "taxi" for g in payload["games"] for t in g["teams"] for r in t["bench"])
+    groups = {r["player_id"]: r["group"] for r in team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)["bench"]}
+    assert groups[bench[1]] == "bench" and groups[bench[0]] == "ir"

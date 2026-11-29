@@ -77,6 +77,7 @@ def test_unchanged_run_adds_no_entry(seeded_store, dynasty_config):
     before = seeded_store.read_games("dynasty", "2026", WEEK)
     assert WEEK not in update_games(seeded_store, dynasty_config, "dynasty", now=utc(2026, 11, 19, 13))
     assert seeded_store.read_games("dynasty", "2026", WEEK) == before
+    assert before.get("groups"), "the current week records its roster groups, and a re-run leaves them unchanged"
 
 
 def test_last_unlocked_and_record_lineup():
@@ -135,3 +136,69 @@ def test_record_from_log_once_the_week_is_final(seeded_store, dynasty_config):
     bump(seeded_store, jax_player(seeded_store), 30)
     assert WEEK not in update_games(seeded_store, dynasty_config, "dynasty", now=utc(2026, 11, 24))
     assert seeded_store.read_games("dynasty", "2026", WEEK)["record"] == record
+
+
+def final_week_ten(store, config):
+    """Week 10 logged on Thursday, then played (week 9's matchups copied in) and scored."""
+    prepare(store, config)
+    update_games(store, config, "dynasty", now=THURSDAY)
+    data = store.read_season("dynasty", "2026")
+    data.matchups[WEEK] = data.matchups[AS_OF]
+    data.league["settings"]["last_scored_leg"] = WEEK
+    store.write_season("dynasty", data)
+    update_games(store, config, "dynasty", now=SUNDAY)
+    return data
+
+
+def test_live_views_are_rebuilt_once_the_week_is_final(seeded_store, dynasty_config):
+    final_week_ten(seeded_store, dynasty_config)
+    stored = seeded_store.read_games("dynasty", "2026", WEEK)
+    assert stored["views"], "a final logged week has views"
+    # as the build cache leaves them after the live week: the Actual views are the live ones, WPA for one starter only
+    for pair in stored["views"].values():
+        pair["actual"]["source"] = "live"
+        for t in pair["actual"]["teams"]:
+            t["wpa"] = dict(list((t.get("wpa") or {}).items())[:1])
+    seeded_store.write_games("dynasty", "2026", WEEK, stored)
+    assert WEEK in update_games(seeded_store, dynasty_config, "dynasty", now=utc(2026, 11, 24))
+    views = seeded_store.read_games("dynasty", "2026", WEEK)["views"]
+    assert all(pair["actual"].get("source") != "live" for pair in views.values())
+    # and a further run leaves the rebuilt views alone
+    assert WEEK not in update_games(seeded_store, dynasty_config, "dynasty", now=utc(2026, 11, 24, 1))
+
+
+def set_groups(store, ir, taxi):
+    """Put one Player on IR and one on taxi on the first roster (both from its own players)."""
+    data = store.read_season("dynasty", "2026")
+    roster = data.rosters[0]
+    roster["reserve"], roster["taxi"] = [ir], [taxi]
+    store.write_season("dynasty", data)
+    return str(roster["roster_id"])
+
+
+def test_current_week_records_roster_groups(seeded_store, dynasty_config):
+    prepare(seeded_store, dynasty_config)
+    players = [str(p) for p in seeded_store.read_season("dynasty", "2026").rosters[0]["players"]]
+    rid = set_groups(seeded_store, players[-1], players[-2])
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    groups = seeded_store.read_games("dynasty", "2026", WEEK)["groups"]
+    assert groups[rid] == {"ir": [players[-1]], "taxi": [players[-2]]}
+    # committed with the record, not the rebuilt part
+    from ffapp.store import read_json
+    assert read_json(seeded_store.games_path("dynasty", "2026", WEEK))["groups"] == groups
+    # finished weeks before it are not given groups
+    assert "groups" not in (seeded_store.read_games("dynasty", "2026", AS_OF) or {})
+
+
+def test_final_week_keeps_its_roster_groups(seeded_store, dynasty_config):
+    prepare(seeded_store, dynasty_config)
+    players = [str(p) for p in seeded_store.read_season("dynasty", "2026").rosters[0]["players"]]
+    rid = set_groups(seeded_store, players[-1], players[-2])
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    data = seeded_store.read_season("dynasty", "2026")
+    data.matchups[WEEK] = data.matchups[AS_OF]
+    data.league["settings"]["last_scored_leg"] = WEEK
+    data.rosters[0]["reserve"] = []  # activated on the Tuesday after the week
+    seeded_store.write_season("dynasty", data)
+    update_games(seeded_store, dynasty_config, "dynasty", now=utc(2026, 11, 24))
+    assert seeded_store.read_games("dynasty", "2026", WEEK)["groups"][rid]["ir"] == [players[-1]]

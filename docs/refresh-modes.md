@@ -142,8 +142,9 @@ never hold up a cold run.
 - Projections for the current week and every earlier week (`data/projections/`).
 - The forecast of record for each completed as-of week (`data/odds/<league>/<season>/asof_NN.json`), and
   each slate's forecast in Live (`data/odds/<league>/<season>/slates_NN.json`).
-- Each game file's log and prediction of record (`data/games/<league>/<season>/week_NN.json`, keys `log`
-  and `record`). The log covers the current week only.
+- Each game file's log, roster groups and prediction of record (`data/games/<league>/<season>/week_NN.json`,
+  keys `log`, `groups` and `record`). The log covers the current week only. The roster groups (each team's
+  IR and taxi Players) are written while the week is current and kept once it is final.
 - The calibration report and rows (`data/calibration/`), which change only when run by hand.
 - History records for the rookie pick values (`data/history/`): Sleeper's weekly stats for 2013-2021,
   weeks 1-14, slimmed to the fields scoring and WAR read, and ESPN's season start percentages. They
