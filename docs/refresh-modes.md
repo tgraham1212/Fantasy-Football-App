@@ -162,6 +162,7 @@ Each item lists what reads it, and confirms nothing durable depends on it.
 | Data | Rebuilt from | Read by |
 |---|---|---|
 | `site/data/**` | Everything below and the records | The site only |
+| Weekly recaps (`site/data/<league>/recaps/`, within `site/data/**`) | The week files, the as-of Forecasts and the records export, at each export ([recap.md](recap.md)) | The site only |
 | Ratings (`data/ratings/`) | Committed league data | Export, manager pages |
 | Replacement levels (`data/replacement/`) | Committed stats and league data | WAR, game views, export |
 | WAR (`data/war/`) | Committed stats, league data and replacement levels | Export, manager pages, positions |

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1604 579.0" width="1604" height="579.0" role="img" aria-labelledby="recap-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<style>
+.grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
+.g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
+.gl { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; fill: #4c5058; }
+.gs { font-size: 11.5px; fill: #4c5058; }
+.st { fill: #ffffff; stroke: #2b2f36; stroke-width: 1.4; } .st.rebuilt { stroke-dasharray: 5 3; }
+.stt { font-weight: 700; font-size: 12.5px; fill: #14161a; } .sd { font-size: 11.5px; fill: #4c5058; }
+.ref { font-size: 10.5px; font-weight: 700; fill: #b4530b; font-family: ui-monospace, Consolas, monospace; }
+.path { font-size: 11px; fill: #2b2f36; font-family: ui-monospace, Consolas, monospace; }
+.e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
+.lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
+</style>
+<rect width="1604" height="579.0" fill="#ffffff"/>
+<title id="recap-t">How the weekly recap is made: its sources, where the data is stored, the findings, stories and awards, the recap files and where they show</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE WEEKLY RECAP IS MADE</text>
+<rect x="24" y="64" width="250" height="387.0" rx="10" class="grp g1"/>
+<text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
+<text x="38" y="106" class="gs" text-anchor="start">Fetched by each cold run</text>
+<rect x="36" y="122" width="226" height="61.0" rx="8" class="st"/>
+<text x="48" y="142" class="stt" text-anchor="start">Sleeper: League Data</text>
+<text x="48" y="159.5" class="sd" text-anchor="start">Matchups, lineups and points;</text>
+<text x="48" y="175.0" class="sd" text-anchor="start">league settings and brackets</text>
+<rect x="36" y="195.0" width="226" height="61.0" rx="8" class="st"/>
+<text x="48" y="215.0" class="stt" text-anchor="start">Season Simulation</text>
+<text x="252" y="215.0" class="ref" text-anchor="end">Calc 9</text>
+<text x="48" y="232.5" class="sd" text-anchor="start">Each week&#x27;s Playoff Forecast for</text>
+<text x="48" y="248.0" class="sd" text-anchor="start">every Manager</text>
+<rect x="308" y="64" width="270" height="387.0" rx="10" class="grp g2"/>
+<text x="322" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
+<text x="322" y="106" class="gs" text-anchor="start">Records in git; rebuilt files in the build cache</text>
+<rect x="320" y="122" width="246" height="61.0" rx="8" class="st"/>
+<text x="332" y="142" class="stt" text-anchor="start">League Data</text>
+<text x="332" y="159.5" class="path" text-anchor="start">data/leagues/</text>
+<text x="332" y="175.0" class="sd" text-anchor="start">One folder per league and season</text>
+<rect x="320" y="195.0" width="246" height="76.5" rx="8" class="st"/>
+<text x="332" y="215.0" class="stt" text-anchor="start">Season Forecasts</text>
+<text x="556" y="215.0" class="ref" text-anchor="end">Calc 9</text>
+<text x="332" y="232.5" class="path" text-anchor="start">data/odds/&lt;league&gt;/&lt;season&gt;/</text>
+<text x="332" y="248.0" class="sd" text-anchor="start">asof_NN.json: the Playoff Forecast</text>
+<text x="332" y="263.5" class="sd" text-anchor="start">after each week</text>
+<rect x="320" y="283.5" width="246" height="76.5" rx="8" class="st rebuilt"/>
+<text x="332" y="303.5" class="stt" text-anchor="start">Week Files</text>
+<text x="556" y="303.5" class="ref" text-anchor="end">Calc 22</text>
+<text x="332" y="321.0" class="path" text-anchor="start">site/data/&lt;league&gt;/games/</text>
+<text x="332" y="336.5" class="sd" text-anchor="start">Scores, kickoff win probability,</text>
+<text x="332" y="352.0" class="sd" text-anchor="start">lineups, lineup choices</text>
+<rect x="320" y="372.0" width="246" height="61.0" rx="8" class="st rebuilt"/>
+<text x="332" y="392.0" class="stt" text-anchor="start">League Records</text>
+<text x="556" y="392.0" class="ref" text-anchor="end">Calc 23</text>
+<text x="332" y="409.5" class="path" text-anchor="start">site/data/&lt;league&gt;/records.json</text>
+<text x="332" y="425.0" class="sd" text-anchor="start">All-time weekly and Player lists</text>
+<rect x="612" y="64" width="290" height="387.0" rx="10" class="grp g3"/>
+<text x="626" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
+<text x="626" y="106" class="gs" text-anchor="start">In this order, every build</text>
+<rect x="624" y="122" width="266" height="76.5" rx="8" class="st"/>
+<text x="636" y="142" class="stt" text-anchor="start">Findings</text>
+<text x="880" y="142" class="ref" text-anchor="end">Calc 29</text>
+<text x="636" y="159.5" class="sd" text-anchor="start">Upset, Forecast move, clinched or</text>
+<text x="636" y="175.0" class="sd" text-anchor="start">out, streak, lineup choices, close</text>
+<text x="636" y="190.5" class="sd" text-anchor="start">game, champion; each scored 0 to 1</text>
+<rect x="624" y="216.5" width="266" height="61.0" rx="8" class="st"/>
+<text x="636" y="236.5" class="stt" text-anchor="start">Stories</text>
+<text x="880" y="236.5" class="ref" text-anchor="end">Calc 29</text>
+<text x="636" y="254.0" class="sd" text-anchor="start">Grouped by Manager: top + half the</text>
+<text x="636" y="269.5" class="sd" text-anchor="start">second; the lead and two stories</text>
+<path d="M757.0 199.5 V213.5" class="e" marker-end="url(#a)"/>
+<rect x="624" y="295.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="636" y="315.5" class="stt" text-anchor="start">Awards and Band</text>
+<text x="880" y="315.5" class="ref" text-anchor="end">Calc 29</text>
+<text x="636" y="333.0" class="sd" text-anchor="start">Six awards with League record and</text>
+<text x="636" y="348.5" class="sd" text-anchor="start">Season best tags; records held;</text>
+<text x="636" y="364.0" class="sd" text-anchor="start">season-best Player games; movement</text>
+<path d="M757.0 278.5 V292.5" class="e" marker-end="url(#a)"/>
+<rect x="936" y="64" width="310" height="387.0" rx="10" class="grp g4"/>
+<text x="950" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
+<text x="950" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
+<rect x="948" y="122" width="286" height="76.5" rx="8" class="st rebuilt"/>
+<text x="960" y="142" class="stt" text-anchor="start">Recap Files</text>
+<text x="1224" y="142" class="ref" text-anchor="end">Calc 29</text>
+<text x="960" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;/recaps/</text>
+<text x="960" y="175.0" class="sd" text-anchor="start">week_NN.json for each finished week</text>
+<text x="960" y="190.5" class="sd" text-anchor="start">of the current season; index.json</text>
+<rect x="948" y="210.5" width="286" height="76.5" rx="8" class="st"/>
+<text x="960" y="230.5" class="stt" text-anchor="start">Recap Text</text>
+<text x="960" y="248.0" class="path" text-anchor="start">site/next/recap-text.js</text>
+<text x="960" y="263.5" class="sd" text-anchor="start">One template per kind and award,</text>
+<text x="960" y="279.0" class="sd" text-anchor="start">each with a copy ID</text>
+<rect x="1280" y="64" width="300" height="387.0" rx="10" class="grp g5"/>
+<text x="1294" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
+<text x="1294" y="106" class="gs" text-anchor="start">fantasyfoosball.net/next/</text>
+<rect x="1292" y="122" width="276" height="61.0" rx="8" class="st"/>
+<text x="1304" y="142" class="stt" text-anchor="start">Recap Check Page</text>
+<text x="1304" y="159.5" class="sd" text-anchor="start">next/_recap-check.html: every</text>
+<text x="1304" y="175.0" class="sd" text-anchor="start">recap of the season as text</text>
+<rect x="1292" y="195.0" width="276" height="76.5" rx="8" class="st"/>
+<text x="1304" y="215.0" class="stt" text-anchor="start">Later: Week and Home</text>
+<text x="1304" y="232.5" class="sd" text-anchor="start">The recap above the games on a</text>
+<text x="1304" y="248.0" class="sd" text-anchor="start">finished week (next-week-final);</text>
+<text x="1304" y="263.5" class="sd" text-anchor="start">the latest recap on Home (next-home)</text>
+<path d="M277 257.5 H304" class="e" marker-end="url(#a)"/>
+<path d="M581 257.5 H608" class="e" marker-end="url(#a)"/>
+<path d="M905 257.5 H932" class="e" marker-end="url(#a)"/>
+<path d="M1249 257.5 H1276" class="e" marker-end="url(#a)"/>
+<rect x="26" y="470.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="481.0" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="470.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="481.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1580" y="481.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="507.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the recap files after the week files and the records</text>
+<text x="24" y="531.0" class="lg"><tspan class="lgn">Records:</tspan> the league data and as-of Forecasts are records; week files, records export and recaps are derived data</text>
+</svg>

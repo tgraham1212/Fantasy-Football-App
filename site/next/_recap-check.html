@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recap check</title>
+<link rel="stylesheet" href="tokens.css?v=__BUILD__">
+<style>
+  body { background: var(--bg, #14171c); color: var(--ink, #e8eaed); font: 15px/1.5 system-ui, sans-serif; margin: 0; padding: 16px; }
+  main { max-width: 760px; margin: 0 auto; }
+  section { border-top: 1px solid var(--line, #333); padding: 12px 0; }
+  h2 { font-size: 18px; margin: 0 0 6px; }
+  h3 { font-size: 15px; margin: 10px 0 4px; }
+  p, li { margin: 2px 0; }
+  .muted { opacity: .75; }
+</style>
+</head>
+<body>
+<main id="recaps"><p>Loading…</p></main>
+<script type="module">
+  // Developer page (weekly-recap 2.13.6): every recap of the season as plain text, through recap-text.js.
+  // Not linked from the site; ?league=redraft switches league.
+  import { storyText, findingText, awardText, RECORD_TEXT, BEST_PLAYER_TEXT } from "./recap-text.js?v=__BUILD__";
+
+  const league = new URLSearchParams(location.search).get("league") || "dynasty";
+  const get = (path) => fetch(`../data/${path}`).then((r) => { if (!r.ok) throw new Error(path); return r.json(); });
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  const exp = await get(`${league}.json`);
+  const names = Object.fromEntries(exp.teams.map((t) => [t.user_id, t.display_name]));
+  const index = await get(`${league}/recaps/index.json`);
+  const out = [];
+  for (const entry of index.weeks) {
+    const r = await get(`${league}/recaps/${entry.file}`);
+    const ctx = { season: r.season, week: r.week };
+    const story = (s, cls) => { const t = storyText(s, names, ctx); return `<p class="${cls}"><b>${esc(t.headline)}</b>. ${esc(t.line)}</p>`; };
+    out.push(`<section data-week="${r.week}"><h2>${esc(r.label || `Week ${r.week}`)}</h2>`);
+    if (r.lead) out.push(story(r.lead, "lead"));
+    for (const s of r.stories) out.push(story(s, "story"));
+    out.push(`<h3>Awards</h3><ul>`);
+    for (const a of r.awards) {
+      const t = awardText(a, names);
+      out.push(`<li class="award">${esc(t.title)}: ${esc(t.value)}, ${esc(t.who)}. ${esc(t.line)}${t.tag ? ` [${esc(t.tag)}]` : ""}</li>`);
+    }
+    out.push(`</ul><h3>Records held this season</h3><ul>`);
+    for (const h of r.records_held) out.push(`<li class="record">${esc(RECORD_TEXT[h.kind])}: ${esc(h.value)}, ${esc(names[h.user] || h.user)}, week ${h.week}${h.new ? " [new]" : ""}</li>`);
+    out.push(`</ul><h3>Season-best Player games</h3><ul>`);
+    for (const b of r.season_best_players) out.push(`<li class="best">${esc(BEST_PLAYER_TEXT[b.position])}: ${esc(b.value)}, ${esc(b.player.name)}, ${esc(names[b.user] || b.user)}, week ${b.week}${b.new ? " [new]" : ""}</li>`);
+    out.push(`</ul><h3 class="muted">Every finding</h3><ul class="muted">`);
+    for (const f of r.findings) { const t = findingText(f, names, ctx); out.push(`<li class="finding">${f.score.toFixed(2)} ${esc(t.headline)}. ${esc(t.line)}</li>`); }
+    out.push(`</ul></section>`);
+  }
+  document.getElementById("recaps").innerHTML = out.join("");
+  document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

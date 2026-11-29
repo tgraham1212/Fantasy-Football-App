@@ -2338,42 +2338,42 @@ TEXT:
 Points against starting the highest Sleeper Projections on the roster
 
 [NX-76] generated text
-WHERE: site/next/week-game.js line 188 (generated)
+WHERE: site/next/week-game.js line 194 (generated)
 TEXT:
 Score ranges at kickoff, with the final scores ${fmt(marks[0])} and ${fmt(marks[1])} marked
 
 [NX-77] generated text
-WHERE: site/next/week-game.js line 189 (generated)
+WHERE: site/next/week-game.js line 195 (generated)
 TEXT:
 Likely final scores, ${names[0]} near ${fmt(marks[0])} and ${names[1]} near ${fmt(marks[1])}
 
 [NX-78] generated text
-WHERE: site/next/week-game.js line 202 (generated)
+WHERE: site/next/week-game.js line 208 (generated)
 TEXT:
 All games
 
 [NX-79] generated text
-WHERE: site/next/week-game.js line 203 (generated)
+WHERE: site/next/week-game.js line 209 (generated)
 TEXT:
 Previous game
 
 [NX-80] generated text
-WHERE: site/next/week-game.js line 203 (generated)
+WHERE: site/next/week-game.js line 209 (generated)
 TEXT:
 Game ${ctx.index + 1} of ${ctx.total}
 
 [NX-81] generated text
-WHERE: site/next/week-game.js line 203 (generated)
+WHERE: site/next/week-game.js line 209 (generated)
 TEXT:
 Next game
 
 [NX-82] generated text
-WHERE: site/next/week-game.js line 206 (generated)
+WHERE: site/next/week-game.js line 212 (generated)
 TEXT:
 How the result compares with what was expected
 
 [NX-83] generated text
-WHERE: site/next/week-game.js line 206 (generated)
+WHERE: site/next/week-game.js line 212 (generated)
 TEXT:
 Where the final scores could land
 
@@ -2381,6 +2381,386 @@ Where the final scores could land
 WHERE: site/next/week.js line 63 (generated)
 TEXT:
 This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts
+
+[NX-85] generated text
+WHERE: site/next/recap-text.js line 22 (generated)
+TEXT:
+${n[0]} beat ${n[1]} at ${pct(f.values.win_prob)}
+
+[NX-86] generated text
+WHERE: site/next/recap-text.js line 23 (generated)
+TEXT:
+${n[0]} won as a ${pct(f.values.win_prob)} underdog against ${n[1]}
+
+[NX-87] generated text
+WHERE: site/next/recap-text.js line 24 (generated)
+TEXT:
+${pts(f.values.points)} to ${pts(f.values.opp_points)}, the upset of the week.
+
+[NX-88] generated text
+WHERE: site/next/recap-text.js line 25 (generated)
+TEXT:
+${n[0]} went in with a ${pct(f.values.win_prob)} win probability against ${n[1]}.
+
+[NX-89] generated text
+WHERE: site/next/recap-text.js line 29 (generated)
+TEXT:
+${n[0]} climbed from ${pct(f.values.before)} to ${pct(f.values.after)}
+
+[NX-90] generated text
+WHERE: site/next/recap-text.js line 30 (generated)
+TEXT:
+${n[0]}'s Playoff Forecast jumped to ${pct(f.values.after)}
+
+[NX-91] generated text
+WHERE: site/next/recap-text.js line 31 (generated)
+TEXT:
+${n[0]} fell from ${pct(f.values.before)} to ${pct(f.values.after)}
+
+[NX-92] generated text
+WHERE: site/next/recap-text.js line 32 (generated)
+TEXT:
+${n[0]}'s Playoff Forecast dropped to ${pct(f.values.after)}
+
+[NX-93] generated text
+WHERE: site/next/recap-text.js line 34 (generated)
+TEXT:
+The Playoff Forecast moved ${Math.round(Math.abs(f.values.change) * 100)} points in one week.
+
+[NX-94] generated text
+WHERE: site/next/recap-text.js line 36 (generated)
+TEXT:
+It had been as low as ${pct(f.values.extreme)} after week ${f.values.extreme_week}.
+
+[NX-95] generated text
+WHERE: site/next/recap-text.js line 37 (generated)
+TEXT:
+It had been as high as ${pct(f.values.extreme)} after week ${f.values.extreme_week}.
+
+[NX-96] generated text
+WHERE: site/next/recap-text.js line 39 (generated)
+TEXT:
+${n[0]}'s Playoff Forecast went from ${pct(f.values.before)} to ${pct(f.values.after)}.
+
+[NX-97] generated text
+WHERE: site/next/recap-text.js line 40 (generated)
+TEXT:
+${n[0]}'s Playoff Forecast fell from ${pct(f.values.before)} to ${pct(f.values.after)}.
+
+[NX-98] generated text
+WHERE: site/next/recap-text.js line 43 (generated)
+TEXT:
+${n[0]} makes the playoffs in every simulation
+
+[NX-99] generated text
+WHERE: site/next/recap-text.js line 44 (generated)
+TEXT:
+${n[0]} has a playoff place in every simulation
+
+[NX-100] generated text
+WHERE: site/next/recap-text.js line 45 (generated)
+TEXT:
+The Playoff Forecast was ${pct(f.values.before)} before the week.
+
+[NX-101] generated text
+WHERE: site/next/recap-text.js line 46 (generated)
+TEXT:
+${n[0]} now makes the playoffs in every simulation.
+
+[NX-102] generated text
+WHERE: site/next/recap-text.js line 49 (generated)
+TEXT:
+${n[0]} misses the playoffs in every simulation
+
+[NX-103] generated text
+WHERE: site/next/recap-text.js line 50 (generated)
+TEXT:
+No simulation has ${n[0]} in the playoffs
+
+[NX-104] generated text
+WHERE: site/next/recap-text.js line 51 (generated)
+TEXT:
+The Playoff Forecast was ${pct(f.values.before)} before the week.
+
+[NX-105] generated text
+WHERE: site/next/recap-text.js line 52 (generated)
+TEXT:
+${n[0]} now misses the playoffs in every simulation.
+
+[NX-106] generated text
+WHERE: site/next/recap-text.js line 56 (generated)
+TEXT:
+${n[0]} has won ${count(f.values.length)} in a row
+
+[NX-107] generated text
+WHERE: site/next/recap-text.js line 57 (generated)
+TEXT:
+${count(f.values.length)} straight wins for ${n[0]}
+
+[NX-108] generated text
+WHERE: site/next/recap-text.js line 58 (generated)
+TEXT:
+${n[0]} has lost ${count(f.values.length)} in a row
+
+[NX-109] generated text
+WHERE: site/next/recap-text.js line 59 (generated)
+TEXT:
+${count(f.values.length)} straight losses for ${n[0]}
+
+[NX-110] generated text
+WHERE: site/next/recap-text.js line 61 (generated)
+TEXT:
+The run reached ${count(f.values.length)} wins this week.
+
+[NX-111] generated text
+WHERE: site/next/recap-text.js line 62 (generated)
+TEXT:
+The run reached ${count(f.values.length)} losses this week.
+
+[NX-112] generated text
+WHERE: site/next/recap-text.js line 64 (generated)
+TEXT:
+That makes ${count(f.values.length)} wins in a row for ${n[0]}.
+
+[NX-113] generated text
+WHERE: site/next/recap-text.js line 65 (generated)
+TEXT:
+That makes ${count(f.values.length)} losses in a row for ${n[0]}.
+
+[NX-114] generated text
+WHERE: site/next/recap-text.js line 69 (generated)
+TEXT:
+${n[0]}'s lineup choices cost ${pts(-f.values.points)} points
+
+[NX-115] generated text
+WHERE: site/next/recap-text.js line 70 (generated)
+TEXT:
+${n[0]} left ${pts(-f.values.points)} points out of the lineup
+
+[NX-116] generated text
+WHERE: site/next/recap-text.js line 71 (generated)
+TEXT:
+${n[0]}'s lineup choices gained ${pts(f.values.points)} points
+
+[NX-117] generated text
+WHERE: site/next/recap-text.js line 72 (generated)
+TEXT:
+${n[0]} beat Sleeper's top Projections by ${pts(f.values.points)} points
+
+[NX-118] generated text
+WHERE: site/next/recap-text.js line 74 (generated)
+TEXT:
+Measured against starting Sleeper's top Projections. ${pts(f.values.score)} was enough to win.
+
+[NX-119] generated text
+WHERE: site/next/recap-text.js line 75 (generated)
+TEXT:
+Measured against starting Sleeper's top Projections, with ${pts(f.values.score)} points and no win.
+
+[NX-120] generated text
+WHERE: site/next/recap-text.js line 77 (generated)
+TEXT:
+${n[0]}'s lineup choices cost ${pts(-f.values.points)} points against starting Sleeper's top Projections.
+
+[NX-121] generated text
+WHERE: site/next/recap-text.js line 78 (generated)
+TEXT:
+${n[0]}'s lineup choices gained ${pts(f.values.points)} points against starting Sleeper's top Projections.
+
+[NX-122] generated text
+WHERE: site/next/recap-text.js line 82 (generated)
+TEXT:
+${n[0]} and ${n[1]} tied at ${pts(f.values.points)}
+
+[NX-123] generated text
+WHERE: site/next/recap-text.js line 83 (generated)
+TEXT:
+${n[0]} beat ${n[1]} by ${pts(f.values.margin)}
+
+[NX-124] generated text
+WHERE: site/next/recap-text.js line 84 (generated)
+TEXT:
+${pts(f.values.margin)} points decided ${n[0]} against ${n[1]}
+
+[NX-125] generated text
+WHERE: site/next/recap-text.js line 85 (generated)
+TEXT:
+It finished ${pts(f.values.points)} to ${pts(f.values.opp_points)}.
+
+[NX-126] generated text
+WHERE: site/next/recap-text.js line 86 (generated)
+TEXT:
+The margin was ${pts(f.values.margin)} points, ${pts(f.values.points)} to ${pts(f.values.opp_points)}.
+
+[NX-127] generated text
+WHERE: site/next/recap-text.js line 89 (generated)
+TEXT:
+${n[0]} is the champion
+
+[NX-128] generated text
+WHERE: site/next/recap-text.js line 89 (generated)
+TEXT:
+${n[0]} wins the title
+
+[NX-129] generated text
+WHERE: site/next/recap-text.js line 90 (generated)
+TEXT:
+${n[0]} beat ${n[1]} ${pts(f.values.points)} to ${pts(f.values.opp_points)} in the final.
+
+[NX-130] generated text
+WHERE: site/next/recap-text.js line 91 (generated)
+TEXT:
+${n[0]} is the champion.
+
+[NX-131] generated text
+WHERE: site/next/recap-text.js line 118 (generated)
+TEXT:
+Top score
+
+[NX-132] generated text
+WHERE: site/next/recap-text.js line 119 (generated)
+TEXT:
+The most of the week, by ${pts(a.margin)} points.
+
+[NX-133] generated text
+WHERE: site/next/recap-text.js line 120 (generated)
+TEXT:
+Lowest score
+
+[NX-134] generated text
+WHERE: site/next/recap-text.js line 121 (generated)
+TEXT:
+The fewest of the week, ${pts(a.margin)} under the next.
+
+[NX-135] generated text
+WHERE: site/next/recap-text.js line 122 (generated)
+TEXT:
+Best Player
+
+[NX-136] generated text
+WHERE: site/next/recap-text.js line 124 (generated)
+TEXT:
+${a.player.name}, the top Player of the week.
+
+[NX-137] generated text
+WHERE: site/next/recap-text.js line 125 (generated)
+TEXT:
+${a.player.name}, with a Sleeper Projection of ${pts(a.projected)}.
+
+[NX-138] generated text
+WHERE: site/next/recap-text.js line 126 (generated)
+TEXT:
+Best lineup choices
+
+[NX-139] generated text
+WHERE: site/next/recap-text.js line 128 (generated)
+TEXT:
+Against starting Sleeper's top Projections, in a win.
+
+[NX-140] generated text
+WHERE: site/next/recap-text.js line 129 (generated)
+TEXT:
+Against starting Sleeper's top Projections, and still not a win.
+
+[NX-141] generated text
+WHERE: site/next/recap-text.js line 130 (generated)
+TEXT:
+Costliest Player
+
+[NX-142] generated text
+WHERE: site/next/recap-text.js line 131 (generated)
+TEXT:
+${a.player.name} cost ${Math.round(-a.value * 100)}% of win probability.
+
+[NX-143] generated text
+WHERE: site/next/recap-text.js line 132 (generated)
+TEXT:
+Closest game
+
+[NX-144] generated text
+WHERE: site/next/recap-text.js line 133 (generated)
+TEXT:
+Over ${names[a.opp] || a.opp}, ${pts(a.points)} to ${pts(a.opp_points)}.
+
+[NX-145] generated text
+WHERE: site/next/recap-text.js line 138 (generated)
+TEXT:
+League record
+
+[NX-146] generated text
+WHERE: site/next/recap-text.js line 138 (generated)
+TEXT:
+Season best
+
+[NX-147] generated text
+WHERE: site/next/recap-text.js line 148 (generated)
+TEXT:
+Highest score
+
+[NX-148] generated text
+WHERE: site/next/recap-text.js line 148 (generated)
+TEXT:
+Lowest score
+
+[NX-149] generated text
+WHERE: site/next/recap-text.js line 149 (generated)
+TEXT:
+Lowest winning score
+
+[NX-150] generated text
+WHERE: site/next/recap-text.js line 149 (generated)
+TEXT:
+Highest losing score
+
+[NX-151] generated text
+WHERE: site/next/recap-text.js line 150 (generated)
+TEXT:
+Most points in one game
+
+[NX-152] generated text
+WHERE: site/next/recap-text.js line 150 (generated)
+TEXT:
+Fewest points in one game
+
+[NX-153] generated text
+WHERE: site/next/recap-text.js line 151 (generated)
+TEXT:
+Closest game
+
+[NX-154] generated text
+WHERE: site/next/recap-text.js line 151 (generated)
+TEXT:
+Biggest win
+
+[NX-155] generated text
+WHERE: site/next/recap-text.js line 155 (generated)
+TEXT:
+Best Player game
+
+[NX-156] generated text
+WHERE: site/next/recap-text.js line 155 (generated)
+TEXT:
+Best quarterback game
+
+[NX-157] generated text
+WHERE: site/next/recap-text.js line 155 (generated)
+TEXT:
+Best running back game
+
+[NX-158] generated text
+WHERE: site/next/recap-text.js line 156 (generated)
+TEXT:
+Best receiver game
+
+[NX-159] generated text
+WHERE: site/next/recap-text.js line 156 (generated)
+TEXT:
+Best tight end game
+
+[NX-160] generated text
+WHERE: site/next/recap-text.js line 125 (generated)
+TEXT:
+The top Player of the week by ${pts(a.margin)}.
 
 
 ##############################################################################

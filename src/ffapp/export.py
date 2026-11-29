@@ -11,7 +11,7 @@ from ffapp.config import Config
 from ffapp.odds import current_season
 from ffapp.ratings import read_ratings
 from ffapp.replacement import read_replacement
-from ffapp.store import Store, read_json, write_json
+from ffapp.store import Store, read_json, write_if_changed, write_json
 from ffapp.games_export import games_export
 from ffapp.pick_values import pick_values_export
 from ffapp.positions import positions_export
@@ -284,6 +284,38 @@ def war_export(store: Store, league_key: str) -> dict | None:
     return {"index": index, "files": files}
 
 
+def season_forecasts(store: Store, league_key: str, season: str) -> dict[int, dict[str, float]]:
+    """As-of week -> user id -> Playoff Forecast, from the committed as-of Forecasts."""
+    out: dict[int, dict[str, float]] = {}
+    for week in store.odds_weeks(league_key, season):
+        odds = store.read_odds(league_key, season, week) or {}
+        out[week] = {str(t["user_id"]): t.get("playoffs") for t in odds.get("teams", []) if t.get("user_id")}
+    return out
+
+
+def write_recaps(store: Store, league_key: str, payload: dict, games: dict, records: dict,
+                 out_dir: Path, written: list[Path]) -> dict | None:
+    """Write site/data/<league>/recaps/week_NN.json for each finished week, plus index.json (weekly-recap 2.13).
+    A file is rewritten only when more than its generation time changed."""
+    from ffapp.recap import season_recaps
+
+    season = str(games["index"].get("season") or payload["season"])
+    users = {int(t["roster_id"]): str(t["user_id"]) for t in payload["teams"] if t.get("user_id")}
+    names = {str(t["user_id"]): t.get("display_name") or "" for t in payload["teams"] if t.get("user_id")}
+    recaps = season_recaps(games["weeks"], records, season_forecasts(store, league_key, season), users, names, league_key, season)
+    if not recaps["files"]:
+        return None
+    folder = out_dir / league_key / "recaps"
+    for week, recap in recaps["files"].items():
+        path = folder / f"week_{week:02d}.json"
+        write_if_changed(path, recap, ("generated_at",))
+        written.append(path)
+    index_path = folder / "index.json"
+    write_if_changed(index_path, recaps["index"], ())
+    written.append(index_path)
+    return {"file": f"{league_key}/recaps/index.json", "latest": recaps["index"]["latest"]}
+
+
 def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE_DATA,
                 last_refresh: datetime | None = None) -> list[Path]:
     """Write one file per league plus an index. Raises ExportError if any league has no odds."""
@@ -350,6 +382,9 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             write_json(records_path, records)
             written.append(records_path)
             records_entry = {"file": f"{key}/records.json"}
+        recaps_entry = None
+        if games and records_entry:
+            recaps_entry = write_recaps(store, key, payload, games, records, out_dir, written)
         schedule_entry = None
         if store.seasons(key):
             from ffapp.schedule_strength import schedule_export
@@ -403,6 +438,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 "positions": positions_entry,
                 "managers": managers_entry,
                 "records": records_entry,
+                "recaps": recaps_entry,
                 "schedule": schedule_entry,
                 "draft": draft_entry,
                 "preseason": preseason_entry,

@@ -122,6 +122,8 @@ onShell(({ index, league, leagueData, gamesIndex, week }) => {
 
 The unlinked `site/next/_charts-check.html` draws one example of each, for the layout check.
 
+The weekly recap's text lives in `site/next/recap-text.js`, with the unlinked `site/next/_recap-check.html` printing every recap as text; both are described in [recap.md](recap.md).
+
 ## The Week Tab
 
 The requirements are in `openspec/specs/week-page/spec.md` (2.12 and below); the boards are R4-Week, R4-WeekStates and, for phones, PH-Week W1.

@@ -73,6 +73,7 @@ def test_exported_schema(seeded_store, dynasty_config, tmp_path):
         "positions": {"file": "dynasty/positions/index.json", "current": "2026"},
         "managers": {"file": "dynasty/managers.json", "count": 16},
         "records": {"file": "dynasty/records.json"},
+        "recaps": None,
         "schedule": {"file": "dynasty/schedule.json"},
         "draft": {"file": "dynasty/draft.json"},
         "preseason": None,

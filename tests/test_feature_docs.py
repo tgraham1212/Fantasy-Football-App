@@ -33,6 +33,10 @@ FEATURE_DOCS = {
         "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js",
                  "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js"),
     },
+    "recap.md": {
+        "diagram": "tools/recap_diagram.py",
+        "code": ("src/ffapp/recap.py", "site/next/recap-text.js"),
+    },
     "refresh-modes.md": {
         "diagram": "tools/refresh_modes_diagram.py",
         "code": ("relay/worker.js", ".github/workflows/hot.yml", ".github/workflows/refresh.yml", "site/updates.js", "site/refresh.js"),

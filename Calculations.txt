@@ -45,6 +45,9 @@ Sections
  24. Strength of schedule
  25. Draft grades
  26. Preseason Forecast
+ 27. Rookie pick values
+ 28. Trade values
+ 29. Weekly recap
 
 
 ================================================================
@@ -1178,3 +1181,58 @@ Assumptions and decisions:
   - Redraft rosters reset each season, so redraft trades have no chains or trees.
   - A Player flipped before playing shows no games ("Never played for this team"); offseason
     trades start at week 1 of the next season, as move windows do.
+
+
+================================================================
+29. WEEKLY RECAP
+================================================================
+Code:          src/ffapp/recap.py (called from write_recaps in src/ffapp/export.py); the text in
+               site/next/recap-text.js
+Data sources:  The season's week files (section 22's card states, scores, kickoff win probability,
+               lineups with points and win probability added, lineup choices), the as-of Forecasts
+               (data/odds/<league>/<season>/asof_NN.json, section 9) and the league records export
+               (section 23). Exported as site/data/<league>/recaps/week_NN.json and index.json
+               (derived data), rebuilt every run, one file per finished week of the current season.
+Depends on:    9, 11, 13, 22, 23
+Formula:
+  findings (each scored 0 to 1, clipped):
+    upset          winner's kickoff win probability p < 0.5        score = (0.5 - p) / 0.5
+    Forecast move  |Playoff Forecast after N - as-of N-1| >= 0.10   score = |change| / 0.50
+                   (regular season; also the season low before a climb or high before a fall)
+    clinched, out  Playoff Forecast exactly 1 or 0, first time      score = 0.3
+    streak         >= 3 wins or 3 losses in a row ending in week N  score = (length - 2) / 10
+    lineup choices |lineup choices| >= 10.0 points (section 11)     score = |points| / 60
+    close game     margin < 5.0 points                               score = 1 - margin / 5
+    champion       winner of the final (winners bracket, place 1)    score = 1
+  lead Manager of a finding = the winner (upset, close game, champion), else the Manager named
+  stories: group findings by lead Manager; group score = top + 0.5 x second; the highest group is
+    the lead, the next two are the stories; ties by higher top score, then display name; a group
+    with one finding scoring under 0.05 is not a story
+  awards: Top score, Lowest score (with the margin to the next), Best Player (most points by a
+    starter, with his Projection and the margin to the next starter), Best lineup choices (highest
+    lineup choices), Costliest Player (lowest win probability added, section 13; left out when no
+    starter has one), Closest game (smallest margin)
+  League record tag: the matching record list (high_team, low_team, closest, Player best games),
+    as it stood after week N, has this week's award first (same week, Manager or Player, value)
+  Season best tag (no League record, week 4 on): better than the same award in every earlier week
+  records held: each weekly record list whose first entry after week N is from this season, marked
+    new when set in week N
+  season-best Player games: most points by a starter so far, overall and at QB, RB, WR and TE,
+    marked new when set in week N
+  movement (regular season): every Manager's Playoff Forecast as of N-1 and as of N
+In plain English:
+  Each finished week, small checks look for the unusual: an underdog winning, a big Forecast move,
+  a playoff place settled, a streak, lineup choices that swung many points, a close game, the
+  champion. Each gets a score for how unusual it is. A Manager's findings are told together, so
+  "beat khar432 at 40% and jumped to 84%" is one story; the best is the lead and the next two
+  follow. Awards and records are kept the same way every week. Example, dynasty week 11 of 2026:
+  Z28kid86's Playoff Forecast went from 56% to 84% (score 0.56, the lead); Jdeguire's 38.7 was the
+  lowest score in league history (Lowest score award, League record tag).
+Assumptions and decisions:
+  - Templates first; a model rewrite with a name-and-number checker may come later (decision
+    "Weekly recap"). The recap is derived, so a stat correction can change an old recap.
+  - Constants tuned on 2026 weeks 1 to 11 so that Forecast movement leads more often than lineup
+    choices or a long losing run: the streak divisor went from 5 to 10, lineup choices from 40 to
+    60, and clinched or out from 0.6 to 0.3 (a clinch from 99.95% is not the week's story).
+  - Season best starts at week 4, so a week-2 high beating one week does not count.
+  - ELO swing, Title concentration and Trade milestone findings are left for later.
