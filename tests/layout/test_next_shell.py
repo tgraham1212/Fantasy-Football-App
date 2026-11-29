@@ -6,8 +6,10 @@ Checks that need no browser are in tests/test_next_site.py."""
 from __future__ import annotations
 
 import json
+from datetime import datetime, timedelta, timezone
 
 from tests.layout.controls import LEAGUE, SITE_DATA, VIEWS
+from tests.layout.game_states import fixture_week, open_next_states, scoreboard
 from tests.layout.test_layout import open_view
 
 TAB_NAMES = ["Home", "Week", "Season", "Managers", "Players", "History"]
@@ -100,14 +102,60 @@ def test_timeline_chips(open_page):
         want = "is-past" if week < current else "is-current" if week == current else "is-future"
         assert want in chip["cls"], (week, chip)
     week_file = next(w["file"] for w in games["weeks"] if w["week"] == current)
-    states = {g["state"] for g in json.loads((SITE_DATA / LEAGUE / "games" / week_file).read_text(encoding="utf-8"))["games"]}
-    playing = bool(states & {"scoring", "bench_only"})
+    nfl = json.loads((SITE_DATA / LEAGUE / "games" / week_file).read_text(encoding="utf-8")).get("nfl") or {}
+    playing = scoreboard_live(nfl)
     if current <= league["regular_season_weeks"]:
-        assert ("Live" in regular[current - 1]["text"]) == playing, (states, regular[current - 1])
+        assert ("Live" in regular[current - 1]["text"]) == playing, (nfl.get("fetched_at"), regular[current - 1])
     # no wider than the screen, even at 700 px
     page.set_viewport_size({"width": 700, "height": 860})
     page.wait_for_timeout(200)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def scoreboard_live(nfl: dict) -> bool:
+    """The 9.9.9 rule in Python: a game in progress and the scoreboard read at most 10 minutes ago."""
+    at = nfl.get("fetched_at")
+    if not at or not any(g.get("state") == "in_progress" for g in nfl.get("games") or []):
+        return False
+    return datetime.now(timezone.utc) - datetime.fromisoformat(at) <= timedelta(minutes=10)
+
+
+def _with_scoreboard(page, nfl: dict, path: str = "next/week.html"):
+    """Serve the fixture week with the given scoreboard on a page and reload it."""
+    week = fixture_week()
+    week["nfl"] = nfl
+    page.goto(page.url.split("/next/")[0] + f"/{path}?league={LEAGUE}")
+    open_next_states(page, week)
+    return week
+
+
+def _live_marks(page) -> dict:
+    return page.evaluate("""() => ({
+      chip: [...document.querySelectorAll('.timeline-row .chip.is-current')].some((c) => /Live/.test(c.textContent)),
+      title: !!document.querySelector('#week-live') && !document.querySelector('#week-live').hidden,
+      status: (document.querySelector('#week-status') || {}).textContent || '',
+    })""")
+
+
+def test_live_from_the_scoreboard(open_page):
+    """9.9.9: Live on the timeline chip and the Week title while the scoreboard shows a game in progress;
+    no Live when every game is final or scheduled, whatever the cards say."""
+    page, relay = open_page(f"next/week.html?league={LEAGUE}", 1280)
+    _with_scoreboard(page, scoreboard("in_progress", 2))
+    marks = _live_marks(page)
+    assert marks["chip"] and marks["title"], marks
+    _with_scoreboard(page, scoreboard("final", 2))
+    marks = _live_marks(page)
+    assert not marks["chip"] and not marks["title"], marks
+
+
+def test_stale_scoreboard(open_page):
+    """9.9.9.1: a scoreboard read more than 10 minutes ago turns Live off; the time of the last update shows."""
+    page, relay = open_page(f"next/week.html?league={LEAGUE}", 1280)
+    _with_scoreboard(page, scoreboard("in_progress", 13))
+    marks = _live_marks(page)
+    assert not marks["chip"] and not marks["title"], marks
+    assert marks["status"].startswith("Updated"), marks
 
 
 def test_week_stepper_and_sheet(open_page):
@@ -145,6 +193,7 @@ def test_live_bundle_reaches_next(open_page):
     week = json.loads((SITE_DATA / week_file).read_text(encoding="utf-8"))
     for g in week["games"]:
         g["state"] = "scoring"
+    week["nfl"] = scoreboard("in_progress")  # the bundle's scoreboard drives Live (9.9.9)
     page, relay, ctx = open_view(open_page, "next-week", 1280)
     relay.live = {
         "generated_at": "2099-01-01T00:00:00+00:00",

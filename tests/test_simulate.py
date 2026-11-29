@@ -6,7 +6,7 @@ import pytest
 from ffapp.bracket import BracketRules
 from ffapp.lineup import Starter
 from ffapp.noise import GaussianNoise
-from ffapp.simulate import SimInputs, simulate, summarize, upcoming_pairings
+from ffapp.simulate import STAKES_MIN_RUNS, SimInputs, game_stakes, simulate, summarize, upcoming_pairings
 from ffapp.standings import TeamRecord
 
 RULES = BracketRules(playoff_teams=6, playoff_week_start=15, reseed=True, toilet_bowl=False)
@@ -82,6 +82,41 @@ def test_upcoming_pairings():
     for i, rid in enumerate(TEAMS):
         assert week["mean"][str(rid)] == pytest.approx(scores[:, i].mean(), abs=0.001)
         assert len(week["win"][str(rid)]) == len(TEAMS) - 1
+
+
+def test_game_stakes():
+    """1.1.9.4: Playoff Forecast with a win and with a loss in the next game, from the same runs."""
+    inputs = make_inputs(completed=11, strengths={t: 2.0 * t for t in TEAMS})
+    result = simulate(inputs, GaussianNoise(15.0), runs=4000, seed=7)
+    stakes = game_stakes(result, inputs.schedule)
+    assert sorted(stakes) == TEAMS, "every team in week 12 gets its game's stakes"
+    rows = {r["roster_id"]: r for r in summarize(result)}
+    scores = result.weekly_scores[12]
+    for a, b in inputs.schedule[12]:
+        assert stakes[a]["week"] == 12 and stakes[a]["opponent"] == b and stakes[b]["opponent"] == a
+        i, j = TEAMS.index(a), TEAMS.index(b)
+        p_win = float((scores[:, i] > scores[:, j]).mean())
+        p_loss = float((scores[:, j] > scores[:, i]).mean())
+        assert p_win + p_loss == pytest.approx(1.0, abs=1e-9), "no tied runs with continuous scores"
+        s = stakes[a]
+        if s["win"] is not None and s["loss"] is not None:
+            assert p_win * s["win"] + p_loss * s["loss"] == pytest.approx(rows[a]["playoffs"], abs=0.001)
+            assert s["win"] >= s["loss"], "winning never lowers the Playoff Forecast here"
+
+
+def test_game_stakes_small_side():
+    """1.1.9.4.1: a side with fewer than 200 runs is left empty."""
+    strengths = {t: 0.0 for t in TEAMS}
+    inputs = make_inputs(completed=11, strengths=strengths)
+    a, b = inputs.schedule[12][0]
+    strengths[a] = 200.0  # a wins week 12 in practically every run
+    inputs = make_inputs(completed=11, strengths=strengths)
+    result = simulate(inputs, GaussianNoise(6.0), runs=3000, seed=2)
+    stakes = game_stakes(result, inputs.schedule)
+    assert stakes[a]["win"] is not None and stakes[a]["loss"] is None
+    assert stakes[b]["win"] is None and stakes[b]["loss"] is not None
+    assert STAKES_MIN_RUNS == 200
+    assert game_stakes(result, {}) == {}
 
 
 def test_clinched_team_has_certain_playoff_spot():

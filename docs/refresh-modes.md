@@ -83,7 +83,12 @@ the site in Live.
 5. **Simulate and cards:** the live week's forecast (10,000 runs) and this week's game cards, for both
    leagues.
 6. **One KV write:** one bundle holding, per league, the forecast file and this week's game cards as the
-   page reads them, plus each game's status and the run's time.
+   page reads them, plus each game's status and the run's time. The relay skips the write when the
+   content hash (`content_hash` in `src/ffapp/hot.py`) matches the stored bundle. The hash leaves out times
+   but includes the run's 5-minute slot, so an unchanged bundle is still stored once every 5 minutes. That
+   keeps the scoreboard's read time fresh through quiet stretches, such as halftime of a lone game, and
+   the redesign's Live mark (Live while an NFL game is in progress and the scoreboard is 10 minutes old or
+   less, [next-site.md](next-site.md)) stays on while the hot runs keep going.
 
 A hot run writes nothing to git and deploys nothing. A failed hot run leaves the previous bundle in place.
 The page keeps showing it until a newer bundle or newer static files arrive.
@@ -193,7 +198,7 @@ builds it, after fetching new data.
 
 | Limit | Allowance | Use at most |
 |---|---|---|
-| Cloudflare KV writes (free plan) | 1,000 a day | About 500 on a full Sunday: about 450 hot runs in Live, about 50 in Quiet, plus button presses |
+| Cloudflare KV writes (free plan) | 1,000 a day | About 500 on a full Sunday: about 450 hot runs in Live, about 50 in Quiet, plus button presses. The 5-minute heartbeat adds at most 12 an hour, and only when nothing changed |
 | Cloudflare Worker requests and KV reads (free plan) | 100,000 a day each | The clock (1,440 a day) plus page checks; a page that already has the latest bundle gets an empty answer |
 | GitHub API (the Worker's token) | 5,000 an hour | About 60 an hour: one "is a run going?" check a minute when a run is due |
 | GitHub Pages deploys | About 10 an hour (soft) | Cold runs deploy only on change: a few an hour at most |

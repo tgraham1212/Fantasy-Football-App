@@ -8,15 +8,29 @@
   <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="movement.css?v=__BUILD__">
+  <link rel="stylesheet" href="home.css?v=__BUILD__">
 </head>
 <body data-tab="home" data-old="">
   <header id="site-header" class="site-header"></header>
   <div id="timeline" class="timeline"></div>
-  <main id="main" class="main" tabindex="-1">
-    <h1 data-copy="NX-02" class="page-title">What Is Happening Now</h1>
-    <p data-copy="NX-03" class="placeholder">This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.</p>
+  <main id="main" class="main home-main" tabindex="-1">
+    <div class="home-head">
+      <h1 data-copy="NX-02" class="page-title" id="home-title">What Is Happening Now</h1>
+      <span id="home-live" class="home-live" hidden></span>
+      <p id="home-status" class="home-status"></p>
+    </div>
+    <div class="home-grid">
+      <section id="home-lead" class="home-lead" hidden></section>
+      <section id="home-games" class="home-games" hidden></section>
+      <section id="home-movement" class="home-movement" hidden></section>
+      <section id="home-watch" class="home-watch" hidden></section>
+      <section id="home-stories" class="home-stories" hidden></section>
+      <section id="home-recap" class="home-recap" hidden></section>
+    </div>
   </main>
   <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
   <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="home.js?v=__BUILD__"></script>
 </body>
 </html>

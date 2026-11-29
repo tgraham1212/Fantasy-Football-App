@@ -112,6 +112,14 @@ def _next_sheet(page):
         page.wait_for_timeout(300)
 
 
+def _home(state):
+    """Home in one of its states (home-page 2.14; tests/layout/home_states.py)."""
+    def setup(page):
+        from tests.layout.home_states import install_home  # imports this module, so loaded late
+        install_home(page, state)
+    return setup
+
+
 VIEWS = {
     "predictions": View("predictions", f"index.html#{LEAGUE}"),
     "games": View("games", f"index.html#{LEAGUE}/games"),
@@ -155,9 +163,16 @@ VIEWS = {
     # a finished week: the recap above the games (week-page 2.12.7); a playoff week: the bracket (2.12.6.1)
     "next-week-final": View("next-week-final", f"next/week.html?league={LEAGUE}&week={FINAL_WEEK}"),
     "next-week-playoffs": View("next-week-playoffs", f"next/week.html?league={LEAGUE}&week=15"),
+    # Home in each of its states (home-page 2.14.1, 2.14.7 to 2.14.9)
+    "next-home-board": View("next-home-board", f"next/index.html?league={LEAGUE}", _home("board")),
+    "next-home-ahead": View("next-home-ahead", f"next/index.html?league={LEAGUE}", _home("ahead")),
+    "next-home-preseason": View("next-home-preseason", f"next/index.html?league={LEAGUE}", _home("preseason")),
+    "next-home-playoffs": View("next-home-playoffs", f"next/index.html?league={LEAGUE}", _home("playoffs")),
+    "next-home-offseason": View("next-home-offseason", f"next/index.html?league={LEAGUE}", _home("offseason")),
 }
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
-              "next-week-final", "next-week-playoffs")
+              "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
+              "next-home-offseason")
 
 
 def _bench_group(page, relay, ctx):
@@ -598,6 +613,14 @@ CONTROLS: tuple[Control, ...] = (
     Control("next bracket games", "next-week-playoffs", "a.bracket-game"),
     Control("next bracket scroll", "next-week-playoffs", ".br-scroll[tabindex]"),
     Control("next season table scroll", "next-week-final", ".st-scroll[tabindex]"),
+    # Home (home-page 2.14): cards and links open other pages
+    Control("next home game cards", "next-home-board", "a.home-card"),
+    Control("next home open week", "next-home-board", "a.home-more"),
+    Control("next home recap link", "next-home-board", "a.recap-card"),
+    Control("next home movement link", "next-home-board", "a.move-link"),
+    Control("next home matchup cards", "next-home-ahead", "a.home-card"),
+    Control("next home stakes rows", "next-home-ahead", "a.stake-row"),
+    Control("next home draft link", "next-home-preseason", "a.recap-card"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

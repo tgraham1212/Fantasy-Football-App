@@ -43,6 +43,16 @@ def test_content_hash_ignores_times_and_meta_fits_the_relay():
     assert decoded["g"]["2026-11-T00X@T00Y"] == "i" and len(json.dumps(decoded)) < 1024
 
 
+def test_unchanged_bundle_gets_a_heartbeat_every_five_minutes():
+    """next-site 9.9.9.1: the same content hashes the same within a 5-minute slot, and differently in
+    the next slot, so the relay stores it again and the scoreboard's read time stays fresh."""
+    def at(t):
+        return {"generated_at": t, "games": {"2026-11-NYJ@NE": "in_progress"},
+                "files": {"w.json": {"nfl": {"fetched_at": t, "games": []}, "teams": [1]}}}
+    assert content_hash(at("2026-11-26T20:01:00+00:00")) == content_hash(at("2026-11-26T20:04:30+00:00"))
+    assert content_hash(at("2026-11-26T20:04:30+00:00")) != content_hash(at("2026-11-26T20:05:10+00:00"))
+
+
 def test_hot_command_writes_the_bundle_and_its_meta(tmp_path, capsys):
     cfg = refreshed(tmp_path)
     out = tmp_path / "live.json"

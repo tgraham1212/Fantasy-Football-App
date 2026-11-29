@@ -1,11 +1,31 @@
 /* The season timeline for the redesign at /next/ (next-site 9.9.7, docs/next-site.md).
 
    At 700 px and wider: one chip each for the Draft, the Preseason, every regular-season week and
-   every playoff week, marking past, current and future weeks (the current week says Live while its
-   games are being played). Below 700 px: a stepper naming the shown week, with previous and next
+   every playoff week, marking past, current and future weeks (the current week says Live by the
+   scoreboard rule below, 9.9.9). Below 700 px: a stepper naming the shown week, with previous and next
    buttons, whose label opens a sheet listing every chip (9.9.7.2). CSS shows one or the other. */
 
 export const LIVE_STATES = new Set(["scoring", "bench_only"]); // games/card states with Players playing
+
+/* Live from the NFL scoreboard (next-site 9.9.9). The current week file carries the scoreboard the last
+   refresh read (`nfl`: games with their state, and `fetched_at`). Live while a game is in progress and
+   the read is at most 10 minutes old; older than that the refresh has stalled (9.9.9.1, the hot run
+   stores a bundle at least every 5 minutes), so pages show the time of the last update instead.
+   underWay: a game of the week has kicked off (Home's layout, home-page 2.14.1). */
+export const STALE_MS = 10 * 60 * 1000;
+
+export function liveState(weekFile, now = Date.now()) {
+  if (!weekFile) return { underWay: false, live: false, stale: false, at: null };
+  const nfl = weekFile.nfl || null;
+  const games = (nfl && nfl.games) || [];
+  const at = (nfl && nfl.fetched_at) || weekFile.generated_at || null;
+  const playing = games.some((g) => g.state === "in_progress");
+  const age = at ? now - Date.parse(at) : Infinity;
+  const underWay = nfl
+    ? games.some((g) => g.state && g.state !== "scheduled")
+    : (weekFile.games || []).some((g) => (g.teams || []).some((t) => (t.lineup || []).some((r) => r.status === "in_progress" || r.status === "final")));
+  return { underWay, live: playing && age <= STALE_MS, stale: playing && age > STALE_MS, at };
+}
 
 /* Playoff chips are named by rounds left: the last is the Final, the one before it the Semis,
    earlier ones Quarters. */
@@ -20,7 +40,7 @@ function playoffName(i, count) {
 export function timelineChips(leagueData, gamesIndex, currentWeekFile) {
   const kinds = new Map((gamesIndex && gamesIndex.weeks || []).map((w) => [w.week, w.kind]));
   const current = gamesIndex ? gamesIndex.current : null;
-  const live = Boolean(currentWeekFile && (currentWeekFile.games || []).some((g) => LIVE_STATES.has(g.state)));
+  const live = liveState(currentWeekFile).live;
   const started = current != null && current >= 1;
   const when = (week) => {
     const kind = kinds.get(week);

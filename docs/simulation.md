@@ -92,11 +92,15 @@ optional `scores_for_week` hook in `simulate()` supplies each week's team scores
 lineups, so that injured Players can be replaced from the bench run by run. Standings, seeding and
 both brackets run exactly as above.
 
+After the runs, each Forecast also records what every team's next regular-season game is worth
+(Calc 30): the runs are split by who wins that game, and the Playoff Forecast is taken over each half.
+Nothing is re-run; a side with fewer than 200 runs is left empty.
+
 ## 4. What It Produces
 
 | Output | Path | Tier |
 |---|---|---|
-| Forecast outcomes (Calc 9): the share of runs in which each team makes the playoffs, gets a bye, reaches the final, wins the title, lands in the losers bracket or finishes last; projected record; for each upcoming regular-season week, every team's mean score and every pair's win share, met or not (the `upcoming` block, used by Strength of Schedule, Calc 24) | `data/odds/<league>/<season>/asof_NN.json`, one per completed week | Record |
+| Forecast outcomes (Calc 9): the share of runs in which each team makes the playoffs, gets a bye, reaches the final, wins the title, lands in the losers bracket or finishes last; projected record; for each upcoming regular-season week, every team's mean score and every pair's win share, met or not (the `upcoming` block, used by Strength of Schedule, Calc 24); what each team's next regular-season game is worth, its Playoff Forecast over the runs it wins and over the runs it loses (`stakes`, Calc 30, `game_stakes` in `src/ffapp/simulate.py`) | `data/odds/<league>/<season>/asof_NN.json`, one per completed week | Record |
 | The current week's Forecast | `data/odds/<league>/<season>/live.json` | Rebuilt |
 | Slate Forecasts: the Forecast after each slate of games goes final | `data/odds/<league>/<season>/slates_NN.json` | Record |
 | Game Forecasts (Calc 10): win probability, projected scores and the score spread per game; a log frozen at kickoff; each team's IR and taxi Players, recorded while the week is current; the Forecast of record per final week | `data/games/` (log, roster groups and record) and `data/games-derived/` (the rest) | Record, and rebuilt |
@@ -114,6 +118,7 @@ both brackets run exactly as above.
 | Managers | Team News stories when a team's playoff probability moves sharply between weeks | `site/data/<league>/managers.json` |
 | Calibration | How often results landed inside the Forecast ranges, by season, game and score | `site/data/calibration.json` |
 | League (Strength of Schedule) | Upcoming weeks' projected scores and every pair's win share, behind the Weekly Ranks and Schedule Swap tables | `site/data/<league>/schedule.json` |
+| Home at `/next/` | The Playoff Forecast movement chart, and before kickoff each Manager's Playoff Forecast with a win and with a loss (`stakes`) | `site/data/<league>.json` |
 
 During a week, open pages read the live bundle from the relay every 30 to 60 seconds and swap in the
 newer copy of the Forecasts and Games files (`site/updates.js`). The redesign at `/next/` reads the same

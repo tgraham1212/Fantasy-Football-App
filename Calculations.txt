@@ -48,6 +48,7 @@ Sections
  27. Rookie pick values
  28. Trade values
  29. Weekly recap
+ 30. What each game is worth
 
 
 ================================================================
@@ -1244,3 +1245,38 @@ Assumptions and decisions:
     60, and clinched or out from 0.6 to 0.3 (a clinch from 99.95% is not the week's story).
   - Season best starts at week 4, so a week-2 high beating one week does not count.
   - ELO swing, Title concentration and Trade milestone findings are left for later.
+
+
+================================================================
+30. WHAT EACH GAME IS WORTH
+================================================================
+Code:          game_stakes in src/ffapp/simulate.py, called from simulate_as_of in src/ffapp/odds.py;
+               shown on Home by site/next/home.js
+Data sources:  The runs of each Forecast (section 7): every run's simulated score per team for the
+               first simulated regular-season week, and every run's final seed. Stored with each
+               team in data/odds/<league>/<season>/asof_NN.json (and the live file) as
+               stakes = {week, opponent, win, loss}; exported unchanged in site/data/<league>.json.
+Depends on:    7, 9
+Formula:
+  week W = the first regular-season week still simulated; for its game between teams a and b:
+    runs a wins   A = { r : score[r, a] > score[r, b] }
+    runs a loses  B = { r : score[r, b] > score[r, a] }      (tied runs are in neither)
+    win  = share of runs in A where a's seed <= playoff teams
+    loss = share of runs in B where a's seed <= playoff teams
+    a side with fewer than 200 runs is empty (null)
+  check: |A|/runs x win + |B|/runs x loss = a's Playoff Forecast (within 0.001, no tied runs)
+  stakes is null once no regular-season week is left (playoffs and after)
+In plain English:
+  Before a week starts, the Forecast's own 10,000 runs are split by who wins each game. Among the
+  runs where a Manager wins, how often do they make the playoffs, and among the runs where they
+  lose? The gap between the two is what the game is worth. Example, dynasty before week 13 of
+  2026: tg1212 makes the playoffs in about two thirds of the runs where they beat khar432 and in
+  well under half of the runs where they lose.
+Assumptions and decisions:
+  - Built from the existing runs, not by re-running the simulation with the game forced each way;
+    the answer is the same within sampling error at a twelfth of the cost (owner, 2026-11-29).
+  - The 200-run floor: a share over fewer than 200 runs moves by more than 3.5 points between
+    Forecasts (binomial standard error at 50%), which would read as a real change.
+  - Regular season only. In the playoffs a loss ends the season, so the stake is the Title
+    Forecast itself (Home's playoff movement chart shows that instead).
+  - Home leaves the line out when the two figures round to the same whole percent (clinched or out).

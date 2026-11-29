@@ -11,12 +11,12 @@
 
 import { onShell, withLeague } from "./shell.js?v=__BUILD__";
 import { fetchData } from "../data.js?v=__BUILD__";
-import { LIVE_STATES } from "./timeline.js?v=__BUILD__";
+import { liveState } from "./timeline.js?v=__BUILD__";
 import { renderGame } from "./week-game.js?v=__BUILD__";
 import { renderRecap } from "./week-recap.js?v=__BUILD__";
 import { renderBracket } from "./week-bracket.js?v=__BUILD__";
 import { fitNames } from "./names.js?v=__BUILD__";
-import { biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, wpaText } from "./week-util.js?v=__BUILD__";
+import { GROUP, groupName, biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, wpaText } from "./week-util.js?v=__BUILD__";
 
 const WIDE = window.matchMedia("(min-width: 1000px)");
 
@@ -25,15 +25,8 @@ export function orderGames(games) {
   return [...games].sort((a, b) => Math.abs(a.teams[0].win_prob - 0.5) - Math.abs(b.teams[0].win_prob - 0.5));
 }
 
-/* Playoff weeks: games under Playoffs, Consolation and Toilet bowl (2.12.6). */
-const GROUP = { playoffs: /*copy:NX-51*/"Playoffs", consolation: /*copy:NX-50*/"Consolation", toilet: /*copy:NX-52*/"Toilet bowl" };
 const NO_GAMES = /*copy:NX-55*/"Games for this week are not available yet.";
 
-function groupName(game, payload) {
-  if (game.bracket === "winners") return game.place && game.place > 1 ? GROUP.consolation : GROUP.playoffs;
-  if (game.bracket === "losers") return payload.toilet_bowl ? GROUP.toilet : GROUP.consolation;
-  return "";
-}
 
 const page = { snap: null, payload: null, recap: null, playoffWeeks: null, openGroups: new Set(), drawn: false };
 
@@ -145,10 +138,13 @@ function draw() {
   const ctx = { payload, kind, teamOf, week: payload.week, openKey };
 
   document.getElementById("week-title").textContent = payload.label || `Week ${payload.week}`;
-  const isLive = (payload.games || []).some((g) => LIVE_STATES.has(g.state));
+  const live$ = kind === "current" ? liveState(payload) : null;
+  const isLive = Boolean(live$ && live$.live);   // the scoreboard rule (9.9.9, 2.12.4.1)
   live.hidden = !isLive;
   live.innerHTML = isLive ? `<span class="live-dot" aria-hidden="true"></span>${/*copy:NX-56*/"Live"}` : "";
-  status.textContent = payload.generated_at ? /*copy:NX-57*/`Updated ${kickoffText(payload.generated_at)}` : "";
+  // a stalled refresh (9.9.9.1): the time the scoreboard was last read, in place of Live
+  const dataAt = live$ && live$.stale ? live$.at : payload.generated_at || (live$ && live$.at);
+  status.textContent = dataAt ? /*copy:NX-57*/`Updated ${kickoffText(dataAt)}` : "";
 
   document.body.dataset.kind = kind || "";
   document.getElementById("week-final").hidden = kind !== "final";

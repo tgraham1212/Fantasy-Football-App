@@ -1,0 +1,122 @@
+/* Home at /next/ (home-page 2.14, board R3-Home, phone option H1; docs/next-site.md). Colours only from
+   tokens.css. The movement chart's styles are in movement.css. */
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.home-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-4); }
+.home-head .page-title { margin: 0; }
+.home-live { display: inline-flex; align-items: center; gap: 6px; color: var(--live); font-weight: 700; font-size: var(--step--1); }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
+.home-status { flex-basis: 100%; margin: 0; color: var(--muted); font-size: var(--step--1); }
+
+/* -- the grid: one column, then the board's columns at 1000 px and wider ------------------------------ */
+.home-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.home-grid > [hidden] { display: none; }
+.home-grid > section { min-width: 0; }
+@media (min-width: 1000px) {
+  .home-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .home-grid > section { grid-column: span 12; }
+  .home-grid > .home-games { grid-column: span 8; }
+  .home-grid > .home-movement { grid-column: span 4; }
+  body[data-home="board"] .home-stories { grid-column: span 8; }
+  body[data-home="board"] .home-recap,
+  body[data-home="preseason"] .home-recap { grid-column: span 4; }
+  body[data-home="board"] .home-recap { align-self: stretch; padding-top: calc(var(--step-2) * 1.15 + var(--space-3)); }
+  body[data-home="offseason"] .home-lead { grid-column: span 6; }
+  body[data-home="offseason"] .home-recap { grid-column: span 6; }
+}
+
+.home-h-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.home-h { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; }
+.home-h-row .home-h { margin: 0; }
+.home-more { font-size: var(--step--1); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.home-group { margin: var(--space-4) 0 var(--space-2); font-size: var(--step-0); color: var(--ink-2); }
+.home-group:first-of-type { margin-top: 0; }
+.home-empty { margin: 0; color: var(--ink-2); }
+
+/* -- game and matchup cards (2.14.2, 2.14.2.1) ------------------------------------------------------- */
+.home-cards { display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .home-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.home-card { display: flex; flex-direction: column; gap: var(--space-2); padding: 14px 16px; border-radius: var(--radius-card); background: var(--card); color: inherit; text-decoration: none; min-width: 0; }
+.home-card:hover { background: var(--raised); }
+.home-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hc-rows { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: center; }
+.hc-name { display: flex; align-items: center; gap: var(--space-2); font-size: var(--step-0); min-width: 0; overflow-wrap: anywhere; }
+.hc-name.is-lead { font-weight: 700; }
+.tick { display: inline-block; width: 4px; height: 18px; border-radius: 2px; flex: none; }
+.hc-score { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; font-variant-numeric: tabular-nums; text-align: right; }
+.hc-score.is-trail { color: var(--ink-2); }
+.is-matchup .hc-score { font-size: var(--step-1); }
+.hc-stake { grid-column: 1 / -1; padding-left: 12px; font-size: 12px; color: var(--muted); }
+.hc-bar { display: flex; gap: 2px; height: 6px; }
+.hc-bar i { display: block; height: 100%; }
+.hc-bar i:first-child { width: var(--a); border-radius: 3px 0 0 3px; }
+.hc-bar i:last-child { flex: 1; border-radius: 0 3px 3px 0; }
+.hc-foot { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 12px; color: var(--muted); }
+.hc-swing { text-align: right; }
+
+/* -- the record watch (2.14.4) ----------------------------------------------------------------------- */
+.home-watch { display: flex; flex-direction: column; gap: var(--space-3); }
+.watch-band { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); padding: var(--space-4) 20px; border-radius: var(--radius-card); background: var(--card); box-shadow: inset 0 0 0 1px var(--silver); }
+.watch-band.is-gold { background: var(--playoff-wash); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.award-tag { align-self: flex-start; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--ink-on-light); white-space: nowrap; }
+.watch-band > .award-tag { align-self: center; }
+.tag-gold { background: var(--gold); }
+.tag-silver { background: var(--silver); }
+.watch-head { margin: 0; flex: 1 1 420px; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
+.watch-meter { display: flex; flex-direction: column; gap: 6px; flex: 1 1 280px; max-width: 360px; }
+.watch-meter-top { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 12px; color: var(--ink-2); }
+.watch-bar { position: relative; height: 10px; border-radius: 5px; background: var(--raised); }
+.watch-bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--silver); }
+.is-gold .watch-bar i { background: var(--gold); }
+.watch-bar b { position: absolute; right: 0; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--gold); }
+.watch-short { font-size: 12px; color: var(--ink-2); }
+.watch-also { flex-basis: 100%; display: flex; align-items: center; gap: var(--space-3); margin: 0; padding-top: var(--space-3); border-top: 1px solid var(--rule); font-size: var(--step--1); }
+
+/* -- storylines (2.14.5, 2.14.5.1) ------------------------------------------------------------------- */
+.home-story-grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.home-story { display: flex; flex-direction: column; gap: var(--space-2); padding: 18px 20px; border-radius: var(--radius-card); background: var(--card); min-width: 0; }
+.story-h { margin: 0 0 var(--space-1); font-family: var(--font-display); font-size: var(--step-1); line-height: 1.2; text-wrap: balance; }
+.story-row, .stake-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); padding: 7px 0; border-top: 1px solid var(--rule); font-size: var(--step--1); color: inherit; text-decoration: none; }
+.stake-row { min-height: 44px; }
+.story-who { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.story-state { font-weight: 700; text-align: right; }
+.story-state.is-better { color: var(--better-2); }
+.story-state.is-worse { color: var(--worse-2); }
+.story-line { grid-column: 1 / -1; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.who-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.swing-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(60px, 120px) 48px; gap: var(--space-2); align-items: center; font-size: var(--step--1); }
+.swing-sub { display: block; font-size: 12px; color: var(--muted); }
+.swing-bar { height: 10px; }
+.swing-bar i { display: block; height: 100%; border-radius: 0 3px 3px 0; background: var(--better-2); }
+.swing-row.is-down .swing-bar i { background: var(--worse-2); }
+.swing-val { text-align: right; color: var(--better-2); font-variant-numeric: tabular-nums; }
+.swing-row.is-down .swing-val { color: var(--worse-2); }
+
+/* -- the last recap card (2.14.6) and the season cards ----------------------------------------------- */
+.home-recap { display: flex; flex-direction: column; }
+.recap-card { display: flex; flex-direction: column; gap: var(--space-2); padding: 18px 20px; border-radius: var(--radius-card); background: var(--raised); color: inherit; text-decoration: none; flex: 1; }
+.recap-card.is-pending { margin: 0; color: var(--ink-2); }
+.rc-label { font-size: var(--step--1); color: var(--ink-2); }
+.rc-head { margin: 0; font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; text-wrap: balance; }
+.recap-card.is-wide .rc-head { font-size: var(--step-3); }
+.rc-plus { font-size: var(--step--1); color: var(--ink-2); line-height: 1.5; }
+.rc-link { margin-top: auto; min-height: 44px; display: inline-flex; align-items: center; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.grade-cards { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr)); }
+.grade-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: var(--radius-card); background: var(--card); }
+.grade { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
+.grade-sub { font-size: 12px; color: var(--ink-2); }
+
+.champion-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border-radius: var(--radius-card); background: var(--playoff-wash); box-shadow: inset 0 0 0 1.5px var(--gold); }
+.champion-name { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-family: var(--font-display); font-size: var(--step-3); line-height: 1.1; }
+.champion-name .who-dot { width: 12px; height: 12px; }
+.champion-line { margin: 0; color: var(--ink-2); }
+
+@media (max-width: 699.98px) {
+  .main.home-main { padding-inline: 16px; }
+  .hc-score { font-size: var(--step-1); }
+  .watch-band { padding: 14px; }
+  .watch-meter { max-width: none; }
+  .home-more, .rc-link { min-height: 48px; }
+}

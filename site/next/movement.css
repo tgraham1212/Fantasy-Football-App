@@ -1,0 +1,31 @@
+/* The movement chart (movement.js), shared by the Week recap and Home (docs/next-site.md). */
+
+.movement { padding: var(--space-4); border-radius: var(--radius-card); background: var(--card); min-width: 0; }
+.move-rows { display: flex; flex-direction: column; gap: 2px; }
+.move-row { display: grid; grid-template-columns: minmax(96px, 140px) minmax(0, 1fr) 44px 36px var(--tail,); gap: var(--space-2); align-items: center; min-height: 30px; font-size: 13px; }
+.move-row.is-cut { border-bottom: 1.5px dashed var(--neutral); padding-bottom: 4px; margin-bottom: 4px; }
+.move-track { position: relative; height: 14px; margin: 0 6px; }
+.move-track::before { content: ""; position: absolute; left: 0; right: 0; top: 6.5px; height: 1px; background: var(--grid); }
+.move-row[data-dir="up"] { --move: var(--better-2); }
+.move-row[data-dir="down"] { --move: var(--worse-2); }
+.move-row[data-dir="flat"] { --move: var(--neutral); }
+.move-line { position: absolute; top: 5.5px; height: 3px; background: var(--move); }
+.move-before, .move-after { position: absolute; top: 2.5px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; }
+.move-before { background: var(--neutral); }
+.move-after { background: var(--ink); }
+.move-after-text { text-align: right; font-variant-numeric: tabular-nums; }
+.move-delta { text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.move-row[data-dir="up"] .move-delta { color: var(--better-2); }
+.move-row[data-dir="down"] .move-delta { color: var(--worse-2); }
+.move-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
+.movement .recap-h { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--step-1); }
+.move-link { font-size: 13px; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+.move-extra { text-align: right; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.move-head { min-height: 18px; }
+.move-head .move-extra { color: var(--muted); }
+.who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow-wrap: anywhere; }
+.who-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+@media (max-width: 699.98px) {
+  .move-link { min-height: 48px; min-width: 48px; justify-content: flex-end; }
+  .move-row { grid-template-columns: minmax(84px, 104px) minmax(0, 1fr) 40px 32px var(--tail,); gap: 6px; }
+}

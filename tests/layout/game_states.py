@@ -8,6 +8,7 @@ week. The layout tests and the gallery script (tools/games_states_gallery.py) bo
 from __future__ import annotations
 
 import copy
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
 
@@ -128,7 +129,16 @@ def fixture_week() -> dict:
     out = copy.deepcopy(W)
     out.update(week=FIXTURE_WEEK, label=f"Week {FIXTURE_WEEK}", kind="current", live=True, playoffs=False, byes=[], source="forecast",
                games=[_card(games[i % len(games)], s) for i, s in enumerate(STATES)])
+    out["nfl"] = scoreboard("in_progress")
     return out
+
+
+def scoreboard(state: str, minutes_ago: float = 1.0) -> dict:
+    """An NFL scoreboard block (next-site 9.9.9.2) read ``minutes_ago`` before now, every game in ``state``."""
+    at = datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)
+    games = [{"away": "NYJ", "home": "NE", "kickoff_utc": "2026-11-29T18:00:00+00:00", "state": state},
+             {"away": "GB", "home": "DET", "kickoff_utc": "2026-11-29T21:25:00+00:00", "state": "scheduled"}]
+    return {"fetched_at": at.isoformat(timespec="seconds"), "games": games}
 
 
 def fixture_index(season: str) -> dict:
@@ -168,4 +178,4 @@ def open_next_states(page, week: dict | None = None) -> dict:
     return week
 
 
-__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states"]
+__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "scoreboard"]

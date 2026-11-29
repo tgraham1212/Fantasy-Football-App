@@ -11,7 +11,7 @@ import pytest
 
 from tests.layout.conftest import engine_cases
 from tests.layout.controls import FINAL_WEEK, LEAGUE, NEXT_GAME, SITE_DATA
-from tests.layout.game_states import FIXTURE_WEEK, STATES, fixture_week, open_next_states
+from tests.layout.game_states import FIXTURE_WEEK, STATES, fixture_week, open_next_states, scoreboard
 from tests.layout.test_layout import open_view
 
 WIDE = 1280
@@ -295,10 +295,17 @@ def _states_week(state_for_all: str | None = None, generated_at: str | None = No
 
 
 def test_live_badge(open_page):
-    """2.12.4.1: Live shows on the title while a Player is playing, and not between slates."""
+    """2.12.4.1: Live shows on the current week's title by the scoreboard rule (9.9.9), not between
+    slates, and never on an earlier week."""
     page = open_states(open_page)
     assert page.locator("#week-live").is_visible()
-    page = open_states(open_page, week=_states_week("paused"))
+    between = _states_week()
+    between["nfl"] = scoreboard("final")
+    page = open_states(open_page, week=between)
+    assert not page.locator("#week-live").is_visible()
+    earlier = _states_week()
+    earlier["kind"] = "final"
+    page = open_states(open_page, week=earlier)
     assert not page.locator("#week-live").is_visible()
 
 

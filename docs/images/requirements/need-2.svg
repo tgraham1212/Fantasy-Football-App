@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10930 22300" width="10930" height="22300">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11860 24578" width="11860" height="24578">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,9 +33,9 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="10930" height="22300"/>
+<rect class="bg" width="11860" height="24578"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 2, Game Forecasts</text>
-<text class="sub" x="40" y="66">162 requirements derived from need 2 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
+<text class="sub" x="40" y="66">179 requirements derived from need 2 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
 <text class="col" x="350" y="132">LEVEL 1</text>
 <text class="col" x="660" y="132">LEVEL 2</text>
@@ -204,6 +204,23 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <path class="derive" d="M660,21649.0 H635 V19237.0 H610" marker-end="url(#open)"/>
 <path class="derive" d="M660,21783.0 H635 V19237.0 H610" marker-end="url(#open)"/>
 <path class="derive" d="M660,21917.0 H635 V19237.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M350,22051.0 H325 V209.0 H300" marker-end="url(#open)"/>
+<path class="derive" d="M660,22185.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M660,22319.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M970,22453.0 H945 V22319.0 H920" marker-end="url(#open)"/>
+<path class="derive" d="M660,22587.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M660,22721.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M970,22855.0 H945 V22721.0 H920" marker-end="url(#open)"/>
+<path class="derive" d="M970,22989.0 H945 V22721.0 H920" marker-end="url(#open)"/>
+<path class="derive" d="M660,23123.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M970,23257.0 H945 V23123.0 H920" marker-end="url(#open)"/>
+<path class="derive" d="M660,23391.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M970,23525.0 H945 V23391.0 H920" marker-end="url(#open)"/>
+<path class="derive" d="M660,23659.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M660,23793.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M660,23927.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M660,24061.0 H635 V22051.0 H610" marker-end="url(#open)"/>
+<path class="derive" d="M660,24195.0 H635 V22051.0 H610" marker-end="url(#open)"/>
 <text class="elab" x="322" y="337.0" text-anchor="end">«deriveReqt»</text>
 <rect class="tc" x="1610" y="312" width="320" height="60" rx="3"/>
 <text class="ster" x="1618" y="327">«testCase»</text>
@@ -978,6 +995,79 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="ster" x="1618" y="21901">«testCase»</text>
 <text class="tctext" x="1618" y="21918">test_recap.py::test_season_table</text>
 <path class="verify" d="M1610,21916 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22020" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22035">«testCase»</text>
+<text class="tctext" x="1618" y="22052">layout/test_next_home.py::test_game_board</text>
+<path class="verify" d="M1610,22050 H610" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22154" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22169">«testCase»</text>
+<text class="tctext" x="1618" y="22186">layout/test_next_home.py::test_layout_follows_</text>
+<text class="tctext" x="1618" y="22200">the_week</text>
+<path class="verify" d="M1610,22184 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22288" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22303">«testCase»</text>
+<text class="tctext" x="1618" y="22320">layout/test_next_home.py::test_game_cards</text>
+<path class="verify" d="M1610,22318 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22422" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22437">«testCase»</text>
+<text class="tctext" x="1618" y="22454">layout/test_next_home.py::test_matchup_cards_w</text>
+<text class="tctext" x="1618" y="22468">ith_stakes</text>
+<path class="verify" d="M1610,22452 H1230" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22556" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22571">«testCase»</text>
+<text class="tctext" x="1618" y="22588">layout/test_next_home.py::test_movement_chart</text>
+<path class="verify" d="M1610,22586 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22690" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22705">«testCase»</text>
+<text class="tctext" x="1618" y="22722">layout/test_next_home.py::test_record_watch</text>
+<path class="verify" d="M1610,22720 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22824" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22839">«testCase»</text>
+<text class="tctext" x="1618" y="22856">layout/test_next_home.py::test_record_watch</text>
+<path class="verify" d="M1610,22854 H1230" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="22958" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="22973">«testCase»</text>
+<text class="tctext" x="1618" y="22990">layout/test_next_home.py::test_records_watched</text>
+<path class="verify" d="M1610,22988 H1230" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23092" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23107">«testCase»</text>
+<text class="tctext" x="1618" y="23124">layout/test_next_home.py::test_storylines</text>
+<path class="verify" d="M1610,23122 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23226" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23241">«testCase»</text>
+<text class="tctext" x="1618" y="23258">layout/test_next_home.py::test_look_ahead_stor</text>
+<text class="tctext" x="1618" y="23272">ylines</text>
+<path class="verify" d="M1610,23256 H1230" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23360" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23375">«testCase»</text>
+<text class="tctext" x="1618" y="23392">layout/test_next_home.py::test_last_recap_card</text>
+<path class="verify" d="M1610,23390 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23494" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23509">«testCase»</text>
+<text class="tctext" x="1618" y="23526">layout/test_next_home.py::test_layout_follows_</text>
+<text class="tctext" x="1618" y="23540">the_week</text>
+<path class="verify" d="M1610,23524 H1230" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23628" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23643">«testCase»</text>
+<text class="tctext" x="1618" y="23660">layout/test_next_home.py::test_preseason</text>
+<path class="verify" d="M1610,23658 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23762" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23777">«testCase»</text>
+<text class="tctext" x="1618" y="23794">layout/test_next_home.py::test_playoffs</text>
+<path class="verify" d="M1610,23792 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="23896" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="23911">«testCase»</text>
+<text class="tctext" x="1618" y="23928">layout/test_next_home.py::test_off_season</text>
+<path class="verify" d="M1610,23926 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="24030" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="24045">«testCase»</text>
+<text class="tctext" x="1618" y="24062">layout/test_next_home.py::test_layout_by_width</text>
+<path class="verify" d="M1610,24060 H920" marker-end="url(#openv)"/>
+<rect class="tc" x="1610" y="24164" width="320" height="60" rx="3"/>
+<text class="ster" x="1618" y="24179">«testCase»</text>
+<text class="tctext" x="1618" y="24196">layout/test_next_home.py::test_live_bundle_red</text>
+<text class="tctext" x="1618" y="24210">raws_in_place</text>
+<path class="verify" d="M1610,24194 H920" marker-end="url(#openv)"/>
 <rect class="need" x="40" y="150" width="260" height="118" rx="3"/>
 <rect class="needhdr" x="40.7" y="150.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="170.0" y="163" text-anchor="middle">«need»</text>
@@ -2024,9 +2114,9 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="ster" x="1100.0" y="17047" text-anchor="middle">«requirement»</text>
 <text x="1100.0" y="17062" text-anchor="middle"><tspan class="rid">2.12.4.1</tspan><tspan class="rname" dx="6">Live badge</tspan></text>
 <text class="rtext" x="978" y="17084">The page title SHALL carry the Live badge</text>
-<text class="rtext" x="978" y="17098">while any game of the shown week has a Player</text>
-<text class="rtext" x="978" y="17112">playing, by the same rule as the timeline.</text>
-<text class="spec" x="978" y="17145">week-page</text>
+<text class="rtext" x="978" y="17098">while the shown week is the current week and</text>
+<text class="rtext" x="978" y="17112">the rule of 9.9.9 marks it Live.</text>
+<text class="spec" x="978" y="17145">week-page · proposed</text>
 <rect class="req" x="970" y="17168" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="17168.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="17181" text-anchor="middle">«requirement»</text>
@@ -2336,357 +2426,545 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="21936">the result of each week of the season up to</text>
 <text class="rtext" x="668" y="21950">the recap&#x27;s week, with the record and point…</text>
 <text class="spec" x="668" y="21969">weekly-recap</text>
-<text class="col" x="40" y="22026">OTHER BRANCHES · «trace» (extra parents)</text>
-<rect class="ext" x="350" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="350.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="480.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="480.0" y="22070" text-anchor="middle"><tspan class="rid">9.1.1</tspan><tspan class="rname" dx="6">Sub-tabs</tspan></text>
-<text class="rtext" x="358" y="22092">Each league page SHALL have six sub-tabs, in</text>
-<text class="rtext" x="358" y="22106">this order: Forecasts, Games, Positions,</text>
-<text class="rtext" x="358" y="22120">Managers, Player WAR and League.</text>
-<text class="spec" x="358" y="22153">league-odds-site</text>
-<path class="trace" d="M500.0,402 V410 H480.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="660" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="660.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="790.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="790.0" y="22070" text-anchor="middle"><tspan class="rid">9.2</tspan><tspan class="rname" dx="6">Fits a phone</tspan></text>
-<text class="rtext" x="668" y="22092">Every league page SHALL fit each tested phone</text>
-<text class="rtext" x="668" y="22106">width, down to 360 px, without the page</text>
-<text class="rtext" x="668" y="22120">scrolling sideways.</text>
-<text class="spec" x="668" y="22153">league-odds-site</text>
-<path class="trace" d="M810.0,938 V951 H790.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="970" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="970.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="1100.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="1100.0" y="22070" text-anchor="middle"><tspan class="rid">1.4.3</tspan><tspan class="rname" dx="6">Team colours</tspan></text>
-<text class="rtext" x="978" y="22092">Each team SHALL keep one distinct line colour</text>
-<text class="rtext" x="978" y="22106">across weeks, metrics, sorts and highlighting,</text>
-<text class="rtext" x="978" y="22120">shown as a swatch on its table row.</text>
-<text class="spec" x="978" y="22153">league-odds-site</text>
-<path class="trace" d="M810.0,1072 V1090 H1100.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,1608 V1616 H790.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,1742 V1755 H790.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="1280" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="1280.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="1410.0" y="22055" text-anchor="middle">«need»</text>
-<text x="1410.0" y="22070" text-anchor="middle"><tspan class="rid">9</tspan><tspan class="rname" dx="6">Usable by Every Manager</tspan></text>
-<text class="rtext" x="1288" y="22092">The site SHALL be usable by every Manager: on</text>
-<text class="rtext" x="1288" y="22106">the supported browsers and phone widths, and</text>
-<text class="rtext" x="1288" y="22120">to WCAG 2.2 AA.</text>
-<text class="spec" x="1288" y="22153">needs</text>
-<path class="trace" d="M1120.0,2010 V2028 H1410.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="1590" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="1590.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="1720.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="1720.0" y="22070" text-anchor="middle"><tspan class="rid">1.1.8</tspan><tspan class="rname" dx="6">Bracket simulation</tspan></text>
-<text class="rtext" x="1598" y="22092">The simulation SHALL play the winners bracket</text>
-<text class="rtext" x="1598" y="22106">for seeds 1 to 6 and the losers bracket for</text>
-<text class="rtext" x="1598" y="22120">seeds 7 to 12 by the league&#x27;s Sleeper bracket</text>
-<text class="rtext" x="1598" y="22134">rules: re-seeding after round 1 or not, and…</text>
-<text class="spec" x="1598" y="22153">playoff-odds-simulation</text>
-<path class="trace" d="M810.0,3216 V3224 H1720.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,3886 V3899 H1410.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="1900" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="1900.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="2030.0" y="22055" text-anchor="middle">«need»</text>
-<text x="2030.0" y="22070" text-anchor="middle"><tspan class="rid">8</tspan><tspan class="rname" dx="6">Open Methods</tspan></text>
-<text class="rtext" x="1908" y="22092">The project SHALL publish how every figure on</text>
-<text class="rtext" x="1908" y="22106">the site is calculated: its formula, inputs,</text>
-<text class="rtext" x="1908" y="22120">assumptions and decisions.</text>
-<text class="spec" x="1908" y="22153">needs</text>
-<path class="trace" d="M1120.0,4556 V4574 H2030.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,6164 V6172 H790.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,7370 V7383 H1410.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="2210" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="2210.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="2340.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="2340.0" y="22070" text-anchor="middle"><tspan class="rid">1.1</tspan><tspan class="rname" dx="6">Season simulation</tspan></text>
-<text class="rtext" x="2218" y="22092">Each season Forecast SHALL come from</text>
-<text class="rtext" x="2218" y="22106">simulating the rest of the league&#x27;s season,</text>
-<text class="rtext" x="2218" y="22120">from the as-of week through the final playoff</text>
-<text class="rtext" x="2218" y="22134">round, at least 10,000 times.</text>
-<text class="spec" x="2218" y="22153">playoff-odds-simulation</text>
-<path class="trace" d="M500.0,7638 V7656 H2340.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="2520" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="2520.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="2650.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="2650.0" y="22070" text-anchor="middle"><tspan class="rid">1.1.4</tspan><tspan class="rname" dx="6">Lineup selection</tspan></text>
-<text class="rtext" x="2528" y="22092">Each team SHALL start, in every simulated</text>
-<text class="rtext" x="2528" y="22106">week, the legal lineup with the highest total</text>
-<text class="rtext" x="2528" y="22120">projected points under its league&#x27;s roster</text>
-<text class="rtext" x="2528" y="22134">slots, with FLEX taking a running back, wid…</text>
-<text class="spec" x="2528" y="22153">playoff-odds-simulation</text>
-<path class="trace" d="M810.0,7906 V7914 H2650.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="2830" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="2830.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="2960.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="2960.0" y="22070" text-anchor="middle"><tspan class="rid">1.1.4.1</tspan><tspan class="rname" dx="6">Replacement floor</tspan></text>
-<text class="rtext" x="2838" y="22092">Every lineup slot SHALL be worth at least that</text>
-<text class="rtext" x="2838" y="22106">week&#x27;s projected replacement level for its</text>
-<text class="rtext" x="2838" y="22120">position, and a FLEX slot at least the best of</text>
-<text class="rtext" x="2838" y="22134">the running back, wide receiver and tight e…</text>
-<text class="spec" x="2838" y="22153">playoff-odds-simulation</text>
-<path class="trace" d="M1120.0,8040 V8053 H2960.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,8174 V8192 H1720.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="3140" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="3140.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="3270.0" y="22055" text-anchor="middle">«need»</text>
-<text x="3270.0" y="22070" text-anchor="middle"><tspan class="rid">6</tspan><tspan class="rname" dx="6">Durable Record</tspan></text>
-<text class="rtext" x="3148" y="22092">The project SHALL keep a complete, lasting</text>
-<text class="rtext" x="3148" y="22106">copy of each league&#x27;s history and of the</text>
-<text class="rtext" x="3148" y="22120">Player data the Forecasts use, so every past</text>
-<text class="rtext" x="3148" y="22134">figure can be reproduced without Sleeper or…</text>
-<text class="spec" x="3148" y="22153">needs</text>
-<path class="trace" d="M500.0,8710 V8718 H3270.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="3450" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="3450.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="3580.0" y="22055" text-anchor="middle">«need»</text>
-<text x="3580.0" y="22070" text-anchor="middle"><tspan class="rid">7</tspan><tspan class="rname" dx="6">Checked Forecasts</tspan></text>
-<text class="rtext" x="3458" y="22092">The project SHALL measure how often its</text>
-<text class="rtext" x="3458" y="22106">Forecasts matched what happened, across every</text>
-<text class="rtext" x="3458" y="22120">completed season of both leagues.</text>
-<text class="spec" x="3458" y="22153">needs</text>
-<path class="trace" d="M500.0,9246 V9259 H3580.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M500.0,9782 V9800 H3270.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,10184 V10192 H3270.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,10452 V10465 H2650.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="3760" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="3760.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="3890.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="3890.0" y="22070" text-anchor="middle"><tspan class="rid">4.8.6</tspan><tspan class="rname" dx="6">Season records</tspan></text>
-<text class="rtext" x="3768" y="22092">The export SHALL give fourteen season league</text>
-<text class="rtext" x="3768" y="22106">records over every Manager-season: most and</text>
-<text class="rtext" x="3768" y="22120">fewest points, most points against, best and</text>
-<text class="rtext" x="3768" y="22134">worst record, best team to miss and worst t…</text>
-<text class="spec" x="3768" y="22153">league-records</text>
-<path class="trace" d="M810.0,11524 V11542 H3890.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="4070" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="4070.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="4200.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="4200.0" y="22070" text-anchor="middle"><tspan class="rid">1.1.12.5</tspan><tspan class="rname" dx="6">In-progress scoring</tspan></text>
-<text class="rtext" x="4078" y="22092">A locked Player whose game is in progress</text>
-<text class="rtext" x="4078" y="22106">SHALL score his points so far plus the share</text>
-<text class="rtext" x="4078" y="22120">of his game left times his projection and his</text>
-<text class="rtext" x="4078" y="22134">error pool&#x27;s mean miss, with the scatter…</text>
-<text class="spec" x="4078" y="22153">live-scoring</text>
-<path class="trace" d="M810.0,12194 V12202 H4200.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="4380" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="4380.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="4510.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="4510.0" y="22070" text-anchor="middle"><tspan class="rid">10.13</tspan><tspan class="rname" dx="6">Feature docs</tspan></text>
-<text class="rtext" x="4388" y="22092">Each feature whose flow is worth explaining</text>
-<text class="rtext" x="4388" y="22106">SHALL have a living docs/&lt;feature&gt;.md with a</text>
-<text class="rtext" x="4388" y="22120">diagram drawn by tools/&lt;feature&gt;_diagram.py,</text>
-<text class="rtext" x="4388" y="22134">registered in tests/test_feature_docs.py wi…</text>
-<text class="spec" x="4388" y="22153">project-standards</text>
-<path class="trace" d="M810.0,14338 V14351 H4510.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="4690" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="4690.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="4820.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="4820.0" y="22070" text-anchor="middle"><tspan class="rid">9.9.6</tspan><tspan class="rname" dx="6">Six tabs</tspan></text>
-<text class="rtext" x="4698" y="22092">Every /next/ page SHALL show links to Home,</text>
-<text class="rtext" x="4698" y="22106">Week, Season, Managers, Players and History,</text>
-<text class="rtext" x="4698" y="22120">in that order, with the open tab marked as the</text>
-<text class="rtext" x="4698" y="22134">current page.</text>
-<text class="spec" x="4698" y="22153">next-site</text>
-<path class="trace" d="M500.0,15410 V15428 H4820.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="5000" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="5000.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="5130.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="5130.0" y="22070" text-anchor="middle"><tspan class="rid">9.9.5</tspan><tspan class="rname" dx="6">Fixed Manager colours</tspan></text>
-<text class="rtext" x="5008" y="22092">Each current Manager SHALL keep one colour on</text>
-<text class="rtext" x="5008" y="22106">every /next/ page, league view and season,</text>
-<text class="rtext" x="5008" y="22120">chosen from 6 hues in 2 lightnesses, with no</text>
-<text class="rtext" x="5008" y="22134">hue within 20 degrees of blue (250) or red…</text>
-<text class="spec" x="5008" y="22153">next-site</text>
-<path class="trace" d="M1120.0,15678 V15686 H5130.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="5310" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="5310.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="5440.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="5440.0" y="22070" text-anchor="middle"><tspan class="rid">9.9.4</tspan><tspan class="rname" dx="6">Blue for better, red for worse</tspan></text>
-<text class="rtext" x="5318" y="22092">On /next/ pages, a value shown as better or</text>
-<text class="rtext" x="5318" y="22106">worse than a reference SHALL be coloured blue</text>
-<text class="rtext" x="5318" y="22120">(OKLCH hue 250, +/-10) when better and red</text>
-<text class="rtext" x="5318" y="22134">(hue 25, +/-10) when worse, with grey at th…</text>
-<text class="spec" x="5318" y="22153">next-site</text>
-<path class="trace" d="M1430.0,16080 V16093 H5440.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="5620" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="5620.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="5750.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="5750.0" y="22070" text-anchor="middle"><tspan class="rid">9.8</tspan><tspan class="rname" dx="6">Player name standard</tspan></text>
-<text class="rtext" x="5628" y="22092">Wherever the site shows a Player&#x27;s name in a</text>
-<text class="rtext" x="5628" y="22106">limited space, it SHALL show the full name,</text>
-<text class="rtext" x="5628" y="22120">switching to first initial and last name (&quot;A.</text>
-<text class="rtext" x="5628" y="22134">St. Brown&quot;) only when the full name does no…</text>
-<text class="spec" x="5628" y="22153">project-standards</text>
-<path class="trace" d="M1430.0,16214 V16232 H5750.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="5930" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="5930.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="6060.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="6060.0" y="22070" text-anchor="middle"><tspan class="rid">9.9</tspan><tspan class="rname" dx="6">Redesigned site beside the cu…</tspan></text>
-<text class="rtext" x="5938" y="22092">The redesigned site SHALL be served under</text>
-<text class="rtext" x="5938" y="22106">/next/, from the same deploy as the current</text>
-<text class="rtext" x="5938" y="22120">site, with every page of the current site</text>
-<text class="rtext" x="5938" y="22134">served unchanged at its own address.</text>
-<text class="spec" x="5938" y="22153">next-site</text>
-<path class="trace" d="M810.0,16616 V16624 H6060.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="6240" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="6240.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="6370.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="6370.0" y="22070" text-anchor="middle"><tspan class="rid">5.3</tspan><tspan class="rname" dx="6">Update check</tspan></text>
-<text class="rtext" x="6248" y="22092">While a page is visible, it SHALL check</text>
-<text class="rtext" x="6248" y="22106">whether the deployed data, the live bundle or</text>
-<text class="rtext" x="6248" y="22120">the site code is newer than what it shows,</text>
-<text class="rtext" x="6248" y="22134">every 30 seconds while a game is in progres…</text>
-<text class="spec" x="6248" y="22153">site-updates</text>
-<path class="trace" d="M810.0,17018 V17031 H6370.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="6550" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="6550.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="6680.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="6680.0" y="22070" text-anchor="middle"><tspan class="rid">9.9.7</tspan><tspan class="rname" dx="6">Season timeline</tspan></text>
-<text class="rtext" x="6558" y="22092">At 700 px and wider, Home and Week SHALL show</text>
-<text class="rtext" x="6558" y="22106">one chip each for the Draft, the Preseason,</text>
-<text class="rtext" x="6558" y="22120">every regular-season week and every playoff</text>
-<text class="rtext" x="6558" y="22134">week, marking past, current and future week…</text>
-<text class="spec" x="6558" y="22153">next-site</text>
-<path class="trace" d="M1120.0,17152 V17170 H6680.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="6860" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="6860.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="6990.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="6990.0" y="22070" text-anchor="middle"><tspan class="rid">9.9.7.1</tspan><tspan class="rname" dx="6">Playoff weeks from the league</tspan></text>
-<text class="rtext" x="6868" y="22092">The timeline SHALL show as many playoff chips</text>
-<text class="rtext" x="6868" y="22106">as the league&#x27;s settings have playoff weeks.</text>
-<text class="spec" x="6868" y="22153">next-site</text>
-<path class="trace" d="M810.0,17822 V17830 H6990.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,17956 V17969 H6990.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,18760 V18778 H5130.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="7170" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="7170.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="7300.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="7300.0" y="22070" text-anchor="middle"><tspan class="rid">9.9.8</tspan><tspan class="rname" dx="6">One chart style</tspan></text>
-<text class="rtext" x="7178" y="22092">Charts on /next/ pages SHALL take their</text>
-<text class="rtext" x="7178" y="22106">colours, type and gridlines from the /next/</text>
-<text class="rtext" x="7178" y="22120">tokens.</text>
-<text class="spec" x="7178" y="22153">next-site</text>
-<path class="trace" d="M1120.0,18894 V18902 H7300.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="7480" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="7480.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="7610.0" y="22055" text-anchor="middle">«need»</text>
-<text x="7610.0" y="22070" text-anchor="middle"><tspan class="rid">4</tspan><tspan class="rname" dx="6">Manager History</tspan></text>
-<text class="rtext" x="7488" y="22092">The site SHALL show each Manager&#x27;s history in</text>
-<text class="rtext" x="7488" y="22106">a league: results, honours, skill rating,</text>
-<text class="rtext" x="7488" y="22120">moves and news.</text>
-<text class="spec" x="7488" y="22153">needs</text>
-<path class="trace" d="M500.0,19296 V19309 H7610.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="7790" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="7790.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="7920.0" y="22055" text-anchor="middle">«need»</text>
-<text x="7920.0" y="22070" text-anchor="middle"><tspan class="rid">1</tspan><tspan class="rname" dx="6">Season Forecasts</tspan></text>
-<text class="rtext" x="7798" y="22092">The site SHALL show each team&#x27;s Forecast for</text>
-<text class="rtext" x="7798" y="22106">the rest of its league&#x27;s season and how that</text>
-<text class="rtext" x="7798" y="22120">Forecast changed week by week.</text>
-<text class="spec" x="7798" y="22153">needs</text>
-<path class="trace" d="M1120.0,19698 V19716 H7920.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,19832 V19840 H7920.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,19966 V19979 H7610.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,20368 V20386 H7610.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="8100" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="8100.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="8230.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="8230.0" y="22070" text-anchor="middle"><tspan class="rid">4.8</tspan><tspan class="rname" dx="6">League records export</tspan></text>
-<text class="rtext" x="8108" y="22092">The export SHALL write one league records file</text>
-<text class="rtext" x="8108" y="22106">per league, holding every league record the</text>
-<text class="rtext" x="8108" y="22120">Records page draws, computed from stored</text>
-<text class="rtext" x="8108" y="22134">league data.</text>
-<text class="spec" x="8108" y="22153">league-records</text>
-<path class="trace" d="M1120.0,20904 V20912 H8230.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="8410" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="8410.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="8540.0" y="22055" text-anchor="middle">«need»</text>
-<text x="8540.0" y="22070" text-anchor="middle"><tspan class="rid">3</tspan><tspan class="rname" dx="6">Player Value</tspan></text>
-<text class="rtext" x="8418" y="22092">The site SHALL show how much each Player is</text>
-<text class="rtext" x="8418" y="22106">worth to a league, by position and season,</text>
-<text class="rtext" x="8418" y="22120">measured against what a free agent would</text>
-<text class="rtext" x="8418" y="22134">provide.</text>
-<text class="spec" x="8418" y="22153">needs</text>
-<path class="trace" d="M1120.0,21172 V21185 H8540.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,21306 V21324 H8230.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M1120.0,21440 V21448 H8540.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,21574 V21587 H7920.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="8720" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="8720.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="8850.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="8850.0" y="22070" text-anchor="middle"><tspan class="rid">10.16</tspan><tspan class="rname" dx="6">Site copy file</tspan></text>
-<text class="rtext" x="8728" y="22092">site-copy.txt SHALL hold every piece of</text>
-<text class="rtext" x="8728" y="22106">descriptive text on the site, grouped by page</text>
-<text class="rtext" x="8728" y="22120">or tab, each entry with a stable ID, a short</text>
-<text class="rtext" x="8728" y="22134">label, its location and its text, with page…</text>
-<text class="spec" x="8728" y="22153">site-copy</text>
-<path class="trace" d="M810.0,21708 V21726 H8850.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,21842 V21850 H3270.0 V22042" marker-end="url(#openg)"/>
-<path class="trace" d="M810.0,21976 V21989 H7610.0 V22042" marker-end="url(#openg)"/>
-<rect class="ext" x="9030" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="9030.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="9160.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="9160.0" y="22070" text-anchor="middle"><tspan class="rid">6.6.2</tspan><tspan class="rname" dx="6">Shared out statuses</tspan></text>
-<text class="rtext" x="9038" y="22092">The out statuses SHALL be one list shared by</text>
-<text class="rtext" x="9038" y="22106">the whole system: Out, Doubtful, IR, PUP, Sus,</text>
-<text class="rtext" x="9038" y="22120">NA and DNR, labelled Out, Doubtful, IR, PUP,</text>
-<text class="rtext" x="9038" y="22134">Suspended, Not active and Did not report.</text>
-<text class="spec" x="9038" y="22153">injury-history</text>
-<path class="trace" d="M9160.0,22042 V2698 H1080.0 V2680" marker-end="url(#openg)"/>
-<rect class="ext" x="9340" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="9340.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="9470.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="9470.0" y="22070" text-anchor="middle"><tspan class="rid">6.6.3</tspan><tspan class="rname" dx="6">Not playing in a week</tspan></text>
-<text class="rtext" x="9348" y="22092">For a team in a week, the system SHALL list</text>
-<text class="rtext" x="9348" y="22106">each rostered Player expected not to play: on</text>
-<text class="rtext" x="9348" y="22120">bye when his NFL team has no game, otherwise</text>
-<text class="rtext" x="9348" y="22134">when his saved status is an out status.</text>
-<text class="spec" x="9348" y="22153">injury-history</text>
-<path class="trace" d="M9470.0,22042 V2554 H770.0 V2546" marker-end="url(#openg)"/>
-<rect class="ext" x="9650" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="9650.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="9780.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="9780.0" y="22070" text-anchor="middle"><tspan class="rid">4.9.2.1.3.4</tspan><tspan class="rname" dx="6">Lineup choices explained</tspan></text>
-<text class="rtext" x="9658" y="22092">The lineup-choices records SHALL explain on</text>
-<text class="rtext" x="9658" y="22106">hover, on keyboard focus and atop their pop-</text>
-<text class="rtext" x="9658" y="22120">ups that the figure is the starters&#x27; points</text>
-<text class="rtext" x="9658" y="22134">minus those of the roster&#x27;s highest Sleeper…</text>
-<text class="spec" x="9658" y="22153">league-records-page</text>
-<path class="trace" d="M9780.0,22042 V11269 H460.0 V11256" marker-end="url(#openg)"/>
-<rect class="ext" x="9960" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="9960.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="10090.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="10090.0" y="22070" text-anchor="middle"><tspan class="rid">5.2</tspan><tspan class="rname" dx="6">Hot run</tspan></text>
-<text class="rtext" x="9968" y="22092">A hot run SHALL fetch the current week&#x27;s</text>
-<text class="rtext" x="9968" y="22106">matchups and the NFL scoreboard, simulate the</text>
-<text class="rtext" x="9968" y="22120">live week with the cold run&#x27;s model and run</text>
-<text class="rtext" x="9968" y="22134">count, and build this week&#x27;s game cards for…</text>
-<text class="spec" x="9968" y="22153">live-refresh</text>
-<path class="trace" d="M10090.0,22042 V7656 H460.0 V7638" marker-end="url(#openg)"/>
-<rect class="ext" x="10270" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="10270.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="10400.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="10400.0" y="22070" text-anchor="middle"><tspan class="rid">1.1.12</tspan><tspan class="rname" dx="6">Live week</tspan></text>
-<text class="rtext" x="10278" y="22092">The live week SHALL be the first week after</text>
-<text class="rtext" x="10278" y="22106">the as-of week once any of its NFL games has</text>
-<text class="rtext" x="10278" y="22120">kicked off.</text>
-<text class="spec" x="10278" y="22153">live-scoring</text>
-<path class="trace" d="M10400.0,22042 V7646 H460.0 V7638" marker-end="url(#openg)"/>
-<path class="trace" d="M6680.0,22042 V281 H150.0 V268" marker-end="url(#openg)"/>
-<rect class="ext" x="10580" y="22042" width="260" height="118" rx="3"/>
-<rect class="exthdr" x="10580.7" y="22042.7" width="258.6" height="34" rx="2.5"/>
-<text class="ster" x="10710.0" y="22055" text-anchor="middle">«requirement»</text>
-<text x="10710.0" y="22070" text-anchor="middle"><tspan class="rid">7.3</tspan><tspan class="rname" dx="6">Game calibration</tspan></text>
-<text class="rtext" x="10588" y="22092">For every replayed as-of week, the report</text>
-<text class="rtext" x="10588" y="22106">SHALL group each team&#x27;s win probability for</text>
-<text class="rtext" x="10588" y="22120">its next game into 10-point bins, with the</text>
-<text class="rtext" x="10588" y="22134">observed win rate and count in each bin, an…</text>
-<text class="spec" x="10588" y="22153">odds-calibration</text>
-<path class="trace" d="M10710.0,22042 V7656 H460.0 V7638" marker-end="url(#openg)"/>
-<path class="derive" d="M40,22260 H86" marker-end="url(#open)"/><text class="lg" x="96" y="22264">«deriveReqt»: primary parent (sets the ID)</text>
-<path class="trace" d="M360,22260 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="22264">«trace»: extra parent</text>
-<path class="verify" d="M680,22260 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="22264">«verify»: test, inspection or analysis</text>
-<path class="vgap" d="M1000,22260 H1046" marker-end="url(#openr)"/><text class="lg" x="1056" y="22264">verification gap</text>
+<rect class="req" x="350" y="21992" width="260" height="118" rx="3"/>
+<rect class="hdr" x="350.7" y="21992.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="480.0" y="22005" text-anchor="middle">«requirement»</text>
+<text x="480.0" y="22020" text-anchor="middle"><tspan class="rid">2.14</tspan><tspan class="rname" dx="6">Home page</tspan></text>
+<text class="rtext" x="358" y="22042">The Home tab at /next/ SHALL show the current</text>
+<text class="rtext" x="358" y="22056">week of the shown league: its games, the</text>
+<text class="rtext" x="358" y="22070">Playoff Forecast movement, the record watch,</text>
+<text class="rtext" x="358" y="22084">the storylines and the last recap.</text>
+<text class="spec" x="358" y="22103">home-page · proposed</text>
+<rect class="req" x="660" y="22126" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="22126.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="22139" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="22154" text-anchor="middle"><tspan class="rid">2.14.1</tspan><tspan class="rname" dx="6">Layout follows the week</tspan></text>
+<text class="rtext" x="668" y="22176">Home SHALL show the game board from the first</text>
+<text class="rtext" x="668" y="22190">kickoff of the current week until the week</text>
+<text class="rtext" x="668" y="22204">closes, and the before-kickoff layout from the</text>
+<text class="rtext" x="668" y="22218">close of the previous week until that first…</text>
+<text class="spec" x="668" y="22237">home-page · proposed</text>
+<rect class="req" x="660" y="22260" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="22260.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="22273" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="22288" text-anchor="middle"><tspan class="rid">2.14.2</tspan><tspan class="rname" dx="6">Game cards</tspan></text>
+<text class="rtext" x="668" y="22310">On the game board each game SHALL be a card</text>
+<text class="rtext" x="668" y="22324">with both Managers&#x27; colour ticks, names and</text>
+<text class="rtext" x="668" y="22338">scores, the win bar, the leader&#x27;s win</text>
+<text class="rtext" x="668" y="22352">probability and the biggest swing, ordered…</text>
+<text class="spec" x="668" y="22371">home-page · proposed</text>
+<rect class="req" x="970" y="22394" width="260" height="118" rx="3"/>
+<rect class="hdr" x="970.7" y="22394.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1100.0" y="22407" text-anchor="middle">«requirement»</text>
+<text x="1100.0" y="22422" text-anchor="middle"><tspan class="rid">2.14.2.1</tspan><tspan class="rname" dx="6">Matchup cards before kickoff</tspan></text>
+<text class="rtext" x="978" y="22444">Before kickoff each game SHALL be a card with</text>
+<text class="rtext" x="978" y="22458">both Managers&#x27; Forecast win probability and,</text>
+<text class="rtext" x="978" y="22472">for each Manager whose two figures differ when</text>
+<text class="rtext" x="978" y="22486">rounded, the Playoff Forecast with a win an…</text>
+<text class="spec" x="978" y="22505">home-page · proposed</text>
+<rect class="req" x="660" y="22528" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="22528.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="22541" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="22556" text-anchor="middle"><tspan class="rid">2.14.3</tspan><tspan class="rname" dx="6">Movement chart on Home</tspan></text>
+<text class="rtext" x="668" y="22578">Home SHALL draw each Manager&#x27;s Playoff</text>
+<text class="rtext" x="668" y="22592">Forecast as a movement chart: from the start</text>
+<text class="rtext" x="668" y="22606">of the week to now once the week is under way,</text>
+<text class="rtext" x="668" y="22620">and over the previous week before kickoff,…</text>
+<text class="spec" x="668" y="22639">home-page · proposed</text>
+<rect class="req" x="660" y="22662" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="22662.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="22675" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="22690" text-anchor="middle"><tspan class="rid">2.14.4</tspan><tspan class="rname" dx="6">Record watch</tspan></text>
+<text class="rtext" x="668" y="22712">While the week is under way, Home SHALL show</text>
+<text class="rtext" x="668" y="22726">one band for each record this week&#x27;s points</text>
+<text class="rtext" x="668" y="22740">have set, up to 3, league records before</text>
+<text class="rtext" x="668" y="22754">season bests.</text>
+<text class="spec" x="668" y="22773">home-page · proposed</text>
+<rect class="req" x="970" y="22796" width="260" height="118" rx="3"/>
+<rect class="hdr" x="970.7" y="22796.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1100.0" y="22809" text-anchor="middle">«requirement»</text>
+<text x="1100.0" y="22824" text-anchor="middle"><tspan class="rid">2.14.4.1</tspan><tspan class="rname" dx="6">Place in league history</tspan></text>
+<text class="rtext" x="978" y="22846">Each record watch band SHALL give the points&#x27;</text>
+<text class="rtext" x="978" y="22860">place in league history when in the top 25,</text>
+<text class="rtext" x="978" y="22874">with a bar from 0 to the league record.</text>
+<text class="spec" x="978" y="22907">home-page · proposed</text>
+<rect class="req" x="970" y="22930" width="260" height="118" rx="3"/>
+<rect class="hdr" x="970.7" y="22930.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1100.0" y="22943" text-anchor="middle">«requirement»</text>
+<text x="1100.0" y="22958" text-anchor="middle"><tspan class="rid">2.14.4.2</tspan><tspan class="rname" dx="6">Records watched</tspan></text>
+<text class="rtext" x="978" y="22980">The record watch SHALL check the best Player</text>
+<text class="rtext" x="978" y="22994">game, the highest team score and each</text>
+<text class="rtext" x="978" y="23008">position&#x27;s best game, by the recap awards&#x27;</text>
+<text class="rtext" x="978" y="23022">rules, with season bests from week 4.</text>
+<text class="spec" x="978" y="23041">home-page · proposed</text>
+<rect class="req" x="660" y="23064" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="23064.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="23077" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="23092" text-anchor="middle"><tspan class="rid">2.14.5</tspan><tspan class="rname" dx="6">Game-day storylines</tspan></text>
+<text class="rtext" x="668" y="23114">While the week is under way, Home SHALL show</text>
+<text class="rtext" x="668" y="23128">two storylines: the bubble Managers&#x27; games</text>
+<text class="rtext" x="668" y="23142">(those whose Playoff Forecast started the week</text>
+<text class="rtext" x="668" y="23156">from 15% to 85%), and the 4 starters whose …</text>
+<text class="spec" x="668" y="23175">home-page · proposed</text>
+<rect class="req" x="970" y="23198" width="260" height="118" rx="3"/>
+<rect class="hdr" x="970.7" y="23198.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1100.0" y="23211" text-anchor="middle">«requirement»</text>
+<text x="1100.0" y="23226" text-anchor="middle"><tspan class="rid">2.14.5.1</tspan><tspan class="rname" dx="6">Look-ahead storylines</tspan></text>
+<text class="rtext" x="978" y="23248">Before kickoff, Home SHALL show two</text>
+<text class="rtext" x="978" y="23262">storylines: the 3 games with the widest gap</text>
+<text class="rtext" x="978" y="23276">between a Manager&#x27;s Playoff Forecast with a</text>
+<text class="rtext" x="978" y="23290">win and with a loss, and the bubble Manager…</text>
+<text class="spec" x="978" y="23309">home-page · proposed</text>
+<rect class="req" x="660" y="23332" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="23332.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="23345" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="23360" text-anchor="middle"><tspan class="rid">2.14.6</tspan><tspan class="rname" dx="6">Last recap card</tspan></text>
+<text class="rtext" x="668" y="23382">Home SHALL show a card for the latest recap</text>
+<text class="rtext" x="668" y="23396">with its lead headline, a line naming up to 3</text>
+<text class="rtext" x="668" y="23410">of its other findings, and a link to that week</text>
+<text class="rtext" x="668" y="23424">on the Week tab.</text>
+<text class="spec" x="668" y="23443">home-page · proposed</text>
+<rect class="req" x="970" y="23466" width="260" height="118" rx="3"/>
+<rect class="hdr" x="970.7" y="23466.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1100.0" y="23479" text-anchor="middle">«requirement»</text>
+<text x="1100.0" y="23494" text-anchor="middle"><tspan class="rid">2.14.6.1</tspan><tspan class="rname" dx="6">Where the recap card sits</tspan></text>
+<text class="rtext" x="978" y="23516">The last recap card SHALL lead the page before</text>
+<text class="rtext" x="978" y="23530">kickoff and close the game board once the week</text>
+<text class="rtext" x="978" y="23544">is under way.</text>
+<text class="spec" x="978" y="23577">home-page · proposed</text>
+<rect class="req" x="660" y="23600" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="23600.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="23613" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="23628" text-anchor="middle"><tspan class="rid">2.14.7</tspan><tspan class="rname" dx="6">Preseason</tspan></text>
+<text class="rtext" x="668" y="23650">Before week 1 kicks off, Home SHALL show each</text>
+<text class="rtext" x="668" y="23664">Manager&#x27;s preseason grade and Playoff Forecast</text>
+<text class="rtext" x="668" y="23678">in place of the games, a link to this season&#x27;s</text>
+<text class="rtext" x="668" y="23692">draft on the Season tab, and the movement…</text>
+<text class="spec" x="668" y="23711">home-page · proposed</text>
+<rect class="req" x="660" y="23734" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="23734.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="23747" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="23762" text-anchor="middle"><tspan class="rid">2.14.8</tspan><tspan class="rname" dx="6">Playoffs</tspan></text>
+<text class="rtext" x="668" y="23784">In a playoff week, Home SHALL group the games</text>
+<text class="rtext" x="668" y="23798">by bracket round and draw the movement chart</text>
+<text class="rtext" x="668" y="23812">with each Manager still in the championship</text>
+<text class="rtext" x="668" y="23826">bracket&#x27;s Title Forecast, showing their Fin…</text>
+<text class="spec" x="668" y="23845">home-page · proposed</text>
+<rect class="req" x="660" y="23868" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="23868.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="23881" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="23896" text-anchor="middle"><tspan class="rid">2.14.9</tspan><tspan class="rname" dx="6">Off-season</tspan></text>
+<text class="rtext" x="668" y="23918">After the championship final, Home SHALL lead</text>
+<text class="rtext" x="668" y="23932">with the champion&#x27;s card, then the final</text>
+<text class="rtext" x="668" y="23946">week&#x27;s recap card and the league records the</text>
+<text class="rtext" x="668" y="23960">season set.</text>
+<text class="spec" x="668" y="23979">home-page · proposed</text>
+<rect class="req" x="660" y="24002" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="24002.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="24015" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="24030" text-anchor="middle"><tspan class="rid">2.14.10</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
+<text class="rtext" x="668" y="24052">Home SHALL place the game cards in two columns</text>
+<text class="rtext" x="668" y="24066">beside the movement chart at 1000 px and</text>
+<text class="rtext" x="668" y="24080">wider, and every section in one column below</text>
+<text class="rtext" x="668" y="24094">700 px, in board order.</text>
+<text class="spec" x="668" y="24113">home-page · proposed</text>
+<rect class="req" x="660" y="24136" width="260" height="118" rx="3"/>
+<rect class="hdr" x="660.7" y="24136.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="24149" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="24164" text-anchor="middle"><tspan class="rid">2.14.11</tspan><tspan class="rname" dx="6">Home live updates</tspan></text>
+<text class="rtext" x="668" y="24186">When the update check brings newer data, Home</text>
+<text class="rtext" x="668" y="24200">SHALL redraw with it within 2 seconds, keeping</text>
+<text class="rtext" x="668" y="24214">the scroll position, and show the time its</text>
+<text class="rtext" x="668" y="24228">data was generated.</text>
+<text class="spec" x="668" y="24247">home-page · proposed</text>
+<text class="col" x="40" y="24304">OTHER BRANCHES · «trace» (extra parents)</text>
+<rect class="ext" x="350" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="350.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="480.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="480.0" y="24348" text-anchor="middle"><tspan class="rid">9.1.1</tspan><tspan class="rname" dx="6">Sub-tabs</tspan></text>
+<text class="rtext" x="358" y="24370">Each league page SHALL have six sub-tabs, in</text>
+<text class="rtext" x="358" y="24384">this order: Forecasts, Games, Positions,</text>
+<text class="rtext" x="358" y="24398">Managers, Player WAR and League.</text>
+<text class="spec" x="358" y="24431">league-odds-site</text>
+<path class="trace" d="M500.0,402 V410 H480.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="660" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="660.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="790.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="790.0" y="24348" text-anchor="middle"><tspan class="rid">9.2</tspan><tspan class="rname" dx="6">Fits a phone</tspan></text>
+<text class="rtext" x="668" y="24370">Every league page SHALL fit each tested phone</text>
+<text class="rtext" x="668" y="24384">width, down to 360 px, without the page</text>
+<text class="rtext" x="668" y="24398">scrolling sideways.</text>
+<text class="spec" x="668" y="24431">league-odds-site</text>
+<path class="trace" d="M810.0,938 V951 H790.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="970" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="970.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1100.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="1100.0" y="24348" text-anchor="middle"><tspan class="rid">1.4.3</tspan><tspan class="rname" dx="6">Team colours</tspan></text>
+<text class="rtext" x="978" y="24370">Each team SHALL keep one distinct line colour</text>
+<text class="rtext" x="978" y="24384">across weeks, metrics, sorts and highlighting,</text>
+<text class="rtext" x="978" y="24398">shown as a swatch on its table row.</text>
+<text class="spec" x="978" y="24431">league-odds-site</text>
+<path class="trace" d="M810.0,1072 V1090 H1100.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,1608 V1616 H790.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,1742 V1755 H790.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="1280" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="1280.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1410.0" y="24333" text-anchor="middle">«need»</text>
+<text x="1410.0" y="24348" text-anchor="middle"><tspan class="rid">9</tspan><tspan class="rname" dx="6">Usable by Every Manager</tspan></text>
+<text class="rtext" x="1288" y="24370">The site SHALL be usable by every Manager: on</text>
+<text class="rtext" x="1288" y="24384">the supported browsers and phone widths, and</text>
+<text class="rtext" x="1288" y="24398">to WCAG 2.2 AA.</text>
+<text class="spec" x="1288" y="24431">needs</text>
+<path class="trace" d="M1120.0,2010 V2028 H1410.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="1590" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="1590.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="1720.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="1720.0" y="24348" text-anchor="middle"><tspan class="rid">1.1.8</tspan><tspan class="rname" dx="6">Bracket simulation</tspan></text>
+<text class="rtext" x="1598" y="24370">The simulation SHALL play the winners bracket</text>
+<text class="rtext" x="1598" y="24384">for seeds 1 to 6 and the losers bracket for</text>
+<text class="rtext" x="1598" y="24398">seeds 7 to 12 by the league&#x27;s Sleeper bracket</text>
+<text class="rtext" x="1598" y="24412">rules: re-seeding after round 1 or not, and…</text>
+<text class="spec" x="1598" y="24431">playoff-odds-simulation</text>
+<path class="trace" d="M810.0,3216 V3224 H1720.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,3886 V3899 H1410.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="1900" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="1900.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="2030.0" y="24333" text-anchor="middle">«need»</text>
+<text x="2030.0" y="24348" text-anchor="middle"><tspan class="rid">8</tspan><tspan class="rname" dx="6">Open Methods</tspan></text>
+<text class="rtext" x="1908" y="24370">The project SHALL publish how every figure on</text>
+<text class="rtext" x="1908" y="24384">the site is calculated: its formula, inputs,</text>
+<text class="rtext" x="1908" y="24398">assumptions and decisions.</text>
+<text class="spec" x="1908" y="24431">needs</text>
+<path class="trace" d="M1120.0,4556 V4574 H2030.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,6164 V6172 H790.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,7370 V7383 H1410.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="2210" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="2210.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="2340.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="2340.0" y="24348" text-anchor="middle"><tspan class="rid">1.1</tspan><tspan class="rname" dx="6">Season simulation</tspan></text>
+<text class="rtext" x="2218" y="24370">Each season Forecast SHALL come from</text>
+<text class="rtext" x="2218" y="24384">simulating the rest of the league&#x27;s season,</text>
+<text class="rtext" x="2218" y="24398">from the as-of week through the final playoff</text>
+<text class="rtext" x="2218" y="24412">round, at least 10,000 times.</text>
+<text class="spec" x="2218" y="24431">playoff-odds-simulation</text>
+<path class="trace" d="M500.0,7638 V7656 H2340.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="2520" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="2520.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="2650.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="2650.0" y="24348" text-anchor="middle"><tspan class="rid">1.1.4</tspan><tspan class="rname" dx="6">Lineup selection</tspan></text>
+<text class="rtext" x="2528" y="24370">Each team SHALL start, in every simulated</text>
+<text class="rtext" x="2528" y="24384">week, the legal lineup with the highest total</text>
+<text class="rtext" x="2528" y="24398">projected points under its league&#x27;s roster</text>
+<text class="rtext" x="2528" y="24412">slots, with FLEX taking a running back, wid…</text>
+<text class="spec" x="2528" y="24431">playoff-odds-simulation</text>
+<path class="trace" d="M810.0,7906 V7914 H2650.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="2830" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="2830.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="2960.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="2960.0" y="24348" text-anchor="middle"><tspan class="rid">1.1.4.1</tspan><tspan class="rname" dx="6">Replacement floor</tspan></text>
+<text class="rtext" x="2838" y="24370">Every lineup slot SHALL be worth at least that</text>
+<text class="rtext" x="2838" y="24384">week&#x27;s projected replacement level for its</text>
+<text class="rtext" x="2838" y="24398">position, and a FLEX slot at least the best of</text>
+<text class="rtext" x="2838" y="24412">the running back, wide receiver and tight e…</text>
+<text class="spec" x="2838" y="24431">playoff-odds-simulation</text>
+<path class="trace" d="M1120.0,8040 V8053 H2960.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,8174 V8192 H1720.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="3140" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="3140.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="3270.0" y="24333" text-anchor="middle">«need»</text>
+<text x="3270.0" y="24348" text-anchor="middle"><tspan class="rid">6</tspan><tspan class="rname" dx="6">Durable Record</tspan></text>
+<text class="rtext" x="3148" y="24370">The project SHALL keep a complete, lasting</text>
+<text class="rtext" x="3148" y="24384">copy of each league&#x27;s history and of the</text>
+<text class="rtext" x="3148" y="24398">Player data the Forecasts use, so every past</text>
+<text class="rtext" x="3148" y="24412">figure can be reproduced without Sleeper or…</text>
+<text class="spec" x="3148" y="24431">needs</text>
+<path class="trace" d="M500.0,8710 V8718 H3270.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="3450" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="3450.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="3580.0" y="24333" text-anchor="middle">«need»</text>
+<text x="3580.0" y="24348" text-anchor="middle"><tspan class="rid">7</tspan><tspan class="rname" dx="6">Checked Forecasts</tspan></text>
+<text class="rtext" x="3458" y="24370">The project SHALL measure how often its</text>
+<text class="rtext" x="3458" y="24384">Forecasts matched what happened, across every</text>
+<text class="rtext" x="3458" y="24398">completed season of both leagues.</text>
+<text class="spec" x="3458" y="24431">needs</text>
+<path class="trace" d="M500.0,9246 V9259 H3580.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M500.0,9782 V9800 H3270.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,10184 V10192 H3270.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,10452 V10465 H2650.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="3760" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="3760.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="3890.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="3890.0" y="24348" text-anchor="middle"><tspan class="rid">4.8.6</tspan><tspan class="rname" dx="6">Season records</tspan></text>
+<text class="rtext" x="3768" y="24370">The export SHALL give fourteen season league</text>
+<text class="rtext" x="3768" y="24384">records over every Manager-season: most and</text>
+<text class="rtext" x="3768" y="24398">fewest points, most points against, best and</text>
+<text class="rtext" x="3768" y="24412">worst record, best team to miss and worst t…</text>
+<text class="spec" x="3768" y="24431">league-records</text>
+<path class="trace" d="M810.0,11524 V11542 H3890.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="4070" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="4070.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="4200.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="4200.0" y="24348" text-anchor="middle"><tspan class="rid">1.1.12.5</tspan><tspan class="rname" dx="6">In-progress scoring</tspan></text>
+<text class="rtext" x="4078" y="24370">A locked Player whose game is in progress</text>
+<text class="rtext" x="4078" y="24384">SHALL score his points so far plus the share</text>
+<text class="rtext" x="4078" y="24398">of his game left times his projection and his</text>
+<text class="rtext" x="4078" y="24412">error pool&#x27;s mean miss, with the scatter…</text>
+<text class="spec" x="4078" y="24431">live-scoring</text>
+<path class="trace" d="M810.0,12194 V12202 H4200.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="4380" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="4380.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="4510.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="4510.0" y="24348" text-anchor="middle"><tspan class="rid">10.13</tspan><tspan class="rname" dx="6">Feature docs</tspan></text>
+<text class="rtext" x="4388" y="24370">Each feature whose flow is worth explaining</text>
+<text class="rtext" x="4388" y="24384">SHALL have a living docs/&lt;feature&gt;.md with a</text>
+<text class="rtext" x="4388" y="24398">diagram drawn by tools/&lt;feature&gt;_diagram.py,</text>
+<text class="rtext" x="4388" y="24412">registered in tests/test_feature_docs.py wi…</text>
+<text class="spec" x="4388" y="24431">project-standards</text>
+<path class="trace" d="M810.0,14338 V14351 H4510.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="4690" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="4690.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="4820.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="4820.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.6</tspan><tspan class="rname" dx="6">Six tabs</tspan></text>
+<text class="rtext" x="4698" y="24370">Every /next/ page SHALL show links to Home,</text>
+<text class="rtext" x="4698" y="24384">Week, Season, Managers, Players and History,</text>
+<text class="rtext" x="4698" y="24398">in that order, with the open tab marked as the</text>
+<text class="rtext" x="4698" y="24412">current page.</text>
+<text class="spec" x="4698" y="24431">next-site</text>
+<path class="trace" d="M500.0,15410 V15428 H4820.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="5000" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="5000.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="5130.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="5130.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.5</tspan><tspan class="rname" dx="6">Fixed Manager colours</tspan></text>
+<text class="rtext" x="5008" y="24370">Each current Manager SHALL keep one colour on</text>
+<text class="rtext" x="5008" y="24384">every /next/ page, league view and season,</text>
+<text class="rtext" x="5008" y="24398">chosen from 6 hues in 2 lightnesses, with no</text>
+<text class="rtext" x="5008" y="24412">hue within 20 degrees of blue (250) or red…</text>
+<text class="spec" x="5008" y="24431">next-site</text>
+<path class="trace" d="M1120.0,15678 V15686 H5130.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="5310" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="5310.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="5440.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="5440.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.4</tspan><tspan class="rname" dx="6">Blue for better, red for worse</tspan></text>
+<text class="rtext" x="5318" y="24370">On /next/ pages, a value shown as better or</text>
+<text class="rtext" x="5318" y="24384">worse than a reference SHALL be coloured blue</text>
+<text class="rtext" x="5318" y="24398">(OKLCH hue 250, +/-10) when better and red</text>
+<text class="rtext" x="5318" y="24412">(hue 25, +/-10) when worse, with grey at th…</text>
+<text class="spec" x="5318" y="24431">next-site</text>
+<path class="trace" d="M1430.0,16080 V16093 H5440.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="5620" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="5620.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="5750.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="5750.0" y="24348" text-anchor="middle"><tspan class="rid">9.8</tspan><tspan class="rname" dx="6">Player name standard</tspan></text>
+<text class="rtext" x="5628" y="24370">Wherever the site shows a Player&#x27;s name in a</text>
+<text class="rtext" x="5628" y="24384">limited space, it SHALL show the full name,</text>
+<text class="rtext" x="5628" y="24398">switching to first initial and last name (&quot;A.</text>
+<text class="rtext" x="5628" y="24412">St. Brown&quot;) only when the full name does no…</text>
+<text class="spec" x="5628" y="24431">project-standards</text>
+<path class="trace" d="M1430.0,16214 V16232 H5750.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="5930" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="5930.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="6060.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="6060.0" y="24348" text-anchor="middle"><tspan class="rid">9.9</tspan><tspan class="rname" dx="6">Redesigned site beside the cu…</tspan></text>
+<text class="rtext" x="5938" y="24370">The redesigned site SHALL be served under</text>
+<text class="rtext" x="5938" y="24384">/next/, from the same deploy as the current</text>
+<text class="rtext" x="5938" y="24398">site, with every page of the current site</text>
+<text class="rtext" x="5938" y="24412">served unchanged at its own address.</text>
+<text class="spec" x="5938" y="24431">next-site</text>
+<path class="trace" d="M810.0,16616 V16624 H6060.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="6240" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="6240.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="6370.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="6370.0" y="24348" text-anchor="middle"><tspan class="rid">5.3</tspan><tspan class="rname" dx="6">Update check</tspan></text>
+<text class="rtext" x="6248" y="24370">While a page is visible, it SHALL check</text>
+<text class="rtext" x="6248" y="24384">whether the deployed data, the live bundle or</text>
+<text class="rtext" x="6248" y="24398">the site code is newer than what it shows,</text>
+<text class="rtext" x="6248" y="24412">every 30 seconds while a game is in progres…</text>
+<text class="spec" x="6248" y="24431">site-updates</text>
+<path class="trace" d="M810.0,17018 V17031 H6370.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="6550" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="6550.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="6680.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="6680.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.9</tspan><tspan class="rname" dx="6">Live from the NFL scoreboard</tspan></text>
+<text class="rtext" x="6558" y="24370">Every page at /next/ SHALL mark the current</text>
+<text class="rtext" x="6558" y="24384">week Live while the NFL scoreboard read by the</text>
+<text class="rtext" x="6558" y="24398">last refresh shows a game in progress.</text>
+<text class="spec" x="6558" y="24431">next-site · proposed</text>
+<path class="trace" d="M1120.0,17152 V17170 H6680.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="6860" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="6860.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="6990.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="6990.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.7.1</tspan><tspan class="rname" dx="6">Playoff weeks from the league</tspan></text>
+<text class="rtext" x="6868" y="24370">The timeline SHALL show as many playoff chips</text>
+<text class="rtext" x="6868" y="24384">as the league&#x27;s settings have playoff weeks.</text>
+<text class="spec" x="6868" y="24431">next-site</text>
+<path class="trace" d="M810.0,17822 V17830 H6990.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,17956 V17969 H6990.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,18760 V18778 H5130.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="7170" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="7170.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="7300.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="7300.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.8</tspan><tspan class="rname" dx="6">One chart style</tspan></text>
+<text class="rtext" x="7178" y="24370">Charts on /next/ pages SHALL take their</text>
+<text class="rtext" x="7178" y="24384">colours, type and gridlines from the /next/</text>
+<text class="rtext" x="7178" y="24398">tokens.</text>
+<text class="spec" x="7178" y="24431">next-site</text>
+<path class="trace" d="M1120.0,18894 V18902 H7300.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="7480" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="7480.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="7610.0" y="24333" text-anchor="middle">«need»</text>
+<text x="7610.0" y="24348" text-anchor="middle"><tspan class="rid">4</tspan><tspan class="rname" dx="6">Manager History</tspan></text>
+<text class="rtext" x="7488" y="24370">The site SHALL show each Manager&#x27;s history in</text>
+<text class="rtext" x="7488" y="24384">a league: results, honours, skill rating,</text>
+<text class="rtext" x="7488" y="24398">moves and news.</text>
+<text class="spec" x="7488" y="24431">needs</text>
+<path class="trace" d="M500.0,19296 V19309 H7610.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="7790" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="7790.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="7920.0" y="24333" text-anchor="middle">«need»</text>
+<text x="7920.0" y="24348" text-anchor="middle"><tspan class="rid">1</tspan><tspan class="rname" dx="6">Season Forecasts</tspan></text>
+<text class="rtext" x="7798" y="24370">The site SHALL show each team&#x27;s Forecast for</text>
+<text class="rtext" x="7798" y="24384">the rest of its league&#x27;s season and how that</text>
+<text class="rtext" x="7798" y="24398">Forecast changed week by week.</text>
+<text class="spec" x="7798" y="24431">needs</text>
+<path class="trace" d="M1120.0,19698 V19716 H7920.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,19832 V19840 H7920.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,19966 V19979 H7610.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,20368 V20386 H7610.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="8100" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="8100.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="8230.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="8230.0" y="24348" text-anchor="middle"><tspan class="rid">4.8</tspan><tspan class="rname" dx="6">League records export</tspan></text>
+<text class="rtext" x="8108" y="24370">The export SHALL write one league records file</text>
+<text class="rtext" x="8108" y="24384">per league, holding every league record the</text>
+<text class="rtext" x="8108" y="24398">Records page draws, computed from stored</text>
+<text class="rtext" x="8108" y="24412">league data.</text>
+<text class="spec" x="8108" y="24431">league-records</text>
+<path class="trace" d="M1120.0,20904 V20912 H8230.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="8410" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="8410.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="8540.0" y="24333" text-anchor="middle">«need»</text>
+<text x="8540.0" y="24348" text-anchor="middle"><tspan class="rid">3</tspan><tspan class="rname" dx="6">Player Value</tspan></text>
+<text class="rtext" x="8418" y="24370">The site SHALL show how much each Player is</text>
+<text class="rtext" x="8418" y="24384">worth to a league, by position and season,</text>
+<text class="rtext" x="8418" y="24398">measured against what a free agent would</text>
+<text class="rtext" x="8418" y="24412">provide.</text>
+<text class="spec" x="8418" y="24431">needs</text>
+<path class="trace" d="M1120.0,21172 V21185 H8540.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,21306 V21324 H8230.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,21440 V21448 H8540.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,21574 V21587 H7920.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="8720" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="8720.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="8850.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="8850.0" y="24348" text-anchor="middle"><tspan class="rid">10.16</tspan><tspan class="rname" dx="6">Site copy file</tspan></text>
+<text class="rtext" x="8728" y="24370">site-copy.txt SHALL hold every piece of</text>
+<text class="rtext" x="8728" y="24384">descriptive text on the site, grouped by page</text>
+<text class="rtext" x="8728" y="24398">or tab, each entry with a stable ID, a short</text>
+<text class="rtext" x="8728" y="24412">label, its location and its text, with page…</text>
+<text class="spec" x="8728" y="24431">site-copy</text>
+<path class="trace" d="M810.0,21708 V21726 H8850.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,21842 V21850 H3270.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,21976 V21989 H7610.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M500.0,22110 V22128 H4820.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,22244 V22252 H6680.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,22378 V22391 H5130.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="9030" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9030.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="9160.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="9160.0" y="24348" text-anchor="middle"><tspan class="rid">1.1.9.4</tspan><tspan class="rname" dx="6">What each game is worth</tspan></text>
+<text class="rtext" x="9038" y="24370">For each team&#x27;s next unplayed regular-season</text>
+<text class="rtext" x="9038" y="24384">game, a Forecast SHALL report the team&#x27;s</text>
+<text class="rtext" x="9038" y="24398">Playoff Forecast in the runs where it wins</text>
+<text class="rtext" x="9038" y="24412">that game and in the runs where it loses it…</text>
+<text class="spec" x="9038" y="24431">playoff-odds-simulation · proposed</text>
+<path class="trace" d="M1120.0,22512 V22530 H9160.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,22646 V22654 H7300.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M1120.0,23316 V23329 H9160.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,23718 V23736 H2340.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,24120 V24128 H6060.0 V24320" marker-end="url(#openg)"/>
+<path class="trace" d="M810.0,24254 V24267 H6370.0 V24320" marker-end="url(#openg)"/>
+<rect class="ext" x="9340" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9340.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="9470.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="9470.0" y="24348" text-anchor="middle"><tspan class="rid">6.6.2</tspan><tspan class="rname" dx="6">Shared out statuses</tspan></text>
+<text class="rtext" x="9348" y="24370">The out statuses SHALL be one list shared by</text>
+<text class="rtext" x="9348" y="24384">the whole system: Out, Doubtful, IR, PUP, Sus,</text>
+<text class="rtext" x="9348" y="24398">NA and DNR, labelled Out, Doubtful, IR, PUP,</text>
+<text class="rtext" x="9348" y="24412">Suspended, Not active and Did not report.</text>
+<text class="spec" x="9348" y="24431">injury-history</text>
+<path class="trace" d="M9470.0,24320 V2698 H1080.0 V2680" marker-end="url(#openg)"/>
+<rect class="ext" x="9650" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9650.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="9780.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="9780.0" y="24348" text-anchor="middle"><tspan class="rid">6.6.3</tspan><tspan class="rname" dx="6">Not playing in a week</tspan></text>
+<text class="rtext" x="9658" y="24370">For a team in a week, the system SHALL list</text>
+<text class="rtext" x="9658" y="24384">each rostered Player expected not to play: on</text>
+<text class="rtext" x="9658" y="24398">bye when his NFL team has no game, otherwise</text>
+<text class="rtext" x="9658" y="24412">when his saved status is an out status.</text>
+<text class="spec" x="9658" y="24431">injury-history</text>
+<path class="trace" d="M9780.0,24320 V2554 H770.0 V2546" marker-end="url(#openg)"/>
+<rect class="ext" x="9960" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9960.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="10090.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="10090.0" y="24348" text-anchor="middle"><tspan class="rid">4.9.2.1.3.4</tspan><tspan class="rname" dx="6">Lineup choices explained</tspan></text>
+<text class="rtext" x="9968" y="24370">The lineup-choices records SHALL explain on</text>
+<text class="rtext" x="9968" y="24384">hover, on keyboard focus and atop their pop-</text>
+<text class="rtext" x="9968" y="24398">ups that the figure is the starters&#x27; points</text>
+<text class="rtext" x="9968" y="24412">minus those of the roster&#x27;s highest Sleeper…</text>
+<text class="spec" x="9968" y="24431">league-records-page</text>
+<path class="trace" d="M10090.0,24320 V11269 H460.0 V11256" marker-end="url(#openg)"/>
+<rect class="ext" x="10270" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="10270.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="10400.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="10400.0" y="24348" text-anchor="middle"><tspan class="rid">5.2</tspan><tspan class="rname" dx="6">Hot run</tspan></text>
+<text class="rtext" x="10278" y="24370">A hot run SHALL fetch the current week&#x27;s</text>
+<text class="rtext" x="10278" y="24384">matchups and the NFL scoreboard, simulate the</text>
+<text class="rtext" x="10278" y="24398">live week with the cold run&#x27;s model and run</text>
+<text class="rtext" x="10278" y="24412">count, and build this week&#x27;s game cards for…</text>
+<text class="spec" x="10278" y="24431">live-refresh</text>
+<path class="trace" d="M10400.0,24320 V7656 H460.0 V7638" marker-end="url(#openg)"/>
+<rect class="ext" x="10580" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="10580.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="10710.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="10710.0" y="24348" text-anchor="middle"><tspan class="rid">1.1.12</tspan><tspan class="rname" dx="6">Live week</tspan></text>
+<text class="rtext" x="10588" y="24370">The live week SHALL be the first week after</text>
+<text class="rtext" x="10588" y="24384">the as-of week once any of its NFL games has</text>
+<text class="rtext" x="10588" y="24398">kicked off.</text>
+<text class="spec" x="10588" y="24431">live-scoring</text>
+<path class="trace" d="M10710.0,24320 V7646 H460.0 V7638" marker-end="url(#openg)"/>
+<rect class="ext" x="10890" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="10890.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="11020.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="11020.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.7</tspan><tspan class="rname" dx="6">Season timeline</tspan></text>
+<text class="rtext" x="10898" y="24370">At 700 px and wider, Home and Week SHALL show</text>
+<text class="rtext" x="10898" y="24384">one chip each for the Draft, the Preseason,</text>
+<text class="rtext" x="10898" y="24398">every regular-season week and every playoff</text>
+<text class="rtext" x="10898" y="24412">week, marking past, current and future week…</text>
+<text class="spec" x="10898" y="24431">next-site · proposed</text>
+<path class="trace" d="M11020.0,24320 V281 H150.0 V268" marker-end="url(#openg)"/>
+<rect class="ext" x="11200" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="11200.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="11330.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="11330.0" y="24348" text-anchor="middle"><tspan class="rid">7.3</tspan><tspan class="rname" dx="6">Game calibration</tspan></text>
+<text class="rtext" x="11208" y="24370">For every replayed as-of week, the report</text>
+<text class="rtext" x="11208" y="24384">SHALL group each team&#x27;s win probability for</text>
+<text class="rtext" x="11208" y="24398">its next game into 10-point bins, with the</text>
+<text class="rtext" x="11208" y="24412">observed win rate and count in each bin, an…</text>
+<text class="spec" x="11208" y="24431">odds-calibration</text>
+<path class="trace" d="M11330.0,24320 V7656 H460.0 V7638" marker-end="url(#openg)"/>
+<rect class="ext" x="11510" y="24320" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="11510.7" y="24320.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="11640.0" y="24333" text-anchor="middle">«requirement»</text>
+<text x="11640.0" y="24348" text-anchor="middle"><tspan class="rid">9.9.9.2</tspan><tspan class="rname" dx="6">Scoreboard in the current wee…</tspan></text>
+<text class="rtext" x="11518" y="24370">The current week&#x27;s file SHALL carry the NFL</text>
+<text class="rtext" x="11518" y="24384">scoreboard it was built with: each game&#x27;s</text>
+<text class="rtext" x="11518" y="24398">teams, kickoff time and state, and the time</text>
+<text class="rtext" x="11518" y="24412">the scoreboard was read.</text>
+<text class="spec" x="11518" y="24431">next-site · proposed</text>
+<path class="trace" d="M11640.0,24320 V7244 H460.0 V7236" marker-end="url(#openg)"/>
+<path class="trace" d="M9160.0,24320 V22525 H1080.0 V22512" marker-end="url(#openg)"/>
+<path class="derive" d="M40,24538 H86" marker-end="url(#open)"/><text class="lg" x="96" y="24542">«deriveReqt»: primary parent (sets the ID)</text>
+<path class="trace" d="M360,24538 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="24542">«trace»: extra parent</text>
+<path class="verify" d="M680,24538 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="24542">«verify»: test, inspection or analysis</text>
+<path class="vgap" d="M1000,24538 H1046" marker-end="url(#openr)"/><text class="lg" x="1056" y="24542">verification gap</text>
 </svg>

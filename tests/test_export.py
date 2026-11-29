@@ -100,6 +100,9 @@ def test_exported_schema(seeded_store, dynasty_config, tmp_path):
         assert team["avoid_losers_bye"] == round(1 - sum(team["seed_distribution"][-2:]), 4)
         assert team["elo"] is None and team["elo_change"] is None, "no rating file yet"
         assert team["wins"] + team["losses"] + team["ties"] == 3
+        # what each game is worth (1.1.9.4): week 4's game; 200 runs leave both sides under the 200-run floor
+        assert team["stakes"]["week"] == 4 and team["stakes"]["opponent"] != team["roster_id"]
+        assert set(team["stakes"]) == {"week", "opponent", "win", "loss"}
     assert "ratings" not in payload
     assert payload["teams"] == sorted(payload["teams"], key=lambda t: -t["playoffs"])
 

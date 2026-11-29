@@ -5,12 +5,12 @@
 
 import { storyText, awardText, RECORD_TEXT } from "./recap-text.js?v=__BUILD__";
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
+import { movementChart } from "./movement.js?v=__BUILD__";
 
 export const BEING_WRITTEN = /*copy:NX-166*/"The recap for this week is being written. The results are below.";
 const RESULT_TEXT = { W: /*copy:NX-170*/"won", L: /*copy:NX-171*/"lost", T: /*copy:NX-172*/"tied" };
 const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 const pct = (p) => `${Math.round(p * 100)}%`;
-const MOVE_EPS = 0.005;   // under half a point counts as no move
 
 function who(user, ctx) {
   return `<span class="who"><span class="who-dot" style="background:${ctx.colourOf(user)}"></span>${escapeHtml(ctx.nameOf(user))}</span>`;
@@ -40,34 +40,12 @@ function awardsHtml(awards, ctx) {
   }).join("")}</div>`;
 }
 
-/* One row per Manager: a grey dot before the week and a white dot after, joined by a blue (rise) or
-   red (fall) line on a fixed 0-100% track (positioned in %, so the dots stay round at any width);
-   rows by the after value, with a dashed line below the last playoff place (2.12.7.3). */
+/* The movement chart is shared with Home (movement.js): this week's before and after, as in the recap file. */
 function movementHtml(moves, ctx) {
   if (!moves || !moves.length) return "";
-  const rows = moves.map((m, i) => {
-    const before = m.before == null ? m.after : m.before;
-    const change = m.after - before;
-    const dir = change > MOVE_EPS ? "up" : change < -MOVE_EPS ? "down" : "flat";
-    const at = (p) => `${(p * 100).toFixed(1)}%`;
-    const cut = i === ctx.playoffTeams - 1 ? " is-cut" : "";
-    const delta = Math.round(change * 100);
-    return `<div class="move-row${cut}" data-user="${escapeHtml(m.user)}" data-dir="${dir}">
-      ${who(m.user, ctx)}
-      <span class="move-track" aria-hidden="true">
-        <span class="move-line" style="left:${at(Math.min(before, m.after))};width:${at(Math.abs(change))}"></span>
-        <span class="move-before" style="left:${at(before)}"></span>
-        <span class="move-after" style="left:${at(m.after)}"></span>
-      </span>
-      <strong class="move-after-text">${pct(m.after)}</strong>
-      <span class="move-delta">${delta === 0 ? "0" : `${delta > 0 ? "+" : "−"}${Math.abs(delta)}`}</span>
-    </div>`;
-  }).join("");
-  const label = moves.map((m) => /*copy:NX-173*/`${ctx.nameOf(m.user)} ${pct(m.before == null ? m.after : m.before)} to ${pct(m.after)}`).join(", ");
-  return `<section class="movement" aria-labelledby="movement-title">
-    <h3 id="movement-title" class="recap-h">${/*copy:NX-161*/"How the Playoff Forecast moved"}</h3>
-    <div class="move-rows" role="img" aria-label="${escapeHtml(label)}">${rows}</div>
-  </section>`;
+  return movementChart(moves.map((m) => ({ user: m.user, before: m.before, after: m.after })), ctx, {
+    id: "movement-title", title: /*copy:NX-161*/"How the Playoff Forecast moved",
+  });
 }
 
 /* One gold line, only in a week that set a league record: the record and how many of the league's

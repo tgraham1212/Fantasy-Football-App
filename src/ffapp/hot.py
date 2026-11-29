@@ -96,16 +96,30 @@ def bundle_files(site_data: Path, league_keys) -> dict[str, dict]:
     return files
 
 
+HEARTBEAT_SECONDS = 300  # an unchanged bundle is still stored once per 5 minutes (next-site 9.9.9.1)
+
+
 def content_hash(bundle: dict) -> str:
-    """Hash of what the page shows: the files and game states, without times."""
+    """Hash of what the page shows: the files and game states, without times, plus the run's
+    5-minute slot. The relay stores a bundle only when its hash changes, so the slot makes a quiet
+    stretch (halftime of a lone game) still refresh the scoreboard's read time every 5 minutes, and
+    the redesign's Live mark stays on while the hot runs keep going."""
     def strip(value):
         if isinstance(value, dict):
-            return {k: strip(v) for k, v in value.items() if k not in ("generated_at", "last_refresh", "at")}
+            return {k: strip(v) for k, v in value.items() if k not in ("generated_at", "last_refresh", "at", "fetched_at")}
         if isinstance(value, list):
             return [strip(v) for v in value]
         return value
-    body = {"files": strip(bundle.get("files")), "games": bundle.get("games")}
+    body = {"files": strip(bundle.get("files")), "games": bundle.get("games"), "beat": heartbeat_slot(bundle.get("generated_at"))}
     return hashlib.sha256(json.dumps(body, sort_keys=True).encode("utf-8")).hexdigest()[:16]
+
+
+def heartbeat_slot(generated_at: str | None) -> int | None:
+    """The run's 5-minute slot since the epoch, or None without a parseable time."""
+    try:
+        return int(datetime.fromisoformat(str(generated_at)).timestamp() // HEARTBEAT_SECONDS)
+    except ValueError:
+        return None
 
 
 STATE_CODES = {"scheduled": "s", "in_progress": "i", "final": "f"}

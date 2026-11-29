@@ -66,6 +66,25 @@ def test_export_writes_games_index_and_weeks(seeded_store, dynasty_config, tmp_p
     assert [b["seed"] for b in playoff["byes"]] == [1, 2]  # consolation league: winners-bracket byes only
 
 
+def test_current_week_carries_the_scoreboard(seeded_store, dynasty_config, tmp_path):
+    """next-site 9.9.9.2: the current week file holds the NFL scoreboard it was built with."""
+    prepare(seeded_store, dynasty_config)
+    update_games(seeded_store, dynasty_config, "dynasty", now=datetime(2026, 11, 19, 12, tzinfo=timezone.utc))
+    nfl = seeded_store.read_nfl_week("2026", AS_OF + 1)
+    seeded_store.write_nfl_week("2026", AS_OF + 1, {**nfl, "fetched_at": "2026-11-19T12:00:00+00:00"})
+    out = tmp_path / "site-data"
+    export_site(seeded_store, dynasty_config, out)
+    current = json.loads((out / "dynasty" / "games" / f"week_{AS_OF + 1:02d}.json").read_text(encoding="utf-8"))
+    block = current["nfl"]
+    assert block["fetched_at"] == "2026-11-19T12:00:00+00:00"
+    assert len(block["games"]) == len(nfl["games"]) > 0
+    assert set(block["games"][0]) == {"away", "home", "kickoff_utc", "state"}
+    assert {g["state"] for g in block["games"]} <= {"scheduled", "in_progress", "final"}
+    finished = json.loads((out / "dynasty" / "games" / f"week_{AS_OF:02d}.json").read_text(encoding="utf-8"))
+    upcoming = json.loads((out / "dynasty" / "games" / f"week_{AS_OF + 2:02d}.json").read_text(encoding="utf-8"))
+    assert "nfl" not in finished and "nfl" not in upcoming, "only the current week carries the scoreboard"
+
+
 def test_export_without_game_files_has_no_games_entry(seeded_store, dynasty_config, tmp_path):
     prepare(seeded_store, dynasty_config)
     out = tmp_path / "site-data"

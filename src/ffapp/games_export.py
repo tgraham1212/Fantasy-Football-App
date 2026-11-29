@@ -116,6 +116,18 @@ def week_label(week: int, rules: BracketRules) -> str:
     return f"{title} (week {week})"
 
 
+def scoreboard(store: Store, season: str, week: int) -> dict | None:
+    """The NFL scoreboard the current week was built with (next-site 9.9.9.2): each game's teams,
+    kickoff and state, and when it was read (None for a record copy without the fetch time).
+    The redesign's Live rule reads it (``liveState`` in site/next/timeline.js)."""
+    nfl = store.read_nfl_week(season, week)
+    if not nfl:
+        return None
+    games = [{"away": g.get("away"), "home": g.get("home"), "kickoff_utc": g.get("kickoff_utc"), "state": g.get("state") or "scheduled"}
+             for g in nfl.get("games") or []]
+    return {"fetched_at": nfl.get("fetched_at"), "games": games}
+
+
 def games_export(store: Store, config: Config, league_key: str, owners: dict[int, dict]) -> dict | None:
     """``{"index": ..., "weeks": {week: payload}}`` for the current season, or None without game files."""
     season = current_season(store, league_key)
@@ -319,6 +331,8 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
             "games": games,
             "byes": byes,
         }
+        if kind == "current":
+            weeks_out[week]["nfl"] = scoreboard(store, season, week)
         index_weeks.append({"week": week, "label": week_label(week, rules), "kind": kind, "file": f"week_{week:02d}.json"})
     if not weeks_out:
         return None

@@ -17,7 +17,7 @@ from ffapp.lineup import Candidate, Starter, best_lineup, lineup_points
 from ffapp.noise import NoiseModel, build_pools
 from ffapp.replacement import rostered_for_week, rostered_now, weekly_level
 from ffapp.scoring import record_points
-from ffapp.simulate import SimInputs, SimResult, simulate, summarize, upcoming_pairings
+from ffapp.simulate import SimInputs, SimResult, game_stakes, simulate, summarize, upcoming_pairings
 from ffapp.standings import pairings, regular_season_records
 from ffapp.store import SeasonData, Store, write_json
 
@@ -268,6 +268,7 @@ def simulate_as_of(
     seed = default_seed(league_key, data.season, as_of) if seed is None else seed
     result = simulate(inputs, noise, runs=runs, seed=seed)
     owner_of = owners(data.users, data.rosters)
+    stakes = game_stakes(result, inputs.schedule, inputs.rules.playoff_teams)  # what each game is worth (1.1.9.4)
     teams = []
     for row in summarize(result):
         rid = row["roster_id"]
@@ -276,6 +277,7 @@ def simulate_as_of(
         teams.append(
             {
                 **row,
+                "stakes": stakes.get(rid),
                 "user_id": owner.user_id if owner else None,
                 "display_name": owner.display_name if owner else None,
                 "team_name": owner.team_name if owner else f"Roster {rid}",

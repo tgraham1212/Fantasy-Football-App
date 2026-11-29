@@ -113,6 +113,13 @@ no record:
 A group the league's roster settings do not allow is never listed, so the redraft league has no taxi
 group (`week_groups()` in `src/ffapp/games_export.py`).
 
+## The Scoreboard in the Current Week
+
+The current week's file also carries `nfl`: the NFL scoreboard it was built with, with each game's
+`away`, `home`, `kickoff_utc` and `state`, and `fetched_at`, the time the scoreboard was read (`scoreboard()`
+in `src/ffapp/games_export.py`). Finished and later weeks have none. The Games page ignores it. The
+redesign at `/next/` marks a week Live from it ([next-site.md](next-site.md)).
+
 ## Gallery
 
 Each image is the state's card from the fixture week (a real finished week edited per state). Redraw them

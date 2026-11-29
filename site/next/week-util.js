@@ -19,6 +19,15 @@ const CHIP_TEXT = {
   upset: /*copy:NX-48*/"Upset",
 };
 
+/* Playoff weeks: games under Playoffs, Consolation and Toilet bowl (2.12.6). */
+export const GROUP = { playoffs: /*copy:NX-51*/"Playoffs", consolation: /*copy:NX-50*/"Consolation", toilet: /*copy:NX-52*/"Toilet bowl" };
+
+export function groupName(game, payload) {
+  if (game.bracket === "winners") return game.place && game.place > 1 ? GROUP.consolation : GROUP.playoffs;
+  if (game.bracket === "losers") return payload.toilet_bowl ? GROUP.toilet : GROUP.consolation;
+  return "";
+}
+
 export const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 export const fmt = (v) => (v == null ? "" : Number(v).toFixed(1));
 

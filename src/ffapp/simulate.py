@@ -214,6 +214,37 @@ def upcoming_pairings(result: SimResult, weeks: list[int]) -> dict[str, dict]:
     return out
 
 
+STAKES_MIN_RUNS = 200  # fewer runs on one side of a game and that side's figure is left empty (1.1.9.4.1)
+
+
+def game_stakes(result: SimResult, schedule: dict[int, list[tuple[int, int]]], playoff_teams: int = 6) -> dict[int, dict]:
+    """What each game is worth (1.1.9.4, Calculations.txt section 30): for every team's game in the first
+    simulated regular-season week, its Playoff Forecast over the runs it wins and over the runs it loses.
+    Tied runs are left out; a side with fewer than ``STAKES_MIN_RUNS`` runs is ``None``. Keyed by roster id.
+    """
+    weeks = sorted(w for w in schedule if w in result.weekly_scores)
+    if not weeks:
+        return {}
+    week = weeks[0]
+    scores = result.weekly_scores[week]
+    index = {rid: i for i, rid in enumerate(result.team_ids)}
+    made = result.seeds <= playoff_teams
+
+    def share(mask: np.ndarray, i: int) -> float | None:
+        if int(mask.sum()) < STAKES_MIN_RUNS:
+            return None
+        return round(float(made[mask, i].mean()), 4)
+
+    out: dict[int, dict] = {}
+    for rid_a, rid_b in schedule[week]:
+        a, b = index[rid_a], index[rid_b]
+        a_wins = scores[:, a] > scores[:, b]
+        b_wins = scores[:, b] > scores[:, a]
+        out[rid_a] = {"week": week, "opponent": rid_b, "win": share(a_wins, a), "loss": share(b_wins, a)}
+        out[rid_b] = {"week": week, "opponent": rid_a, "win": share(b_wins, b), "loss": share(a_wins, b)}
+    return out
+
+
 def summarize(result: SimResult) -> list[dict]:
     """Per-team outcome rates and projected record, as plain numbers."""
     runs = result.runs
