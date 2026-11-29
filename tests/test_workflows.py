@@ -7,6 +7,7 @@ import yaml
 from ffapp.store import DERIVED_PATHS
 
 WORKFLOWS = Path(__file__).resolve().parent.parent / ".github" / "workflows"
+ACTIONS = WORKFLOWS.parent / "actions"
 
 
 def load(name):
@@ -43,8 +44,21 @@ def test_cold_run_has_no_gate_or_test_suite_and_deploys_on_change():
     assert triggers["schedule"] == [{"cron": "0 11 * * *"}], "only the daily fallback is scheduled on GitHub"
 
 
-def cache_paths(name, job):
+def expanded_steps(name, job):
+    """A job's steps with any local composite action (uses: ./.github/actions/<x>) replaced by its own steps."""
+    out = []
     for step in steps(name, job):
+        uses = str(step.get("uses", ""))
+        if uses.startswith("./.github/actions/"):
+            action = yaml.safe_load((ACTIONS / uses.rsplit("/", 1)[-1] / "action.yml").read_text(encoding="utf-8"))
+            out += action["runs"]["steps"]
+        else:
+            out.append(step)
+    return out
+
+
+def cache_paths(name, job):
+    for step in expanded_steps(name, job):
         if "actions/cache/" in str(step.get("uses", "")):
             paths = step["with"]["path"]
             if "env.BUILD_PATHS" in paths:
@@ -57,7 +71,30 @@ def test_every_workflow_carries_the_same_rebuilt_paths():
     expected = {f"data/{p}" for p in DERIVED_PATHS} | {"site/data"}
     assert cache_paths("refresh.yml", "refresh") == expected
     assert cache_paths("hot.yml", "hot") == expected
-    assert cache_paths("site.yml", "test") == expected and cache_paths("site.yml", "deploy") == expected
+    for job in ("unit", "layout", "deploy"):
+        assert cache_paths("site.yml", job) == expected, f"site.yml {job}"
+
+
+def test_site_tests_run_every_layout_shard():
+    """layout-checks 9.4.3.3: the layout job's matrix lists shards 1..N, LAYOUT_SHARD uses the same N,
+    the unit job leaves the layout check to the shards, and the deploy waits for both test jobs.
+    refresh-scheduling 5.6.1: the deploy, and only the deploy, shares the cold run's concurrency group."""
+    wf = load("site.yml")
+    jobs = wf["jobs"]
+    shards = jobs["layout"]["strategy"]["matrix"]["shard"]
+    n = len(shards)
+    assert shards == list(range(1, n + 1)), f"the layout shards must be 1..N, got {shards}"
+    assert jobs["layout"]["strategy"]["fail-fast"] is False, "one failing shard must not cancel the others"
+    run = [s for s in jobs["layout"]["steps"] if "pytest" in str(s.get("run", ""))]
+    assert len(run) == 1 and run[0]["run"].strip() == "pytest tests/layout"
+    assert run[0]["env"]["LAYOUT_SHARD"] == f"${{{{ matrix.shard }}}}/{n}", "LAYOUT_SHARD's N must match the matrix"
+    assert run[0]["env"]["LAYOUT_REQUIRED"] == "1"
+    unit = [s for s in jobs["unit"]["steps"] if "pytest" in str(s.get("run", ""))]
+    assert len(unit) == 1 and "--ignore=tests/layout" in unit[0]["run"]
+    assert set(jobs["deploy"]["needs"]) == {"unit", "layout"}
+    assert "concurrency" not in wf, "the tests must not hold the refresh group"
+    assert jobs["deploy"]["concurrency"]["group"] == load("refresh.yml")["concurrency"]["group"] == "refresh-odds"
+    assert not any("concurrency" in jobs[j] for j in ("unit", "layout"))
 
 
 def test_gitignore_matches_the_rebuilt_paths():

@@ -104,6 +104,11 @@ The page keeps showing it until a newer bundle or newer static files arrive.
 
 The cold run never reads the live bundle. It takes the truth from Sleeper and ESPN.
 
+A cold run and a code deploy never run at once: the cold run and the code-push workflow's deploy job
+share the `refresh-odds` concurrency group. The code push's tests (the non-browser tests and the browser
+layout check in parallel shards, `.github/workflows/site.yml`) sit outside the group, so a push's tests
+never hold up a cold run.
+
 ## Where Data Lives
 
 | Tier | Where | Kept | Written by | Contents |

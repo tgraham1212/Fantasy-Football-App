@@ -1,4 +1,5 @@
-"""Progress lines for long test runs (the browser layout check takes about 15 minutes).
+"""Progress lines for long test runs (the browser layout check runs for over an hour in one process; the
+code-push workflow splits it into parallel shards, layout-checks 9.4.3.2 and 9.4.3.3).
 
 About once a minute (PROGRESS_SECONDS overrides it, 0 turns it off) the run prints one line:
 tests done out of the total, time so far, an estimate of the time left from the pace so far,

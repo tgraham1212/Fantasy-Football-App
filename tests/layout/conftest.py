@@ -30,7 +30,7 @@ WIDE_FONT = "* { font-family: Verdana, 'DejaVu Sans', sans-serif !important; let
 # Chromium stands for Chrome and Edge; WebKit for Safari. WebKit and Firefox run the
 # engine-sensitive tests at these widths.
 ENGINES = ("chromium", "webkit", "firefox")
-OTHER_ENGINE_WIDTHS = (440, 1280)  # kept to two widths so the code-push run stays under 20 minutes
+OTHER_ENGINE_WIDTHS = (440, 1280)  # two widths keep the other engines' share small; the 20-minute budget (9.4.3.2) comes from the shards
 
 
 def engine_cases(widths=WIDTHS, other_widths=OTHER_ENGINE_WIDTHS):
