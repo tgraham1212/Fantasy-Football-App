@@ -144,14 +144,19 @@ When the update check brings newer data, the page SHALL redraw with it within 2 
 - **THEN** within 2 seconds the view shows 35.5, the same game stays open and the page does not jump
 
 ### Requirement: 2.12.4.1 Live badge
-The page title SHALL carry the Live badge while any game of the shown week has a Player playing, by the same rule as the timeline.
+The page title SHALL carry the Live badge while the shown week is the current week and the rule of 9.9.9 marks it Live.
 
-**Traces to:** 2.12.4; 9.9.7
+**Rationale:** One Live rule across the redesign, from the NFL scoreboard (owner 2026-11-29).
+**Traces to:** 2.12.4; 9.9.9
 **Verified by:** Test: `tests/layout/test_next_week.py::test_live_badge`
 
 #### Scenario: Between slates
-- **WHEN** every game of the week is paused between slates
+- **WHEN** every NFL game of the week is final or scheduled
 - **THEN** the title shows no Live badge
+
+#### Scenario: An earlier week
+- **WHEN** a visitor opens week 11 while week 12's games are in progress
+- **THEN** week 11's title shows no Live badge
 
 ### Requirement: 2.12.4.2 Time of the data
 The page SHALL show the time its data was generated, to the minute, in the visitor's time zone.
