@@ -136,7 +136,7 @@ A spec not yet brought to the standard has no row; its "no standard review" find
 | 9.2.1.1 | Manager names on one line | `league-odds-site` | the live site at 360 px, no Manager name in the Forecast table wraps | 2026-11-23 | Pass (confirmed when the feature was built) |
 | 9.3 | Public pages | `league-odds-site` | the live site opened in a private browser window shows every page | 2026-11-23 | Pass (confirmed when the feature was built) |
 | 11.1 | Static site | `league-odds-site` | `site/` holds only HTML, CSS, JavaScript and data files, and its scripts fetch only `site/data/` and the relay | 2026-11-23 | Pass (confirmed when the feature was built) |
-| 9.9.4 | Blue for better, red for worse | `next-site` | `site/next/tokens.css`, the diverging tokens (`--better-*` hue 250, `--worse-*` hue 25, `--neutral` grey) and their use in `site/next/charts.js` (`divergingScale`, `betterWorse`) | 2026-11-28 | Pass (confirmed when the feature was built) |
+| 9.9.4 | Blue for better, red for worse | `next-site` | `site/next/tokens.css`, the diverging tokens (`--better-*` hue 250, `--worse-*` hue 25, `--neutral` grey) and their use in `site/next/charts.js` (`divergingScale`, `betterWorse`); the Week tab's win probability added bars and win bars in `site/next/week.css` | 2026-11-29 | Pass (re-inspected after linked 2.12.2.1.1 was added by next-week-live: the bars use `--better-2` to the right and `--worse-2` to the left, the win bar `--better-2` and `--worse-2`, no other hue; requirement unchanged) |
 | 9.9.8 | One chart style | `next-site` | `site/next/charts.js`, every axis, grid and series colour read from the tokens through `token()`, no colour literal | 2026-11-28 | Pass (confirmed when the feature was built) |
 
 ## Spec Standard Reviews
