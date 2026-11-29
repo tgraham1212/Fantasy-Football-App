@@ -1,0 +1,78 @@
+# week-files Specification
+
+## Purpose
+
+What each week's site data file holds for the Week page: every team's starters, bench, IR and taxi Players with that week's points, game status and win probability added.
+
+## Requirements
+
+### Requirement: 2.11 Bench groups in week files
+Each team in a week file SHALL list every rostered Player who is not a starter that week, each with his name, position, group (bench, IR or taxi), points and game status.
+
+**Rationale:** The Week page shows each team's bench, IR and taxi groups with that week's points, not season averages (canvas board R4-Week).
+**Traces to:** 2; 2.2
+**Verified by:** Test: `tests/test_games_export.py::test_week_file_lists_bench_groups`
+
+#### Scenario: Finished week
+- **WHEN** the export writes finished week 12 for a dynasty team with 8 starters, 10 bench, 2 IR and 1 taxi Player
+- **THEN** that team's bench list holds 13 rows: 10 in the bench group, 2 in IR and 1 in taxi, each with his week-12 points
+
+### Requirement: 2.11.1 Points by week state
+Each bench row SHALL carry Sleeper's points for a finished week, points so far and game status for the live week, and the Projection and kickoff time for a later week.
+
+**Traces to:** 2.11; 2.1.11
+**Verified by:** Test: `tests/test_games_export.py::test_bench_rows_follow_the_week_state`
+
+#### Scenario: Live week
+- **WHEN** a bench receiver has 6.3 points with his game in the third quarter
+- **THEN** his row shows 6.3 points and the in-progress status
+
+#### Scenario: Later week
+- **WHEN** week 14 has not started
+- **THEN** each bench row shows the Player's week-14 Projection and his kickoff time, and no points
+
+### Requirement: 2.11.2 Groups from the week's roster
+The IR and taxi groups of a week SHALL come from that week's roster record, so a Player moved off IR after the week keeps his IR group for that week.
+
+**Traces to:** 2.11; 2.6.3
+**Verified by:** Test: `tests/test_games_export.py::test_groups_come_from_the_week_record`
+
+#### Scenario: Back from IR
+- **WHEN** a Player was on IR in week 11 and is activated in week 12
+- **THEN** week 11's file lists him in IR and week 12's file lists him by his week-12 group
+
+### Requirement: 2.11.2.1 Weeks without a roster record
+For a week with no roster record, the bench list SHALL put every non-starter in the bench group, except the taxi Players described in 2.11.2.2, and mark the team's IR group as unknown.
+
+**Rationale:** Git holds roster history only from 2026-11-13, so who was on IR in weeks 1 to 9 of 2026 is unknown; the page shows that instead of guessing.
+**Traces to:** 2.11.2
+**Verified by:** Test: `tests/test_games_export.py::test_week_without_groups_marks_ir_unknown`
+
+#### Scenario: Week 6 of 2026
+- **WHEN** the export writes week 6, which has no roster record
+- **THEN** every non-starter who is not a taxi Player is in the bench group, and the team's IR group is marked unknown
+
+### Requirement: 2.11.2.2 Taxi Players for the whole season
+For a week with no roster record, each Player on a team's taxi squad now SHALL be in its taxi group for every week this season he was on that roster.
+
+**Rationale:** League rules keep a Player on the taxi squad from the day he joins the roster.
+**Traces to:** 2.11.2; 2.11.2.1
+**Verified by:** Test: `tests/test_games_export.py::test_current_taxi_players_fill_earlier_weeks`
+
+#### Scenario: Drafted rookie on the taxi squad
+- **WHEN** a rookie drafted in August is on the taxi squad now, and week 6 has no roster record
+- **THEN** week 6's file lists him in the taxi group
+
+#### Scenario: Taxi Player who joined in week 8
+- **WHEN** a Player on the taxi squad now was added to the roster in week 8
+- **THEN** he is in the taxi group from week 8 and is not listed in weeks 1 to 7
+
+### Requirement: 2.11.3 Groups follow the roster settings
+A week file SHALL list only the groups the league's roster settings allow.
+
+**Traces to:** 2.11
+**Verified by:** Test: `tests/test_games_export.py::test_redraft_has_no_taxi_group`
+
+#### Scenario: Redraft league
+- **WHEN** the export writes a week for the redraft league, which has 1 IR slot and no taxi slots
+- **THEN** no row in its week files is in the taxi group

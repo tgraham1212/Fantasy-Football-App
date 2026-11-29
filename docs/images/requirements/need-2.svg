@@ -1306,7 +1306,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="10130">file SHALL hold each team&#x27;s IR and taxi</text>
 <text class="rtext" x="668" y="10144">Players as of the latest run, and keep them</text>
 <text class="rtext" x="668" y="10158">unchanged once the week is final.</text>
-<text class="spec" x="668" y="10177">game-predictions · proposed</text>
+<text class="spec" x="668" y="10177">game-predictions</text>
 <rect class="req" x="350" y="10200" width="260" height="118" rx="3"/>
 <rect class="hdr" x="350.7" y="10200.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="480.0" y="10213" text-anchor="middle">«requirement»</text>
@@ -1365,7 +1365,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="11054">When a week turns final while its stored views</text>
 <text class="rtext" x="978" y="11068">are still the live week&#x27;s, the next run SHALL</text>
 <text class="rtext" x="978" y="11082">rebuild both views from the week&#x27;s record.</text>
-<text class="spec" x="978" y="11115">game-predictions · proposed</text>
+<text class="spec" x="978" y="11115">game-predictions</text>
 <rect class="req" x="350" y="11138" width="260" height="118" rx="3"/>
 <rect class="hdr" x="350.7" y="11138.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="480.0" y="11151" text-anchor="middle">«requirement»</text>
@@ -1474,7 +1474,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="12796">In a finished week&#x27;s Actual view, every</text>
 <text class="rtext" x="978" y="12810">starter with a score SHALL carry his win</text>
 <text class="rtext" x="978" y="12824">probability added.</text>
-<text class="spec" x="978" y="12857">win-probability-added · proposed</text>
+<text class="spec" x="978" y="12857">win-probability-added</text>
 <rect class="req" x="350" y="12880" width="260" height="118" rx="3"/>
 <rect class="hdr" x="350.7" y="12880.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="480.0" y="12893" text-anchor="middle">«requirement»</text>
@@ -1584,7 +1584,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="14552">rostered Player who is not a starter that</text>
 <text class="rtext" x="358" y="14566">week, each with his name, position, group</text>
 <text class="rtext" x="358" y="14580">(bench, IR or taxi), points and game status.</text>
-<text class="spec" x="358" y="14599">week-files · proposed</text>
+<text class="spec" x="358" y="14599">week-files</text>
 <rect class="req" x="660" y="14622" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="14622.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="14635" text-anchor="middle">«requirement»</text>
@@ -1593,7 +1593,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="14686">for a finished week, points so far and game</text>
 <text class="rtext" x="668" y="14700">status for the live week, and the Projection</text>
 <text class="rtext" x="668" y="14714">and kickoff time for a later week.</text>
-<text class="spec" x="668" y="14733">week-files · proposed</text>
+<text class="spec" x="668" y="14733">week-files</text>
 <rect class="req" x="660" y="14756" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="14756.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="14769" text-anchor="middle">«requirement»</text>
@@ -1602,7 +1602,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="14820">from that week&#x27;s roster record, so a Player</text>
 <text class="rtext" x="668" y="14834">moved off IR after the week keeps his IR group</text>
 <text class="rtext" x="668" y="14848">for that week.</text>
-<text class="spec" x="668" y="14867">week-files · proposed</text>
+<text class="spec" x="668" y="14867">week-files</text>
 <rect class="req" x="970" y="14890" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="14890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="14903" text-anchor="middle">«requirement»</text>
@@ -1611,7 +1611,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="14954">list SHALL put every non-starter in the bench</text>
 <text class="rtext" x="978" y="14968">group, except the taxi Players described in</text>
 <text class="rtext" x="978" y="14982">2.11.2.2, and mark the team&#x27;s IR group as…</text>
-<text class="spec" x="978" y="15001">week-files · proposed</text>
+<text class="spec" x="978" y="15001">week-files</text>
 <rect class="req" x="970" y="15024" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="15024.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="15037" text-anchor="middle">«requirement»</text>
@@ -1620,14 +1620,14 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="15088">on a team&#x27;s taxi squad now SHALL be in its</text>
 <text class="rtext" x="978" y="15102">taxi group for every week this season he was</text>
 <text class="rtext" x="978" y="15116">on that roster.</text>
-<text class="spec" x="978" y="15135">week-files · proposed</text>
+<text class="spec" x="978" y="15135">week-files</text>
 <rect class="req" x="660" y="15158" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="15158.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="15171" text-anchor="middle">«requirement»</text>
 <text x="790.0" y="15186" text-anchor="middle"><tspan class="rid">2.11.3</tspan><tspan class="rname" dx="6">Groups follow the roster sett…</tspan></text>
 <text class="rtext" x="668" y="15208">A week file SHALL list only the groups the</text>
 <text class="rtext" x="668" y="15222">league&#x27;s roster settings allow.</text>
-<text class="spec" x="668" y="15269">week-files · proposed</text>
+<text class="spec" x="668" y="15269">week-files</text>
 <text class="col" x="40" y="15326">OTHER BRANCHES · «trace» (extra parents)</text>
 <rect class="ext" x="350" y="15342" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="350.7" y="15342.7" width="258.6" height="34" rx="2.5"/>

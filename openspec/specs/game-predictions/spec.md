@@ -203,6 +203,21 @@ Re-running on unchanged data SHALL leave the committed week files unchanged.
 - **WHEN** the games step runs twice with no new projections and no new runs of the simulation
 - **THEN** the second run leaves the committed week files unchanged
 
+### Requirement: 2.6.3 Roster groups recorded
+While a week is current, the committed week file SHALL hold each team's IR and taxi Players as of the latest run, and keep them unchanged once the week is final.
+
+**Rationale:** The roster file holds only the current roster, so a week's IR and taxi groups are lost when it changes.
+**Traces to:** 2.6; 6
+**Verified by:** Test: `tests/test_games.py::test_current_week_records_roster_groups`; Test: `tests/test_games.py::test_final_week_keeps_its_roster_groups`
+
+#### Scenario: Activated after the week
+- **WHEN** a Player is on IR at the last run of week 11 and is activated on the Tuesday after
+- **THEN** week 11's committed file still lists him in IR
+
+#### Scenario: Unchanged roster
+- **WHEN** a run finds the same IR and taxi Players as the stored record
+- **THEN** the committed week file is left unchanged
+
 ### Requirement: 2.7 Lineup views
 For every finished week and the live week, each game SHALL be stored in two views, Model and Actual, each with its own lineups, means, histogram, win probabilities and margin, simulated with the same model and without results.
 
@@ -272,6 +287,17 @@ During the live week, the Actual view SHALL be simulated from the starters each 
 #### Scenario: Better-projected Player left on the bench
 - **WHEN** a Manager benches a receiver projected 11.4 and starts one projected 9.0 whose game has not kicked off
 - **THEN** the Actual view has the 9.0 receiver in that slot and the Model view marks the 11.4 receiver benched
+
+### Requirement: 2.7.3.1 Views rebuilt when the week closes
+When a week turns final while its stored views are still the live week's, the next run SHALL rebuild both views from the week's record.
+
+**Rationale:** Live views hold only the starters locked at the last live refresh; the record holds every starter.
+**Traces to:** 2.7.3; 2.7
+**Verified by:** Test: `tests/test_games.py::test_live_views_are_rebuilt_once_the_week_is_final`
+
+#### Scenario: Week 11 closes
+- **WHEN** week 11 is final and its stored Actual view is from the live refresh
+- **THEN** the next run replaces both views with views built from week 11's record, and the Actual view is no longer marked live
 
 ### Requirement: 2.8 Lineup choices
 For each team in a finished or live game, the system SHALL compute lineup choices to 0.1 point: its starters' points minus those of the best legal lineup of its rostered Players at their pre-kickoff Sleeper Projections.
