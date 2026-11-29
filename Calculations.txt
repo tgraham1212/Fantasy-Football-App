@@ -1212,6 +1212,11 @@ Formula:
     starter, with his Projection and the margin to the next starter), Best lineup choices (highest
     lineup choices), Costliest Player (lowest win probability added, section 13; left out when no
     starter has one), Closest game (smallest margin)
+  Player record awards: for each position with its own lineup slot (flex slots left out; kickers
+    only where the league starts one), the week's best starter at that position gets an extra award
+    when he holds the position's Player best games list first place as it stood after week N (League
+    record) or, from week 4, beats every earlier starter at that position this season (Season best);
+    left out when the Best Player award already carries the same tag for the same Player
   League record tag: the matching record list (high_team, low_team, closest, Player best games),
     as it stood after week N, has this week's award first (same week, Manager or Player, value)
   Season best tag (no League record, week 4 on): better than the same award in every earlier week
@@ -1220,6 +1225,9 @@ Formula:
   season-best Player games: most points by a starter so far, overall and at QB, RB, WR and TE,
     marked new when set in week N
   movement (regular season): every Manager's Playoff Forecast as of N-1 and as of N
+  season table: for every finished week up to N, each Manager's points, rank = 1 + the number of
+    teams that scored more that week (teams that played only), and won, lost or tied; record and
+    points for after week N; Managers sorted by wins, then points for
 In plain English:
   Each finished week, small checks look for the unusual: an underdog winning, a big Forecast move,
   a playoff place settled, a streak, lineup choices that swung many points, a close game, the

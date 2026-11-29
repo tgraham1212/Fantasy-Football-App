@@ -231,3 +231,34 @@ def test_rebuild_gives_the_same_recap():
     b = recap.season_recaps(weeks, {}, {}, USERS, NAMES, "dynasty", "2026")["files"]
     strip = lambda files: json.dumps({w: {k: v for k, v in r.items() if k != "generated_at"} for w, r in files.items()}, sort_keys=True)  # noqa: E731
     assert strip(a) == strip(b)
+
+
+def test_season_table():
+    weeks = {1: simple_week(1, 100, 90, 80, 85), 2: simple_week(2, 70, 95, 110, 60), 3: simple_week(3, 0, 0, 0, 0, kind="live")}
+    table = recap.season_table(3, weeks, USERS)
+    by = {r["user"]: r for r in table}
+    assert len(table) == 4 and all(len(r["weeks"]) == 2 for r in table)        # the live week is left out
+    assert by["u1"]["weeks"][0] == {"week": 1, "points": 100, "rank": 1, "result": "W"}
+    assert by["u1"]["weeks"][1] == {"week": 2, "points": 70, "rank": 3, "result": "L"}
+    assert by["u4"]["record"] == {"w": 1, "l": 1, "t": 0} and by["u4"]["points_for"] == 145
+    assert [r["user"] for r in table] == ["u3", "u2", "u1", "u4"]              # 1-1 each, so by points for
+
+
+def test_player_record_awards():
+    def wk(n, qb_pts, k_pts=None, slot_k=False):
+        lineup1 = [row("qb1", qb_pts, pos="QB", name="Joe Burrow"), row("rb1", 50.0, pos="RB")]
+        if slot_k:
+            lineup1.append(row("k1", k_pts, pos="K", name="Kicker One"))
+        flex = row("wr9", 60.0, pos="WR")
+        flex["slot"] = "FLEX"                                   # a flex slot gets no award of its own
+        return week(n, [game(team(1, 120, lineup=lineup1 + [flex]), team(2, 90, lineup=[row("qb2", 10.0, pos="QB")]))])
+    weeks = {w: wk(w, 20.0 + w, 8.0, slot_k=True) for w in range(1, 5)} | {5: wk(5, 41.5, 15.0, slot_k=True)}
+    records = {"players": {"best_games": {"QB": [{"season": "2026", "week": 5, "player_id": "qb1", "value": 41.5, "user": "u1"}],
+                                          "K": [{"season": "2023", "week": 2, "player_id": "kx", "value": 22.0, "user": "u3"}]}}}
+    out = {a["position"]: a for a in recap.player_record_awards(5, weeks, records, "2026", USERS)}
+    assert out["QB"]["tag"] == "league_record" and out["QB"]["player"]["name"] == "Joe Burrow" and out["QB"]["user"] == "u1"
+    assert out["K"]["tag"] == "season_best"                     # 15.0 beats weeks 1-4 but not 2023's 22.0
+    assert "RB" not in out and "WR" not in out                  # no record; WR only played in the flex slot
+    assert recap.player_record_awards(3, weeks, {}, "2026", USERS) == []   # before week 4, no Season best
+    same = {"kind": "best_player", "tag": "league_record", "player": {"player_id": "qb1"}}
+    assert "QB" not in {a["position"] for a in recap.player_record_awards(5, weeks, records, "2026", USERS, same)}

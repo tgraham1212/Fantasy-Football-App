@@ -152,8 +152,12 @@ VIEWS = {
     "next-week-sheet": View("next-week-sheet", f"next/week.html?league={LEAGUE}", _next_sheet),
     # the Week page with one game open (week-page 2.12.2): the game's own page below 1000 px
     "next-week-game": View("next-week-game", f"next/week.html?league={LEAGUE}&week={FINAL_WEEK}&game={NEXT_GAME}"),
+    # a finished week: the recap above the games (week-page 2.12.7); a playoff week: the bracket (2.12.6.1)
+    "next-week-final": View("next-week-final", f"next/week.html?league={LEAGUE}&week={FINAL_WEEK}"),
+    "next-week-playoffs": View("next-week-playoffs", f"next/week.html?league={LEAGUE}&week=15"),
 }
-NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game")
+NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
+              "next-week-final", "next-week-playoffs")
 
 
 def _bench_group(page, relay, ctx):
@@ -591,6 +595,9 @@ CONTROLS: tuple[Control, ...] = (
     Control("next game cards", "next-week", "a.game-card"),
     Control("next all games", "next-week-game", "a.all-games"),
     Control("next game step", "next-week-game", "a.game-step"),
+    Control("next bracket games", "next-week-playoffs", "a.bracket-game"),
+    Control("next bracket scroll", "next-week-playoffs", ".br-scroll[tabindex]"),
+    Control("next season table scroll", "next-week-final", ".st-scroll[tabindex]"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

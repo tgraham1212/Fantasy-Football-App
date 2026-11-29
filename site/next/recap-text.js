@@ -114,6 +114,11 @@ export function storyText(story, names, ctx = {}) {
   return head;
 }
 
+export const POSITION_TEXT = {
+  QB: /*copy:NX-206*/"quarterback", RB: /*copy:NX-207*/"running back", WR: /*copy:NX-208*/"receiver",
+  TE: /*copy:NX-209*/"tight end", K: /*copy:NX-210*/"kicker", DEF: /*copy:NX-211*/"defence",
+};
+
 const AWARDS = {
   top_score: { title: /*copy:NX-131*/"Top score", value: (a) => pts(a.value),
     line: (a) => a.margin == null ? "" : /*copy:NX-132*/`The most of the week, by ${pts(a.margin)} points.` },
@@ -131,6 +136,13 @@ const AWARDS = {
     line: (a) => /*copy:NX-142*/`${a.player.name} cost ${Math.round(-a.value * 100)}% of win probability.` },
   closest_game: { title: /*copy:NX-143*/"Closest game", value: (a) => pts(a.value),
     line: (a, names) => /*copy:NX-144*/`Over ${names[a.opp] || a.opp}, ${pts(a.points)} to ${pts(a.opp_points)}.` },
+  // a starter's record at his lineup position, only in the week he set it (weekly-recap 2.13.3.4)
+  player_record: {
+    title: (a) => (a.tag === "league_record"
+      ? /*copy:NX-203*/`Best ${POSITION_TEXT[a.position] || a.position} game in league history`
+      : /*copy:NX-204*/`Best ${POSITION_TEXT[a.position] || a.position} game this season`),
+    value: (a) => pts(a.value),
+    line: (a) => /*copy:NX-205*/`${a.player.name} scored ${pts(a.value)} as a starter.` },
 };
 
 export const AWARD_KINDS = Object.keys(AWARDS);
@@ -141,7 +153,8 @@ export const TAG_TEXT = { league_record: /*copy:NX-145*/"League record", season_
 export function awardText(a, names) {
   const k = AWARDS[a.kind];
   if (!k) return null;
-  return { title: k.title, value: k.value(a), who: names[a.user] || a.user, line: k.line(a, names), tag: a.tag ? TAG_TEXT[a.tag] : null };
+  const title = typeof k.title === "function" ? k.title(a) : k.title;
+  return { title, value: k.value(a), who: names[a.user] || a.user, line: k.line(a, names), tag: a.tag ? TAG_TEXT[a.tag] : null };
 }
 
 export const RECORD_TEXT = {

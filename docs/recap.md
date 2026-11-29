@@ -56,15 +56,17 @@ After changing a source, a stored path, a calculation or where the recap shows, 
    - **Awards:** Top score, Lowest score, Best Player, Best lineup choices, Costliest Player and Closest game.
      - An award gets **League record** when it tops the matching all-time list as it stood after that week.
      - Otherwise, from week 4 on, it gets **Season best** when it beats every earlier week.
+   - **Player record awards:** an extra award, only that week, for a starter who set his position's best game in league history (League record) or, from week 4, this season (Season best). Positions follow the league's lineup slots, so kickers count only where the league starts one.
    - **Records held:** the weekly league records whose first entry is from this season.
    - **Season-best Player games:** the season's best Player games, overall and at QB, RB, WR and TE.
    - **Movement:** every Playoff Forecast before and after the week.
+   - **Season table:** every Manager's points, weekly rank and result for each week so far, with record and points for, so the Week page needs no other week file.
 
 ## 4. What It Produces
 
 | Output | Path | Tier |
 |---|---|---|
-| A recap file per finished week of the current season (Calc 29): lead, stories, every finding, awards, records held, season-best Player games and movement | `site/data/<league>/recaps/week_NN.json` | Rebuilt (derived data, deployed with the site) |
+| A recap file per finished week of the current season (Calc 29): lead, stories, every finding, awards, records held, season-best Player games, movement and the season table | `site/data/<league>/recaps/week_NN.json` | Rebuilt (derived data, deployed with the site) |
 | The recap index: the season, the weeks with a recap and the latest | `site/data/<league>/recaps/index.json` | Rebuilt |
 | The recap text: one template per finding kind and award, two wordings for most headlines picked by season, week and kind | `site/next/recap-text.js` | Site code |
 
@@ -73,7 +75,7 @@ After changing a source, a stored path, a calculation or where the recap shows, 
 | Page | What it shows | Reads |
 |---|---|---|
 | Recap check page (`/next/_recap-check.html?league=dynasty`), not linked | Every recap of the season as text, with every finding and its score | `site/data/<league>/recaps/`, the league export |
-| Week tab at `/next/`, finished weeks (planned in `next-week-final`) | The recap above the games | The same files and `recap-text.js` |
+| Week tab at `/next/`, finished weeks (`site/next/week-recap.js`) | The recap above the games: lead and awards beside the movement chart, stories, the record line and the season table | The same files and `recap-text.js` |
 | Home at `/next/` (planned in `next-home`) | A link to the latest recap | `recaps/index.json` |
 
 ## Keeping This Document Current

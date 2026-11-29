@@ -4,12 +4,17 @@
    At 1000 px and wider both sit side by side; below that the list and the game are one at a time,
    switched by ?game=<key> in the address (pushState, so links and Back work). Every value comes from
    the week file (site/data/<league>/games/week_NN.json) and the league export; the shell calls the
-   draw again whenever newer data or a live bundle arrives, and the page redraws in place. */
+   draw again whenever newer data or a live bundle arrives, and the page redraws in place.
+   A finished week adds its recap above the games (week-recap.js, 2.12.7) and, at 1000 px and wider,
+   shows the list as a row of result cards above a full-width game (2.12.3). A playoff week adds the
+   bracket (week-bracket.js, 2.12.6.1). */
 
 import { onShell, withLeague } from "./shell.js?v=__BUILD__";
 import { fetchData } from "../data.js?v=__BUILD__";
 import { LIVE_STATES } from "./timeline.js?v=__BUILD__";
 import { renderGame } from "./week-game.js?v=__BUILD__";
+import { renderRecap } from "./week-recap.js?v=__BUILD__";
+import { renderBracket } from "./week-bracket.js?v=__BUILD__";
 import { fitNames } from "./names.js?v=__BUILD__";
 import { biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, wpaText } from "./week-util.js?v=__BUILD__";
 
@@ -30,7 +35,7 @@ function groupName(game, payload) {
   return "";
 }
 
-const page = { snap: null, payload: null, openGroups: new Set(), drawn: false };
+const page = { snap: null, payload: null, recap: null, playoffWeeks: null, openGroups: new Set(), drawn: false };
 
 /* -- the list ---------------------------------------------------------------------------------------- */
 
@@ -59,18 +64,28 @@ function cardHtml(game, ctx) {
       <strong class="score${leads ? "" : " is-trail"}">${fmt(s)}</strong>`;
   }).join("");
   const pct = lead === a ? pa : 100 - pa;
+  const winner = kind === "final" && game.winner != null ? game.teams.find((t) => t.roster_id === game.winner) : null;
+  if (winner) {   // a finished week's result card: the margin and the winner's kickoff win probability (board R4-WeekFinal)
+    const margin = Math.abs(a.actual - b.actual);
+    const note = /*copy:NX-200*/`By ${fmt(margin)}, ${Math.round(winner.win_prob * 100)}% at kickoff`;
+    return cardShell(game, ctx, rows, `<span class="final-note">${note}</span>`, chipsHtml(game, kind));
+  }
   const swingLine = swing ? `<span class="swing">${escapeHtml(swing.name)} ${wpaText(swing.wpa)}</span>`
     : game.projected ? `<span class="swing">${/*copy:NX-84*/`This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts`}</span>` : "";
+  const foot = `<span class="winbar" style="--a:${pa}%"></span><span class="pct">${pct}% ${escapeHtml(lead.display_name)}</span>`;
+  return cardShell(game, ctx, rows, foot, `${chipsHtml(game, kind)}${swingLine}`);
+}
+
+function cardShell(game, ctx, rows, foot, meta) {
+  const { kind, week, openKey } = ctx;
+  const [a, b] = game.teams;
   const href = withLeague(`week.html?week=${week}&game=${encodeURIComponent(game.key)}`);
   const current = game.key === openKey ? ' aria-current="true"' : "";
   const label = `${a.display_name} ${fmt(scoreOf(a, game, kind))}, ${b.display_name} ${fmt(scoreOf(b, game, kind))}`;
   return `<a class="game-card" href="${href}" data-key="${escapeHtml(game.key)}" data-focus-key="card:${escapeHtml(game.key)}"${current} aria-label="${escapeHtml(label)}">
     <span class="card-rows">${rows}</span>
-    <span class="card-foot">
-      <span class="winbar" style="--a:${pa}%"></span>
-      <span class="pct">${pct}% ${escapeHtml(lead.display_name)}</span>
-    </span>
-    <span class="card-meta">${chipsHtml(game, kind)}${swingLine}</span>
+    <span class="card-foot">${foot}</span>
+    <span class="card-meta">${meta}</span>
   </a>`;
 }
 
@@ -135,6 +150,11 @@ function draw() {
   live.innerHTML = isLive ? `<span class="live-dot" aria-hidden="true"></span>${/*copy:NX-56*/"Live"}` : "";
   status.textContent = payload.generated_at ? /*copy:NX-57*/`Updated ${kickoffText(payload.generated_at)}` : "";
 
+  document.body.dataset.kind = kind || "";
+  document.getElementById("week-final").hidden = kind !== "final";
+  document.getElementById("games-title").hidden = kind !== "final";
+  drawRecap(snap, payload);
+  drawBracket(snap, payload);
   list.innerHTML = ordered.length ? listHtml(ordered, ctx) : `<p class="empty">${NO_GAMES}</p>`;
   const game = ordered.find((g) => g.key === openKey);
   const i = game ? ordered.indexOf(game) : -1;
@@ -165,16 +185,54 @@ function draw() {
   document.body.dataset.weekReady = "1";
 }
 
+/* Managers by user id, for the recap and bracket (names and colours from the league export). */
+function managers(snap) {
+  const byUser = new Map((snap.leagueData.teams || []).map((t) => [String(t.user_id), t]));
+  const names = Object.fromEntries([...byUser].map(([u, t]) => [u, t.display_name]));
+  return {
+    names,
+    nameOf: (u) => names[u] || u,
+    colourOf: (u) => { const t = byUser.get(String(u)); return t && t.colour ? `var(--mgr-${t.colour})` : "var(--mgr-former)"; },
+  };
+}
+
+function drawRecap(snap, payload) {
+  const box = document.getElementById("week-recap");
+  box.hidden = payload.kind !== "final";
+  if (box.hidden) { box.innerHTML = ""; return; }
+  renderRecap(box, page.recap, { ...managers(snap), playoffTeams: snap.leagueData.playoff_teams || 0 });
+}
+
+function drawBracket(snap, payload) {
+  const box = document.getElementById("week-bracket");
+  box.hidden = !payload.playoffs || !page.playoffWeeks;
+  if (box.hidden) { box.innerHTML = ""; return; }
+  renderBracket(box, page.playoffWeeks, {
+    ...managers(snap), teams: snap.leagueData.teams || [], week: payload.week, toiletBowl: Boolean(payload.toilet_bowl),
+    hrefFor: (week, key) => withLeague(`week.html?week=${week}&game=${encodeURIComponent(key)}`),
+  });
+}
+
 async function load(snap) {
   page.snap = snap;
   const entry = weekEntry(snap);
-  page.payload = entry ? await fetchData(`data/${snap.league.key}/games/${entry.file}`).catch(() => null) : null;
+  const key = snap.league.key;
+  page.payload = entry ? await fetchData(`data/${key}/games/${entry.file}`).catch(() => null) : null;
+  const pad = (w) => String(w).padStart(2, "0");
+  page.recap = page.payload && page.payload.kind === "final"
+    ? await fetchData(`data/${key}/recaps/week_${pad(page.payload.week)}.json`).catch(() => null) : null;
+  page.playoffWeeks = null;
+  if (page.payload && page.payload.playoffs) {
+    const weeks = (snap.leagueData.playoff_weeks || []).map((w) => (snap.gamesIndex.weeks || []).find((e) => e.week === w)).filter(Boolean);
+    const files = await Promise.all(weeks.map((e) => (e.week === page.payload.week ? page.payload : fetchData(`data/${key}/games/${e.file}`).catch(() => null))));
+    page.playoffWeeks = files.filter(Boolean);
+  }
   draw();
 }
 
 /* A click on a card, a step button or All games changes the address without a reload. */
 document.addEventListener("click", (e) => {
-  const a = e.target.closest("a.game-card, a.game-step, a.all-games");
+  const a = e.target.closest("a.game-card, a.game-step, a.all-games, a.bracket-game[data-same-week]");
   if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   history.pushState(null, "", a.href);

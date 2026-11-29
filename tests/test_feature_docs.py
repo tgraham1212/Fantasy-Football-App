@@ -31,7 +31,8 @@ FEATURE_DOCS = {
     "next-site.md": {
         "diagram": "tools/next_site_diagram.py",
         "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js",
-                 "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js"),
+                 "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js",
+                 "site/next/week-recap.js", "site/next/week-bracket.js"),
     },
     "recap.md": {
         "diagram": "tools/recap_diagram.py",

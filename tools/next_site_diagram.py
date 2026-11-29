@@ -43,7 +43,7 @@ CALCS = [
 ]
 
 OUTPUTS = [
-    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js"], False),
+    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js,", "week-recap.js, week-bracket.js"], False),
     ("Chart Libraries", "", "site/vendor/", ["Observable Plot on D3, bundled"], False),
 ]
 

@@ -39,7 +39,7 @@ STORED = [
 CALCS = [
     ("Findings", "Calc 29", "", ["Upset, Forecast move, clinched or", "out, streak, lineup choices, close", "game, champion; each scored 0 to 1"], False),
     ("Stories", "Calc 29", "", ["Grouped by Manager: top + half the", "second; the lead and two stories"], False),
-    ("Awards and Band", "Calc 29", "", ["Six awards with League record and", "Season best tags; records held;", "season-best Player games; movement"], False),
+    ("Awards and Band", "Calc 29", "", ["Six awards with League record and", "Season best tags; records held;", "season-best Player games; movement;", "season table"], False),
 ]
 
 OUTPUTS = [
@@ -49,7 +49,8 @@ OUTPUTS = [
 
 FEATURES = [
     ("Recap Check Page", ["next/_recap-check.html: every", "recap of the season as text"]),
-    ("Later: Week and Home", ["The recap above the games on a", "finished week (next-week-final);", "the latest recap on Home (next-home)"]),
+    ("Week Tab, Finished Weeks", ["The recap above the games:", "lead, awards, movement chart,", "stories, record line, season table"]),
+    ("Later: Home", ["The latest recap on Home", "(next-home)"]),
 ]
 
 RUNS = [

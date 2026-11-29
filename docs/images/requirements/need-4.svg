@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14650 40658" width="14650" height="40658">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14960 40658" width="14960" height="40658">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="14650" height="40658"/>
+<rect class="bg" width="14960" height="40658"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 4, Manager History</text>
 <text class="sub" x="40" y="66">299 requirements derived from need 4 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -4749,6 +4749,16 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="14308" y="40478">season, marking the ones set that week.</text>
 <text class="spec" x="14308" y="40511">weekly-recap</text>
 <path class="trace" d="M14430.0,40400 V19036 H460.0 V19028" marker-end="url(#openg)"/>
+<rect class="ext" x="14610" y="40400" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="14610.7" y="40400.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="14740.0" y="40413" text-anchor="middle">«requirement»</text>
+<text x="14740.0" y="40428" text-anchor="middle"><tspan class="rid">2.13.8</tspan><tspan class="rname" dx="6">Season table</tspan></text>
+<text class="rtext" x="14618" y="40450">Each recap SHALL hold, for every Manager, the</text>
+<text class="rtext" x="14618" y="40464">points, the rank by points among all teams and</text>
+<text class="rtext" x="14618" y="40478">the result of each week of the season up to</text>
+<text class="rtext" x="14618" y="40492">the recap&#x27;s week, with the record and point…</text>
+<text class="spec" x="14618" y="40511">weekly-recap · proposed</text>
+<path class="trace" d="M14740.0,40400 V281 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,40618 H86" marker-end="url(#open)"/><text class="lg" x="96" y="40622">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,40618 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="40622">«trace»: extra parent</text>
 <path class="verify" d="M680,40618 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="40622">«verify»: test, inspection or analysis</text>

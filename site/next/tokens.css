@@ -48,6 +48,14 @@
   --prob-3: oklch(.48 .09 78);  /* L lowered from .52 so ink text reaches 4.5:1 */
   --prob-4: oklch(.68 .11 82);
   --prob-5: oklch(.84 .12 85);
+  /* Season table heat by weekly rank: blue (most points) to red (fewest), the --better/--worse hues;
+     lightness kept low enough for --ink text at 4.5:1 */
+  --heat-b3: oklch(.47 .13 250);
+  --heat-b2: oklch(.39 .10 250);
+  --heat-b1: oklch(.31 .06 250);
+  --heat-w1: oklch(.31 .06 25);
+  --heat-w2: oklch(.39 .11 25);
+  --heat-w3: oklch(.47 .14 25);
 
   /* Medals: gold = league records and champions, silver = season bests, bronze = third / Favorites */
   --gold: oklch(.84 .13 85);

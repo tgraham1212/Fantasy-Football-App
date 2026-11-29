@@ -26,6 +26,7 @@ STORY_FLOOR = 0.05         # a group whose only finding scores under this is not
 STORIES = 2                # stories after the lead
 SEASON_BEST_FROM = 4       # a Season best tag needs at least 3 earlier weeks to beat
 BEST_POSITIONS = ("ALL", "QB", "RB", "WR", "TE")
+FLEX_SLOTS = {"FLEX", "SUPER_FLEX", "REC_FLEX", "WRRB_FLEX", "IDP_FLEX"}   # no Player record awards for these
 AWARD_RECORD_LIST = {"top_score": ("weekly", "high_team"), "low_score": ("weekly", "low_team"),
                      "closest_game": ("weekly", "closest"), "best_player": ("players", "best_games")}
 
@@ -281,6 +282,44 @@ def awards(n: int, weeks: dict[int, dict], records: dict, season: str, users: di
     return out
 
 
+def _lineup_positions(week: dict) -> list[str]:
+    """The positions with their own lineup slot that week (flex slots left out), in a fixed order."""
+    order = ["QB", "RB", "WR", "TE", "K", "DEF"]
+    slots = {r.get("slot") for g in week.get("games", []) for t in g.get("teams", []) for r in t.get("lineup") or []}
+    return [p for p in order if p in slots] + sorted(p for p in slots - FLEX_SLOTS - set(order) if p)
+
+
+def player_record_awards(n: int, weeks: dict[int, dict], records: dict, season: str, users: dict[int, str],
+                         best_player: dict | None = None) -> list[dict]:
+    """An extra award for each lineup position whose best starter set a record that week: the position's
+    best game in league history (League record) or, from week 4, this season (Season best)
+    (weekly-recap 2.13.3.4). Left out when the Best Player award already holds the same record."""
+    out = []
+    lists = ((records or {}).get("players") or {}).get("best_games") or {}
+    for pos in _lineup_positions(weeks[n]):
+        rows = sorted(((r, t) for g in _finished_games(weeks[n]) for t in g["teams"] for r in _starters(t) if r.get("position") == pos),
+                      key=lambda rt: (-rt[0]["points"], str(rt[0]["player_id"])))
+        if not rows:
+            continue
+        row, team = rows[0]
+        tag = None
+        top = _as_of(lists.get(pos, []), season, n)[:1]
+        if top and str(top[0].get("season")) == season and int(top[0].get("week") or 0) == n                 and str(top[0].get("player_id")) == str(row["player_id"]) and abs(float(top[0]["value"]) - row["points"]) < 0.01:
+            tag = "league_record"
+        elif n >= SEASON_BEST_FROM:
+            earlier = [r["points"] for w in sorted(weeks) if w < n for g in _finished_games(weeks[w]) for t in g["teams"]
+                       for r in _starters(t) if r.get("position") == pos]
+            if earlier and row["points"] > max(earlier):
+                tag = "season_best"
+        if not tag:
+            continue
+        if best_player and best_player.get("tag") == tag and str(best_player["player"]["player_id"]) == str(row["player_id"]):
+            continue
+        out.append({"kind": "player_record", "position": pos, "user": users[team["roster_id"]], "value": _r(row["points"]),
+                    "player": _player(row), "tag": tag})
+    return out
+
+
 # ---- record band -----------------------------------------------------------------------------------
 
 def records_held(n: int, records: dict, season: str) -> list[dict]:
@@ -321,6 +360,29 @@ def movement(n: int, week: dict, forecasts: dict[int, dict[str, float]]) -> list
             for u, v in sorted(after.items(), key=lambda kv: (-(kv[1] or 0), kv[0])) if v is not None]
 
 
+def season_table(n: int, weeks: dict[int, dict], users: dict[int, str]) -> list[dict]:
+    """Every Manager's points, rank by points among the teams that played, and result in each finished
+    week up to n, with record and points for; sorted by wins, then points for (weekly-recap 2.13.8)."""
+    rows: dict[str, dict] = {}
+    for w in sorted(weeks):
+        if w > n or weeks[w].get("kind") != "final":
+            continue
+        games = _finished_games(weeks[w])
+        scores = [t["actual"] for g in games for t in g["teams"]]
+        for g in games:
+            sides = _sides(g, users)
+            for t in g["teams"]:
+                user = users[t["roster_id"]]
+                result = "T" if not sides else ("W" if sides[0] is t else "L")
+                row = rows.setdefault(user, {"user": user, "weeks": [], "record": {"w": 0, "l": 0, "t": 0}, "points_for": 0.0})
+                row["weeks"].append({"week": w, "points": _r(t["actual"]), "rank": 1 + sum(1 for x in scores if x > t["actual"]), "result": result})
+                row["record"][result.lower()] += 1
+                row["points_for"] += t["actual"]
+    for row in rows.values():
+        row["points_for"] = _r(row["points_for"])
+    return sorted(rows.values(), key=lambda r: (-r["record"]["w"], -r["points_for"], r["user"]))
+
+
 # ---- the season ------------------------------------------------------------------------------------
 
 def week_recap(n: int, weeks: dict[int, dict], records: dict, forecasts: dict[int, dict[str, float]],
@@ -331,10 +393,12 @@ def week_recap(n: int, weeks: dict[int, dict], records: dict, forecasts: dict[in
         "league_key": league_key, "season": season, "week": n, "label": weeks[n].get("label"), "playoffs": bool(weeks[n].get("playoffs")),
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "lead": lead, "stories": stories, "findings": found,
-        "awards": awards(n, weeks, records, season, users),
+        "awards": (lambda six: six + player_record_awards(n, weeks, records, season, users,
+                                                           next((a for a in six if a["kind"] == "best_player"), None)))(awards(n, weeks, records, season, users)),
         "records_held": records_held(n, records, season),
         "season_best_players": season_best_players(n, weeks, users),
         "movement": movement(n, weeks[n], forecasts),
+        "season_table": season_table(n, weeks, users),
     }
 
 

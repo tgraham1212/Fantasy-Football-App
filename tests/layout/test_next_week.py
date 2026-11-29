@@ -219,8 +219,9 @@ def test_lineup_names_follow_the_standard(open_page, engine, width):
 # -- layout by width and the address -------------------------------------------------------------------
 
 def test_layout_by_width(open_page):
-    """2.12.3: list beside the game at 1000 px and wider; one at a time below."""
-    page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
+    """2.12.3: list beside the game at 1000 px and wider (the current week; a finished week's results row
+    is checked in test_next_week_final.py); one at a time below."""
+    page, _ = open_week(open_page, WIDE, "")
     lst = page.locator("#game-list").bounding_box()
     view = page.locator("#game-view").bounding_box()
     assert lst and view and lst["x"] + lst["width"] <= view["x"] + 1, (lst, view)

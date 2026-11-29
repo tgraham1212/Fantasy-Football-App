@@ -2208,42 +2208,42 @@ TEXT:
 Next kickoff ${escapeHtml(kickoffText(at))}
 
 [NX-50] generated text
-WHERE: site/next/week.js line 24 (generated)
+WHERE: site/next/week.js line 29 (generated)
 TEXT:
 Consolation
 
 [NX-51] generated text
-WHERE: site/next/week.js line 24 (generated)
+WHERE: site/next/week.js line 29 (generated)
 TEXT:
 Playoffs
 
 [NX-52] generated text
-WHERE: site/next/week.js line 24 (generated)
+WHERE: site/next/week.js line 29 (generated)
 TEXT:
 Toilet bowl
 
 [NX-53] generated text
-WHERE: site/next/week.js line 58 (generated)
+WHERE: site/next/week.js line 63 (generated)
 TEXT:
 Forecast final score
 
 [NX-54] generated text
-WHERE: site/next/week.js line 79 (generated)
+WHERE: site/next/week.js line 94 (generated)
 TEXT:
 Seed ${escapeHtml(bye.seed)}, on a bye
 
 [NX-55] generated text
-WHERE: site/next/week.js line 25 (generated)
+WHERE: site/next/week.js line 30 (generated)
 TEXT:
 Games for this week are not available yet.
 
 [NX-56] generated text
-WHERE: site/next/week.js line 135 (generated)
+WHERE: site/next/week.js line 150 (generated)
 TEXT:
 Live
 
 [NX-57] generated text
-WHERE: site/next/week.js line 136 (generated)
+WHERE: site/next/week.js line 151 (generated)
 TEXT:
 Updated ${kickoffText(payload.generated_at)}
 
@@ -2378,7 +2378,7 @@ TEXT:
 Where the final scores could land
 
 [NX-84] generated text
-WHERE: site/next/week.js line 63 (generated)
+WHERE: site/next/week.js line 74 (generated)
 TEXT:
 This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts
 
@@ -2613,154 +2613,369 @@ TEXT:
 ${n[0]} is the champion.
 
 [NX-131] generated text
-WHERE: site/next/recap-text.js line 118 (generated)
+WHERE: site/next/recap-text.js line 123 (generated)
 TEXT:
 Top score
 
 [NX-132] generated text
-WHERE: site/next/recap-text.js line 119 (generated)
+WHERE: site/next/recap-text.js line 124 (generated)
 TEXT:
 The most of the week, by ${pts(a.margin)} points.
 
 [NX-133] generated text
-WHERE: site/next/recap-text.js line 120 (generated)
+WHERE: site/next/recap-text.js line 125 (generated)
 TEXT:
 Lowest score
 
 [NX-134] generated text
-WHERE: site/next/recap-text.js line 121 (generated)
+WHERE: site/next/recap-text.js line 126 (generated)
 TEXT:
 The fewest of the week, ${pts(a.margin)} under the next.
 
 [NX-135] generated text
-WHERE: site/next/recap-text.js line 122 (generated)
+WHERE: site/next/recap-text.js line 127 (generated)
 TEXT:
 Best Player
 
 [NX-136] generated text
-WHERE: site/next/recap-text.js line 124 (generated)
+WHERE: site/next/recap-text.js line 129 (generated)
 TEXT:
 ${a.player.name}, the top Player of the week.
 
 [NX-137] generated text
-WHERE: site/next/recap-text.js line 125 (generated)
+WHERE: site/next/recap-text.js line 130 (generated)
 TEXT:
 ${a.player.name}, with a Sleeper Projection of ${pts(a.projected)}.
 
 [NX-138] generated text
-WHERE: site/next/recap-text.js line 126 (generated)
+WHERE: site/next/recap-text.js line 131 (generated)
 TEXT:
 Best lineup choices
 
 [NX-139] generated text
-WHERE: site/next/recap-text.js line 128 (generated)
+WHERE: site/next/recap-text.js line 133 (generated)
 TEXT:
 Against starting Sleeper's top Projections, in a win.
 
 [NX-140] generated text
-WHERE: site/next/recap-text.js line 129 (generated)
+WHERE: site/next/recap-text.js line 134 (generated)
 TEXT:
 Against starting Sleeper's top Projections, and still not a win.
 
 [NX-141] generated text
-WHERE: site/next/recap-text.js line 130 (generated)
+WHERE: site/next/recap-text.js line 135 (generated)
 TEXT:
 Costliest Player
 
 [NX-142] generated text
-WHERE: site/next/recap-text.js line 131 (generated)
+WHERE: site/next/recap-text.js line 136 (generated)
 TEXT:
 ${a.player.name} cost ${Math.round(-a.value * 100)}% of win probability.
 
 [NX-143] generated text
-WHERE: site/next/recap-text.js line 132 (generated)
+WHERE: site/next/recap-text.js line 137 (generated)
 TEXT:
 Closest game
 
 [NX-144] generated text
-WHERE: site/next/recap-text.js line 133 (generated)
+WHERE: site/next/recap-text.js line 138 (generated)
 TEXT:
 Over ${names[a.opp] || a.opp}, ${pts(a.points)} to ${pts(a.opp_points)}.
 
 [NX-145] generated text
-WHERE: site/next/recap-text.js line 138 (generated)
+WHERE: site/next/recap-text.js line 150 (generated)
 TEXT:
 League record
 
 [NX-146] generated text
-WHERE: site/next/recap-text.js line 138 (generated)
+WHERE: site/next/recap-text.js line 150 (generated)
 TEXT:
 Season best
 
 [NX-147] generated text
-WHERE: site/next/recap-text.js line 148 (generated)
+WHERE: site/next/recap-text.js line 161 (generated)
 TEXT:
 Highest score
 
 [NX-148] generated text
-WHERE: site/next/recap-text.js line 148 (generated)
+WHERE: site/next/recap-text.js line 161 (generated)
 TEXT:
 Lowest score
 
 [NX-149] generated text
-WHERE: site/next/recap-text.js line 149 (generated)
+WHERE: site/next/recap-text.js line 162 (generated)
 TEXT:
 Lowest winning score
 
 [NX-150] generated text
-WHERE: site/next/recap-text.js line 149 (generated)
+WHERE: site/next/recap-text.js line 162 (generated)
 TEXT:
 Highest losing score
 
 [NX-151] generated text
-WHERE: site/next/recap-text.js line 150 (generated)
+WHERE: site/next/recap-text.js line 163 (generated)
 TEXT:
 Most points in one game
 
 [NX-152] generated text
-WHERE: site/next/recap-text.js line 150 (generated)
+WHERE: site/next/recap-text.js line 163 (generated)
 TEXT:
 Fewest points in one game
 
 [NX-153] generated text
-WHERE: site/next/recap-text.js line 151 (generated)
+WHERE: site/next/recap-text.js line 164 (generated)
 TEXT:
 Closest game
 
 [NX-154] generated text
-WHERE: site/next/recap-text.js line 151 (generated)
+WHERE: site/next/recap-text.js line 164 (generated)
 TEXT:
 Biggest win
 
 [NX-155] generated text
-WHERE: site/next/recap-text.js line 155 (generated)
+WHERE: site/next/recap-text.js line 168 (generated)
 TEXT:
 Best Player game
 
 [NX-156] generated text
-WHERE: site/next/recap-text.js line 155 (generated)
+WHERE: site/next/recap-text.js line 168 (generated)
 TEXT:
 Best quarterback game
 
 [NX-157] generated text
-WHERE: site/next/recap-text.js line 155 (generated)
+WHERE: site/next/recap-text.js line 168 (generated)
 TEXT:
 Best running back game
 
 [NX-158] generated text
-WHERE: site/next/recap-text.js line 156 (generated)
+WHERE: site/next/recap-text.js line 169 (generated)
 TEXT:
 Best receiver game
 
 [NX-159] generated text
-WHERE: site/next/recap-text.js line 156 (generated)
+WHERE: site/next/recap-text.js line 169 (generated)
 TEXT:
 Best tight end game
 
 [NX-160] generated text
-WHERE: site/next/recap-text.js line 125 (generated)
+WHERE: site/next/recap-text.js line 130 (generated)
 TEXT:
 The top Player of the week by ${pts(a.margin)}.
+
+[NX-161] generated text
+WHERE: site/next/week-recap.js line 68 (generated)
+TEXT:
+How the Playoff Forecast moved
+
+[NX-162] generated text
+WHERE: site/next/week-recap.js line 120 (generated)
+TEXT:
+The season through week ${recap.week}
+
+[NX-166] generated text
+WHERE: site/next/week-recap.js line 9 (generated)
+TEXT:
+The recap for this week is being written. The results are below.
+
+[NX-167] generated text
+WHERE: site/next/week-recap.js line 101 (generated)
+TEXT:
+Manager
+
+[NX-168] generated text
+WHERE: site/next/week-recap.js line 103 (generated)
+TEXT:
+Record
+
+[NX-169] generated text
+WHERE: site/next/week-recap.js line 103 (generated)
+TEXT:
+Points
+
+[NX-170] generated text
+WHERE: site/next/week-recap.js line 10 (generated)
+TEXT:
+won
+
+[NX-171] generated text
+WHERE: site/next/week-recap.js line 10 (generated)
+TEXT:
+lost
+
+[NX-172] generated text
+WHERE: site/next/week-recap.js line 10 (generated)
+TEXT:
+tied
+
+[NX-173] generated text
+WHERE: site/next/week-recap.js line 66 (generated)
+TEXT:
+${ctx.nameOf(m.user)} ${pct(m.before == null ? m.after : m.before)} to ${pct(m.after)}
+
+[NX-177] generated text
+WHERE: site/next/week-bracket.js line 86 (generated)
+TEXT:
+Championship
+
+[NX-178] generated text
+WHERE: site/next/week-bracket.js line 17 (generated)
+TEXT:
+Quarterfinals
+
+[NX-179] generated text
+WHERE: site/next/week-bracket.js line 17 (generated)
+TEXT:
+Semifinals
+
+[NX-180] generated text
+WHERE: site/next/week-bracket.js line 17 (generated)
+TEXT:
+Final
+
+[NX-181] generated text
+WHERE: site/next/week-bracket.js line 17 (generated)
+TEXT:
+Round ${round}
+
+[NX-182] generated text
+WHERE: site/next/week-bracket.js line 18 (generated)
+TEXT:
+Week ${week}
+
+[NX-183] generated text
+WHERE: site/next/week-bracket.js line 55 (generated)
+TEXT:
+Bye
+
+[NX-184] generated text
+WHERE: site/next/week-bracket.js line 41 (generated)
+TEXT:
+${ordinal(game.place)} place
+
+[NX-186] generated text
+WHERE: site/next/week-bracket.js line 43 (generated)
+TEXT:
+Pairing in ${pct(game.frequency || 0)} of Forecasts
+
+[NX-187] generated text
+WHERE: site/next/week-bracket.js line 78 (generated)
+TEXT:
+Title: ${escapeHtml(list)}
+
+[NX-188] generated text
+WHERE: site/next/week-bracket.js line 36 (generated)
+TEXT:
+Champion
+
+[NX-189] generated text
+WHERE: site/next/week-bracket.js line 87 (generated)
+TEXT:
+Consolation
+
+[NX-190] generated text
+WHERE: site/next/week-bracket.js line 87 (generated)
+TEXT:
+Toilet bowl
+
+[NX-191] generated text
+WHERE: site/next/week-bracket.js line 31 (generated)
+TEXT:
+${pct(p)} to reach this round
+
+[NX-192] generated text
+WHERE: site/next/week-recap.js line 81 (generated)
+TEXT:
+This season now holds ${n} of the league's weekly records.
+
+[NX-194] generated text
+WHERE: site/next/week-recap.js line 80 (generated)
+TEXT:
+${ctx.nameOf(fresh.user)}'s ${fmt(fresh.value)} is the ${(RECORD_TEXT[fresh.kind] || "").toLowerCase()} in league history.
+
+[NX-195] generated text
+WHERE: site/next/week-recap.js line 83 (generated)
+TEXT:
+League record
+
+[NX-196] generated text
+WHERE: site/next/week-recap.js line 102 (generated)
+TEXT:
+W${w}
+
+[NX-197] generated text
+WHERE: site/next/week-recap.js line 116 (generated)
+TEXT:
+Shade: rank that week in points, most to fewest
+
+[NX-198] generated text
+WHERE: site/next/week-recap.js line 118 (generated)
+TEXT:
+Won
+
+[NX-199] generated text
+WHERE: site/next/week-recap.js line 118 (generated)
+TEXT:
+Lost
+
+[NX-200] generated text
+WHERE: site/next/week.js line 70 (generated)
+TEXT:
+By ${fmt(margin)}, ${Math.round(winner.win_prob * 100)}% at kickoff
+
+[NX-201] span
+WHERE: site/next/week.html line 22
+TEXT:
+Final
+
+[NX-202] heading
+WHERE: site/next/week.html line 27
+TEXT:
+The games
+
+[NX-203] generated text
+WHERE: site/next/recap-text.js line 142 (generated)
+TEXT:
+Best ${POSITION_TEXT[a.position] || a.position} game in league history
+
+[NX-204] generated text
+WHERE: site/next/recap-text.js line 143 (generated)
+TEXT:
+Best ${POSITION_TEXT[a.position] || a.position} game this season
+
+[NX-205] generated text
+WHERE: site/next/recap-text.js line 145 (generated)
+TEXT:
+${a.player.name} scored ${pts(a.value)} as a starter.
+
+[NX-206] generated text
+WHERE: site/next/recap-text.js line 118 (generated)
+TEXT:
+quarterback
+
+[NX-207] generated text
+WHERE: site/next/recap-text.js line 118 (generated)
+TEXT:
+running back
+
+[NX-208] generated text
+WHERE: site/next/recap-text.js line 118 (generated)
+TEXT:
+receiver
+
+[NX-209] generated text
+WHERE: site/next/recap-text.js line 119 (generated)
+TEXT:
+tight end
+
+[NX-210] generated text
+WHERE: site/next/recap-text.js line 119 (generated)
+TEXT:
+kicker
+
+[NX-211] generated text
+WHERE: site/next/recap-text.js line 119 (generated)
+TEXT:
+defence
 
 
 ##############################################################################
