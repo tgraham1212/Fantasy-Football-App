@@ -184,6 +184,12 @@ function drawRanges(box, game, ctx) {
       Plot.ruleX(marks.map((v, i) => ({ v, t: names[i] })), { x: "v", stroke: token("ink-2"), strokeWidth: 1.5, strokeDasharray: (d) => (d.t === names[1] ? "3 3" : null) }),
     ],
   }));
+  // Plot labels its inner groups ("x-axis tick", ...); a plain <g> may not carry aria-label (axe
+  // aria-prohibited-attr), and the chart is one image with one label below
+  for (const el of chart.querySelectorAll("[aria-label], [aria-description]")) {
+    el.removeAttribute("aria-label");
+    el.removeAttribute("aria-description");
+  }
   chart.setAttribute("role", "img");
   chart.setAttribute("aria-label", final ? /*copy:NX-76*/`Score ranges at kickoff, with the final scores ${fmt(marks[0])} and ${fmt(marks[1])} marked`
     : /*copy:NX-77*/`Likely final scores, ${names[0]} near ${fmt(marks[0])} and ${names[1]} near ${fmt(marks[1])}`);
