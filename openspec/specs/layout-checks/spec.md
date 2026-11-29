@@ -7,7 +7,7 @@ Catches layout and accessibility faults before they ship: every page is loaded i
 ## Requirements
 
 ### Requirement: 9.4 Layout check
-A browser test SHALL load each page in Chromium at 360, 390, 414, 440, 768, 1000 and 1280 px, and in WebKit and Firefox at 440 and 1280 px, failing when a page scrolls sideways and naming the page, engine and width.
+A browser test SHALL load each page, including each `/next/` page, in Chromium at 360, 390, 414, 440, 768, 1000 and 1280 px, and in WebKit and Firefox at 440 and 1280 px, failing when a page scrolls sideways and naming the page, engine and width.
 
 **Rationale:** Two widths for the other engines keep the code-push run under 20 minutes.
 **Traces to:** 9; 9.5
@@ -20,6 +20,10 @@ A browser test SHALL load each page in Chromium at 360, 390, 414, 440, 768, 1000
 #### Scenario: Safari-only fault
 - **WHEN** a pinned table column works in Chromium but drifts in WebKit at 440 px
 - **THEN** the layout check fails naming WebKit and 440 px
+
+#### Scenario: Redesign page at phone width
+- **WHEN** the `/next/` Week page's timeline runs past the right edge at 360 px
+- **THEN** the layout check fails naming the `/next/` Week page and 360 px
 
 ### Requirement: 9.4.1 Controls keep the layout
 For every control on every page, the layout check SHALL drive the control through each of its states and fail when an element outside the control's declared effect moves or changes size, naming the control, state, element and width.
@@ -76,14 +80,19 @@ Without a browser on the machine, the layout check SHALL be skipped with a messa
 - **THEN** the layout check is skipped with a message naming what to install
 
 ### Requirement: 9.4.4 Accessibility check
-A browser test SHALL run axe-core's WCAG 2.2 A and AA rules on every page and its main views, in Chromium at a phone and a desktop width, in light and dark mode, failing on any violation not in a committed baseline and naming the rule, page, mode and element.
+A browser test SHALL run axe-core's WCAG 2.2 A and AA rules on every page and its main views, in Chromium at a phone and a desktop width, in light and dark mode for the current site and in dark mode for each `/next/` page, failing on any violation not in a committed baseline and naming the rule, page, mode and element.
 
+**Rationale:** The redesign at `/next/` has no light mode to check.
 **Traces to:** 9.4; 9
 **Verified by:** Test: `tests/layout/test_accessibility.py::test_accessibility_wcag_22_aa`
 
 #### Scenario: Dark mode problem
 - **WHEN** a button's label passes contrast in light mode but fails in dark mode
 - **THEN** the accessibility check fails naming dark mode and the button
+
+#### Scenario: Redesign tab bar
+- **WHEN** a `/next/` tab bar link has no accessible name at 390 px
+- **THEN** the accessibility check fails naming the `/next/` page, dark mode and the link
 
 ### Requirement: 9.4.4.1 Baselines only shrink
 A baselined finding that no longer occurs SHALL fail its check until it is removed from the baseline.
@@ -108,3 +117,28 @@ At the phone widths, a browser test SHALL probe a 48 × 48 px square, or the con
 #### Scenario: Compact chip with a tap area
 - **WHEN** a 32 px-tall chip has a transparent tap area extending it to 48 px
 - **THEN** the touch-target check passes it
+
+### Requirement: 9.4.3.2 Code-push run within 20 minutes
+The code-push test run, from the start of its first test job to the end of its last, SHALL take 20 minutes or less.
+
+**Rationale:** A longer run delays every code deploy, and every tab of the redesign adds browser tests.
+**Traces to:** 9.4.3; 10
+**Verified by:** Demonstration: the Actions run time of the first code push after the change, recorded in `openspec/inspection-checklist.md`
+
+#### Scenario: A push with many new browser tests
+- **WHEN** a push adds 100 layout tests and the slowest shard reaches 22 minutes
+- **THEN** the run is over budget, and adding a shard to the matrix brings it back within 20 minutes
+
+### Requirement: 9.4.3.3 Every layout test in exactly one shard
+The layout check SHALL run every layout test exactly once per code push, whether split into shards or run whole with no shard set.
+
+**Traces to:** 9.4.3
+**Verified by:** Test: `tests/test_layout_shards.py::test_shards_cover_every_test_once`; Test: `tests/test_workflows.py::test_site_tests_run_every_layout_shard`
+
+#### Scenario: Four shards
+- **WHEN** the layout check runs as shards 1/4 to 4/4
+- **THEN** each layout test runs in exactly one of them, and none is left out
+
+#### Scenario: Run on a laptop
+- **WHEN** a developer runs `pytest` without `LAYOUT_SHARD`
+- **THEN** every layout test runs, as before

@@ -14,3 +14,4 @@
   - **9.4.4.1 Baselines only shrink:** unchanged. No baseline entries were added.
   - **9.4.5 Touch targets:** unchanged. The `/next/` views joined `VIEWS_CHECKED`; the league switch, brand and sheet close button were fixed to reach 48 x 48 px, and the skip link was dropped.
   - None needs a delta beyond 9.7.1, 9.4 and 9.4.4.
+- **9.1 Run time:** the full suite passed locally and on the runner. The `next-foundation` deploy itself ran about two hours in one test job. `layout-check-speed` split the layout check into 8 shards, and the next code push (`110f216`, 2026-11-29) took 13:37, within the 20-minute budget.

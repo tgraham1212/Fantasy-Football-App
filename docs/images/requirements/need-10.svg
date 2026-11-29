@@ -585,71 +585,71 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="1280" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="1280.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1410.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="1410.0" y="4918" text-anchor="middle"><tspan class="rid">5.1.8</tspan><tspan class="rname" dx="6">Refresh modes document</tspan></text>
-<text class="rtext" x="1288" y="4940">docs/refresh-modes.md, linked from the README,</text>
-<text class="rtext" x="1288" y="4954">SHALL show the diagram, the modes, transitions</text>
-<text class="rtext" x="1288" y="4968">and cadences, the steps of a hot and a cold</text>
-<text class="rtext" x="1288" y="4982">run, the data tiers, the limits and budgets…</text>
-<text class="spec" x="1288" y="5001">refresh-scheduling</text>
-<path class="trace" d="M1410.0,4890 V3358 H460.0 V3350" marker-end="url(#openg)"/>
+<text x="1410.0" y="4918" text-anchor="middle"><tspan class="rid">9.4.3.2</tspan><tspan class="rname" dx="6">Code-push run within 20 minut…</tspan></text>
+<text class="rtext" x="1288" y="4940">The code-push test run, from the start of its</text>
+<text class="rtext" x="1288" y="4954">first test job to the end of its last, SHALL</text>
+<text class="rtext" x="1288" y="4968">take 20 minutes or less.</text>
+<text class="spec" x="1288" y="5001">layout-checks</text>
+<path class="trace" d="M1410.0,4890 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="1590" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="1590.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1720.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="1720.0" y="4918" text-anchor="middle"><tspan class="rid">5.6</tspan><tspan class="rname" dx="6">Deploy on code push</tspan></text>
-<text class="rtext" x="1598" y="4940">A push to main that changes site code SHALL</text>
-<text class="rtext" x="1598" y="4954">build the site data from the latest build</text>
-<text class="rtext" x="1598" y="4968">cache or offline, run the tests and the layout</text>
-<text class="rtext" x="1598" y="4982">check, and deploy the site only when they…</text>
-<text class="spec" x="1598" y="5001">refresh-scheduling</text>
+<text x="1720.0" y="4918" text-anchor="middle"><tspan class="rid">9.9</tspan><tspan class="rname" dx="6">Redesigned site beside the cu…</tspan></text>
+<text class="rtext" x="1598" y="4940">The redesigned site SHALL be served under</text>
+<text class="rtext" x="1598" y="4954">/next/, from the same deploy as the current</text>
+<text class="rtext" x="1598" y="4968">site, with every page of the current site</text>
+<text class="rtext" x="1598" y="4982">served unchanged at its own address.</text>
+<text class="spec" x="1598" y="5001">next-site</text>
 <path class="trace" d="M1720.0,4890 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="1900" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="1900.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="2030.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="2030.0" y="4918" text-anchor="middle"><tspan class="rid">5.3.5</tspan><tspan class="rname" dx="6">New version note</tspan></text>
-<text class="rtext" x="1908" y="4940">When the deployed site code differs from the</text>
-<text class="rtext" x="1908" y="4954">page&#x27;s, the page SHALL pin a note to the</text>
-<text class="rtext" x="1908" y="4968">bottom of the screen saying a new version is</text>
-<text class="rtext" x="1908" y="4982">available, with a Refresh button that reloa…</text>
-<text class="spec" x="1908" y="5001">site-updates</text>
-<path class="trace" d="M2030.0,4890 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="2030.0" y="4918" text-anchor="middle"><tspan class="rid">5.1.8</tspan><tspan class="rname" dx="6">Refresh modes document</tspan></text>
+<text class="rtext" x="1908" y="4940">docs/refresh-modes.md, linked from the README,</text>
+<text class="rtext" x="1908" y="4954">SHALL show the diagram, the modes, transitions</text>
+<text class="rtext" x="1908" y="4968">and cadences, the steps of a hot and a cold</text>
+<text class="rtext" x="1908" y="4982">run, the data tiers, the limits and budgets…</text>
+<text class="spec" x="1908" y="5001">refresh-scheduling</text>
+<path class="trace" d="M2030.0,4890 V3368 H460.0 V3350" marker-end="url(#openg)"/>
 <rect class="ext" x="2210" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="2210.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="2340.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="2340.0" y="4918" text-anchor="middle"><tspan class="rid">6.2.1</tspan><tspan class="rname" dx="6">Configuration checked</tspan></text>
-<text class="rtext" x="2218" y="4940">Loading the configuration SHALL fail with an</text>
-<text class="rtext" x="2218" y="4954">error naming the field on any missing, unknown</text>
-<text class="rtext" x="2218" y="4968">or invalid value, the simulation, rating and</text>
-<text class="rtext" x="2218" y="4982">rival settings included.</text>
-<text class="spec" x="2218" y="5001">sleeper-league-sync</text>
+<text x="2340.0" y="4918" text-anchor="middle"><tspan class="rid">5.6</tspan><tspan class="rname" dx="6">Deploy on code push</tspan></text>
+<text class="rtext" x="2218" y="4940">A push to main that changes site code SHALL</text>
+<text class="rtext" x="2218" y="4954">build the site data from the latest build</text>
+<text class="rtext" x="2218" y="4968">cache or offline, run the tests and the layout</text>
+<text class="rtext" x="2218" y="4982">check, and deploy the site only when they…</text>
+<text class="spec" x="2218" y="5001">refresh-scheduling</text>
 <path class="trace" d="M2340.0,4890 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="2520" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="2520.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="2650.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="2650.0" y="4918" text-anchor="middle"><tspan class="rid">4.7.16</tspan><tspan class="rname" dx="6">Editable templates</tspan></text>
-<text class="rtext" x="2528" y="4940">Every headline and story sentence SHALL come</text>
-<text class="rtext" x="2528" y="4954">from a template with a copy ID in site-</text>
-<text class="rtext" x="2528" y="4968">copy.txt and named placeholders for the data,</text>
-<text class="rtext" x="2528" y="4982">so that the maintainer can reword any story…</text>
-<text class="spec" x="2528" y="5001">team-news</text>
+<text x="2650.0" y="4918" text-anchor="middle"><tspan class="rid">5.3.5</tspan><tspan class="rname" dx="6">New version note</tspan></text>
+<text class="rtext" x="2528" y="4940">When the deployed site code differs from the</text>
+<text class="rtext" x="2528" y="4954">page&#x27;s, the page SHALL pin a note to the</text>
+<text class="rtext" x="2528" y="4968">bottom of the screen saying a new version is</text>
+<text class="rtext" x="2528" y="4982">available, with a Refresh button that reloa…</text>
+<text class="spec" x="2528" y="5001">site-updates</text>
 <path class="trace" d="M2650.0,4890 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="2830" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="2830.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="2960.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="2960.0" y="4918" text-anchor="middle"><tspan class="rid">9.4.3.2</tspan><tspan class="rname" dx="6">Code-push run within 20 minut…</tspan></text>
-<text class="rtext" x="2838" y="4940">The code-push test run, from the start of its</text>
-<text class="rtext" x="2838" y="4954">first test job to the end of its last, SHALL</text>
-<text class="rtext" x="2838" y="4968">take 20 minutes or less.</text>
-<text class="spec" x="2838" y="5001">layout-checks · proposed</text>
+<text x="2960.0" y="4918" text-anchor="middle"><tspan class="rid">6.2.1</tspan><tspan class="rname" dx="6">Configuration checked</tspan></text>
+<text class="rtext" x="2838" y="4940">Loading the configuration SHALL fail with an</text>
+<text class="rtext" x="2838" y="4954">error naming the field on any missing, unknown</text>
+<text class="rtext" x="2838" y="4968">or invalid value, the simulation, rating and</text>
+<text class="rtext" x="2838" y="4982">rival settings included.</text>
+<text class="spec" x="2838" y="5001">sleeper-league-sync</text>
 <path class="trace" d="M2960.0,4890 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="3140" y="4890" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="3140.7" y="4890.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="3270.0" y="4903" text-anchor="middle">«requirement»</text>
-<text x="3270.0" y="4918" text-anchor="middle"><tspan class="rid">9.9</tspan><tspan class="rname" dx="6">Redesigned site beside the cu…</tspan></text>
-<text class="rtext" x="3148" y="4940">The redesigned site SHALL be served under</text>
-<text class="rtext" x="3148" y="4954">/next/, from the same deploy as the current</text>
-<text class="rtext" x="3148" y="4968">site, with every page of the current site</text>
-<text class="rtext" x="3148" y="4982">served unchanged at its own address.</text>
-<text class="spec" x="3148" y="5001">next-site · proposed</text>
+<text x="3270.0" y="4918" text-anchor="middle"><tspan class="rid">4.7.16</tspan><tspan class="rname" dx="6">Editable templates</tspan></text>
+<text class="rtext" x="3148" y="4940">Every headline and story sentence SHALL come</text>
+<text class="rtext" x="3148" y="4954">from a template with a copy ID in site-</text>
+<text class="rtext" x="3148" y="4968">copy.txt and named placeholders for the data,</text>
+<text class="rtext" x="3148" y="4982">so that the maintainer can reword any story…</text>
+<text class="spec" x="3148" y="5001">team-news</text>
 <path class="trace" d="M3270.0,4890 V276 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,5108 H86" marker-end="url(#open)"/><text class="lg" x="96" y="5112">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,5108 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="5112">«trace»: extra parent</text>

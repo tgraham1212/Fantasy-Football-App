@@ -29,8 +29,8 @@
 
 ## 4. Measure and Tune on the Runner
 
-- [ ] 4.1 Run the split workflow once, on push or `workflow_dispatch`. Record each job's time and the slowest shard's tests (`--durations=30` added for this run only) in the change notes. If the slowest shard is more than 25% over the average, switch to the file-weighted fallback (design.md, decision 1). Adjust N so the whole run takes 20 minutes or less. Verify from the run's job times.
-- [ ] 4.2 Record the run time, date and shard count as the Demonstration for 9.4.3.2 in `openspec/inspection-checklist.md`. Verify `tests/test_requirements.py` passes.
+- [x] 4.1 Run the split workflow once, on push or `workflow_dispatch`. Record each job's time and the slowest shard's tests (`--durations=30` added for this run only) in the change notes. If the slowest shard is more than 25% over the average, switch to the file-weighted fallback (design.md, decision 1). Adjust N so the whole run takes 20 minutes or less. Verify from the run's job times.
+- [x] 4.2 Record the run time, date and shard count as the Demonstration for 9.4.3.2 in `openspec/inspection-checklist.md`. Verify `tests/test_requirements.py` passes.
 
 ## Workflow follow-up
 

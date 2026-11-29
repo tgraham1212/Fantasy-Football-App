@@ -73,7 +73,7 @@
 
 ## 9. Integration
 
-- [ ] 9.1 Run the full suite with the layout check (`LAYOUT_REQUIRED=1 python -X utf8 -m pytest`). Verify it passes and the run time stays within the 20-minute code-push budget.
+- [x] 9.1 Run the full suite with the layout check (`LAYOUT_REQUIRED=1 python -X utf8 -m pytest`). Verify it passes and the run time stays within the 20-minute code-push budget.
 - [x] 9.2 Stamp a copy of the site (`python -m ffapp stamp-site --site <temp copy>`, never the checkout) and serve it. Verify that `/` matches the current site, and that `/next/` shows all six pages, the timeline on Home and Week, the phone bar, stepper and sheet at 390 px, and the league switch, with every script URL stamped.
 
 ## Workflow follow-up

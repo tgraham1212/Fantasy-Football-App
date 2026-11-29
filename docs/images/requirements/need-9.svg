@@ -409,7 +409,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="1822">each /next/ page, in Chromium at 360, 390,</text>
 <text class="rtext" x="358" y="1836">414, 440, 768, 1000 and 1280 px, and in WebKit</text>
 <text class="rtext" x="358" y="1850">and Firefox at 440 and 1280 px, failing whe…</text>
-<text class="spec" x="358" y="1869">layout-checks · proposed</text>
+<text class="spec" x="358" y="1869">layout-checks</text>
 <rect class="req" x="660" y="1892" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="1892.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="1905" text-anchor="middle">«requirement»</text>
@@ -459,7 +459,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2612">The code-push test run, from the start of its</text>
 <text class="rtext" x="978" y="2626">first test job to the end of its last, SHALL</text>
 <text class="rtext" x="978" y="2640">take 20 minutes or less.</text>
-<text class="spec" x="978" y="2673">layout-checks · proposed</text>
+<text class="spec" x="978" y="2673">layout-checks</text>
 <rect class="req" x="970" y="2696" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="2696.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="2709" text-anchor="middle">«requirement»</text>
@@ -467,7 +467,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2746">The layout check SHALL run every layout test</text>
 <text class="rtext" x="978" y="2760">exactly once per code push, whether split into</text>
 <text class="rtext" x="978" y="2774">shards or run whole with no shard set.</text>
-<text class="spec" x="978" y="2807">layout-checks · proposed</text>
+<text class="spec" x="978" y="2807">layout-checks</text>
 <rect class="req" x="660" y="2830" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="2830.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="2843" text-anchor="middle">«requirement»</text>
@@ -476,7 +476,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="2894">and AA rules on every page and its main views,</text>
 <text class="rtext" x="668" y="2908">in Chromium at a phone and a desktop width, in</text>
 <text class="rtext" x="668" y="2922">light and dark mode for the current site an…</text>
-<text class="spec" x="668" y="2941">layout-checks · proposed</text>
+<text class="spec" x="668" y="2941">layout-checks</text>
 <rect class="req" x="970" y="2964" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="2964.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="2977" text-anchor="middle">«requirement»</text>
@@ -537,7 +537,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="3832">and for the /next/ site in its one dark mode,</text>
 <text class="rtext" x="668" y="3846">a test SHALL check each text colour token</text>
 <text class="rtext" x="668" y="3860">against its backgrounds at 4.5:1, and focus…</text>
-<text class="spec" x="668" y="3879">project-standards · proposed</text>
+<text class="spec" x="668" y="3879">project-standards</text>
 <rect class="req" x="970" y="3902" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="3902.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="3915" text-anchor="middle">«requirement»</text>
@@ -563,7 +563,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="4234">/next/, from the same deploy as the current</text>
 <text class="rtext" x="358" y="4248">site, with every page of the current site</text>
 <text class="rtext" x="358" y="4262">served unchanged at its own address.</text>
-<text class="spec" x="358" y="4281">next-site · proposed</text>
+<text class="spec" x="358" y="4281">next-site</text>
 <rect class="req" x="660" y="4304" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="4304.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="4317" text-anchor="middle">«requirement»</text>
@@ -571,7 +571,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="4354">Every /next/ page SHALL carry a noindex robots</text>
 <text class="rtext" x="668" y="4368">tag and be reachable only by its address, with</text>
 <text class="rtext" x="668" y="4382">no link from any current-site page.</text>
-<text class="spec" x="668" y="4415">next-site · proposed</text>
+<text class="spec" x="668" y="4415">next-site</text>
 <rect class="req" x="660" y="4438" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="4438.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="4451" text-anchor="middle">«requirement»</text>
@@ -580,7 +580,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="4502">data files and the same live bundle as the</text>
 <text class="rtext" x="668" y="4516">current site, showing the newer of the two by</text>
 <text class="rtext" x="668" y="4530">the current site&#x27;s rules.</text>
-<text class="spec" x="668" y="4549">next-site · proposed</text>
+<text class="spec" x="668" y="4549">next-site</text>
 <rect class="req" x="970" y="4572" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="4572.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="4585" text-anchor="middle">«requirement»</text>
@@ -589,7 +589,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="4636">page&#x27;s own, a /next/ page SHALL show the</text>
 <text class="rtext" x="978" y="4650">current site&#x27;s new version note with its</text>
 <text class="rtext" x="978" y="4664">Refresh button.</text>
-<text class="spec" x="978" y="4683">next-site · proposed</text>
+<text class="spec" x="978" y="4683">next-site</text>
 <rect class="req" x="660" y="4706" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="4706.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="4719" text-anchor="middle">«requirement»</text>
@@ -597,7 +597,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="4756">Every /next/ page SHALL draw in its one dark</text>
 <text class="rtext" x="668" y="4770">theme whatever the visitor&#x27;s system colour</text>
 <text class="rtext" x="668" y="4784">preference.</text>
-<text class="spec" x="668" y="4817">next-site · proposed</text>
+<text class="spec" x="668" y="4817">next-site</text>
 <rect class="req" x="660" y="4840" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="4840.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="4853" text-anchor="middle">«requirement»</text>
@@ -606,7 +606,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="4904">worse than a reference SHALL be coloured blue</text>
 <text class="rtext" x="668" y="4918">(OKLCH hue 250, +/-10) when better and red</text>
 <text class="rtext" x="668" y="4932">(hue 25, +/-10) when worse, with grey at th…</text>
-<text class="spec" x="668" y="4951">next-site · proposed</text>
+<text class="spec" x="668" y="4951">next-site</text>
 <rect class="req" x="660" y="4974" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="4974.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="4987" text-anchor="middle">«requirement»</text>
@@ -615,7 +615,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="5038">every /next/ page, league view and season,</text>
 <text class="rtext" x="668" y="5052">chosen from 6 hues in 2 lightnesses, with no</text>
 <text class="rtext" x="668" y="5066">hue within 20 degrees of blue (250) or red…</text>
-<text class="spec" x="668" y="5085">next-site · proposed</text>
+<text class="spec" x="668" y="5085">next-site</text>
 <rect class="req" x="970" y="5108" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="5108.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="5121" text-anchor="middle">«requirement»</text>
@@ -623,7 +623,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="5158">Every Manager colour SHALL have at least 3:1</text>
 <text class="rtext" x="978" y="5172">contrast with the /next/ page and card</text>
 <text class="rtext" x="978" y="5186">backgrounds.</text>
-<text class="spec" x="978" y="5219">next-site · proposed</text>
+<text class="spec" x="978" y="5219">next-site</text>
 <rect class="req" x="660" y="5242" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="5242.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="5255" text-anchor="middle">«requirement»</text>
@@ -632,7 +632,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="5306">Week, Season, Managers, Players and History,</text>
 <text class="rtext" x="668" y="5320">in that order, with the open tab marked as the</text>
 <text class="rtext" x="668" y="5334">current page.</text>
-<text class="spec" x="668" y="5353">next-site · proposed</text>
+<text class="spec" x="668" y="5353">next-site</text>
 <rect class="req" x="970" y="5376" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="5376.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="5389" text-anchor="middle">«requirement»</text>
@@ -641,7 +641,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="5440">in a bar fixed to the bottom of the screen,</text>
 <text class="rtext" x="978" y="5454">each with a touch target of at least 48 x 48</text>
 <text class="rtext" x="978" y="5468">px, with room below the page&#x27;s last line fo…</text>
-<text class="spec" x="978" y="5487">next-site · proposed</text>
+<text class="spec" x="978" y="5487">next-site</text>
 <rect class="req" x="970" y="5510" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="5510.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="5523" text-anchor="middle">«requirement»</text>
@@ -650,7 +650,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="5574">Redraft switch that opens the same tab for the</text>
 <text class="rtext" x="978" y="5588">other league, with the league in the page</text>
 <text class="rtext" x="978" y="5602">address.</text>
-<text class="spec" x="978" y="5621">next-site · proposed</text>
+<text class="spec" x="978" y="5621">next-site</text>
 <rect class="req" x="660" y="5644" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="5644.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="5657" text-anchor="middle">«requirement»</text>
@@ -659,14 +659,14 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="5708">one chip each for the Draft, the Preseason,</text>
 <text class="rtext" x="668" y="5722">every regular-season week and every playoff</text>
 <text class="rtext" x="668" y="5736">week, marking past, current and future week…</text>
-<text class="spec" x="668" y="5755">next-site · proposed</text>
+<text class="spec" x="668" y="5755">next-site</text>
 <rect class="req" x="970" y="5778" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="5778.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="5791" text-anchor="middle">«requirement»</text>
 <text x="1100.0" y="5806" text-anchor="middle"><tspan class="rid">9.9.7.1</tspan><tspan class="rname" dx="6">Playoff weeks from the league</tspan></text>
 <text class="rtext" x="978" y="5828">The timeline SHALL show as many playoff chips</text>
 <text class="rtext" x="978" y="5842">as the league&#x27;s settings have playoff weeks.</text>
-<text class="spec" x="978" y="5889">next-site · proposed</text>
+<text class="spec" x="978" y="5889">next-site</text>
 <rect class="req" x="970" y="5912" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="5912.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="5925" text-anchor="middle">«requirement»</text>
@@ -675,7 +675,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="5976">stepper naming the shown week, with previous</text>
 <text class="rtext" x="978" y="5990">and next buttons and a sheet listing every</text>
 <text class="rtext" x="978" y="6004">timeline chip, where choosing a chip closes…</text>
-<text class="spec" x="978" y="6023">next-site · proposed</text>
+<text class="spec" x="978" y="6023">next-site</text>
 <rect class="req" x="660" y="6046" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="6046.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="6059" text-anchor="middle">«requirement»</text>
@@ -683,7 +683,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="6096">Charts on /next/ pages SHALL take their</text>
 <text class="rtext" x="668" y="6110">colours, type and gridlines from the /next/</text>
 <text class="rtext" x="668" y="6124">tokens.</text>
-<text class="spec" x="668" y="6157">next-site · proposed</text>
+<text class="spec" x="668" y="6157">next-site</text>
 <text class="col" x="40" y="6214">OTHER BRANCHES · «trace» (extra parents)</text>
 <rect class="ext" x="350" y="6230" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="350.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
