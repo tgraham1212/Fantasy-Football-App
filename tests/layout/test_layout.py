@@ -6,7 +6,7 @@ from __future__ import annotations
 import pytest
 
 from tests.layout.conftest import OTHER_ENGINE_WIDTHS, PHONE_WIDTHS, WIDE_FONT, WIDTHS, engine_cases
-from tests.layout.controls import CONTROL_QUERY, CONTROLS, INSIDE, LANDMARKS, VIEWS, Control
+from tests.layout.controls import CONTROL_QUERY, CONTROLS, INSIDE, LANDMARKS, NEXT_VIEWS, VIEWS, Control
 
 TOLERANCE = 0.5
 
@@ -120,7 +120,8 @@ def test_control_keeps_the_layout(open_page, engine, control: Control, width: in
 
 COVERAGE_VIEWS = ("predictions", "games", "games-final", "games-states", "positions", "positions-past", "war", "war-all", "war-dialog", "calibration",
                   "managers", "managers-retired", "managers-redraft", "league", "league-players", "league-dialog",
-                  "league-trades", "league-trades-panel", "league-trades-tree", "league-trades-rankings", "league-trades-redraft")
+                  "league-trades", "league-trades-panel", "league-trades-tree", "league-trades-rankings", "league-trades-redraft",
+                  *NEXT_VIEWS)
 
 
 @pytest.mark.parametrize("view", COVERAGE_VIEWS)

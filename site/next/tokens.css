@@ -1,0 +1,110 @@
+/* Design tokens for the redesign at /next/ (next-site 9.9, docs/next-site.md).
+
+   Dark only: one set of values on :root, no light mode and no theme switch (9.9.3). Every colour is
+   written in OKLCH and adjusted by lightness only (project-standards 9.7). The current site never
+   loads this file, and /next/ never loads site/styles.css.
+
+   Every colour token here is classified in tests/test_colour_contrast.py
+   (test_next_tokens_meet_contrast): text at 4.5:1 and lines at 3:1 on the page and card surfaces. */
+
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: warm near-black, lifted in steps */
+  --page: oklch(.17 .012 50);
+  --card: oklch(.21 .012 50);
+  --raised: oklch(.26 .014 50);
+  --bar: oklch(.15 .012 50);          /* phone tab bar */
+  --rule: oklch(.30 .012 50);         /* dividers and chip outlines (decorative) */
+  --grid: oklch(.27 .012 50);         /* chart gridlines (decorative) */
+  --glow: oklch(.21 .02 60);          /* the soft light at the top of every page (decorative) */
+  --scrim: oklch(.10 .01 50 / .65);   /* behind the season sheet */
+  --shadow: oklch(.08 .01 50 / .6);   /* under the new version note */
+
+  /* Text */
+  --ink: oklch(.95 .008 70);
+  --ink-2: oklch(.86 .01 60);
+  --muted: oklch(.78 .01 60);
+  --ink-on-light: oklch(.18 .02 60);  /* text on light fills (pills, the current week chip) */
+
+  /* Better (blue, hue 250) and worse (red, hue 25), one diverging scale with grey in the middle (9.9.4) */
+  --better-1: oklch(.84 .08 250);
+  --better-2: oklch(.74 .14 250);
+  --better-3: oklch(.62 .16 250);
+  --worse-1: oklch(.82 .08 25);
+  --worse-2: oklch(.70 .16 25);
+  --worse-3: oklch(.60 .18 25);
+  --neutral: oklch(.62 .01 60);
+  --better-wash: oklch(.30 .05 250);  /* the active tab's pill and selected states */
+  --focus: oklch(.80 .12 250);        /* focus rings */
+
+  /* Probabilities: a warm brightness ramp with no blue or red (a likely seed is neither good nor bad) */
+  --prob-1: oklch(.28 .03 75);
+  --prob-2: oklch(.38 .06 75);
+  --prob-3: oklch(.48 .09 78);  /* L lowered from .52 so ink text reaches 4.5:1 */
+  --prob-4: oklch(.68 .11 82);
+  --prob-5: oklch(.84 .12 85);
+
+  /* Medals: gold = league records and champions, silver = season bests, bronze = third / Favorites */
+  --gold: oklch(.84 .13 85);
+  --silver: oklch(.82 .015 250);
+  --bronze: oklch(.72 .10 55);
+  --playoff-wash: oklch(.22 .03 85);  /* playoff weeks on the timeline */
+
+  /* Position pills (fill, with --ink-on-light text) */
+  --pos-qb: oklch(.74 .12 300);
+  --pos-rb: oklch(.76 .11 165);
+  --pos-wr: oklch(.80 .12 85);
+  --pos-te: oklch(.74 .13 50);
+  --pos-def: oklch(.74 .08 120);
+  --pos-k: oklch(.76 .06 200);
+
+  /* Live: green, used for nothing else */
+  --live: oklch(.80 .17 145);
+
+  /* Manager colours (9.9.5): six hues, each light and deep, no blue or red; slot per Manager in
+     config/leagues.yaml (colours), exported as each team's "colour". Lightness .695 and .535 keep all
+     12 inside the dark chart band and every light/deep and neighbouring-hue pair apart for colour-blind
+     readers (dataviz validator, adjacent pairs; docs/next-site.md). Any two of the 12 can still look
+     alike, so a Manager colour always comes with the Manager's name. */
+  --mgr-h1-light: oklch(.695 0.13 60);
+  --mgr-h1-deep: oklch(.535 0.14 60);
+  --mgr-h2-light: oklch(.695 0.13 100);
+  --mgr-h2-deep: oklch(.535 0.13 100);
+  --mgr-h3-light: oklch(.695 0.15 145);
+  --mgr-h3-deep: oklch(.535 0.14 145);
+  --mgr-h4-light: oklch(.695 0.12 172);
+  --mgr-h4-deep: oklch(.535 0.11 172);
+  --mgr-h5-light: oklch(.695 0.13 300);
+  --mgr-h5-deep: oklch(.535 0.16 300);
+  --mgr-h6-light: oklch(.695 0.14 330);
+  --mgr-h6-deep: oklch(.535 0.17 330);
+  --mgr-former: oklch(.62 .01 60);
+
+  /* Type: Newsreader for headings and big numbers, Atkinson Hyperlegible for text.
+     Scale: a perfect fourth (1.333) from 16 px. */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-text: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --step--1: .8125rem;   /* 13 */
+  --step-0: 1rem;        /* 16 */
+  --step-1: 1.333rem;    /* 21 */
+  --step-2: 1.777rem;    /* 28 */
+  --step-3: 2.369rem;    /* 38 */
+  --step-4: 3.157rem;    /* 51 */
+
+  /* Space and shape */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --radius-chip: 8px;
+  --radius-card: 14px;
+  --target: 48px;        /* Material Design 3 touch target */
+  --gutter: 16px;        /* phone side gutter */
+}

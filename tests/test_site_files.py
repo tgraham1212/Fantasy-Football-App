@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from ffapp.stamp import PLACEHOLDER as BARE, fingerprint, stamp_site
+from ffapp.stamp import PLACEHOLDER as BARE, fingerprint, pages_and_scripts, stamp_site
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 WORKFLOWS = SITE.parent / ".github" / "workflows"
@@ -26,10 +26,10 @@ def local_references(path: Path) -> list[str]:
 
 def unstamped(site: Path) -> list[str]:
     missing = []
-    for path in sorted([*site.glob("*.html"), *site.glob("*.js")]):
+    for path in pages_and_scripts(site):
         for ref in local_references(path):
             if not ref.endswith(PLACEHOLDER):
-                missing.append(f"{path.name}: {ref}")
+                missing.append(f"{path.relative_to(site).as_posix()}: {ref}")
     return missing
 
 
@@ -124,3 +124,17 @@ def test_stamp_site_writes_the_fingerprint_everywhere(tmp_path):
     assert f'src="app.js?v={fp}"' in index and f'href="styles.css?v={fp}"' in index
     assert f'CODE = "{fp}"' in (site / "version.js").read_text(encoding="utf-8")
     assert json.loads((site / "version.json").read_text(encoding="utf-8")) == {"code": fp}
+
+
+def test_stamp_site_stamps_subfolders(tmp_path):
+    """Pages and scripts in a subfolder (the redesign at next/) are stamped too; data and vendor
+    files are not."""
+    site = copy_site(tmp_path / "site")
+    (site / "next").mkdir(exist_ok=True)
+    (site / "next" / "probe.html").write_text('<script type="module" src="probe.js?v=__BUILD__"></script>', encoding="utf-8")
+    (site / "next" / "probe.js").write_text('import { x } from "../data.js?v=__BUILD__";', encoding="utf-8")
+    (site / "vendor" / "lib.js").write_text("/* __BUILD__ left alone */", encoding="utf-8")
+    fp = stamp_site(site)
+    assert f'src="probe.js?v={fp}"' in (site / "next" / "probe.html").read_text(encoding="utf-8")
+    assert f'"../data.js?v={fp}"' in (site / "next" / "probe.js").read_text(encoding="utf-8")
+    assert BARE in (site / "vendor" / "lib.js").read_text(encoding="utf-8")

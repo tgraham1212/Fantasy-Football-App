@@ -197,3 +197,68 @@ def test_trade_outlines():
         for fg in tokens:
             for bg in ("surface", "page"):
                 assert contrast(t[fg], t[bg]) >= NON_TEXT_RATIO, f"{mode}: --{fg} on --{bg}"
+
+
+# -- the redesign at /next/ (next-site 9.9, project-standards 9.7.1): dark only, OKLCH tokens ------
+
+from team_palette import to_hex  # noqa: E402
+
+NEXT_CSS = ROOT / "site" / "next" / "tokens.css"
+NEXT_SURFACES = ("page", "card", "raised")
+NEXT_TEXT = ("ink", "ink-2", "muted", "better-1", "better-2", "worse-1", "worse-2", "gold", "silver", "bronze", "live", "focus")
+NEXT_LINE_SURFACES = ("page", "card")
+NEXT_LINES = ("better-3", "worse-3", "neutral", "focus", "prob-4", "prob-5")  # chart marks, focus ring; Manager colours added below
+NEXT_TEXT_ON_FILLS = (  # (text, fill)
+    ("ink-on-light", "better-2"),  # the current week chip
+    ("ink", "better-wash"), ("ink", "bar"), ("muted", "bar"), ("ink", "playoff-wash"), ("muted", "playoff-wash"),
+    ("ink", "prob-1"), ("ink", "prob-2"), ("ink", "prob-3"), ("ink-on-light", "prob-4"), ("ink-on-light", "prob-5"),
+    ("ink-on-light", "pos-qb"), ("ink-on-light", "pos-rb"), ("ink-on-light", "pos-wr"), ("ink-on-light", "pos-te"),
+    ("ink-on-light", "pos-def"), ("ink-on-light", "pos-k"),
+    ("ink-on-light", "gold"), ("ink-on-light", "silver"), ("ink-on-light", "bronze"),
+)
+NEXT_EXEMPT = {
+    "rule": "decorative dividers and chip outlines next to text",
+    "grid": "decorative chart gridlines; the data never depends on them",
+    "glow": "decorative light at the top of the page, under text checked against --page",
+    "scrim": "dims the page behind the season sheet; no text sits on it",
+    "shadow": "decorative shadow under the new version note",
+}
+
+
+def next_token_hexes(css: str) -> dict[str, str]:
+    """The /next/ colour tokens as hex, from their oklch() values."""
+    found = re.findall(r"--([a-z0-9-]+):\s*oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*(?:/\s*[\d.]+\s*)?\)", css)
+    return {name: to_hex(float(L), float(C), float(h)) for name, L, C, h in found}
+
+
+def next_problems(css: str) -> list[str]:
+    t = next_token_hexes(css)
+    managers = tuple(k for k in t if k.startswith("mgr-"))
+    pairs = [(fg, bg, TEXT_RATIO) for fg in NEXT_TEXT for bg in NEXT_SURFACES]
+    pairs += [(fg, bg, TEXT_RATIO) for fg, bg in NEXT_TEXT_ON_FILLS]
+    pairs += [(fg, bg, NON_TEXT_RATIO) for fg in NEXT_LINES + managers for bg in NEXT_LINE_SURFACES]
+    out = []
+    for fg, bg, need in pairs:
+        if fg not in t or bg not in t:
+            out.append(f"/next/ dark: --{fg if fg not in t else bg} is missing from next/tokens.css")
+            continue
+        ratio = contrast(t[fg], t[bg])
+        if ratio < need:
+            out.append(f"/next/ dark: --{fg} on --{bg} is {ratio:.2f}:1, needs {need}:1")
+    checked = {n for fg, bg, _ in pairs for n in (fg, bg)}
+    for name in sorted(set(t) - checked - set(NEXT_EXEMPT)):
+        out.append(f"/next/ dark: --{name} is neither checked nor exempt; add it to a pair or to NEXT_EXEMPT")
+    return out
+
+
+def test_next_tokens_meet_contrast():
+    """project-standards 9.7.1 and next-site 9.9.5.1: the /next/ tokens, in its one dark mode."""
+    found = next_problems(NEXT_CSS.read_text(encoding="utf-8"))
+    assert not found, "\n".join(found)
+
+
+def test_next_check_names_site_tokens_and_ratio():
+    css = NEXT_CSS.read_text(encoding="utf-8")
+    muted = re.search(r"--muted: oklch\([^)]*\)", css).group(0)
+    found = next_problems(css.replace(muted, "--muted: oklch(.58 .01 60)", 1))
+    assert any(p.startswith("/next/ dark: --muted on --card is 4.1") for p in found), found

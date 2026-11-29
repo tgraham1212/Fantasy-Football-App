@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chart Helpers Check</title>
+<!-- Not linked and not site copy: exercises site/next/charts.js for the layout check (docs/next-site.md). -->
+<link rel="stylesheet" href="tokens.css?v=__BUILD__">
+<link rel="stylesheet" href="shell.css?v=__BUILD__">
+<script src="../vendor/d3.min.js?v=__BUILD__"></script>
+<script src="../vendor/plot.umd.min.js?v=__BUILD__"></script>
+</head>
+<body class="check-page">
+<main id="main" class="check-main">
+  <figure id="diverging" class="check-chart"></figure>
+  <figure id="managers" class="check-chart"></figure>
+</main>
+<script type="module">
+import { plotDefaults, gridMark, betterWorse, managerColour } from "./charts.js?v=__BUILD__";
+
+const war = [["A", 3.1], ["B", 1.2], ["C", 0], ["D", -0.8], ["E", -2.4]];
+document.getElementById("diverging").append(Plot.plot(plotDefaults({
+  width: 320, height: 180, x: { label: null }, y: { label: null },
+  marks: [gridMark("x"), Plot.barX(war, { x: (d) => d[1], y: (d) => d[0], fill: (d) => betterWorse(d[1]) }), Plot.ruleX([0])],
+})));
+
+const lines = ["h1-light", "h3-deep", null].flatMap((colour, i) =>
+  [1, 2, 3, 4].map((week) => ({ colour, week, v: 40 + i * 15 + week * (i - 1) * 4 })));
+document.getElementById("managers").append(Plot.plot(plotDefaults({
+  width: 320, height: 180, x: { label: null }, y: { label: null },
+  marks: [gridMark("y"), Plot.line(lines, { x: "week", y: "v", z: "colour", stroke: (d) => managerColour(d), strokeWidth: 2 })],
+})));
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>

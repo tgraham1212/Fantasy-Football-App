@@ -111,7 +111,9 @@ both brackets run exactly as above.
 | League (Strength of Schedule) | Upcoming weeks' projected scores and every pair's win share, behind the Weekly Ranks and Schedule Swap tables | `site/data/<league>/schedule.json` |
 
 During a week, open pages read the live bundle from the relay every 30 to 60 seconds and swap in the
-newer copy of the Forecasts and Games files (`site/updates.js`).
+newer copy of the Forecasts and Games files (`site/updates.js`). The redesign at `/next/` reads the same
+data and bundle through the same scripts, one folder up (`setDataBase("../")` in `site/data.js`;
+[next-site.md](next-site.md)).
 
 ## Keeping This Document Current
 

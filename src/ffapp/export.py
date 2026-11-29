@@ -79,6 +79,11 @@ def _change(current: float | None, previous: float | None) -> float | None:
     return round(current - previous, 4)
 
 
+def playoff_weeks(rules: BracketRules) -> list[int]:
+    """The league's playoff weeks, one per bracket round (next-site 9.9.7.1), e.g. [15, 16, 17]."""
+    return [rules.week_for_round(r) for r in range(1, rules.rounds + 1)]
+
+
 def league_export(store: Store, config: Config, league_key: str) -> dict:
     season = current_season(store, league_key)
     if season is None:
@@ -98,12 +103,14 @@ def league_export(store: Store, config: Config, league_key: str) -> dict:
         previous = store.read_odds(league_key, season, weeks[-2]) if len(weeks) > 1 else None
     prev_by_roster = {t["roster_id"]: _enrich(t) for t in (previous or {}).get("teams", [])}
 
+    colours = config.leagues[league_key].colours
     teams = []
     for stored in latest["teams"]:
         team = _enrich(stored)
         prev = prev_by_roster.get(team["roster_id"])
         change = {k: (_change(team.get(k), prev.get(k)) if prev else None) for k in RATE_KEYS}
-        teams.append({**team, "change": change})
+        # the redesign's fixed Manager colour slot (next-site 9.9.5); None = grey
+        teams.append({**team, "change": change, "colour": colours.get(str(team.get("user_id")))})
 
     history_payloads = {w: store.read_odds(league_key, season, w) for w in weeks}
     history_teams: dict[str, dict[str, list[float | None]]] = {}
@@ -135,6 +142,7 @@ def league_export(store: Store, config: Config, league_key: str) -> dict:
         "runs": latest["runs"],
         "live": latest.get("live"),
         "regular_season_weeks": rules.playoff_week_start - 1,
+        "playoff_weeks": playoff_weeks(rules),
         "playoff_teams": rules.playoff_teams,
         "bottom_column": bottom_column(league),
         "simulated_weeks": latest.get("simulated_weeks", []),
@@ -326,6 +334,9 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             from ffapp.managers import managers_export
 
             managers = managers_export(store, config, key, payload, games, positions)
+            colours = config.leagues[key].colours
+            for m in managers["managers"]:  # former Managers stay grey (next-site 9.9.5)
+                m["colour"] = colours.get(str(m.get("user_id"))) if m.get("current") else None
             managers_path = out_dir / key / "managers.json"
             write_json(managers_path, managers)
             written.append(managers_path)

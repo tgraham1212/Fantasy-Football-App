@@ -41,11 +41,22 @@ def fingerprint(site: Path) -> str:
     return digest.hexdigest()[:FINGERPRINT_LENGTH]
 
 
+# Folders whose files are never stamped: data, and bundled third-party libraries.
+UNSTAMPED_DIRS = frozenset({"data", "vendor"})
+
+
+def pages_and_scripts(site: Path) -> list[Path]:
+    """Every page and script to stamp: ``*.html`` and ``*.js`` anywhere under ``site``, including
+    subfolders such as ``next/`` (the redesign, docs/next-site.md), except data and vendor files."""
+    return [p for p in code_files(site)
+            if p.suffix in (".html", ".js") and p.relative_to(site).parts[0] not in UNSTAMPED_DIRS]
+
+
 def stamp_site(site: Path) -> str:
     """Fingerprint the unstamped site, replace the placeholder in its pages and scripts, and
     write ``version.json``. Returns the fingerprint."""
     fp = fingerprint(site)
-    for path in sorted([*site.glob("*.html"), *site.glob("*.js")]):
+    for path in pages_and_scripts(site):
         text = path.read_text(encoding="utf-8")
         if PLACEHOLDER in text:
             path.write_text(text.replace(PLACEHOLDER, fp), encoding="utf-8", newline="")

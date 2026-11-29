@@ -7,6 +7,18 @@
 
 const overlay = new Map();
 
+/* Where data/ and version.json sit relative to the page: "" for the current site, "../" for the
+   redesign at /next/ (docs/next-site.md), which shares the same data files. */
+let base = "";
+
+export function setDataBase(prefix) {
+  base = prefix || "";
+}
+
+export function dataBase() {
+  return base;
+}
+
 export function setOverlay(files) {
   overlay.clear();
   for (const [path, payload] of Object.entries(files || {})) overlay.set(`data/${path}`, payload);
@@ -16,9 +28,10 @@ export function clearOverlay() {
   overlay.clear();
 }
 
+/* `path` is always written from the site root ("data/dynasty.json"); the base is added here. */
 export async function fetchData(path) {
   if (overlay.has(path)) return structuredClone(overlay.get(path));
-  const res = await fetch(path, { cache: "no-cache" });
+  const res = await fetch(`${base}${path}`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
   return res.json();
 }

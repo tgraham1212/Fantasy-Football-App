@@ -8,9 +8,39 @@ leagues:
   dynasty:
     league_id: "1339662153812025344"
     name: Taco Tuesdays
+    # Each Manager's fixed colour on the redesign at /next/ (next-site 9.9.5, docs/next-site.md), by
+    # Sleeper user id: slots h1..h6 (hues 60, 100, 145, 172, 300, 330), each light or deep, once per
+    # league. A Manager not listed (a former Manager, or a new one not yet given a slot) is grey.
+    colours:
+      "780972667925991424": h1-light   # Gixxersean1
+      "786091801542352896": h1-deep    # KingDso
+      "739284972489293824": h2-light   # corygraham12
+      "785995674914312192": h2-deep    # alwaysflexin
+      "996990298775420928": h3-light   # zagaplooza
+      "739353143170727936": h3-deep    # Jdeguire
+      "1066868199569928192": h4-light  # Z28kid86
+      "475701695121190912": h4-deep    # MattCyg
+      "740075424440332288": h5-light   # khar432
+      "1074157507347689472": h5-deep   # gonzas
+      "75490097898078208": h6-light    # tg1212
+      "877747207384969216": h6-deep    # CheefWiggum
   redraft:
     league_id: "1389347876550770688"
     name: Chris Carter's Fall Guys
+    # Managers in both leagues keep their dynasty colour (next-site 9.9.5).
+    colours:
+      "739272868935974912": h1-light   # jrizzo15
+      "727642823544893440": h1-deep    # NickLove17
+      "739284972489293824": h2-light   # corygraham12
+      "739294851916541952": h2-deep    # DeekBurg
+      "739298321264496640": h3-light   # shanhynes
+      "739353143170727936": h3-deep    # Jdeguire
+      "739328545955999744": h4-light   # micaelaconnors
+      "739705195117895680": h4-deep    # kjern17
+      "740075424440332288": h5-light   # khar432
+      "740044489435017216": h5-deep    # TateFM
+      "75490097898078208": h6-light    # tg1212
+      "740067972349095936": h6-deep    # djernberg
     # Fixed rivals, as pairs of roster ids (a rivalry follows the team when its manager
     # changes), and each season's rivalry week (null = none that season). Read by the
     # Managers page; leagues without this block use the nemesis rule instead.

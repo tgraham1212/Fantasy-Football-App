@@ -36,7 +36,9 @@ SECTIONS = {  # ID prefix -> section heading, in file order
     "CAL": "Calibration page",
     "PV": "Pick values page",
     "MSG": "Messages",
+    "NX": "Redesign (/next/, docs/next-site.md)",
 }
+NEXT_DIR = "next"  # the redesigned site, scanned too; files starting with "_" are test pages
 BLOCK_TAGS = ("p", "li", "h1", "h2", "h3", "title")
 MARKER = re.compile(r"/\*copy:([A-Z]+-\d+)\*/")
 ID_RE = re.compile(r"^\[([A-Z]+-\d+)\] (.*)$")
@@ -336,13 +338,22 @@ def unmarked_script_strings(site: Path, rel: str) -> list[tuple[int, str]]:
     return out
 
 
+def _next_files(site: Path, pattern: str) -> list[str]:
+    return sorted(f"{NEXT_DIR}/{p.name}" for p in (site / NEXT_DIR).glob(pattern) if not p.name.startswith("_"))
+
+
+def html_files(site: Path) -> list[str]:
+    """The pages scanned for copy: the current site's pages and the redesign's under next/."""
+    return [*HTML_FILES, *_next_files(site, "*.html")]
+
+
 def script_files(site: Path) -> list[str]:
-    return sorted(p.name for p in site.glob("*.js"))
+    return sorted(p.name for p in site.glob("*.js")) + _next_files(site, "*.js")
 
 
 def code_entries(site: Path) -> dict[str, CodeEntry]:
     entries: dict[str, CodeEntry] = {}
-    for rel in HTML_FILES:
+    for rel in html_files(site):
         if (site / rel).exists():
             for e in html_entries(site, rel)[0]:
                 entries[e.id] = e
@@ -356,7 +367,7 @@ def code_entries(site: Path) -> dict[str, CodeEntry]:
 
 def coverage_problems(site: Path) -> list[str]:
     problems = []
-    for rel in HTML_FILES:
+    for rel in html_files(site):
         if (site / rel).exists():
             for line, text in html_entries(site, rel)[1]:
                 problems.append(f"site/{rel} line {line}: text without data-copy: {text[:100]}")

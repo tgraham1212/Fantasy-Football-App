@@ -28,6 +28,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 
 FEATURE_DOCS = {
+    "next-site.md": {
+        "diagram": "tools/next_site_diagram.py",
+        "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js"),
+    },
     "refresh-modes.md": {
         "diagram": "tools/refresh_modes_diagram.py",
         "code": ("relay/worker.js", ".github/workflows/hot.yml", ".github/workflows/refresh.yml", "site/updates.js", "site/refresh.js"),

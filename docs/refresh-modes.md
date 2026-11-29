@@ -15,7 +15,7 @@ than a Worker has.
 - **Mode and timing:** `relay/worker.js` (`mode()`, and `tick()`, which the cron trigger runs each minute).
 - **Runs:** `.github/workflows/hot.yml` (`python -m ffapp hot`) and `.github/workflows/refresh.yml`
   (`python -m ffapp refresh`).
-- **Page side:** `site/updates.js` (reads the live bundle) and `site/refresh.js` (the Refresh Data button).
+- **Page side:** `site/updates.js` (reads the live bundle) and `site/refresh.js` (the Refresh Data button). The redesign at `/next/` uses the same `site/updates.js`, reading `data/` and `version.json` one folder up through `dataBase()` in `site/data.js` ([next-site.md](next-site.md)).
 - **Tests:** `relay/worker.test.mjs` (every mode and transition, the button), `tests/test_hot.py` (the
   bundle), `tests/test_storage_tiers.py` (what is committed and what is rebuilt).
 

@@ -12,7 +12,7 @@
 
 import { CODE, STAMPED } from "./version.js?v=__BUILD__";
 import { dataArrived } from "./refresh.js?v=__BUILD__";
-import { clearOverlay, setOverlay } from "./data.js?v=__BUILD__";
+import { clearOverlay, dataBase, setOverlay } from "./data.js?v=__BUILD__";
 
 const CHECK_MS = 60_000;
 const LIVE_CHECK_MS = 30_000;
@@ -58,7 +58,7 @@ async function check() {
   state.busy = true;
   try {
     if (STAMPED) {
-      const version = await fetchJson("version.json").catch(() => null);
+      const version = await fetchJson(`${dataBase()}version.json`).catch(() => null);
       if (version && version.code && version.code !== CODE) {
         state.outdated = true;
         clearTimeout(state.timer);
@@ -66,7 +66,7 @@ async function check() {
         return;
       }
     }
-    const index = await fetchJson("data/index.json");
+    const index = await fetchJson(`${dataBase()}data/index.json`);
     if (newer(index.last_refresh, state.loaded)) {
       state.index = index;
       state.loaded = index.last_refresh;

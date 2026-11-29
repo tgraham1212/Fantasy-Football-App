@@ -17,7 +17,7 @@ A spec not yet brought to the standard has no row; its "no standard review" find
 |---|---|---|---|---|---|
 | 9.5.1 | Phone widths from statistics | `project-standards` | `openspec/config.yaml`, the dated StatCounter figures, next due 2027-10 | 2026-11-23 | Pass (confirmed when the feature was built) |
 | 9.6 | Material Design 3 usability | `project-standards` | the live site, focus and pressed states and the type scale | 2026-11-25 | Pass (re-inspected after linked 4.9.3.1 was added by league-records; League page touch targets, focus and pressed states checked) |
-| 9.7 | Colour standard | `project-standards` | `site/styles.css`, adjusted tokens carry their OKLCH note | 2026-11-28 | Pass (re-inspected after linked 4.9.8.4 was added by league-preseason: the 13 --grade-* and 3 --ps-* bar tokens carry their OKLCH notes; earlier: 4.9.7.6 and 4.9.7.6.1 by league-draft, 4.9.6.6 by league-strength-of-schedule; requirement unchanged) |
+| 9.7 | Colour standard | `project-standards` | `site/styles.css`, adjusted tokens carry their OKLCH note | 2026-11-28 | Pass (re-inspected after linked 9.9.3 to 9.9.8 were added by next-foundation: `site/next/tokens.css` writes every colour in OKLCH and its one adjusted token, --prob-3, carries its lightness note; earlier: linked 4.9.8.4 added by league-preseason: the 13 --grade-* and 3 --ps-* bar tokens carry their OKLCH notes; earlier: 4.9.7.6 and 4.9.7.6.1 by league-draft, 4.9.6.6 by league-strength-of-schedule; requirement unchanged) |
 | 10.1 | Requirements standard recorded | `project-standards` | `openspec/config.yaml` (context and `rules.tasks`), `CLAUDE.md` | 2026-11-23 | Pass (inspected against the repository) |
 | 10.4 | Tolerances on values | `project-standards` | `openspec/inspection-checklist.md`, the spec's standard review | 2026-11-23 | Pass (the maintainer's review of every spec) |
 | 10.5 | Rationale where not obvious | `project-standards` | `openspec/inspection-checklist.md`, the spec's standard review | 2026-11-23 | Pass (the maintainer's review of every spec) |
@@ -135,14 +135,16 @@ A spec not yet brought to the standard has no row; its "no standard review" find
 | 9.2.1.1 | Manager names on one line | `league-odds-site` | the live site at 360 px, no Manager name in the Forecast table wraps | 2026-11-23 | Pass (confirmed when the feature was built) |
 | 9.3 | Public pages | `league-odds-site` | the live site opened in a private browser window shows every page | 2026-11-23 | Pass (confirmed when the feature was built) |
 | 11.1 | Static site | `league-odds-site` | `site/` holds only HTML, CSS, JavaScript and data files, and its scripts fetch only `site/data/` and the relay | 2026-11-23 | Pass (confirmed when the feature was built) |
+| 9.9.4 | Blue for better, red for worse | `next-site` | `site/next/tokens.css`, the diverging tokens (`--better-*` hue 250, `--worse-*` hue 25, `--neutral` grey) and their use in `site/next/charts.js` (`divergingScale`, `betterWorse`) | 2026-11-28 | Pass (confirmed when the feature was built) |
+| 9.9.8 | One chart style | `next-site` | `site/next/charts.js`, every axis, grid and series colour read from the tokens through `token()`, no colour literal | 2026-11-28 | Pass (confirmed when the feature was built) |
 
 ## Spec Standard Reviews
 
 | Spec | Last reviewed | Result | Notes |
 |---|---|---|---|
 | `needs` | 2026-11-23 | Pass | Twelve needs, each with children; no orphans found, so no need added |
-| `project-standards` | 2026-11-24 | Pass | Re-reviewed after the archive synced 10.1 to 10.13 (approved in group 7) into the main spec, with 10.8.1's re-inspection scenarios set to the maintainer's linked-requirement rule; earlier: 8 existing requirements became 11 under 9.5 to 9.8, 10.10.1, 10.14 and 10.15 |
-| `layout-checks` | 2026-11-23 | Pass | 6 requirements became 9 under 9.4; WebKit and Firefox widths corrected to 440 and 1280 |
+| `project-standards` | 2026-11-28 | Pass | Re-reviewed after next-foundation changed 9.7.1 (current site in light and dark mode, `/next/` in dark mode only, failures name the site; one SHALL, Traces to 9.7; 9 kept); earlier: re-reviewed after the archive synced 10.1 to 10.13 into the main spec; 8 existing requirements became 11 under 9.5 to 9.8, 10.10.1, 10.14 and 10.15 |
+| `layout-checks` | 2026-11-28 | Pass | Re-reviewed after next-foundation changed 9.4 (the `/next/` pages join the widths and engines) and 9.4.4 (dark mode only for `/next/`); each keeps one SHALL and its values; earlier: 6 requirements became 9 under 9.4, WebKit and Firefox widths corrected to 440 and 1280 |
 | `site-copy` | 2026-11-23 | Pass | 6 requirements became 9 under 10.16 |
 | `calculation-docs` | 2026-11-23 | Pass | 3 requirements became 4 under 8.2 |
 | `start-percentage-snapshots` | 2026-11-23 | Pass | 5 requirements became 9 under 6.7 |
@@ -183,3 +185,4 @@ A spec not yet brought to the standard has no row; its "no standard review" find
 | `preseason-page` | 2026-11-28 | Pass | New: 10 requirements under 4.9.8 (league-preseason); share bars within 1 px, 13 grade colours at 4.5:1 or better in both modes, redraft Draft Strength column, phone rows at 360 to 440 px; terms per the glossary |
 | `rookie-pick-values` | 2026-11-28 | Pass | New: 14 requirements under 4.12 (rookie-pick-values); groups as exact slot ranges (1–4, 5–8, 9–12), eight seasons, values to 0.01, mock drafts May to August, the next draft's third from the Forecast, picks further away at the round average |
 | `pick-values-page` | 2026-11-28 | Pass | New: 6 requirements under 8.3 (rookie-pick-values); a table view for every chart, 48 px phone touch targets, no sideways scroll at 360 to 440 px, credit to DLF and mizelle.net; terms per the glossary |
+| `next-site` | 2026-11-28 | Pass | New: 15 requirements under 9.9 (next-foundation): one SHALL each, values with tolerances (OKLCH lightness 0.17 +/- 0.03, hues +/-10 degrees, 20-degree hue gap, 700 px, 48 x 48 px, 3:1); terms per the glossary (Managers, Players); 9.9.4 and 9.9.8 verified by Inspection with checklist rows |

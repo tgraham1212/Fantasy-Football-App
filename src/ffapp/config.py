@@ -45,6 +45,7 @@ class LeagueConfig:
     name: str
     rivals: Rivals | None = None
     keepers: dict[str, tuple[str, ...]] = field(default_factory=dict)  # season -> Sleeper ids kept (rules tracked outside Sleeper)
+    colours: dict[str, str] = field(default_factory=dict)  # Sleeper user id -> Manager colour slot (next-site 9.9.5)
 
 
 @dataclass(frozen=True)
@@ -91,7 +92,9 @@ class Config:
 
 _TOP_KEYS = {"leagues", "overrides", "simulation", "ratings", "site"}
 _SITE_KEYS = {"refresh_url"}
-_LEAGUE_KEYS = {"league_id", "name", "rivals", "keepers"}
+_LEAGUE_KEYS = {"league_id", "name", "rivals", "keepers", "colours"}
+# The redesign's Manager colours (next-site 9.9.5, docs/next-site.md): 6 hues in a light and a deep step.
+COLOUR_SLOTS = tuple(f"h{h}-{step}" for h in range(1, 7) for step in ("light", "deep"))
 _RIVALS_KEYS = {"pairs", "rivalry_week"}
 _OVERRIDE_KEYS = {"league", "season", "from_week", "scoring"}
 _SIMULATION_KEYS = {"residual_scale", "replacement_top_n", "prior_weeks"}
@@ -126,7 +129,28 @@ def _parse_league(key: str, raw: Any) -> LeagueConfig:
     if not isinstance(name, str) or not name:
         raise ConfigError(f"{where}.name must be a non-empty string")
     return LeagueConfig(key=key, league_id=league_id, name=name, rivals=_parse_rivals(mapping.get("rivals"), where),
-                        keepers=_parse_keepers(mapping.get("keepers"), where))
+                        keepers=_parse_keepers(mapping.get("keepers"), where),
+                        colours=_parse_colours(mapping.get("colours"), where))
+
+
+def _parse_colours(raw: Any, where: str) -> dict[str, str]:
+    """``colours: {"<sleeper user id>": "h1-light", ...}``: each Manager's fixed colour on the redesign
+    (next-site 9.9.5). A slot is used once per league; Managers not listed are drawn grey."""
+    if raw is None:
+        return {}
+    where = f"{where}.colours"
+    mapping = _require_mapping(raw, where)
+    out: dict[str, str] = {}
+    for user_id, slot in mapping.items():
+        user_id = str(user_id)
+        if not user_id.isdigit():
+            raise ConfigError(f"{where} keys must be Sleeper user ids, got {user_id!r}")
+        if slot not in COLOUR_SLOTS:
+            raise ConfigError(f"{where}.{user_id} must be one of {', '.join(COLOUR_SLOTS)}, got {slot!r}")
+        if slot in out.values():
+            raise ConfigError(f"{where} uses {slot} twice")
+        out[user_id] = slot
+    return out
 
 
 def _parse_keepers(raw: Any, where: str) -> dict[str, tuple[str, ...]]:

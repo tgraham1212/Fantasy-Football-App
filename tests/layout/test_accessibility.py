@@ -1,4 +1,4 @@
-"""Accessibility (WCAG 2.2 AA, axe-core, light and dark mode) and Material Design 3 touch targets, in Chromium.
+"""Accessibility (WCAG 2.2 AA, axe-core, light and dark mode; dark only for the redesign at /next/) and Material Design 3 touch targets, in Chromium.
 
 Both compare against baselines in tests/baselines/ that may only shrink: a new finding fails,
 and a listed finding that is gone fails until it is removed (UPDATE_BASELINES=1 rewrites)."""
@@ -10,13 +10,19 @@ from pathlib import Path
 import pytest
 
 from tests.baselines import compare
-from tests.layout.controls import CONTROL_QUERY, VIEWS
+from tests.layout.controls import CONTROL_QUERY, NEXT_VIEWS, VIEWS
 
 AXE = Path(__file__).resolve().parent / "vendor" / "axe.min.js"
 from tests.layout.conftest import WIDE_FONT  # noqa: E402  (shared with the other layout tests)
 VIEWS_CHECKED = ("predictions", "games", "games-final", "games-states", "positions", "positions-past", "war", "war-all", "war-dialog", "calibration", "pick-values",
                  "managers", "managers-retired", "managers-redraft",
-                 "league-trades-panel", "league-trades-tree", "league-trades-rankings")
+                 "league-trades-panel", "league-trades-tree", "league-trades-rankings", *NEXT_VIEWS)
+
+
+def modes(view: str) -> tuple[str, ...]:
+    """The current site is checked in light and dark mode; the redesign at /next/ has only its dark
+    mode (layout-checks 9.4.4, next-site 9.9.3)."""
+    return ("dark",) if view in NEXT_VIEWS else ("light", "dark")
 AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]
 TARGET = 48  # px, Material Design 3 touch target
 
@@ -53,7 +59,7 @@ def test_accessibility_wcag_22_aa(open_page):
     found = set()
     for view in VIEWS_CHECKED:
         for width in (390, 1280):
-            for mode in ("light", "dark"):
+            for mode in modes(view):
                 page = _open(open_page, view, width)
                 found |= _axe_findings(page, view, width, mode)
                 page.close()

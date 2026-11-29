@@ -93,6 +93,21 @@ def test_coverage_finds_unmarked_text(project):
     assert not any("Rush yds" in p for p in problems)  # short labels are not copy
 
 
+def test_coverage_scans_the_redesign(project):
+    """Pages and scripts under next/ are scanned; test pages starting with "_" are not."""
+    nxt = project / "site" / "next"
+    nxt.mkdir()
+    (nxt / "week.html").write_text('<h1 data-copy="NX-01">Week</h1><p>An unmarked line on the new page.</p>', encoding="utf-8")
+    (nxt / "shell.js").write_text('const T = /*copy:NX-02*/"The page is being rebuilt here.";\nconst U = "Another sentence with no marker here.";\n', encoding="utf-8")
+    (nxt / "_charts-check.html").write_text("<p>A test page that is never copy.</p>", encoding="utf-8")
+    problems = sc.coverage_problems(project / "site")
+    assert any("next/week.html" in p and "An unmarked line" in p for p in problems)
+    assert any("next/shell.js line 2" in p for p in problems)
+    assert not any("_charts-check" in p for p in problems)
+    entries = sc.code_entries(project / "site")
+    assert entries["NX-01"].file == "next/week.html" and entries["NX-02"].file == "next/shell.js"
+
+
 # -- statuses -----------------------------------------------------------------------------------
 
 

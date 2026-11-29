@@ -1,0 +1,149 @@
+# How the Redesign at /next/ Works
+
+The site is being redesigned: dark only, one colour language, six tabs by question (Home, Week, Season, Managers, Players, History), and charts drawn with Observable Plot. The new site is built **beside** the current one. It lives in `site/next/`, ships with every deploy and is served at `fantasyfoosball.net/next/`, while the current site at `/` stays as it is until the redesign is finished on desktop and phone. This document covers the foundation every tab is built on: the shell, the tokens, the Manager colours, where the data comes from, the checks, and the plan for replacing the current site. The requirements are in `openspec/specs/next-site/spec.md` (9.9 and below).
+
+- **Code:**
+  - `site/next/shell.js`: league and week from the address, header, tabs, league switch, phone tab bar, update check.
+  - `site/next/timeline.js`: the season timeline, the stepper and the season sheet.
+  - `site/next/charts.js`: chart helpers.
+  - `site/next/tokens.css`: colours, type and spacing, dark only.
+  - `site/next/shell.css`.
+  - The six tab pages in `site/next/`.
+  - `site/data.js`: `setDataBase`, the shared data path.
+  - `src/ffapp/export.py`: each team's `colour` and the league's `playoff_weeks`.
+  - `src/ffapp/config.py`: the `colours` block.
+  - `src/ffapp/stamp.py`: stamps subfolders.
+  - `src/ffapp/site_copy.py`: scans `next/`.
+- **Runs:** `python -m ffapp build`, and every cold run's export, write the two new fields into `site/data/`. Every deploy uploads all of `site/`, stamped by `python -m ffapp stamp-site`, so `/next/` goes out with the current site.
+- **Tests:**
+  - `tests/test_next_site.py`: deploy, `noindex`, Manager colours and playoff weeks.
+  - `tests/layout/test_next_shell.py`: the shell in a browser.
+  - `tests/test_colour_contrast.py`: `test_next_tokens_meet_contrast`.
+  - `tests/layout/test_layout.py` and `tests/layout/test_accessibility.py`: the `next-*` views, in dark mode only.
+  - `tests/test_site_files.py`: subfolder stamping.
+  - `tests/test_site_copy.py`: `next/` scanned.
+
+## Diagram
+
+![How the redesign at /next/ is put together: its sources, where the data is stored, the build steps, the pages and where they show](images/next-site/diagram.svg)
+
+Read it left to right. A solid box is a record, committed to git and kept forever. A dashed box is rebuilt and never committed. The arrows in column 3 are the order of the build steps.
+
+Redraw it after changing a source, a stored path, a build step or what the `/next/` shell shows with `python -X utf8 tools/next_site_diagram.py`. Its wording must match this document.
+
+## Built Beside the Current Site
+
+```
+site/
+  index.html, app.js, styles.css ...   the current site, served at /
+  data/                                one copy of the data, read by both
+  vendor/                              Chart.js (current site); D3 and Plot (redesign)
+  next/                                the redesign, served at /next/ (noindex, not linked)
+```
+
+- **No visible change to the current site.** Backend changes for the redesign only add: new fields and new files. Nothing the current site reads is renamed or removed until the cutover.
+- **The current site is frozen for features** while the redesign is built. It gets fixes only, so no feature has to be built twice.
+- **Hidden but public.** Each `/next/` page has `<meta name="robots" content="noindex">`, and no current-site page links to `/next/`.
+
+## Where the Data Comes From
+
+The redesign reads the same files and the same live bundle as the current site, through the same scripts:
+- `shell.js` calls `setDataBase("../")` from `site/data.js`. `fetchData("data/...")` then fetches one folder up, while live bundle files stay keyed as `data/...`.
+- `site/updates.js` reads `data/index.json` and `version.json` through `dataBase()`. The update check, the live bundle swap and the new version note therefore work on `/next/` exactly as on the current site (see [refresh-modes.md](refresh-modes.md)).
+
+The redesign needs two new fields, both added by the export:
+
+| Field | Where | What |
+|---|---|---|
+| `colour` | each team in `<league>.json`, each Manager in `<league>/managers.json` | The Manager's colour slot from `config/leagues.yaml`, or `null` for a former Manager or one not yet given a slot. |
+| `playoff_weeks` | `<league>.json` | One week per bracket round from Sleeper's `playoff_week_start`, such as `[15, 16, 17]`. |
+
+The timeline marks a week past, current or future from `<league>/games/index.json`. The current week shows **Live** while any game card in its week file is in the `scoring` or `bench_only` state.
+
+## Tokens and Manager Colours
+
+`site/next/tokens.css` holds every colour, written in OKLCH, on `:root` only. There is no light mode and no theme switch. The groups are:
+
+| Group | Tokens | Rule |
+|---|---|---|
+| Surfaces | `--page`, `--card`, `--raised` | warm near-black, lightness .17, .21 and .26 |
+| Text | `--ink`, `--ink-2`, `--muted`, `--ink-on-light` | at least 4.5:1 on every surface it sits on |
+| Better and worse | `--better-1..3` (hue 250), `--worse-1..3` (hue 25), `--neutral` | blue is better and red is worse on every page, with grey at the reference |
+| Probabilities | `--prob-1..5` | a warm brightness ramp with no blue or red |
+| Medals | `--gold`, `--silver`, `--bronze` | gold for league records and champions, silver for season bests, bronze for third and Favorites |
+| Positions | `--pos-qb`, `--pos-rb`, `--pos-wr`, `--pos-te`, `--pos-def`, `--pos-k` | pill fills with `--ink-on-light` text |
+| Live | `--live` | green, used for nothing else |
+| Managers | `--mgr-h1-light` to `--mgr-h6-deep`, `--mgr-former` | see below |
+
+**Manager colours.**
+- **The palette:** six hues (60, 100, 145, 172, 300, 330) at a light step (L .695) and a deep step (L .535). Every hue is at least 20 degrees from blue and red, which already mean better and worse.
+- **Assignment:** each Manager's slot is set in `config/leagues.yaml` under `colours`, keyed by Sleeper user id, so the colour follows the Manager through Team Name changes. A Manager in both leagues has the same slot in each. A Manager with no slot is drawn grey (`--mgr-former`).
+- **Changing one:** a one-line config edit, then a build.
+
+**Colour-blind check** (the dataviz palette validator, dark mode, on the card surface, in slot order):
+- The first values, taken from the design canvas (light .78 to .86, deep .64 to .66), failed. They sat above the dark chart lightness band, and h1-light and h1-deep were too close (ΔE 14.1, under the floor of 15).
+- With lightness .695 and .535, and teal moved from hue 185 to 172, every check passes on neighbouring slots. The worst colour-blind ΔE is 15.0 and the worst normal-vision ΔE is 16.0. All 12 colours reach at least 3:1 on the card.
+- Compared across all pairs, some pairs still look alike to some readers. That is unavoidable with 12 colours and no blue or red, so **a Manager colour always comes with the Manager's name**: there are no colour-only legends.
+
+**Type:**
+- Newsreader is used for headings and big numbers, Atkinson Hyperlegible for everything else. Both are self-hosted in `site/next/fonts/` under the SIL Open Font License, so no page asks another server for anything.
+- The type scale is a perfect fourth from 16 px.
+
+## The Shell: What a Tab Change Builds On
+
+Each tab page is a plain HTML page that loads `tokens.css`, `shell.css` and `shell.js`. A tab change adds its own script and styles and draws into `<main>`:
+
+```js
+import { onShell, withLeague } from "./shell.js?v=__BUILD__";
+import { plotDefaults, divergingScale, betterWorse, managerColour, token } from "./charts.js?v=__BUILD__";
+
+onShell(({ index, league, leagueData, gamesIndex, week }) => {
+  // runs once the data is loaded, and again whenever newer data or a live bundle is swapped in
+});
+```
+
+**What the shell draws:**
+- **Desktop header:** the league name, the six tabs (the open one has `aria-current="page"`) and the Dynasty/Redraft switch. The switch opens the same tab for the other league and keeps `?week` on Week.
+- **Phone, below 700 px:** the tabs move to a bar fixed to the bottom of the screen, with icons and labels and touch targets of at least 48 x 48 px. The page gets bottom padding so its last line scrolls clear.
+- **Timeline, on Home and Week:**
+  - At 700 px and wider, a row of chips: Draft, Preseason, weeks 1 to N, then playoff rounds named Quarters, Semis and Final by rounds left.
+  - Below 700 px, a stepper (previous, the shown week, next) whose label opens the season sheet, a `<dialog>` listing every chip. Choosing a chip opens that week; Escape or a tap outside closes the sheet.
+  - Draft and Preseason open Season, where this season's Draft and Preseason live.
+- **Address:** `?league=dynasty|redraft` (default: the first league in `index.json`) and, on Week, `?week=N` (default: the current week).
+
+**Chart helpers** (`charts.js`): charts use Observable Plot on D3, loaded from `site/vendor/` by the pages that draw charts.
+- `token(name)` reads a CSS variable, so no chart carries a colour value.
+- `plotDefaults()` sets the font, muted axes and no background.
+- `gridMark()` draws gridlines in `--grid`.
+- `divergingScale()` and `betterWorse()` apply blue, grey and red.
+- `managerColour(record)` maps a `colour` slot to its token.
+
+The unlinked `site/next/_charts-check.html` draws one example of each, for the layout check.
+
+## Checks
+
+| Check | What runs on `/next/` |
+|---|---|
+| Stamping | `stamp-site` stamps every `*.html` and `*.js` under `site/` except `data/` and `vendor/`, so `next/` pages and imports get the fingerprint. |
+| Site copy | `site-copy` scans `next/*.html` and `next/*.js`, skipping files starting with `_`. `/next/` copy IDs start `NX-`, under "Redesign" in `site-copy.txt`. |
+| Contrast | `test_next_tokens_meet_contrast` converts the OKLCH tokens and checks text at 4.5:1 and lines and Manager colours at 3:1, in dark mode only. Every token is checked or exempt with a reason. |
+| Layout | the `next-*` views load at every tested width and engine, and every `/next/` control is registered in `tests/layout/controls.py`. |
+| Accessibility | axe-core (WCAG 2.2 AA) and the 48 px touch target check run on the `next-*` views, in dark mode only. |
+
+## The Cutover
+
+When every tab is finished on desktop and phone, a final change (`next-cutover`) will:
+1. Move `site/next/` to `site/`, keep the current site at `/classic/` for a few weeks, then delete it.
+2. Retire the current site's page requirements (`openspec/retired-requirements.md`), and narrow 9.7.1 and 9.4.4 to dark mode only.
+3. Update the standards text in `openspec/config.yaml` and `CLAUDE.md` ("light and dark mode").
+4. Drop Chart.js from `site/vendor/` and the data base path from `site/data.js`.
+
+## Keeping This Document Current
+
+Update this document and redraw the diagram in the same change whenever any of these change:
+- the shell (`site/next/shell.js`, `site/next/timeline.js`);
+- the chart helpers (`site/next/charts.js`);
+- the tokens (`site/next/tokens.css`);
+- the shared data path (`site/data.js`).
+
+A tab change that only adds its own page script needs a line here only if it adds to the shell's API. Keep the Manager colour section in step with `config/leagues.yaml` and with the colour-blind check when a colour changes.

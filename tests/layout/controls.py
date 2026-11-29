@@ -33,9 +33,11 @@ LANDMARKS = (
     "#mgr-picker", ".mgr-bar", ".mgr-season", ".mgr-cardtabs", ".mgr-card",
     "#lg-tabs", "#lg-views", "#lg-dialog", "#lg-dialog .dialog-head", "#lg-dialog-close", "#sos-controls",
     "#dr-controls", "#ps-controls",
+    # the redesign at /next/ (docs/next-site.md)
+    ".site-header > *", ".timeline-row", ".stepper", ".tab-bar", "main.main",
 )
 # Elements that must stay inside the screen horizontally.
-INSIDE = ("header.top > *", "#refresh-note", "#version-note", "#subtabs")
+INSIDE = ("header.top > *", "#refresh-note", "#version-note", "#subtabs", ".site-header > *", ".stepper", ".tab-bar", ".timeline-row")
 # What the coverage test treats as a control.
 CONTROL_QUERY = "button, select, summary, a[href], [tabindex]:not([tabindex='-1'])"
 
@@ -90,6 +92,14 @@ def _positions_past(page):
     page.wait_for_timeout(500)
 
 
+def _next_sheet(page):
+    """The redesign's season sheet, opened from the week stepper (phones only: on wider screens the
+    chip row shows and the stepper is hidden)."""
+    if page.locator("#step-open").is_visible():
+        page.click("#step-open")
+        page.wait_for_timeout(300)
+
+
 VIEWS = {
     "predictions": View("predictions", f"index.html#{LEAGUE}"),
     "games": View("games", f"index.html#{LEAGUE}/games"),
@@ -120,7 +130,26 @@ VIEWS = {
     "league-trades-tree": View("league-trades-tree", f"index.html#{LEAGUE}/league/trades/{TRADE}/tree/{TRADE_UID}"),
     "league-trades-rankings": View("league-trades-rankings", f"index.html#{LEAGUE}/league/trades"),
     "league-trades-redraft": View("league-trades-redraft", f"index.html#redraft/league/trades/history/{REDRAFT_TRADE}"),
+    # the redesign at /next/ (next-site 9.9): six tab pages, the Week stepper's season sheet
+    "next-home": View("next-home", f"next/index.html?league={LEAGUE}"),
+    "next-week": View("next-week", f"next/week.html?league={LEAGUE}"),
+    "next-season": View("next-season", f"next/season.html?league={LEAGUE}"),
+    "next-managers": View("next-managers", f"next/managers.html?league={LEAGUE}"),
+    "next-players": View("next-players", f"next/players.html?league={LEAGUE}"),
+    "next-history": View("next-history", "next/history.html?league=redraft"),
+    "next-week-sheet": View("next-week-sheet", f"next/week.html?league={LEAGUE}", _next_sheet),
 }
+NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet")
+
+
+def _sheet_act(action: str):
+    """Open or close the redesign's season sheet where the stepper shows (below 700 px)."""
+    def act(page, relay, ctx):
+        if not page.locator("#step-open").is_visible():
+            return
+        page.click("#step-open" if action == "open" else "#sheet-close")
+        page.wait_for_timeout(300)
+    return act
 
 
 @dataclass(frozen=True)
@@ -525,6 +554,19 @@ CONTROLS: tuple[Control, ...] = (
             (State("opened", click(".pv-table-view summary", 400)),),
             grow=("main section.card",), below="self"),
     Control("pick value table scroll", "pick-values", ".table-wrap[tabindex]"),
+
+    # The redesign at /next/ (next-site 9.9): links that open another page, and the season sheet
+    Control("next brand", "next-home", "a.brand"),
+    Control("next tabs", "next-home", "a.tab-link"),
+    Control("next tab bar", "next-home", "a.bar-link"),
+    Control("next league switch", "next-home", "a.league-link"),
+    Control("next current site link", "next-home", "#old-link"),
+    Control("next timeline chips", "next-week", ".timeline-row a.chip"),
+    Control("next week stepper", "next-week", "a.step-btn"),
+    Control("next season sheet", "next-week", "#step-open",
+            (State("opened", _sheet_act("open")), State("closed", _sheet_act("close"))), regions=("#season-sheet",)),
+    Control("next sheet chips", "next-week-sheet", ".sheet-grid a.chip"),
+    Control("next sheet close", "next-week-sheet", "#sheet-close"),
 )
 
 
