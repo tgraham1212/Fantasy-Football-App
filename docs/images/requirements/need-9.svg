@@ -1300,7 +1300,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="20198" y="6294">open game at 1000 px and wider, with a</text>
 <text class="rtext" x="20198" y="6308">finished week&#x27;s list as one row of result</text>
 <text class="rtext" x="20198" y="6322">cards above the open game, and the list or …</text>
-<text class="spec" x="20198" y="6341">week-page · proposed</text>
+<text class="spec" x="20198" y="6341">week-page</text>
 <path class="trace" d="M20320.0,6230 V4296 H460.0 V4288" marker-end="url(#openg)"/>
 <rect class="ext" x="20500" y="6230" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20500.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
@@ -1324,33 +1324,33 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="21120" y="6230" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21120.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21250.0" y="6243" text-anchor="middle">«requirement»</text>
-<text x="21250.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.7.2</tspan><tspan class="rname" dx="6">Award cards</tspan></text>
-<text class="rtext" x="21128" y="6280">Each award SHALL show its name, its value</text>
-<text class="rtext" x="21128" y="6294">(with the Player&#x27;s name for Best Player and</text>
-<text class="rtext" x="21128" y="6308">Costliest Player) and its Manager in the</text>
-<text class="rtext" x="21128" y="6322">Manager&#x27;s colour, with a League record tag …</text>
-<text class="spec" x="21128" y="6341">week-page · proposed</text>
-<path class="trace" d="M21250.0,6230 V5100 H770.0 V5092" marker-end="url(#openg)"/>
+<text x="21250.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.6.1</tspan><tspan class="rname" dx="6">Playoff bracket</tspan></text>
+<text class="rtext" x="21128" y="6280">In a playoff week the Week page SHALL draw the</text>
+<text class="rtext" x="21128" y="6294">championship bracket by round, each team with</text>
+<text class="rtext" x="21128" y="6308">its seed and either its final score once the</text>
+<text class="rtext" x="21128" y="6322">game is played or its Forecast to reach tha…</text>
+<text class="spec" x="21128" y="6341">week-page</text>
+<path class="trace" d="M21250.0,6230 V5904 H1080.0 V5896" marker-end="url(#openg)"/>
 <rect class="ext" x="21430" y="6230" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21430.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21560.0" y="6243" text-anchor="middle">«requirement»</text>
-<text x="21560.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.7.3</tspan><tspan class="rname" dx="6">Forecast movement chart</tspan></text>
-<text class="rtext" x="21438" y="6280">In a regular-season week the recap SHALL draw</text>
-<text class="rtext" x="21438" y="6294">each Manager&#x27;s Playoff Forecast before and</text>
-<text class="rtext" x="21438" y="6308">after the week as a grey and a white dot</text>
-<text class="rtext" x="21438" y="6322">joined by a line, blue for a rise and red f…</text>
-<text class="spec" x="21438" y="6341">week-page · proposed</text>
-<path class="trace" d="M21560.0,6230 V6177 H770.0 V6164" marker-end="url(#openg)"/>
+<text x="21560.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.7.2</tspan><tspan class="rname" dx="6">Award cards</tspan></text>
+<text class="rtext" x="21438" y="6280">Each award SHALL show its name, its value</text>
+<text class="rtext" x="21438" y="6294">(with the Player&#x27;s name for Best Player and</text>
+<text class="rtext" x="21438" y="6308">Costliest Player) and its Manager in the</text>
+<text class="rtext" x="21438" y="6322">Manager&#x27;s colour, with a League record tag …</text>
+<text class="spec" x="21438" y="6341">week-page</text>
+<path class="trace" d="M21560.0,6230 V5105 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="21740" y="6230" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21740.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21870.0" y="6243" text-anchor="middle">«requirement»</text>
-<text x="21870.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.6.1</tspan><tspan class="rname" dx="6">Playoff bracket</tspan></text>
-<text class="rtext" x="21748" y="6280">In a playoff week the Week page SHALL draw the</text>
-<text class="rtext" x="21748" y="6294">championship bracket by round, each team with</text>
-<text class="rtext" x="21748" y="6308">its seed and either its final score once the</text>
-<text class="rtext" x="21748" y="6322">game is played or its Forecast to reach tha…</text>
-<text class="spec" x="21748" y="6341">week-page · proposed</text>
-<path class="trace" d="M21870.0,6230 V5914 H1080.0 V5896" marker-end="url(#openg)"/>
+<text x="21870.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.7.3</tspan><tspan class="rname" dx="6">Forecast movement chart</tspan></text>
+<text class="rtext" x="21748" y="6280">In a regular-season week the recap SHALL draw</text>
+<text class="rtext" x="21748" y="6294">each Manager&#x27;s Playoff Forecast before and</text>
+<text class="rtext" x="21748" y="6308">after the week as a grey and a white dot</text>
+<text class="rtext" x="21748" y="6322">joined by a line, blue for a rise and red f…</text>
+<text class="spec" x="21748" y="6341">week-page</text>
+<path class="trace" d="M21870.0,6230 V6182 H770.0 V6164" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6448 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6452">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6448 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6452">«trace»: extra parent</text>
 <path class="verify" d="M680,6448 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6452">«verify»: test, inspection or analysis</text>
