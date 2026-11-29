@@ -24,6 +24,18 @@ LEAGUE = "dynasty"
 SITE_DATA = Path(__file__).resolve().parents[2] / "site" / "data"  # what the layout check serves
 FINAL_WEEK = 10  # a finished week: cards have the Model | Actual toggle
 
+
+def _first_game_key(week: int) -> str:
+    """The key of a game in the league's week file (the Week page's ?game= address)."""
+    try:
+        payload = json.loads((SITE_DATA / LEAGUE / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
+        return payload["games"][0]["key"]
+    except (OSError, KeyError, IndexError, ValueError):
+        return "1-2"
+
+
+NEXT_GAME = _first_game_key(FINAL_WEEK)
+
 # Elements whose boxes are compared before and after every state.
 LANDMARKS = (
     "header.top > *", "#refresh-btn", "#theme-toggle", "#subtabs", "#subtabs button",
@@ -138,8 +150,16 @@ VIEWS = {
     "next-players": View("next-players", f"next/players.html?league={LEAGUE}"),
     "next-history": View("next-history", "next/history.html?league=redraft"),
     "next-week-sheet": View("next-week-sheet", f"next/week.html?league={LEAGUE}", _next_sheet),
+    # the Week page with one game open (week-page 2.12.2): the game's own page below 1000 px
+    "next-week-game": View("next-week-game", f"next/week.html?league={LEAGUE}&week={FINAL_WEEK}&game={NEXT_GAME}"),
 }
-NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet")
+NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game")
+
+
+def _bench_group(page, relay, ctx):
+    """Fold or unfold the first bench group of the open game (week-page 2.12.2.2)."""
+    page.click("details.b-group summary")
+    page.wait_for_timeout(250)
 
 
 def _sheet_act(action: str):
@@ -567,6 +587,14 @@ CONTROLS: tuple[Control, ...] = (
             (State("opened", _sheet_act("open")), State("closed", _sheet_act("close"))), regions=("#season-sheet",)),
     Control("next sheet chips", "next-week-sheet", ".sheet-grid a.chip"),
     Control("next sheet close", "next-week-sheet", "#sheet-close"),
+    # the Week page (week-page 2.12): cards and game steps change the address and redraw; bench groups fold
+    Control("next game cards", "next-week", "a.game-card"),
+    Control("next all games", "next-week-game", "a.all-games"),
+    Control("next game step", "next-week-game", "a.game-step"),
+    Control("next bench groups", "next-week-game", "details.b-group summary",
+            (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
+            # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page
+            regions=(".tab-bar", "#game-list")),
 )
 
 

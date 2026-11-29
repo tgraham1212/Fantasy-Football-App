@@ -1,0 +1,88 @@
+/* Shared helpers for the Week tab at /next/ (week-page 2.12): reading a game from the week file,
+   formatting, and the state chips (2.12.5, the same rules as CARD_LOOK in site/games.js). */
+
+const PRE_KICKOFF = new Set(["projected", "scheduled", "not_started"]);
+
+/* Chips by card state (week-page 2.12.5; the same rules as CARD_LOOK in site/games.js). */
+const CHIPS = {
+  bench_only: ["bench"],
+  paused: ["next"],
+  paused_no_points: ["next"],
+  starters_done: ["unofficial", "bench_left"],
+  starters_done_bench_playing: ["unofficial", "bench"],
+  all_done: ["unofficial"],
+};
+const CHIP_TEXT = {
+  bench: /*copy:NX-45*/"Bench playing",
+  bench_left: /*copy:NX-46*/"Bench to play",
+  unofficial: /*copy:NX-47*/"Unofficial",
+  upset: /*copy:NX-48*/"Upset",
+};
+
+export const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+export const fmt = (v) => (v == null ? "" : Number(v).toFixed(1));
+
+const TIME = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
+export function kickoffText(iso) {
+  return iso ? TIME.format(new Date(iso)) : "";
+}
+
+/* -- reading a game ---------------------------------------------------------------------------------- */
+
+export function isPreKickoff(game) {
+  return PRE_KICKOFF.has(game.state);
+}
+
+/* A team's score as the card shows it: final points, points so far, or the projection before kickoff. */
+export function scoreOf(team, game, kind) {
+  if (kind === "final" || game.state === "final") return team.actual;
+  if (isPreKickoff(game)) return team.mean;
+  return team.points_so_far ?? team.actual ?? 0;
+}
+
+/* The starter with the largest win probability added so far, across both lineups. */
+export function biggestSwing(game) {
+  let best = null;
+  for (const t of game.teams) {
+    for (const r of t.lineup || []) {
+      if (r.wpa == null || !r.player_id) continue;
+      if (!best || Math.abs(r.wpa) > Math.abs(best.wpa)) best = r;
+    }
+  }
+  return best;
+}
+
+export function wpaText(wpa) {
+  const n = Math.round(Math.abs(wpa) * 100);
+  return `${wpa >= 0 ? "+" : "−"}${n}`;
+}
+
+/* The earliest kickoff among starters still to play, for paused games. */
+function nextKickoff(game) {
+  const times = game.teams.flatMap((t) => (t.lineup || []).filter((r) => !r.status && r.kickoff).map((r) => r.kickoff)).sort();
+  return times[0] || null;
+}
+
+export function chipsHtml(game, kind) {
+  const keys = [...(CHIPS[game.state] || [])];
+  const out = [];
+  for (const k of keys) {
+    if (k === "next") {
+      const at = nextKickoff(game);
+      if (at) out.push(`<span class="state-chip">${/*copy:NX-49*/`Next kickoff ${escapeHtml(kickoffText(at))}`}</span>`);
+    } else {
+      out.push(`<span class="state-chip${k === "bench" ? " has-dot" : ""}">${escapeHtml(CHIP_TEXT[k])}</span>`);
+    }
+  }
+  if ((kind === "final" || game.state === "final") && game.winner != null) {
+    const winner = game.teams.find((t) => t.roster_id === game.winner);
+    if (winner && winner.win_prob < 0.5) out.push(`<span class="state-chip is-upset">${escapeHtml(CHIP_TEXT.upset)}</span>`);
+  }
+  return out.join("");
+}
+
+export function teamColour(teamOf, rid) {
+  const rec = teamOf(rid);
+  return rec && rec.colour ? `var(--mgr-${rec.colour})` : "var(--mgr-former)";
+}
+

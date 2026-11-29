@@ -9,6 +9,7 @@ The site is being redesigned: dark only, one colour language, six tabs by questi
   - `site/next/tokens.css`: colours, type and spacing, dark only.
   - `site/next/shell.css`.
   - The six tab pages in `site/next/`.
+  - The Week tab: `site/next/week.js` (list, routing, live redraw), `site/next/week-game.js` (one game), `site/next/week-util.js` (shared reading and chips), `site/next/names.js` (Player name fitting) and `site/next/week.css`.
   - `site/data.js`: `setDataBase`, the shared data path.
   - `src/ffapp/export.py`: each team's `colour` and the league's `playoff_weeks`.
   - `src/ffapp/config.py`: the `colours` block.
@@ -18,6 +19,7 @@ The site is being redesigned: dark only, one colour language, six tabs by questi
 - **Tests:**
   - `tests/test_next_site.py`: deploy, `noindex`, Manager colours and playoff weeks.
   - `tests/layout/test_next_shell.py`: the shell in a browser.
+  - `tests/layout/test_next_week.py`: the Week tab, on the built data and the states fixture (`open_next_states` in `tests/layout/game_states.py`).
   - `tests/test_colour_contrast.py`: `test_next_tokens_meet_contrast`.
   - `tests/layout/test_layout.py` and `tests/layout/test_accessibility.py`: the `next-*` views, in dark mode only.
   - `tests/test_site_files.py`: subfolder stamping.
@@ -120,6 +122,18 @@ onShell(({ index, league, leagueData, gamesIndex, week }) => {
 
 The unlinked `site/next/_charts-check.html` draws one example of each, for the layout check.
 
+## The Week Tab
+
+The requirements are in `openspec/specs/week-page/spec.md` (2.12 and below); the boards are R4-Week, R4-WeekStates and, for phones, PH-Week W1.
+
+- **Data:** the shown week's file, `site/data/<league>/games/week_NN.json` (from the games index), and each team's record, Playoff Forecast and colour slot from the league export. Nothing else is read: no backend change was needed beyond `week-data`.
+- **List:** every game, ordered by how close its win probability is to 50% (for a finished week, the kickoff win probability). A card shows both Managers in their colours, scores (projected before kickoff), one dot per starter in his position colour (filled once his game starts), the projected finals, the win bar and the starter with the largest win probability added. Playoff weeks group games under Playoffs, Consolation and Toilet bowl, with bye cards.
+- **Game:** the scoreboard; both lineups side by side, slot by slot, each starter with points, Projection, kickoff or a green playing dot, and a win probability added bar (full length at 40 points); both benches side by side by group, Bench open, IR and Taxi folded, with a line where a week has no IR record (`ir_known`); lineup choices; and the score ranges, drawn with Plot through `charts.js`.
+- **Layout by width:** at 1000 px and wider the list and the open game sit side by side, the first game open by default. Below 1000 px, `body[data-view]` shows the list or the game; the game has "All games" and previous and next buttons.
+- **Address:** `?game=<key>` names the open game (for example `8-12`). Cards and step buttons change it with `history.pushState`, so a link opens the same game and Back returns to the list.
+- **States:** chips by card state from one table in `week-util.js` (the same rules as `CARD_LOOK` in `site/games.js`), the Live badge by the timeline's rule (`LIVE_STATES`, exported from `timeline.js`), and the time the data was generated.
+- **Live redraw:** the shell calls the page again whenever newer data or a live bundle arrives; the page re-fetches the week file (the bundle copy, through the overlay) and redraws in place, keeping the open game, the scroll position, open bench groups and focus.
+
 ## Checks
 
 | Check | What runs on `/next/` |
@@ -144,6 +158,7 @@ Update this document and redraw the diagram in the same change whenever any of t
 - the shell (`site/next/shell.js`, `site/next/timeline.js`);
 - the chart helpers (`site/next/charts.js`);
 - the tokens (`site/next/tokens.css`);
-- the shared data path (`site/data.js`).
+- the shared data path (`site/data.js`);
+- the Week tab's files (`site/next/week.js`, `site/next/week-game.js`, `site/next/week-util.js`, `site/next/names.js`).
 
 A tab change that only adds its own page script needs a line here only if it adds to the shell's API. Keep the Manager colour section in step with `config/leagues.yaml` and with the colour-blind check when a colour changes.

@@ -5,7 +5,7 @@
    games are being played). Below 700 px: a stepper naming the shown week, with previous and next
    buttons, whose label opens a sheet listing every chip (9.9.7.2). CSS shows one or the other. */
 
-const LIVE_STATES = new Set(["scoring", "bench_only"]); // games/card states with Players playing
+export const LIVE_STATES = new Set(["scoring", "bench_only"]); // games/card states with Players playing
 
 /* Playoff chips are named by rounds left: the last is the Final, the one before it the Semis,
    earlier ones Quarters. */

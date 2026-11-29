@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18990 6488" width="18990" height="6488">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21160 6488" width="21160" height="6488">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="18990" height="6488"/>
+<rect class="bg" width="21160" height="6488"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">44 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1254,6 +1254,72 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="18648" y="6308">while the table scrolls sideways.</text>
 <text class="spec" x="18648" y="6341">war-leaderboard-page</text>
 <path class="trace" d="M18770.0,6230 V951 H460.0 V938" marker-end="url(#openg)"/>
+<rect class="ext" x="18950" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="18950.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="19080.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="19080.0" y="6258" text-anchor="middle"><tspan class="rid">2.12</tspan><tspan class="rname" dx="6">Week page</tspan></text>
+<text class="rtext" x="18958" y="6280">The Week tab at /next/ SHALL show every game</text>
+<text class="rtext" x="18958" y="6294">of the shown week with both Managers, their</text>
+<text class="rtext" x="18958" y="6308">scores and the win probability.</text>
+<text class="spec" x="18958" y="6341">week-page · proposed</text>
+<path class="trace" d="M19080.0,6230 V5378 H770.0 V5360" marker-end="url(#openg)"/>
+<rect class="ext" x="19260" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="19260.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="19390.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="19390.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.1.1</tspan><tspan class="rname" dx="6">Game cards</tspan></text>
+<text class="rtext" x="19268" y="6280">Each game card SHALL show both Managers in</text>
+<text class="rtext" x="19268" y="6294">their colours, each with points so far, one</text>
+<text class="rtext" x="19268" y="6308">dot per starter filled once his game has</text>
+<text class="rtext" x="19268" y="6322">started, and the projected final, plus a wi…</text>
+<text class="spec" x="19268" y="6341">week-page · proposed</text>
+<path class="trace" d="M19390.0,6230 V5100 H770.0 V5092" marker-end="url(#openg)"/>
+<rect class="ext" x="19570" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="19570.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="19700.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="19700.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.2.1.1</tspan><tspan class="rname" dx="6">Win probability added bars</tspan></text>
+<text class="rtext" x="19578" y="6280">Each starter&#x27;s win probability added SHALL</text>
+<text class="rtext" x="19578" y="6294">show as a bar from a centre line, blue to the</text>
+<text class="rtext" x="19578" y="6308">right when he raised his Manager&#x27;s win</text>
+<text class="rtext" x="19578" y="6322">probability and red to the left when he…</text>
+<text class="spec" x="19578" y="6341">week-page · proposed</text>
+<path class="trace" d="M19700.0,6230 V4971 H770.0 V4958" marker-end="url(#openg)"/>
+<rect class="ext" x="19880" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="19880.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="20010.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="20010.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.2.1.2</tspan><tspan class="rname" dx="6">Names in the lineup columns</tspan></text>
+<text class="rtext" x="19888" y="6280">The lineup and bench columns SHALL show each</text>
+<text class="rtext" x="19888" y="6294">Player&#x27;s name by the Player name standard, at</text>
+<text class="rtext" x="19888" y="6308">every tested width from 360 px.</text>
+<text class="spec" x="19888" y="6341">week-page · proposed</text>
+<path class="trace" d="M20010.0,6230 V4172 H460.0 V4154" marker-end="url(#openg)"/>
+<rect class="ext" x="20190" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="20190.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="20320.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="20320.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.3</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
+<text class="rtext" x="20198" y="6280">The page SHALL show the game list beside the</text>
+<text class="rtext" x="20198" y="6294">open game at 1000 px and wider, and the list</text>
+<text class="rtext" x="20198" y="6308">or one game at a time below 1000 px.</text>
+<text class="spec" x="20198" y="6341">week-page · proposed</text>
+<path class="trace" d="M20320.0,6230 V4296 H460.0 V4288" marker-end="url(#openg)"/>
+<rect class="ext" x="20500" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="20500.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="20630.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="20630.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.4.1</tspan><tspan class="rname" dx="6">Live badge</tspan></text>
+<text class="rtext" x="20508" y="6280">The page title SHALL carry the Live badge</text>
+<text class="rtext" x="20508" y="6294">while any game of the shown week has a Player</text>
+<text class="rtext" x="20508" y="6308">playing, by the same rule as the timeline.</text>
+<text class="spec" x="20508" y="6341">week-page · proposed</text>
+<path class="trace" d="M20630.0,6230 V5775 H770.0 V5762" marker-end="url(#openg)"/>
+<rect class="ext" x="20810" y="6230" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="20810.7" y="6230.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="20940.0" y="6243" text-anchor="middle">«requirement»</text>
+<text x="20940.0" y="6258" text-anchor="middle"><tspan class="rid">2.12.6</tspan><tspan class="rname" dx="6">Playoff weeks</tspan></text>
+<text class="rtext" x="20818" y="6280">In a playoff week the game list SHALL group</text>
+<text class="rtext" x="20818" y="6294">the games under Playoffs, Toilet bowl and</text>
+<text class="rtext" x="20818" y="6308">Consolation, as the league&#x27;s brackets have</text>
+<text class="rtext" x="20818" y="6322">them, with a card for each team on a bye.</text>
+<text class="spec" x="20818" y="6341">week-page · proposed</text>
+<path class="trace" d="M20940.0,6230 V5914 H1080.0 V5896" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6448 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6452">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6448 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6452">«trace»: extra parent</text>
 <path class="verify" d="M680,6448 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6452">«verify»: test, inspection or analysis</text>

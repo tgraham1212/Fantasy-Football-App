@@ -43,12 +43,12 @@ CALCS = [
 ]
 
 OUTPUTS = [
-    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "charts.js, tokens.css (dark only),", "self-hosted fonts"], False),
+    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js"], False),
     ("Chart Libraries", "", "site/vendor/", ["Observable Plot on D3, bundled"], False),
 ]
 
 FEATURES = [
-    ("fantasyfoosball.net/next/", ["Not linked, noindex", "Six tabs; phone tab bar below 700 px", "League switch keeps the tab", "Season timeline on Home and Week;", "stepper and season sheet on phones", "The current site at / is unchanged"]),
+    ("fantasyfoosball.net/next/", ["Not linked, noindex", "Six tabs; phone tab bar below 700 px", "League switch keeps the tab", "Season timeline on Home and Week;", "stepper and season sheet on phones", "Week: games closest first, lineups", "and benches side by side, live", "The current site at / is unchanged"]),
 ]
 
 RUNS = [

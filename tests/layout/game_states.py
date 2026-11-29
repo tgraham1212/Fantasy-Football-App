@@ -154,4 +154,18 @@ def open_states(page) -> dict:
     return week
 
 
-__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states"]
+def open_next_states(page, week: dict | None = None) -> dict:
+    """The same fixture on the redesign's Week page at /next/ (week-page 2.12.5), whose data paths
+    resolve to the same files; ``week`` replaces the fixture (a test's edited copy). Reloads the page."""
+    week = week or fixture_week()
+    index = fixture_index(week["season"])
+    page.route(f"**/data/{LEAGUE}/games/index.json", lambda route: route.fulfill(status=200, json=index))
+    page.route(f"**/data/{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json", lambda route: route.fulfill(status=200, json=week))
+    page.reload()
+    page.wait_for_load_state("networkidle")
+    page.wait_for_selector("body[data-week-ready]", timeout=15000)
+    page.wait_for_timeout(300)
+    return week
+
+
+__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states"]

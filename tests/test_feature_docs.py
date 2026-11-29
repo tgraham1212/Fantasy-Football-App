@@ -30,7 +30,8 @@ DOCS = ROOT / "docs"
 FEATURE_DOCS = {
     "next-site.md": {
         "diagram": "tools/next_site_diagram.py",
-        "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js"),
+        "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js",
+                 "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js"),
     },
     "refresh-modes.md": {
         "diagram": "tools/refresh_modes_diagram.py",
