@@ -25,7 +25,7 @@ STYLE = """
 
 # Each box: (title, Calculations.txt reference or "", stored path or "", lines, rebuilt?).
 SOURCES = [
-    ("Sleeper: League Data", "", "", ["Matchups: each team's points and", "opponent every week; league settings", "(regular-season weeks)"], False),
+    ("Sleeper: League Data", "", "", ["Matchups: each team's points and", "opponent every week; league settings", "(regular-season weeks); the brackets"], False),
     ("Season Simulation", "Calc 7, 9", "", ["Each cold run's Forecast: every team's", "simulated score in upcoming weeks"], False),
 ]
 
@@ -38,14 +38,16 @@ CALCS = [
     ("Weeks", "Calc 24", "", ["Regular season only; played weeks from", "the matchups, upcoming weeks (and one", "in progress) from the latest Forecast"], False),
     ("Weekly Ranks", "Calc 24", "", ["Rank every team by points each week;", "average the opponents' ranks over", "played, upcoming and all weeks"], False),
     ("Schedule Swap", "Calc 24", "", ["Each Manager's scores against every", "schedule (substituting when it meets", "them); upcoming games at win shares;", "Index = average wins - own wins"], False),
+    ("Final Playoff Bracket", "", "", ["Finished seasons only: stored brackets", "with seeds, playoff points, winners", "and places, in the week-file shape"], False),
 ]
 
 OUTPUTS = [
-    ("Strength of Schedule File", "Calc 24", "site/data/<league>/schedule.json", ["Every stored season's Weekly Ranks", "and Schedule Swap, one file per league"], True),
+    ("Strength of Schedule File", "Calc 24", "site/data/<league>/schedule.json", ["Every stored season's Weekly Ranks,", "Schedule Swap and final bracket,", "one file per league"], True),
 ]
 
 FEATURES = [
     ("League Page: Strength of Schedule", ["Weekly Ranks: opponent rank per", "week, played faded, forecast solid", "Schedule Swap: wins under every", "schedule, Index and range", "Season selector; Manager pinned on phones"]),
+    ("/next/ Season", ["Strength of Schedule bars, Next 3,", "record, form, week by week and", "each finished season's bracket"]),
 ]
 
 RUNS = [

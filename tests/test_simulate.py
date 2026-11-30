@@ -54,7 +54,7 @@ def make_inputs(completed, fixed_wins=None, strengths=None):
 def test_outcome_rates_sum_correctly():
     result = simulate(make_inputs(completed=9), GaussianNoise(6.0), runs=4000, seed=1)
     rows = summarize(result)
-    sums = {k: sum(r[k] for r in rows) for k in ("playoffs", "bye", "final", "title", "losers_bracket", "last", "semifinal")}
+    sums = {k: sum(r[k] for r in rows) for k in ("playoffs", "bye", "final", "title", "losers_bracket", "last", "semifinal", "losers_title")}
     assert sums["playoffs"] == pytest.approx(6.0, abs=0.01)
     assert sums["bye"] == pytest.approx(2.0, abs=0.01)
     assert sums["semifinal"] == pytest.approx(4.0, abs=0.01)
@@ -62,7 +62,9 @@ def test_outcome_rates_sum_correctly():
     assert sums["title"] == pytest.approx(1.0, abs=0.01)
     assert sums["losers_bracket"] == pytest.approx(6.0, abs=0.01)
     assert sums["last"] == pytest.approx(1.0, abs=0.01)
+    assert sums["losers_title"] == pytest.approx(1.0, abs=0.01), "one losers bracket winner per run (1.1.9.5)"
     for row in rows:
+        assert row["losers_title"] <= row["losers_bracket"] + 1e-9
         assert row["proj_wins"] + row["proj_losses"] + row["proj_ties"] == pytest.approx(14.0, abs=0.01)
         assert sum(row["seed_distribution"]) == pytest.approx(1.0, abs=0.01)
 

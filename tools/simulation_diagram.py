@@ -52,7 +52,7 @@ CALCS = [
 ]
 
 OUTPUTS = [
-    ("Forecast Outcomes", "Calc 9", "data/odds/<league>/<season>/", ["asof_NN.json: one per completed week", "live.json: the current week (rebuilt)", "slates_NN.json: after each slate;", "upcoming weeks: every pair's win share;", "stakes: Playoffs with a win, a loss (Calc 30)"], False),
+    ("Forecast Outcomes", "Calc 9", "data/odds/<league>/<season>/", ["asof_NN.json: one per completed week", "live.json: the current week (rebuilt)", "slates_NN.json: after each slate;", "upcoming weeks: every pair's win share;", "stakes: Playoffs with a win, a loss (Calc 30);", "losers_title: the toilet bowl champion"], False),
     ("Game Forecasts", "Calc 10", "data/games/  +  data/games-derived/", ["Win probability and scores per game;", "a log frozen at kickoff, IR and taxi", "groups, a Forecast of record per final week"], False),
     ("Lineup Views", "Calc 11", "data/games-derived/", ["Model lineup vs. the starters used;", "lineup choices in points; rebuilt", "from the record once a week is final"], True),
     ("Win Probability Added", "Calc 13", "data/games-derived/", ["How far each player's score moved", "the team's win probability"], True),

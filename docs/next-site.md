@@ -11,7 +11,8 @@ The site is being redesigned: dark only, one colour language, six tabs by questi
   - The six tab pages in `site/next/`.
   - The Week tab: `site/next/week.js` (list, routing, live redraw), `site/next/week-game.js` (one game), `site/next/week-util.js` (shared reading and chips), `site/next/names.js` (Player name fitting), `site/next/week-recap.js` (a finished week's recap), `site/next/week-bracket.js` (the playoff bracket) and `site/next/week.css`.
   - Home: `site/next/home.js` (state, loading, drawing), `site/next/home-watch.js` (the record watch rules), `site/next/home-text.js` (its words) and `site/next/home.css`.
-  - `site/next/movement.js` and `site/next/movement.css`: the movement chart, shared by the Week recap and Home.
+  - Season: `site/next/season.js` (state, loading, header, summary, live redraw), `site/next/season-tables.js` (Standings, Strength of Schedule, the seed table, week by week), `site/next/season-text.js` (its words) and `site/next/season.css`.
+  - `site/next/movement.js` and `site/next/movement.css`: the movement chart, shared by the Week recap, Home and Season.
   - `site/data.js`: `setDataBase`, the shared data path.
   - `src/ffapp/export.py`: each team's `colour` and the league's `playoff_weeks`.
   - `src/ffapp/config.py`: the `colours` block.
@@ -24,6 +25,7 @@ The site is being redesigned: dark only, one colour language, six tabs by questi
   - `tests/layout/test_next_week.py`: the Week tab, on the built data and the states fixture (`open_next_states` in `tests/layout/game_states.py`).
   - `tests/layout/test_next_week_final.py`: finished weeks (the recap, the results row) and playoff weeks (the bracket).
   - `tests/layout/test_next_home.py`: Home in each of its states (`install_home` in `tests/layout/home_states.py`).
+  - `tests/layout/test_next_season.py`: Season in each of its states and past seasons (`install_season` in `tests/layout/season_states.py`).
   - `tests/test_colour_contrast.py`: `test_next_tokens_meet_contrast`.
   - `tests/layout/test_layout.py` and `tests/layout/test_accessibility.py`: the `next-*` views, in dark mode only.
   - `tests/test_site_files.py`: subfolder stamping.
@@ -178,6 +180,28 @@ F-StatesHomeManager (Home column) and, for phones, PH-Home H1.
   - below 700 px: one column in board order (H1).
 - **Live redraw:** the shell calls Home again on every update; it re-fetches and redraws in place, keeping the scroll position.
 
+## Season
+
+The requirements are in `openspec/specs/season-page/spec.md` (1.6 and below); the boards are R5-Season,
+R5-SeasonStates and, for phones, PH-Season S2.
+
+- **Data** (nothing new beyond one block):
+  - `schedule.json` ([strength-of-schedule.md](strength-of-schedule.md)) for every season: records, week by week, Form, Next 3 and the Strength of Schedule bars. A week cell's `points` are the **opponent's** points that week, so a Manager's own score is read from the opponent's row for the same week (`weekTable()` in `season-tables.js`). Each finished season's `playoffs` block is its final bracket.
+  - The league export: this season's records, For, Against, ELO, the Forecast columns, seed shares and, in a toilet-bowl league, each team's toilet bowl title share (`losers_title`); ELO for past seasons from `ratings` (the last rating week of that season).
+  - `preseason.json`: the grade and the Playoff Forecast behind it, the "before" dot of Preseason to now (zagaplooza: D, 15%).
+  - `managers.json` (final places), `records.json` (champion, runner-up, the league records a season set, `season_bests`) and, in this season's playoffs, the playoff week files.
+- **States** (`body[data-season]`, from `seasonState()` in `season.js`):
+  - **predraft:** the newest season has no preseason Forecast and no week played. Last season's page, complete, with the new season's Draft card first.
+  - **preseason:** 0-0 records in grade order, no Form or Week by Week, the movement chart with preseason dots only.
+  - **regular:** the board: Standings (rank, Manager, record, For, Against, ELO with its change, Form, Preseason Grade, Next 3 shaded by the opponent's projected weekly rank, Playoffs, Bye, Title; a dashed playoff cut), Preseason to Now (standings order) beside Strength of Schedule, Where Each Manager Finishes (TB Title first in a toilet-bowl league, then seed 12 up to 1, Playoffs, Bye, Semis, Final and Title), Week by Week (the Week recap's heat bands, a dashed opponent cell per week to play) and the Draft and Preseason cards.
+  - **locked:** every regular week final and the first playoff week not under way. Lock marks on the playoff seeds; First Game (opponent or Bye) in place of Next 3.
+  - **playoffs:** the bracket band under Standings (`week-bracket.js` on the playoff week files); Semis, Final and Title columns.
+  - **complete:** a champion recorded, and every past season. Final Standings in regular-season order with the finishes marked (gold champion, silver runner-up, bronze 3rd, and the toilet bowl winner in a toilet-bowl league), then "How 2024 Ended": the champion's card, the final bracket (drawn by `week-bracket.js` from the `playoffs` block, games without links since past seasons have no week files), the league records set that season and the season's team and Player records (`season_bests`). A season without weekly Forecasts (2022 to 2025) has no Preseason to Now, seed table or Forecast columns. Former Managers are grey and unlinked.
+- **Detail links:** the Draft and Preseason cards and the Strength of Schedule link open that season's tabs on the current site (`../#<league>/league/draft/<season>`, `/preseason/`, `/schedule/`) until they have `/next/` homes.
+- **Season switch:** one link per season in `schedule.json`, kept in the address as `season=` (left out for the current season).
+- **Layout:** at 1000 px and wider a 12-column grid, Preseason to Now and Strength of Schedule 6 each. Below 700 px (S2) nothing scrolls sideways: a Standings row shows rank, Manager, record, Form and Playoffs and its button opens the rest; the seed table and Week by Week drop their numbers, and a Manager's name (a 48 px button) opens that row's numbers in a list under it.
+- **Live redraw:** the shell calls Season again on every update; it re-fetches and redraws in place, keeping the scroll, the season and opened rows.
+
 ## The Week Tab
 
 The requirements are in `openspec/specs/week-page/spec.md` (2.12 and below); the boards are R4-Week, R4-WeekStates, R4-WeekFinal, R4-Playoffs and, for phones, PH-Week W1.
@@ -187,7 +211,7 @@ The requirements are in `openspec/specs/week-page/spec.md` (2.12 and below); the
 - **Game:** the scoreboard; both lineups side by side, slot by slot, each starter with points, Projection, kickoff or a green playing dot, and a win probability added bar (full length at 40 points); both benches side by side by group, Bench open, IR and Taxi folded, with a line where a week has no IR record (`ir_known`); lineup choices; and the score ranges, drawn with Plot through `charts.js`.
 - **Layout by width:** at 1000 px and wider the list and the open game sit side by side, the first game open by default. Below 1000 px, `body[data-view]` shows the list or the game; the game has "All games" and previous and next buttons.
 - **Finished weeks:** the recap file, `site/data/<league>/recaps/week_NN.json` ([recap.md](recap.md)), drawn above the games by `week-recap.js` (the movement chart through `movement.js`) as board R4-WeekFinal: at the top the lead story with six award cards (name, value with the Player's name for Best Player and Costliest Player, Manager; gold League record and silver Season best tags) beside how the Playoff Forecast moved (grey dot before, white dot after, a blue rise or red fall line, a dashed line under the last playoff place); then the two stories, one gold record line, only in a week that set a league record (the record and how many weekly records the season now holds) and the season table (whole points on a blue to red heat by weekly rank, `--heat-b3` to `--heat-w3`, with won and lost marks). Without a recap file the space says the recap is being written. The result cards read "By 5.9, 48% at kickoff" under "The games", with a Final chip by the title. At 1000 px and wider they form one sticky row above a full-width game (`body[data-kind="final"]`); below 1000 px the recap sits above the cards on the list page.
-- **Playoff weeks:** `week-bracket.js` draws the championship bracket from the three playoff week files: rounds as columns, byes, seeds, final scores or each team's Forecast to reach that round (`playoffs`, `semifinal`, `final` from the league export), how often a projected pairing happens, the place games, the title line until the final is played and then the champion's card in gold. The consolation bracket or toilet bowl appears once its games are in the week files. A bracket game in the shown week changes the address like a card; one in another week opens that week.
+- **Playoff weeks:** `week-bracket.js` (shared with Season) draws meaningful games only (no 5th place game; in a toilet bowl no 3rd or 5th place game; the consolation bracket keeps all), seed 1's bye above the first round and seed 2's below, the 3rd place winner in bronze and the toilet bowl final's lower scorer as its winner. It draws the championship bracket from the three playoff week files: rounds as columns, byes, seeds, final scores or each team's Forecast to reach that round (`playoffs`, `semifinal`, `final` from the league export), how often a projected pairing happens, the place games, the title line until the final is played and then the champion's card in gold. The consolation bracket or toilet bowl appears once its games are in the week files. A bracket game in the shown week changes the address like a card; one in another week opens that week.
 - **Address:** `?game=<key>` names the open game (for example `8-12`). Cards and step buttons change it with `history.pushState`, so a link opens the same game and Back returns to the list.
 - **States:** chips by card state from one table in `week-util.js` (the same rules as `CARD_LOOK` in `site/games.js`), the Live badge on the current week by the scoreboard rule (`liveState()` in `timeline.js`, see above), and the time the data was generated (the scoreboard's read time when it is stale).
 - **Live redraw:** the shell calls the page again whenever newer data or a live bundle arrives; the page re-fetches the week file (the bundle copy, through the overlay) and redraws in place, keeping the open game, the scroll position, open bench groups and focus.

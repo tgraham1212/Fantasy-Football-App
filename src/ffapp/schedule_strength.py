@@ -22,8 +22,10 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from statistics import mean
 
+from ffapp.bracket import BracketRules
 from ffapp.managers import managers_for_league, roster_owners
 from ffapp.odds import completed_weeks, regular_season_range
+from ffapp.standings import regular_season_records, seed_order
 from ffapp.store import SeasonData, Store
 
 log = logging.getLogger(__name__)
@@ -151,15 +153,65 @@ def season_export(data: SeasonData, owners: dict[int, str], forecast: dict | Non
     }
 
 
+def season_bracket(data: SeasonData, owners: dict[int, str], names: dict[str, str]) -> dict | None:
+    """Each finished season's playoff games from the stored brackets (4.10.5): the subset of a playoff
+    week file the bracket drawing reads. Seeds follow the regular-season order, as Sleeper seeds them;
+    in each bracket a seed is the team's place in that bracket's seed list, as in the Forecast's games.
+    None until the championship final has a winner."""
+    final = next((g for g in data.winners_bracket if g.get("p") == 1 and _roster(g.get("w")) is not None), None)
+    if final is None:
+        return None
+    rules = BracketRules.from_league(data.league)
+    weeks = [w for w in regular_season_range(data.league) if data.matchups.get(w)]
+    order = seed_order(regular_season_records(data.matchups, weeks))
+    points = {w: {int(r["roster_id"]): float(r.get("points") or 0.0) for r in data.matchups.get(w) or []}
+              for w in range(rules.playoff_week_start, rules.playoff_week_start + rules.rounds)}
+
+    def team(rid: int, week: int) -> dict:
+        user = owners.get(rid)
+        return {"roster_id": rid, "user": user, "display_name": names.get(user, str(rid)), "actual": round(points.get(week, {}).get(rid, 0.0), 2)}
+
+    out: dict[int, dict] = {w: {"week": w, "games": [], "byes": []} for w in points}
+    for name, entries, seed_list in (("winners", data.winners_bracket, rules.winners_seeds(order)),
+                                     ("losers", data.losers_bracket, rules.losers_seeds(order))):
+        seed_of = {rid: n + 1 for n, rid in enumerate(seed_list)}
+        for n in (0, 1):
+            if n < len(seed_list):
+                rid = seed_list[n]
+                out[rules.playoff_week_start]["byes"].append({"bracket": name, "seed": n + 1, "roster_id": rid,
+                                                             "display_name": names.get(owners.get(rid), str(rid))})
+        for g in entries:
+            a, b = _roster(g.get("t1")), _roster(g.get("t2"))
+            if a is None or b is None:
+                continue
+            r = int(g.get("r") or 1)
+            week = rules.week_for_round(r)
+            out.setdefault(week, {"week": week, "games": [], "byes": []})["games"].append({
+                "key": f"{name}-r{r}-m{int(g.get('m') or 0)}", "bracket": name, "round": r, "match": int(g.get("m") or 0),
+                "place": g.get("p"), "seeds": [seed_of.get(a), seed_of.get(b)], "teams": [team(a, week), team(b, week)],
+                "winner": _roster(g.get("w")),
+            })
+    return {"toilet_bowl": rules.toilet_bowl, "weeks": [out[w] for w in sorted(out) if out[w]["games"]]}
+
+
+def _roster(value) -> int | None:
+    return int(value) if isinstance(value, (int, float)) or (isinstance(value, str) and value.isdigit()) else None
+
+
 def schedule_export(store: Store, config, league_key: str) -> dict:
     """The strength of schedule file for one league: every stored season with any weeks (4.10)."""
+    managers = managers_for_league(store, league_key)
+    names = {u: m.name for u, m in managers.items()}
     seasons = {}
     for season in store.seasons(league_key):
         data = store.read_season(league_key, season)
-        entry = season_export(data, roster_owners(store, league_key, season), latest_forecast(store, league_key, season))
+        owners = roster_owners(store, league_key, season)
+        entry = season_export(data, owners, latest_forecast(store, league_key, season))
         if entry:
+            bracket = season_bracket(data, owners, names)
+            if bracket:
+                entry["playoffs"] = bracket
             seasons[season] = entry
-    managers = managers_for_league(store, league_key)
     return {
         "league_key": league_key,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

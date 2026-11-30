@@ -32,7 +32,7 @@ shows with `python -X utf8 tools/strength_of_schedule_diagram.py`. Its wording m
 
 | Source | What it gives Strength of Schedule | Fetched |
 |---|---|---|
-| Sleeper: League Data | Matchups: each team's points and opponent every week; league settings for the regular-season weeks | Every cold run |
+| Sleeper: League Data | Matchups: each team's points and opponent every week; league settings for the regular-season weeks; the winners and losers brackets | Every cold run |
 | Season Simulation (Calc 7, 9) | Each cold run's Forecast: every team's simulated score in each upcoming week | Every cold run |
 
 ## 2. Where It Is Stored
@@ -57,12 +57,19 @@ shows with `python -X utf8 tools/strength_of_schedule_diagram.py`. Its wording m
    game counts the Forecast's win share for that pairing, so forecast wins match the Forecasts. The
    Schedule Difficulty Index is A's average wins across all N schedules minus A's wins on their own; the
    highest is the hardest schedule. The lowest and highest wins give the range.
+4. **Final playoff bracket (4.10.5).** Once a season's championship final has a winner, the stored
+   winners and losers brackets become a `playoffs` block: every game with its bracket, round, match,
+   place, seeds, both teams' playoff-week points (from the matchups) and the winner, plus each bracket's
+   two first-round byes. Seeds follow the regular-season order (most wins, ties as half, then points),
+   as Sleeper seeds them; within each bracket a seed is the team's place in that bracket's seed list, as
+   in the Forecast's playoff games. The block has the same shape as a playoff week file's games, so the
+   Week page's bracket code draws it.
 
 ## 4. What It Produces
 
 | Output | Path | Tier |
 |---|---|---|
-| The strength of schedule file (Calc 24): Managers, and for every stored season the weeks, Weekly Ranks rows with their week cells, and the Schedule Swap table in its order | `site/data/<league>/schedule.json` | Rebuilt (derived data, deployed with the site) |
+| The strength of schedule file (Calc 24): Managers, and for every stored season the weeks, Weekly Ranks rows with their week cells, the Schedule Swap table in its order, and for each finished season its final playoff bracket (`playoffs`) | `site/data/<league>/schedule.json` | Rebuilt (derived data, deployed with the site) |
 
 ## 5. Where It Shows
 
@@ -70,6 +77,7 @@ shows with `python -X utf8 tools/strength_of_schedule_diagram.py`. Its wording m
 |---|---|---|
 | League: Strength of Schedule, Weekly Ranks | Each Manager's rank, Season, Played and Upcoming averages, and a cell per week with the opponent's points, rank and picture; played weeks faded, forecast weeks solid | `site/data/<league>/schedule.json` |
 | League: Strength of Schedule, Schedule Swap | Each Manager's wins under every schedule (own outlined), Own, Avg, Index and Range | `site/data/<league>/schedule.json` |
+| `/next/` Season | Strength of Schedule bars (Played, Still to Play, Season), Next 3 shading, Record, For, Against, Form, week by week, and each finished season's final bracket | `site/data/<league>/schedule.json` |
 
 Both views have a Season selector and sortable headers; on phones the table scrolls sideways with the
 Manager column pinned.

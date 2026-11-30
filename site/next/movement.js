@@ -8,7 +8,9 @@
          the preseason form)
    ctx:  { colourOf(user), nameOf(user), playoffTeams }
    opts: { id, title, link: { href, label }, extra: [{ label, valueOf(row) }] (small columns after the
-         value, e.g. Final and Semis in the playoffs), cut: false to leave out the playoff line } */
+         value, e.g. Final and Semis in the playoffs), cut: false to leave out the playoff line,
+         lead: { label, htmlOf(row) } (a narrow column after the name, e.g. the Preseason Grade on Season),
+         order: "given" to keep the rows in the order passed (Season: standings order, 1.6.3) } */
 
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
 
@@ -23,9 +25,12 @@ function who(user, ctx) {
 export function movementChart(rows, ctx, opts = {}) {
   if (!rows || !rows.length) return "";
   const dotsOnly = rows.every((r) => r.after == null);
-  const sorted = [...rows].sort((a, b) => (dotsOnly ? (b.before ?? 0) - (a.before ?? 0) : (b.after ?? 0) - (a.after ?? 0)));
+  const sorted = opts.order === "given" ? [...rows]
+    : [...rows].sort((a, b) => (dotsOnly ? (b.before ?? 0) - (a.before ?? 0) : (b.after ?? 0) - (a.after ?? 0)));
   const extra = opts.extra || [];
-  const tail = extra.length ? ` style="--tail:${" 44px".repeat(extra.length)}"` : "";
+  const lead = opts.lead || null;
+  const vars = [extra.length ? `--tail:${" 44px".repeat(extra.length)}` : "", lead ? "--lead:36px" : ""].filter(Boolean).join(";");
+  const tail = vars ? ` style="${vars}"` : "";
   const html = sorted.map((m, i) => {
     const after = m.after == null ? m.before : m.after;
     const before = m.before == null ? after : m.before;
@@ -36,7 +41,7 @@ export function movementChart(rows, ctx, opts = {}) {
     const deltaText = dotsOnly ? "" : delta === 0 ? "0" : `${delta > 0 ? "+" : "−"}${Math.abs(delta)}`;
     const extras = extra.map((x) => { const v = x.valueOf(m); return `<span class="move-extra">${v == null ? "" : pct(v)}</span>`; }).join("");
     return `<div class="move-row${cut}${dotsOnly ? " is-dots" : ""}" data-user="${escapeHtml(m.user)}" data-dir="${dir}" ${tail}>
-      ${who(m.user, ctx)}
+      ${who(m.user, ctx)}${lead ? `<span class="move-lead">${lead.htmlOf(m)}</span>` : ""}
       <span class="move-track" aria-hidden="true">
         ${dotsOnly ? "" : `<span class="move-line" style="left:${at(Math.min(before, after))};width:${at(Math.abs(change))}"></span>`}
         <span class="move-before" style="left:${at(before)}"></span>
@@ -53,8 +58,8 @@ export function movementChart(rows, ctx, opts = {}) {
   }).join(", ");
   const id = opts.id || "movement-title";
   const link = opts.link ? `<a class="move-link" href="${escapeHtml(opts.link.href)}">${escapeHtml(opts.link.label)}</a>` : "";
-  const head = extra.length
-    ? `<div class="move-row move-head" aria-hidden="true" ${tail}><span></span><span></span><span></span><span></span>${extra.map((x) => `<span class="move-extra">${escapeHtml(x.label)}</span>`).join("")}</div>`
+  const head = extra.length || lead
+    ? `<div class="move-row move-head" aria-hidden="true" ${tail}><span></span>${lead ? `<span class="move-lead">${escapeHtml(lead.label)}</span>` : ""}<span></span><span></span><span></span>${extra.map((x) => `<span class="move-extra">${escapeHtml(x.label)}</span>`).join("")}</div>`
     : "";
   return `<section class="movement" aria-labelledby="${id}">
     <div class="move-top"><h3 id="${id}" class="recap-h">${escapeHtml(opts.title || "")}</h3>${link}</div>

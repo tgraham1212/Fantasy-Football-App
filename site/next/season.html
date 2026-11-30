@@ -8,14 +8,27 @@
   <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="movement.css?v=__BUILD__">
+  <link rel="stylesheet" href="week.css?v=__BUILD__">
+  <link rel="stylesheet" href="season.css?v=__BUILD__">
 </head>
 <body data-tab="season" data-old="league">
   <header id="site-header" class="site-header"></header>
-  <main id="main" class="main" tabindex="-1">
-    <h1 data-copy="NX-08" class="page-title">Season</h1>
-    <p data-copy="NX-09" class="placeholder">This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.</p>
+  <main id="main" class="main season-main" tabindex="-1">
+    <div id="sn-head" class="sn-head"></div>
+    <div id="sn-grid" class="sn-grid">
+      <section id="sn-standings" class="sn-sec sn-standings" hidden></section>
+      <section id="sn-bracket" class="sn-sec sn-bracket" hidden></section>
+      <section id="sn-summary" class="sn-sec sn-summary" hidden></section>
+      <section id="sn-pre" class="sn-sec sn-pre" hidden></section>
+      <section id="sn-sos" class="sn-sec sn-sos" hidden></section>
+      <section id="sn-seeds" class="sn-sec sn-seeds" hidden></section>
+      <section id="sn-weeks" class="sn-sec sn-weeks" hidden></section>
+      <div id="sn-cards" class="sn-cards" hidden></div>
+    </div>
   </main>
   <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
   <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="season.js?v=__BUILD__"></script>
 </body>
 </html>

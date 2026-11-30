@@ -172,8 +172,8 @@ def test_championship_bracket(open_page):
     assert champ.locator(".br-col").count() == 3
     byes = [b for b in week_file(PLAYOFF_WEEK)["byes"] if b["bracket"] == "winners"]
     assert champ.locator(".bracket-bye").count() == len(byes)
-    games = sum(1 for w in (15, 16, 17) for g in week_file(w)["games"] if g["bracket"] == "winners")
-    assert champ.locator("a.bracket-game").count() == games
+    games = sum(1 for w in (15, 16, 17) for g in week_file(w)["games"] if g["bracket"] == "winners" and g.get("place") in (None, 1, 3))
+    assert champ.locator("a.bracket-game").count() == games, "meaningful games only: no 5th place game (2.12.6.1.4)"
     if any(g["projected"] for g in week_file(PLAYOFF_WEEK)["games"]):
         assert champ.locator(".br-reach").count() > len(byes), "each team's Forecast to reach the round"
         assert champ.locator(".br-proj").count() >= 1

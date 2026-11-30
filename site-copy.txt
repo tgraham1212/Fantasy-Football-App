@@ -1992,16 +1992,6 @@ WHERE: site/next/season.html line 7
 TEXT:
 Season: Taco Tuesdays at Chris Carter's (Redesign)
 
-[NX-08] page title
-WHERE: site/next/season.html line 15
-TEXT:
-Season
-
-[NX-09] paragraph
-WHERE: site/next/season.html line 16
-TEXT:
-This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.
-
 [NX-10] browser tab title
 WHERE: site/next/managers.html line 7
 TEXT:
@@ -2803,77 +2793,77 @@ TEXT:
 tied
 
 [NX-173] generated text
-WHERE: site/next/movement.js line 52 (generated)
+WHERE: site/next/movement.js line 57 (generated)
 TEXT:
 ${ctx.nameOf(m.user)} ${pct(m.before == null ? after : m.before)} to ${pct(after)}
 
 [NX-177] generated text
-WHERE: site/next/week-bracket.js line 86 (generated)
+WHERE: site/next/week-bracket.js line 125 (generated)
 TEXT:
 Championship
 
 [NX-178] generated text
-WHERE: site/next/week-bracket.js line 17 (generated)
+WHERE: site/next/week-bracket.js line 21 (generated)
 TEXT:
 Quarterfinals
 
 [NX-179] generated text
-WHERE: site/next/week-bracket.js line 17 (generated)
+WHERE: site/next/week-bracket.js line 21 (generated)
 TEXT:
 Semifinals
 
 [NX-180] generated text
-WHERE: site/next/week-bracket.js line 17 (generated)
+WHERE: site/next/week-bracket.js line 21 (generated)
 TEXT:
 Final
 
 [NX-181] generated text
-WHERE: site/next/week-bracket.js line 17 (generated)
+WHERE: site/next/week-bracket.js line 21 (generated)
 TEXT:
 Round ${round}
 
 [NX-182] generated text
-WHERE: site/next/week-bracket.js line 18 (generated)
+WHERE: site/next/week-bracket.js line 22 (generated)
 TEXT:
 Week ${week}
 
 [NX-183] generated text
-WHERE: site/next/week-bracket.js line 55 (generated)
+WHERE: site/next/week-bracket.js line 90 (generated)
 TEXT:
 Bye
 
 [NX-184] generated text
-WHERE: site/next/week-bracket.js line 41 (generated)
+WHERE: site/next/week-bracket.js line 72 (generated)
 TEXT:
 ${ordinal(game.place)} place
 
 [NX-186] generated text
-WHERE: site/next/week-bracket.js line 43 (generated)
+WHERE: site/next/week-bracket.js line 74 (generated)
 TEXT:
 Pairing in ${pct(game.frequency || 0)} of Forecasts
 
 [NX-187] generated text
-WHERE: site/next/week-bracket.js line 78 (generated)
+WHERE: site/next/week-bracket.js line 116 (generated)
 TEXT:
 Title: ${escapeHtml(list)}
 
 [NX-188] generated text
-WHERE: site/next/week-bracket.js line 36 (generated)
+WHERE: site/next/week-bracket.js line 39 (generated)
 TEXT:
 Champion
 
 [NX-189] generated text
-WHERE: site/next/week-bracket.js line 87 (generated)
+WHERE: site/next/week-bracket.js line 126 (generated)
 TEXT:
 Consolation
 
 [NX-190] generated text
-WHERE: site/next/week-bracket.js line 87 (generated)
+WHERE: site/next/week-bracket.js line 126 (generated)
 TEXT:
 Toilet bowl
 
 [NX-191] generated text
-WHERE: site/next/week-bracket.js line 31 (generated)
+WHERE: site/next/week-bracket.js line 37 (generated)
 TEXT:
 ${pct(p)} to reach this round
 
@@ -2973,7 +2963,7 @@ TEXT:
 defence
 
 [NX-212] generated text
-WHERE: site/next/movement.js line 51 (generated)
+WHERE: site/next/movement.js line 56 (generated)
 TEXT:
 ${ctx.nameOf(m.user)} ${pct(after)}
 
@@ -3391,6 +3381,456 @@ The ${season} preseason
 WHERE: site/next/home.js line 31 (generated)
 TEXT:
 The ${season} season
+
+[NX-296] generated text
+WHERE: site/next/season-text.js line 5 (generated)
+TEXT:
+${season} Season
+
+[NX-297] generated text
+WHERE: site/next/season-text.js line 6 (generated)
+TEXT:
+After week ${week} of ${weeks}. ${teams} make the playoffs, weeks ${first} to ${last}.
+
+[NX-298] generated text
+WHERE: site/next/season-text.js line 7 (generated)
+TEXT:
+Before week 1. ${weeks} regular-season weeks; ${teams} make the playoffs.
+
+[NX-299] generated text
+WHERE: site/next/season-text.js line 8 (generated)
+TEXT:
+Playoffs, week ${week}.
+
+[NX-300] generated text
+WHERE: site/next/season-text.js line 9 (generated)
+TEXT:
+Season complete. ${champion} won the title.
+
+[NX-301] generated text
+WHERE: site/next/season-text.js line 10 (generated)
+TEXT:
+The ${next} draft is next. Until then, this is how last season ended.
+
+[NX-302] generated text
+WHERE: site/next/season-text.js line 11 (generated)
+TEXT:
+Season
+
+[NX-303] generated text
+WHERE: site/next/season-text.js line 12 (generated)
+TEXT:
+Standings
+
+[NX-304] generated text
+WHERE: site/next/season-text.js line 13 (generated)
+TEXT:
+Final Standings
+
+[NX-305] generated text
+WHERE: site/next/season-text.js line 14 (generated)
+TEXT:
+Preseason to Now
+
+[NX-306] generated text
+WHERE: site/next/season-text.js line 15 (generated)
+TEXT:
+Strength of Schedule
+
+[NX-307] generated text
+WHERE: site/next/season-text.js line 16 (generated)
+TEXT:
+Weekly ranks and schedule swap
+
+[NX-308] generated text
+WHERE: site/next/season-text.js line 17 (generated)
+TEXT:
+Where Each Manager Finishes
+
+[NX-309] generated text
+WHERE: site/next/season-text.js line 18 (generated)
+TEXT:
+Week by Week
+
+[NX-310] generated text
+WHERE: site/next/season-text.js line 19 (generated)
+TEXT:
+How ${season} Ended
+
+[NX-311] generated text
+WHERE: site/next/season-text.js line 20 (generated)
+TEXT:
+Playoff Bracket
+
+[NX-312] generated text
+WHERE: site/next/season-text.js line 21 (generated)
+TEXT:
+League Records Set in ${season}
+
+[NX-313] generated text
+WHERE: site/next/season-text.js line 23 (generated)
+TEXT:
+${season} Champion
+
+[NX-314] generated text
+WHERE: site/next/season-text.js line 24 (generated)
+TEXT:
+${w}-${l}, ${pts} points
+
+[NX-315] generated text
+WHERE: site/next/season-text.js line 25 (generated)
+TEXT:
+Best Player: ${name}, ${war} WAR
+
+[NX-316] generated text
+WHERE: site/next/season-text.js line 30 (generated)
+TEXT:
+Manager
+
+[NX-317] generated text
+WHERE: site/next/season-text.js line 31 (generated)
+TEXT:
+Record
+
+[NX-318] generated text
+WHERE: site/next/season-text.js line 32 (generated)
+TEXT:
+For
+
+[NX-319] generated text
+WHERE: site/next/season-text.js line 33 (generated)
+TEXT:
+Against
+
+[NX-320] generated text
+WHERE: site/next/season-text.js line 34 (generated)
+TEXT:
+ELO
+
+[NX-321] generated text
+WHERE: site/next/season-text.js line 35 (generated)
+TEXT:
+Form
+
+[NX-322] generated text
+WHERE: site/next/season-text.js line 36 (generated)
+TEXT:
+Preseason Grade
+
+[NX-323] generated text
+WHERE: site/next/season-text.js line 37 (generated)
+TEXT:
+Next 3
+
+[NX-324] generated text
+WHERE: site/next/season-text.js line 38 (generated)
+TEXT:
+First Game
+
+[NX-326] generated text
+WHERE: site/next/season-text.js line 39 (generated)
+TEXT:
+Playoffs
+
+[NX-327] generated text
+WHERE: site/next/season-text.js line 40 (generated)
+TEXT:
+Bye
+
+[NX-328] generated text
+WHERE: site/next/season-text.js line 41 (generated)
+TEXT:
+Semis
+
+[NX-329] generated text
+WHERE: site/next/season-text.js line 42 (generated)
+TEXT:
+Final
+
+[NX-330] generated text
+WHERE: site/next/season-text.js line 43 (generated)
+TEXT:
+Title
+
+[NX-331] generated text
+WHERE: site/next/season-text.js line 45 (generated)
+TEXT:
+Seed ${n}
+
+[NX-332] generated text
+WHERE: site/next/season-text.js line 46 (generated)
+TEXT:
+Played
+
+[NX-333] generated text
+WHERE: site/next/season-text.js line 47 (generated)
+TEXT:
+Still to Play
+
+[NX-334] generated text
+WHERE: site/next/season-text.js line 48 (generated)
+TEXT:
+Season
+
+[NX-335] generated text
+WHERE: site/next/season-text.js line 49 (generated)
+TEXT:
+W${n}
+
+[NX-336] generated text
+WHERE: site/next/season-text.js line 53 (generated)
+TEXT:
+W
+
+[NX-337] generated text
+WHERE: site/next/season-text.js line 54 (generated)
+TEXT:
+L
+
+[NX-338] generated text
+WHERE: site/next/season-text.js line 55 (generated)
+TEXT:
+T
+
+[NX-339] generated text
+WHERE: site/next/season-text.js line 56 (generated)
+TEXT:
+Bye
+
+[NX-340] generated text
+WHERE: site/next/season-text.js line 57 (generated)
+TEXT:
+Seed locked
+
+[NX-341] generated text
+WHERE: site/next/season-text.js line 58 (generated)
+TEXT:
+Most points
+
+[NX-342] generated text
+WHERE: site/next/season-text.js line 59 (generated)
+TEXT:
+Fewest
+
+[NX-343] generated text
+WHERE: site/next/season-text.js line 60 (generated)
+TEXT:
+Won
+
+[NX-344] generated text
+WHERE: site/next/season-text.js line 61 (generated)
+TEXT:
+Lost
+
+[NX-345] generated text
+WHERE: site/next/season-text.js line 62 (generated)
+TEXT:
+Champion
+
+[NX-346] generated text
+WHERE: site/next/season-text.js line 63 (generated)
+TEXT:
+Runner-up
+
+[NX-347] generated text
+WHERE: site/next/season-text.js line 66 (generated)
+TEXT:
+Show the rest of ${name}'s row
+
+[NX-349] generated text
+WHERE: site/next/season-text.js line 71 (generated)
+TEXT:
+Week ${week}: ${pts}, ${result} v ${opp}
+
+[NX-350] generated text
+WHERE: site/next/season-text.js line 72 (generated)
+TEXT:
+Week ${week}: plays ${opp}
+
+[NX-351] generated text
+WHERE: site/next/season-text.js line 73 (generated)
+TEXT:
+Seed ${seed}: ${share}
+
+[NX-352] generated text
+WHERE: site/next/season-text.js line 74 (generated)
+TEXT:
+${column}: ${share}
+
+[NX-353] generated text
+WHERE: site/next/season-text.js line 75 (generated)
+TEXT:
+won
+
+[NX-354] generated text
+WHERE: site/next/season-text.js line 76 (generated)
+TEXT:
+lost
+
+[NX-355] generated text
+WHERE: site/next/season-text.js line 77 (generated)
+TEXT:
+tied
+
+[NX-356] generated text
+WHERE: site/next/season-text.js line 82 (generated)
+TEXT:
+${name} was graded ${grade} in August, with a ${before} Playoff Forecast. They are at ${after} now.
+
+[NX-357] generated text
+WHERE: site/next/season-text.js line 86 (generated)
+TEXT:
+${season} Draft
+
+[NX-358] generated text
+WHERE: site/next/season-text.js line 87 (generated)
+TEXT:
+The draft board with each pick's steal or reach and how it has played out so far.
+
+[NX-359] generated text
+WHERE: site/next/season-text.js line 88 (generated)
+TEXT:
+Open the draft
+
+[NX-360] generated text
+WHERE: site/next/season-text.js line 89 (generated)
+TEXT:
+${season} Preseason Grades
+
+[NX-361] generated text
+WHERE: site/next/season-text.js line 90 (generated)
+TEXT:
+August's grades with the Forecast wins behind them, and how each one has held up.
+
+[NX-362] generated text
+WHERE: site/next/season-text.js line 91 (generated)
+TEXT:
+Open the preseason grades
+
+[NX-363] generated text
+WHERE: site/next/season-text.js line 96 (generated)
+TEXT:
+Highest Team Score
+
+[NX-364] generated text
+WHERE: site/next/season-text.js line 97 (generated)
+TEXT:
+Lowest Team Score
+
+[NX-365] generated text
+WHERE: site/next/season-text.js line 98 (generated)
+TEXT:
+Highest Matchup Score
+
+[NX-366] generated text
+WHERE: site/next/season-text.js line 99 (generated)
+TEXT:
+Lowest Matchup Score
+
+[NX-367] generated text
+WHERE: site/next/season-text.js line 100 (generated)
+TEXT:
+Biggest Blowout
+
+[NX-368] generated text
+WHERE: site/next/season-text.js line 101 (generated)
+TEXT:
+Closest Game
+
+[NX-369] generated text
+WHERE: site/next/season-text.js line 102 (generated)
+TEXT:
+Highest Score in a Loss
+
+[NX-370] generated text
+WHERE: site/next/season-text.js line 103 (generated)
+TEXT:
+Lowest Score in a Win
+
+[NX-371] generated text
+WHERE: site/next/season-text.js line 104 (generated)
+TEXT:
+Most Points
+
+[NX-372] generated text
+WHERE: site/next/season-text.js line 105 (generated)
+TEXT:
+Fewest Points
+
+[NX-373] generated text
+WHERE: site/next/season-text.js line 106 (generated)
+TEXT:
+Best Record
+
+[NX-374] generated text
+WHERE: site/next/season-text.js line 107 (generated)
+TEXT:
+Worst Record
+
+[NX-375] generated text
+WHERE: site/next/season-text.js line 108 (generated)
+TEXT:
+Best Player Game
+
+[NX-376] generated text
+WHERE: site/next/season-text.js line 115 (generated)
+TEXT:
+${label}: ${name}, ${value}, week ${week}
+
+[NX-377] generated text
+WHERE: site/next/season-text.js line 115 (generated)
+TEXT:
+${label}: ${name}, ${value}
+
+[NX-378] generated text
+WHERE: site/next/season-text.js line 44 (generated)
+TEXT:
+TB Title
+
+[NX-379] generated text
+WHERE: site/next/season-text.js line 64 (generated)
+TEXT:
+3rd Place
+
+[NX-380] generated text
+WHERE: site/next/season-text.js line 65 (generated)
+TEXT:
+Toilet Bowl
+
+[NX-381] generated text
+WHERE: site/next/season-text.js line 22 (generated)
+TEXT:
+${season} Season Records
+
+[NX-382] generated text
+WHERE: site/next/season-text.js line 109 (generated)
+TEXT:
+Best ${pos} Game
+
+[NX-383] generated text
+WHERE: site/next/season-text.js line 110 (generated)
+TEXT:
+League record
+
+[NX-384] generated text
+WHERE: site/next/season-text.js line 111 (generated)
+TEXT:
+Season best
+
+[NX-385] generated text
+WHERE: site/next/season-text.js line 113 (generated)
+TEXT:
+${label}: ${player} ${value}${manager ? `, ${manager}` : ""}, week ${week}
+
+[NX-386] generated text
+WHERE: site/next/week-bracket.js line 40 (generated)
+TEXT:
+3rd Place
+
+[NX-387] generated text
+WHERE: site/next/week-bracket.js line 40 (generated)
+TEXT:
+Toilet Bowl
 
 
 ##############################################################################

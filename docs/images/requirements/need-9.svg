@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24260 7024" width="24260" height="7024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26740 7024" width="26740" height="7024">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="24260" height="7024"/>
+<rect class="bg" width="26740" height="7024"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">48 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1481,6 +1481,85 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="23918" y="6858">joined by a line, blue for a rise and red f…</text>
 <text class="spec" x="23918" y="6877">week-page</text>
 <path class="trace" d="M24040.0,6766 V6177 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="24220" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="24220.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="24350.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="24350.0" y="6794" text-anchor="middle"><tspan class="rid">1.6</tspan><tspan class="rname" dx="6">Season page</tspan></text>
+<text class="rtext" x="24228" y="6816">The Season tab at /next/season.html SHALL show</text>
+<text class="rtext" x="24228" y="6830">one season of the shown league: its standings,</text>
+<text class="rtext" x="24228" y="6844">Preseason to now, Strength of Schedule, where</text>
+<text class="rtext" x="24228" y="6858">each Manager finishes, week by week, and th…</text>
+<text class="spec" x="24228" y="6877">season-page · proposed</text>
+<path class="trace" d="M24350.0,6766 V5378 H770.0 V5360" marker-end="url(#openg)"/>
+<rect class="ext" x="24530" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="24530.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="24660.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="24660.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.2.2</tspan><tspan class="rname" dx="6">Form</tspan></text>
+<text class="rtext" x="24538" y="6816">Form SHALL show a Manager&#x27;s last five regular-</text>
+<text class="rtext" x="24538" y="6830">season results, newest first, as W, L or T</text>
+<text class="rtext" x="24538" y="6844">squares, blue for a win and red for a loss,</text>
+<text class="rtext" x="24538" y="6858">and as many squares as weeks played when fe…</text>
+<text class="spec" x="24538" y="6877">season-page · proposed</text>
+<path class="trace" d="M24660.0,6766 V4966 H770.0 V4958" marker-end="url(#openg)"/>
+<rect class="ext" x="24840" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="24840.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="24970.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="24970.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.3</tspan><tspan class="rname" dx="6">Preseason to now</tspan></text>
+<text class="rtext" x="24848" y="6816">Season SHALL draw the movement chart from each</text>
+<text class="rtext" x="24848" y="6830">Manager&#x27;s Playoff Forecast in the season&#x27;s</text>
+<text class="rtext" x="24848" y="6844">preseason Forecast to the latest one, with the</text>
+<text class="rtext" x="24848" y="6858">Preseason Grade beside each name, in standi…</text>
+<text class="spec" x="24848" y="6877">season-page · proposed</text>
+<path class="trace" d="M24970.0,6766 V6177 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="25150" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="25150.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="25280.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="25280.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.12.1</tspan><tspan class="rname" dx="6">Final places</tspan></text>
+<text class="rtext" x="25158" y="6816">In a completed season, Final Standings SHALL</text>
+<text class="rtext" x="25158" y="6830">mark the champion&#x27;s row in gold, the runner-</text>
+<text class="rtext" x="25158" y="6844">up&#x27;s in silver, the 3rd place winner&#x27;s in</text>
+<text class="rtext" x="25158" y="6858">bronze and, in a toilet-bowl league, the…</text>
+<text class="spec" x="25158" y="6877">season-page · proposed</text>
+<path class="trace" d="M25280.0,6766 V4976 H770.0 V4958" marker-end="url(#openg)"/>
+<rect class="ext" x="25460" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="25460.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="25590.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="25590.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.14</tspan><tspan class="rname" dx="6">Former Managers</tspan></text>
+<text class="rtext" x="25468" y="6816">In past seasons, a Manager no longer in the</text>
+<text class="rtext" x="25468" y="6830">league SHALL appear in the grey former colour</text>
+<text class="rtext" x="25468" y="6844">and without a link.</text>
+<text class="spec" x="25468" y="6877">season-page · proposed</text>
+<path class="trace" d="M25590.0,6766 V5100 H770.0 V5092" marker-end="url(#openg)"/>
+<rect class="ext" x="25770" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="25770.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="25900.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="25900.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.15</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
+<text class="rtext" x="25778" y="6816">Season SHALL place Preseason to now beside</text>
+<text class="rtext" x="25778" y="6830">Strength of Schedule at 1000 px and wider, and</text>
+<text class="rtext" x="25778" y="6844">every section in one column below 700 px in</text>
+<text class="rtext" x="25778" y="6858">board order, with no table scrolling sideways.</text>
+<text class="spec" x="25778" y="6877">season-page · proposed</text>
+<path class="trace" d="M25900.0,6766 V4301 H460.0 V4288" marker-end="url(#openg)"/>
+<rect class="ext" x="26080" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="26080.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="26210.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="26210.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.15.2</tspan><tspan class="rname" dx="6">Phone heat strips</tspan></text>
+<text class="rtext" x="26088" y="6816">Below 700 px, the seed table and week by week</text>
+<text class="rtext" x="26088" y="6830">SHALL draw their cells without printed numbers</text>
+<text class="rtext" x="26088" y="6844">and, when a Manager&#x27;s name is tapped, list</text>
+<text class="rtext" x="26088" y="6858">that Manager&#x27;s numbers for the table under …</text>
+<text class="spec" x="26088" y="6877">season-page · proposed</text>
+<path class="trace" d="M26210.0,6766 V3234 H770.0 V3216" marker-end="url(#openg)"/>
+<rect class="ext" x="26390" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="26390.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="26520.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="26520.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6.1.6</tspan><tspan class="rname" dx="6">Third place and toilet bowl m…</tspan></text>
+<text class="rtext" x="26398" y="6816">The bracket SHALL mark the 3rd place game&#x27;s</text>
+<text class="rtext" x="26398" y="6830">winner in bronze and, in a toilet-bowl league,</text>
+<text class="rtext" x="26398" y="6844">the toilet bowl final&#x27;s lower scorer as the</text>
+<text class="rtext" x="26398" y="6858">toilet bowl winner.</text>
+<text class="spec" x="26398" y="6877">week-page · proposed</text>
+<path class="trace" d="M26520.0,6766 V4966 H770.0 V4958" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6984 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6988">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6984 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6988">«trace»: extra parent</text>
 <path class="verify" d="M680,6984 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6988">«verify»: test, inspection or analysis</text>

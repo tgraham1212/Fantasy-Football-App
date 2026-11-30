@@ -64,12 +64,15 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
    all-time standings, eight weekly records, fourteen season records and four Player records. Each keeps
    its top 25; equal values share a rank and the oldest is listed first. Until it ends, the current season
    is left out of Fewest Points, Worst Record and the two playoff-line records.
+5. **Season bests (Calc 23).** For every season, its top entry in each weekly record and in Best Games
+   (overall and at each position that season's lineup starts), marked when it is also the league record.
+   The Season page at `/next/` lists them under the season's league records.
 
 ## 4. What It Produces
 
 | Output | Path | Tier |
 |---|---|---|
-| The league records file (Calc 23): Managers, champions, standings, weekly and season records with their top 25, and Player records for every position | `site/data/<league>/records.json` | Rebuilt (derived data, deployed with the site) |
+| The league records file (Calc 23): Managers, champions, standings, weekly and season records with their top 25, Player records for every position, and each season's bests (`season_bests`) | `site/data/<league>/records.json` | Rebuilt (derived data, deployed with the site) |
 
 ## 5. Where It Shows
 
@@ -77,6 +80,7 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
 |---|---|---|
 | League: Records, Managers view | Champions, All-Time Standings, Weekly Records (with game tags) and Season Records (with season results) | `site/data/<league>/records.json` |
 | League: Records, Players view | Best Games, Best Bench Games, Career Scoring and Championships, filtered by position | `site/data/<league>/records.json` |
+| `/next/` Season, season summary | The league records the season set and its team and Player season bests, gold or silver tagged | `site/data/<league>/records.json` |
 | Every record's pop-up | Its top 25 entries; on a phone, a sheet from the bottom of the screen | `site/data/<league>/records.json` |
 
 ## Keeping This Document Current

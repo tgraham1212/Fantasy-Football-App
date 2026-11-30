@@ -134,6 +134,42 @@ def ranked(entries: list[dict], *, low: bool = False, tiebreak=None, distinct: b
     return out
 
 
+# ---- season bests ----------------------------------------------------------------------------------
+
+def _season_bests(ctx: _Context, cand: dict[str, list[dict]], weekly: dict[str, list[dict]], games: list[dict],
+                  best_games: dict[str, list[dict]]) -> dict[str, dict]:
+    """Each season's best entry in every weekly team record and in the Player best game, for all and for
+    each position the season's lineup starts (4.8.x, the Season page's record list). An entry that is
+    also the league record (rank 1 of the all-time list) is marked ``league_record``."""
+    def same(a: dict, b: dict) -> bool:
+        return all(a.get(k) == b.get(k) for k in ("season", "week", "user", "value"))
+
+    out: dict[str, dict] = {}
+    for season in ctx.seasons:
+        slots = {str(s) for s in (ctx.data[season].league.get("roster_positions") or [])}
+        team = {}
+        for k, rows in cand.items():
+            top = ranked([e for e in rows if e["season"] == season], low=k in LOW_WEEKLY, top=1)
+            if top:
+                e = {kk: v for kk, v in top[0].items() if kk != "rank"}
+                e["league_record"] = bool(weekly.get(k)) and same(e, weekly[k][0])
+                team[k] = e
+        players = {}
+        for pos in POSITIONS:
+            if pos != "ALL" and pos not in slots:
+                continue
+            top = ranked([g for g in games if g["season"] == season and (pos == "ALL" or g["position"] == pos)], top=1)
+            if top:
+                e = {kk: v for kk, v in top[0].items() if kk != "rank"}
+                e["name"] = ctx.player(e["player_id"])[0]
+                e["team"] = ctx.nfl_team(e["player_id"], e["season"], e["week"])
+                e["league_record"] = bool(best_games.get(pos)) and same(e, best_games[pos][0])
+                players[pos] = e
+        if team or players:
+            out[season] = {"team": team, "players": players}
+    return out
+
+
 # ---- the export -------------------------------------------------------------------------------
 
 def _settings_points(settings: dict) -> float:
@@ -280,7 +316,15 @@ def _standings(ctx: _Context) -> list[dict]:
 WEEKLY_KEYS = ("high_team", "low_team", "high_matchup", "low_matchup", "blowout", "closest", "high_loss", "low_win")
 
 
-def _weekly(ctx: _Context) -> dict[str, list[dict]]:
+LOW_WEEKLY = {"low_team", "low_matchup", "closest", "low_win"}
+
+
+def _weekly(ctx: _Context, cand: dict[str, list[dict]] | None = None) -> dict[str, list[dict]]:
+    cand = cand if cand is not None else _weekly_candidates(ctx)
+    return {k: ranked(v, low=k in LOW_WEEKLY) for k, v in cand.items()}
+
+
+def _weekly_candidates(ctx: _Context) -> dict[str, list[dict]]:
     cand: dict[str, list[dict]] = {k: [] for k in WEEKLY_KEYS}
     for g in ctx.games:
         when = {"season": g.season, "week": g.week, "kind": g.kind, "current": g.season == ctx.current}
@@ -298,8 +342,7 @@ def _weekly(ctx: _Context) -> dict[str, list[dict]]:
         cand["low_matchup"].append({**game, "value": round(wp + lp, 2)})
         cand["blowout"].append({**game, "value": round(wp - lp, 2)})
         cand["closest"].append({**game, "value": round(wp - lp, 2)})
-    low = {"low_team", "low_matchup", "closest", "low_win"}
-    return {k: ranked(v, low=k in low) for k, v in cand.items()}
+    return cand
 
 
 SEASON_KEYS = ("most_points", "fewest_points", "most_against", "best_record", "worst_record", "best_missed", "worst_made",
@@ -397,8 +440,14 @@ def _points_of(rows: list[dict], e: dict) -> float:
     return next((r["pf"] for r in rows if r["user"] == e["user"] and r["season"] == e["season"]), 0.0)
 
 
-def _players(ctx: _Context) -> dict[str, dict[str, list[dict]]]:
+def _players(ctx: _Context, played: tuple[list[dict], dict[str, dict]] | None = None) -> dict[str, dict[str, list[dict]]]:
     """Best games, best bench games, career scoring and championships, per position and for all."""
+    games, career = played if played is not None else _player_games(ctx)
+    return _player_lists(ctx, games, career)
+
+
+def _player_games(ctx: _Context) -> tuple[list[dict], dict[str, dict]]:
+    """Every Player game in a scored week of every stored season, and each Player's career totals."""
     from ffapp.odds import completed_weeks
 
     games: list[dict] = []
@@ -436,6 +485,10 @@ def _players(ctx: _Context) -> dict[str, dict[str, list[dict]]]:
                 c = career.setdefault(pid, {"player_id": pid, "position": pos, "games": 0, "points": 0.0})
                 c["games"] += 1
                 c["points"] += pts
+    return games, career
+
+
+def _player_lists(ctx: _Context, games: list[dict], career: dict[str, dict]) -> dict[str, dict[str, list[dict]]]:
     titles: dict[str, dict] = {}
     for season in sorted(ctx.complete):
         data = ctx.data[season]
@@ -483,6 +536,10 @@ def records_export(store: Store, config, league_key: str, lineup: dict[tuple[str
     ctx = _Context(store, config, league_key)
     if lineup is None:
         lineup = league_lineup_choices(store, config, league_key, ctx)
+    cand = _weekly_candidates(ctx)
+    weekly = _weekly(ctx, cand)
+    played = _player_games(ctx)
+    players = _players(ctx, played)
     return {
         "league_key": league_key,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -492,9 +549,10 @@ def records_export(store: Store, config, league_key: str, lineup: dict[tuple[str
                      for u, m in ctx.managers.items()},
         "champions": _champions(ctx),
         "standings": _standings(ctx),
-        "weekly": _weekly(ctx),
+        "weekly": weekly,
         "season": _season(ctx, lineup),
-        "players": _players(ctx),
+        "players": players,
+        "season_bests": _season_bests(ctx, cand, weekly, played[0], players["best_games"]),
     }
 
 

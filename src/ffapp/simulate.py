@@ -267,6 +267,8 @@ def summarize(result: SimResult) -> list[dict]:
                 "final": round(float(in_final.mean()), 4),
                 "title": round(float((result.champion == i).mean()), 4),
                 "losers_bracket": round(float((seeds_i > playoff_teams).mean()), 4),
+                # the losers bracket's "winner": the toilet bowl champion in a toilet-bowl league (1.1.9.5)
+                "losers_title": round(float((result.losers_winner == i).mean()), 4),
                 "last": round(float((seeds_i == n).mean()), 4),
                 "seed_distribution": [round(float((seeds_i == s).sum() / runs), 4) for s in range(1, n + 1)],
             }

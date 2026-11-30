@@ -269,3 +269,22 @@ def test_export_writes_league_records(seeded_store, dynasty_config, tmp_path):
     assert set(records["weekly"]) == set(LR.WEEKLY_KEYS) and set(records["season"]) == set(LR.SEASON_KEYS)
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert index["leagues"][0]["records"] == {"file": "dynasty/records.json"}
+
+
+def test_season_bests(seeded_store, dynasty_config):
+    """4.8.7: each season's best entry in every weekly team record and in the Player best game (all, and each
+    position the lineup starts), the league records marked."""
+    out = LR.records_export(seeded_store, dynasty_config, "dynasty", lineup={})
+    bests = out["season_bests"]
+    assert bests, "a season best for every season with games"
+    for season, b in bests.items():
+        for k, e in b["team"].items():
+            assert e["season"] == season and k in out["weekly"]
+            pool = [x for x in out["weekly"][k] if x["season"] == season]
+            if pool:  # the all-time top 25 holds this season's entries: none beats the season best
+                low = k in LR.LOW_WEEKLY
+                assert all((x["value"] >= e["value"]) if low else (x["value"] <= e["value"]) for x in pool)
+            assert e["league_record"] == (out["weekly"][k][0]["season"] == season and out["weekly"][k][0]["value"] == e["value"]
+                                          and out["weekly"][k][0]["week"] == e["week"] and out["weekly"][k][0]["user"] == e["user"])
+        for pos, e in b["players"].items():
+            assert e["season"] == season and e["name"] and (pos == "ALL" or e["position"] == pos)

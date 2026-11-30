@@ -120,6 +120,14 @@ def _home(state):
     return setup
 
 
+def _season(state):
+    """Season in one of its states (season-page 1.6; tests/layout/season_states.py)."""
+    def setup(page):
+        from tests.layout.season_states import install_season  # imports this module, so loaded late
+        install_season(page, state)
+    return setup
+
+
 VIEWS = {
     "predictions": View("predictions", f"index.html#{LEAGUE}"),
     "games": View("games", f"index.html#{LEAGUE}/games"),
@@ -169,10 +177,14 @@ VIEWS = {
     "next-home-preseason": View("next-home-preseason", f"next/index.html?league={LEAGUE}", _home("preseason")),
     "next-home-playoffs": View("next-home-playoffs", f"next/index.html?league={LEAGUE}", _home("playoffs")),
     "next-home-offseason": View("next-home-offseason", f"next/index.html?league={LEAGUE}", _home("offseason")),
+    # Season's states (season-page 1.6): preseason, playoffs (bracket band), a past season (summary and bracket)
+    "next-season-preseason": View("next-season-preseason", f"next/season.html?league={LEAGUE}", _season("preseason")),
+    "next-season-playoffs": View("next-season-playoffs", f"next/season.html?league={LEAGUE}", _season("playoffs")),
+    "next-season-past": View("next-season-past", f"next/season.html?league={LEAGUE}&season=2024"),
 }
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
               "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
-              "next-home-offseason")
+              "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past")
 
 
 def _bench_group(page, relay, ctx):
@@ -621,6 +633,13 @@ CONTROLS: tuple[Control, ...] = (
     Control("next home matchup cards", "next-home-ahead", "a.home-card"),
     Control("next home stakes rows", "next-home-ahead", "a.stake-row"),
     Control("next home draft link", "next-home-preseason", "a.recap-card"),
+    Control("next season switch", "next-season", "a.sn-year"),
+    Control("next season standings row", "next-season", "button.sn-open"),
+    Control("next season heat row", "next-season", "button.hx-open"),
+    Control("next season detail card", "next-season", "a.sn-card"),
+    Control("next season schedule link", "next-season", "a.sn-link"),
+    Control("next season movement chart", "next-season", ".sn-pre .move-row"),
+    Control("next season bracket", "next-season-past", ".sn-summary .bracket-game"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

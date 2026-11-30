@@ -214,7 +214,7 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     ("ink", "prob-1"), ("ink", "prob-2"), ("ink", "prob-3"), ("ink-on-light", "prob-4"), ("ink-on-light", "prob-5"),
     ("ink-on-light", "pos-qb"), ("ink-on-light", "pos-rb"), ("ink-on-light", "pos-wr"), ("ink-on-light", "pos-te"),
     ("ink-on-light", "pos-def"), ("ink-on-light", "pos-k"),
-    ("ink-on-light", "gold"), ("ink-on-light", "silver"), ("ink-on-light", "bronze"),
+    ("ink-on-light", "gold"), ("ink-on-light", "silver"), ("ink-on-light", "bronze"), ("ink-on-light", "worse-1"),  # tags and bracket marks
     ("ink", "heat-b3"), ("ink", "heat-b2"), ("ink", "heat-b1"), ("ink", "heat-w1"), ("ink", "heat-w2"), ("ink", "heat-w3"),  # season table
 )
 NEXT_EXEMPT = {

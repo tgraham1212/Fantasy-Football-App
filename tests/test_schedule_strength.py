@@ -5,6 +5,7 @@ playoff week that must be ignored.
 """
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -137,8 +138,44 @@ def test_export_writes_schedule_file(seeded_store, dynasty_config, tmp_path):
     assert set(schedule) >= {"managers", "seasons", "current_season"}
     assert schedule["seasons"], "every stored season with weeks has an entry"
     for entry in schedule["seasons"].values():
-        assert set(entry) == {"weeks", "played_through", "ranks", "swap"}
+        assert set(entry) - {"playoffs"} == {"weeks", "played_through", "ranks", "swap"}
         users = {r["user"] for r in entry["ranks"]}
         assert users <= set(schedule["managers"]) and len(entry["swap"]["rows"]) == len(users)
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert index["leagues"][0]["schedule"] == {"file": "dynasty/schedule.json"}
+
+
+REAL = Path(__file__).resolve().parents[1] / "data"
+
+
+@pytest.mark.skipif(not (REAL / "leagues" / "dynasty" / "2024").exists(), reason="stored league data not present")
+def test_season_bracket():
+    """4.10.5: every finished season carries its playoff games from the stored bracket, seeded as Sleeper
+    seeds them (round 1 is 4 v 5 and 3 v 6 in both brackets); a season in progress has none."""
+    from ffapp.managers import managers_for_league, roster_owners
+    from ffapp.store import Store
+
+    store = Store(REAL)
+    for league in ("dynasty", "redraft"):
+        names = {u: m.name for u, m in managers_for_league(store, league).items()}
+        for season in store.seasons(league):
+            data = store.read_season(league, season)
+            block = SS.season_bracket(data, roster_owners(store, league, season), names)
+            done = any(g.get("p") == 1 and g.get("w") for g in data.winners_bracket)
+            if not done:
+                assert block is None, f"{league} {season}: no bracket before the final"
+                continue
+            games = [g for w in block["weeks"] for g in w["games"]]
+            for bracket in ("winners", "losers"):
+                first = sorted(sorted(g["seeds"]) for g in games if g["bracket"] == bracket and g["round"] == 1)
+                assert first == [[3, 6], [4, 5]], f"{league} {season} {bracket}: {first}"
+            final = next(g for g in games if g["bracket"] == "winners" and g["place"] == 1)
+            assert final["winner"] in {t["roster_id"] for t in final["teams"]}
+            assert all(t["actual"] > 0 and t["display_name"] for t in final["teams"])
+            byes = block["weeks"][0]["byes"]
+            assert [(b["bracket"], b["seed"]) for b in byes] == [("winners", 1), ("winners", 2), ("losers", 1), ("losers", 2)]
+            assert block["toilet_bowl"] == (league == "redraft")
+
+    data = store.read_season("dynasty", "2024")
+    block = SS.season_bracket(data, roster_owners(store, "dynasty", "2024"), {})
+    assert [w["week"] for w in block["weeks"]] == [15, 16, 17]

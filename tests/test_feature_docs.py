@@ -33,7 +33,8 @@ FEATURE_DOCS = {
         "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js",
                  "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js",
                  "site/next/week-recap.js", "site/next/week-bracket.js",
-                 "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js"),
+                 "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js",
+                 "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js"),
     },
     "recap.md": {
         "diagram": "tools/recap_diagram.py",
