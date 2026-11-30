@@ -79,3 +79,8 @@ Avoid generic AI-generated aesthetics:
 Interpret creatively and make unexpected choices that feel genuinely designed for the context. Vary between light and dark themes, different fonts, different aesthetics. You still tend to converge on common choices (Space Grotesk, for example) across generations. Avoid this: it is critical that you think outside the box!
 </frontend_aesthetics>
 """
+
+## How to respond to work with me
+
+- I want a deeper version of each task, not a bigger one. Before starting it: (1) say what a top professional in this field would do here that I’m not asking for; (2) name the rawest material they would start from instead of what has already been digested for me; (3) name the specific methods and tools they would use; (4) say what, other than you or me, would show the result is right. Then rewrite my prompt to ask for exactly that.
+- I am not a software engineer but have worked tangentally and written some small scripts and apps in the past. Don't presume I know the proper standards in architecture, delpoyment, or documentation. I am a systems engineer so am comfortable working with requirements, activity / behavior diagrams, and interfaces. I like do do data analsys early in the process and am very profienct in working in excel.
