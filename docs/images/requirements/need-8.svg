@@ -368,60 +368,60 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="3450" y="2344" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="3450.7" y="2344.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="3580.0" y="2357" text-anchor="middle">«requirement»</text>
-<text x="3580.0" y="2372" text-anchor="middle"><tspan class="rid">4.9.9.10</tspan><tspan class="rname" dx="6">Trades method note</tspan></text>
-<text class="rtext" x="3458" y="2394">The tab SHALL explain Initial WAR, Full Chain</text>
-<text class="rtext" x="3458" y="2408">WAR, the even margin and pick values, linking</text>
-<text class="rtext" x="3458" y="2422">to the &quot;How Pick Values Work&quot; page.</text>
-<text class="spec" x="3458" y="2455">league-trades-page</text>
+<text x="3580.0" y="2372" text-anchor="middle"><tspan class="rid">4.14.9.7.1</tspan><tspan class="rname" dx="6">How Trades Are Scored page</tspan></text>
+<text class="rtext" x="3458" y="2394">The Trades tab and every trade page SHALL link</text>
+<text class="rtext" x="3458" y="2408">to /next/trades-scored.html, a page explaining</text>
+<text class="rtext" x="3458" y="2422">Initial WAR, Full Chain WAR, the 0.5 WAR even</text>
+<text class="rtext" x="3458" y="2436">margin and how used and unused picks are…</text>
+<text class="spec" x="3458" y="2455">history-page</text>
 <path class="trace" d="M3580.0,2344 V1626 H460.0 V1608" marker-end="url(#openg)"/>
 <rect class="ext" x="3760" y="2344" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="3760.7" y="2344.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="3890.0" y="2357" text-anchor="middle">«requirement»</text>
-<text x="3890.0" y="2372" text-anchor="middle"><tspan class="rid">1.2.2</tspan><tspan class="rname" dx="6">Model recorded</tspan></text>
-<text class="rtext" x="3768" y="2394">Each stored Forecast SHALL record its residual</text>
-<text class="rtext" x="3768" y="2408">scale, its drift slopes and spreads by</text>
-<text class="rtext" x="3768" y="2422">horizon, the seasons they were fitted from,</text>
-<text class="rtext" x="3768" y="2436">and whether the replacement floor and the…</text>
-<text class="spec" x="3768" y="2455">playoff-odds-simulation</text>
-<path class="trace" d="M3890.0,2344 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="3890.0" y="2372" text-anchor="middle"><tspan class="rid">4.9.9.10</tspan><tspan class="rname" dx="6">Trades method note</tspan></text>
+<text class="rtext" x="3768" y="2394">The tab SHALL explain Initial WAR, Full Chain</text>
+<text class="rtext" x="3768" y="2408">WAR, the even margin and pick values, linking</text>
+<text class="rtext" x="3768" y="2422">to the &quot;How Pick Values Work&quot; page.</text>
+<text class="spec" x="3768" y="2455">league-trades-page</text>
+<path class="trace" d="M3890.0,2344 V1616 H460.0 V1608" marker-end="url(#openg)"/>
 <rect class="ext" x="4070" y="2344" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="4070.7" y="2344.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="4200.0" y="2357" text-anchor="middle">«requirement»</text>
-<text x="4200.0" y="2372" text-anchor="middle"><tspan class="rid">4.9.6.8</tspan><tspan class="rname" dx="6">Measures explained</tspan></text>
-<text class="rtext" x="4078" y="2394">Each table SHALL carry a one-line note under</text>
-<text class="rtext" x="4078" y="2408">it saying what the cells hold and which end is</text>
-<text class="rtext" x="4078" y="2422">the hardest schedule.</text>
-<text class="spec" x="4078" y="2455">strength-of-schedule-page</text>
+<text x="4200.0" y="2372" text-anchor="middle"><tspan class="rid">1.2.2</tspan><tspan class="rname" dx="6">Model recorded</tspan></text>
+<text class="rtext" x="4078" y="2394">Each stored Forecast SHALL record its residual</text>
+<text class="rtext" x="4078" y="2408">scale, its drift slopes and spreads by</text>
+<text class="rtext" x="4078" y="2422">horizon, the seasons they were fitted from,</text>
+<text class="rtext" x="4078" y="2436">and whether the replacement floor and the…</text>
+<text class="spec" x="4078" y="2455">playoff-odds-simulation</text>
 <path class="trace" d="M4200.0,2344 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="4380" y="2344" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="4380.7" y="2344.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="4510.0" y="2357" text-anchor="middle">«requirement»</text>
-<text x="4510.0" y="2372" text-anchor="middle"><tspan class="rid">3.2.1.3</tspan><tspan class="rname" dx="6">Cut note</tspan></text>
-<text class="rtext" x="4388" y="2394">The page SHALL say which replacement cut the</text>
-<text class="rtext" x="4388" y="2408">shown season uses, a yearly or a merged cut,</text>
-<text class="rtext" x="4388" y="2422">with no note for a weekly cut.</text>
-<text class="spec" x="4388" y="2455">war-leaderboard-page</text>
+<text x="4510.0" y="2372" text-anchor="middle"><tspan class="rid">4.9.6.8</tspan><tspan class="rname" dx="6">Measures explained</tspan></text>
+<text class="rtext" x="4388" y="2394">Each table SHALL carry a one-line note under</text>
+<text class="rtext" x="4388" y="2408">it saying what the cells hold and which end is</text>
+<text class="rtext" x="4388" y="2422">the hardest schedule.</text>
+<text class="spec" x="4388" y="2455">strength-of-schedule-page</text>
 <path class="trace" d="M4510.0,2344 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="4690" y="2344" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="4690.7" y="2344.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="4820.0" y="2357" text-anchor="middle">«requirement»</text>
-<text x="4820.0" y="2372" text-anchor="middle"><tspan class="rid">3.2.8</tspan><tspan class="rname" dx="6">Calculation explained</tspan></text>
-<text class="rtext" x="4698" y="2394">The page SHALL end with a flow chart of the</text>
-<text class="rtext" x="4698" y="2408">calculation: start percentage, consensus</text>
-<text class="rtext" x="4698" y="2422">lineup, slot means and spread, replacement</text>
-<text class="rtext" x="4698" y="2436">cut, weekly win probability, season sum and…</text>
+<text x="4820.0" y="2372" text-anchor="middle"><tspan class="rid">3.2.1.3</tspan><tspan class="rname" dx="6">Cut note</tspan></text>
+<text class="rtext" x="4698" y="2394">The page SHALL say which replacement cut the</text>
+<text class="rtext" x="4698" y="2408">shown season uses, a yearly or a merged cut,</text>
+<text class="rtext" x="4698" y="2422">with no note for a weekly cut.</text>
 <text class="spec" x="4698" y="2455">war-leaderboard-page</text>
 <path class="trace" d="M4820.0,2344 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="5000" y="2344" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5000.7" y="2344.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="5130.0" y="2357" text-anchor="middle">«requirement»</text>
-<text x="5130.0" y="2372" text-anchor="middle"><tspan class="rid">4.14.9.7.1</tspan><tspan class="rname" dx="6">How Trades Are Scored page</tspan></text>
-<text class="rtext" x="5008" y="2394">The Trades tab and every trade page SHALL link</text>
-<text class="rtext" x="5008" y="2408">to /next/trades-scored.html, a page explaining</text>
-<text class="rtext" x="5008" y="2422">Initial WAR, Full Chain WAR, the 0.5 WAR even</text>
-<text class="rtext" x="5008" y="2436">margin and how used and unused picks are…</text>
-<text class="spec" x="5008" y="2455">history-page · proposed</text>
-<path class="trace" d="M5130.0,2344 V1621 H460.0 V1608" marker-end="url(#openg)"/>
+<text x="5130.0" y="2372" text-anchor="middle"><tspan class="rid">3.2.8</tspan><tspan class="rname" dx="6">Calculation explained</tspan></text>
+<text class="rtext" x="5008" y="2394">The page SHALL end with a flow chart of the</text>
+<text class="rtext" x="5008" y="2408">calculation: start percentage, consensus</text>
+<text class="rtext" x="5008" y="2422">lineup, slot means and spread, replacement</text>
+<text class="rtext" x="5008" y="2436">cut, weekly win probability, season sum and…</text>
+<text class="spec" x="5008" y="2455">war-leaderboard-page</text>
+<path class="trace" d="M5130.0,2344 V281 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,2562 H86" marker-end="url(#open)"/><text class="lg" x="96" y="2566">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,2562 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="2566">«trace»: extra parent</text>
 <path class="verify" d="M680,2562 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="2566">«verify»: test, inspection or analysis</text>
