@@ -175,13 +175,14 @@ function openDialog(html, opener, manager) {
 
 function wire() {
   const dlg = document.getElementById("hx-dialog");
+  const forgetCard = () => { if (dlg.dataset.manager) setParams({ manager: null }); dlg.dataset.manager = ""; };
+  dlg.addEventListener("cancel", forgetCard);              /* Escape: before the dialog closes */
   dlg.addEventListener("close", () => {
-    if (dlg.dataset.manager) setParams({ manager: null });
-    dlg.dataset.manager = "";
+    forgetCard();
     if (page.opener && document.contains(page.opener)) page.opener.focus();
     page.opener = null;
   });
-  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".hx-close")) dlg.close(); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest(".hx-close")) { forgetCard(); dlg.close(); } });
 
   document.addEventListener("click", (e) => {
     const t = e.target;

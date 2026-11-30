@@ -80,7 +80,9 @@ def install_history(page, state: str) -> dict[str, dict]:
     files = files_for(state)
     page.set_default_timeout(15000)
     if not files:  # "now": the page already shows the built files, so a second load would only cost time
+        page.wait_for_load_state("networkidle")
         page.wait_for_selector("body[data-history-ready]", state="attached", timeout=15000)
+        page.wait_for_timeout(200)
         return files
 
     def handler(body):
