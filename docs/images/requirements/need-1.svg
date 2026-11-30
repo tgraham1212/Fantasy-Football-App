@@ -1674,7 +1674,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="15208">In past seasons, a Manager no longer in the</text>
 <text class="rtext" x="668" y="15222">league SHALL appear in the grey former colour,</text>
 <text class="rtext" x="668" y="15236">the name linking to their History card.</text>
-<text class="spec" x="668" y="15269">season-page · proposed</text>
+<text class="spec" x="668" y="15269">season-page</text>
 <rect class="req" x="660" y="15292" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="15292.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="15305" text-anchor="middle">«requirement»</text>
@@ -1930,7 +1930,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="6868" y="15942">Manager&#x27;s History card with their seasons,</text>
 <text class="rtext" x="6868" y="15956">record, win %, finishes, playoff appearances,</text>
 <text class="rtext" x="6868" y="15970">points difference, last places, best Player…</text>
-<text class="spec" x="6868" y="15989">history-page · proposed</text>
+<text class="spec" x="6868" y="15989">history-page</text>
 <path class="trace" d="M810.0,15276 V15284 H6990.0 V15878" marker-end="url(#openg)"/>
 <rect class="ext" x="7170" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="7170.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
@@ -2020,358 +2020,358 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="9658" y="15970">the 2 seed&#x27;s side at the bottom.</text>
 <text class="spec" x="9658" y="15989">games-page</text>
 <path class="trace" d="M9780.0,15878 V2425 H770.0 V2412" marker-end="url(#openg)"/>
-<path class="trace" d="M1100.0,15878 V3636 H1080.0 V3618" marker-end="url(#openg)"/>
 <rect class="ext" x="9960" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9960.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10090.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="10090.0" y="15906" text-anchor="middle"><tspan class="rid">2.14.5.1</tspan><tspan class="rname" dx="6">Look-ahead storylines</tspan></text>
-<text class="rtext" x="9968" y="15928">Before kickoff, Home SHALL show two</text>
-<text class="rtext" x="9968" y="15942">storylines: the 3 games with the widest gap</text>
-<text class="rtext" x="9968" y="15956">between a Manager&#x27;s Playoff Forecast with a</text>
-<text class="rtext" x="9968" y="15970">win and with a loss, and the bubble Manager…</text>
-<text class="spec" x="9968" y="15989">home-page</text>
-<path class="trace" d="M10090.0,15878 V3626 H1080.0 V3618" marker-end="url(#openg)"/>
+<text x="10090.0" y="15906" text-anchor="middle"><tspan class="rid">4.14.2.1</tspan><tspan class="rname" dx="6">Season in progress card</tspan></text>
+<text class="rtext" x="9968" y="15928">While the current season has no champion,</text>
+<text class="rtext" x="9968" y="15942">Overview SHALL show a dashed card after the</text>
+<text class="rtext" x="9968" y="15956">champion cards naming the Title Forecast</text>
+<text class="rtext" x="9968" y="15970">favourite with its Title Forecast and the n…</text>
+<text class="spec" x="9968" y="15989">history-page</text>
+<path class="trace" d="M10090.0,15878 V420 H460.0 V402" marker-end="url(#openg)"/>
+<path class="trace" d="M1100.0,15878 V3626 H1080.0 V3618" marker-end="url(#openg)"/>
 <rect class="ext" x="10270" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10270.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10400.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="10400.0" y="15906" text-anchor="middle"><tspan class="rid">2.14.7</tspan><tspan class="rname" dx="6">Preseason</tspan></text>
-<text class="rtext" x="10278" y="15928">Before week 1 kicks off, Home SHALL show each</text>
-<text class="rtext" x="10278" y="15942">Manager&#x27;s preseason grade and Playoff Forecast</text>
-<text class="rtext" x="10278" y="15956">in place of the games, a link to this season&#x27;s</text>
-<text class="rtext" x="10278" y="15970">draft on the Season tab, and the movement…</text>
+<text x="10400.0" y="15906" text-anchor="middle"><tspan class="rid">2.14.5.1</tspan><tspan class="rname" dx="6">Look-ahead storylines</tspan></text>
+<text class="rtext" x="10278" y="15928">Before kickoff, Home SHALL show two</text>
+<text class="rtext" x="10278" y="15942">storylines: the 3 games with the widest gap</text>
+<text class="rtext" x="10278" y="15956">between a Manager&#x27;s Playoff Forecast with a</text>
+<text class="rtext" x="10278" y="15970">win and with a loss, and the bubble Manager…</text>
 <text class="spec" x="10278" y="15989">home-page</text>
-<path class="trace" d="M10400.0,15878 V415 H460.0 V402" marker-end="url(#openg)"/>
+<path class="trace" d="M10400.0,15878 V3631 H1080.0 V3618" marker-end="url(#openg)"/>
 <rect class="ext" x="10580" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10580.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10710.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="10710.0" y="15906" text-anchor="middle"><tspan class="rid">9.2.1</tspan><tspan class="rname" dx="6">Pinned Manager column</tspan></text>
-<text class="rtext" x="10588" y="15928">On screens narrower than 600 px, the Forecast</text>
-<text class="rtext" x="10588" y="15942">table SHALL scroll sideways inside its own</text>
-<text class="rtext" x="10588" y="15956">container with the Manager column pinned at</text>
-<text class="rtext" x="10588" y="15970">its left edge.</text>
-<text class="spec" x="10588" y="15989">league-odds-site</text>
-<path class="trace" d="M10710.0,15878 V6450 H460.0 V6432" marker-end="url(#openg)"/>
+<text x="10710.0" y="15906" text-anchor="middle"><tspan class="rid">2.14.7</tspan><tspan class="rname" dx="6">Preseason</tspan></text>
+<text class="rtext" x="10588" y="15928">Before week 1 kicks off, Home SHALL show each</text>
+<text class="rtext" x="10588" y="15942">Manager&#x27;s preseason grade and Playoff Forecast</text>
+<text class="rtext" x="10588" y="15956">in place of the games, a link to this season&#x27;s</text>
+<text class="rtext" x="10588" y="15970">draft on the Season tab, and the movement…</text>
+<text class="spec" x="10588" y="15989">home-page</text>
+<path class="trace" d="M10710.0,15878 V420 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="10890" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10890.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11020.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="11020.0" y="15906" text-anchor="middle"><tspan class="rid">9.2.3</tspan><tspan class="rname" dx="6">Metric buttons on a phone</tspan></text>
-<text class="rtext" x="10898" y="15928">When a chart&#x27;s metric buttons do not fit on</text>
-<text class="rtext" x="10898" y="15942">one line, they SHALL form one row that scrolls</text>
-<text class="rtext" x="10898" y="15956">sideways, without wrapping and without moving</text>
-<text class="rtext" x="10898" y="15970">the page.</text>
+<text x="11020.0" y="15906" text-anchor="middle"><tspan class="rid">9.2.1</tspan><tspan class="rname" dx="6">Pinned Manager column</tspan></text>
+<text class="rtext" x="10898" y="15928">On screens narrower than 600 px, the Forecast</text>
+<text class="rtext" x="10898" y="15942">table SHALL scroll sideways inside its own</text>
+<text class="rtext" x="10898" y="15956">container with the Manager column pinned at</text>
+<text class="rtext" x="10898" y="15970">its left edge.</text>
 <text class="spec" x="10898" y="15989">league-odds-site</text>
-<path class="trace" d="M11020.0,15878 V9254 H770.0 V9246" marker-end="url(#openg)"/>
-<path class="trace" d="M3580.0,15878 V6445 H460.0 V6432" marker-end="url(#openg)"/>
+<path class="trace" d="M11020.0,15878 V6440 H460.0 V6432" marker-end="url(#openg)"/>
 <rect class="ext" x="11200" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11200.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11330.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="11330.0" y="15906" text-anchor="middle"><tspan class="rid">4.2.3</tspan><tspan class="rname" dx="6">Manager colours</tspan></text>
-<text class="rtext" x="11208" y="15928">A current Manager&#x27;s rating line SHALL use</text>
-<text class="rtext" x="11208" y="15942">their team&#x27;s colour from the Forecast chart.</text>
+<text x="11330.0" y="15906" text-anchor="middle"><tspan class="rid">9.2.3</tspan><tspan class="rname" dx="6">Metric buttons on a phone</tspan></text>
+<text class="rtext" x="11208" y="15928">When a chart&#x27;s metric buttons do not fit on</text>
+<text class="rtext" x="11208" y="15942">one line, they SHALL form one row that scrolls</text>
+<text class="rtext" x="11208" y="15956">sideways, without wrapping and without moving</text>
+<text class="rtext" x="11208" y="15970">the page.</text>
 <text class="spec" x="11208" y="15989">league-odds-site</text>
-<path class="trace" d="M11330.0,15878 V9398 H770.0 V9380" marker-end="url(#openg)"/>
+<path class="trace" d="M11330.0,15878 V9259 H770.0 V9246" marker-end="url(#openg)"/>
+<path class="trace" d="M3580.0,15878 V6450 H460.0 V6432" marker-end="url(#openg)"/>
 <rect class="ext" x="11510" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11510.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11640.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="11640.0" y="15906" text-anchor="middle"><tspan class="rid">4.2.4</tspan><tspan class="rname" dx="6">Highlight across charts</tspan></text>
-<text class="rtext" x="11518" y="15928">Picking a team in the table or a line in the</text>
-<text class="rtext" x="11518" y="15942">rating chart SHALL keep that Manager&#x27;s line at</text>
-<text class="rtext" x="11518" y="15956">full strength in both charts and dim the</text>
-<text class="rtext" x="11518" y="15970">others.</text>
+<text x="11640.0" y="15906" text-anchor="middle"><tspan class="rid">4.2.3</tspan><tspan class="rname" dx="6">Manager colours</tspan></text>
+<text class="rtext" x="11518" y="15928">A current Manager&#x27;s rating line SHALL use</text>
+<text class="rtext" x="11518" y="15942">their team&#x27;s colour from the Forecast chart.</text>
 <text class="spec" x="11518" y="15989">league-odds-site</text>
-<path class="trace" d="M11640.0,15878 V9656 H770.0 V9648" marker-end="url(#openg)"/>
-<path class="trace" d="M6370.0,15878 V15021 H1080.0 V15008" marker-end="url(#openg)"/>
+<path class="trace" d="M11640.0,15878 V9388 H770.0 V9380" marker-end="url(#openg)"/>
 <rect class="ext" x="11820" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11820.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11950.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="11950.0" y="15906" text-anchor="middle"><tspan class="rid">5.2</tspan><tspan class="rname" dx="6">Hot run</tspan></text>
-<text class="rtext" x="11828" y="15928">A hot run SHALL fetch the current week&#x27;s</text>
-<text class="rtext" x="11828" y="15942">matchups and the NFL scoreboard, simulate the</text>
-<text class="rtext" x="11828" y="15956">live week with the cold run&#x27;s model and run</text>
-<text class="rtext" x="11828" y="15970">count, and build this week&#x27;s game cards for…</text>
-<text class="spec" x="11828" y="15989">live-refresh</text>
-<path class="trace" d="M11950.0,15878 V4306 H770.0 V4288" marker-end="url(#openg)"/>
+<text x="11950.0" y="15906" text-anchor="middle"><tspan class="rid">4.2.4</tspan><tspan class="rname" dx="6">Highlight across charts</tspan></text>
+<text class="rtext" x="11828" y="15928">Picking a team in the table or a line in the</text>
+<text class="rtext" x="11828" y="15942">rating chart SHALL keep that Manager&#x27;s line at</text>
+<text class="rtext" x="11828" y="15956">full strength in both charts and dim the</text>
+<text class="rtext" x="11828" y="15970">others.</text>
+<text class="spec" x="11828" y="15989">league-odds-site</text>
+<path class="trace" d="M11950.0,15878 V9661 H770.0 V9648" marker-end="url(#openg)"/>
+<path class="trace" d="M6370.0,15878 V15026 H1080.0 V15008" marker-end="url(#openg)"/>
 <rect class="ext" x="12130" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12130.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12260.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="12260.0" y="15906" text-anchor="middle"><tspan class="rid">4.4.7.4.1</tspan><tspan class="rname" dx="6">Current season on the chart</tspan></text>
-<text class="rtext" x="12138" y="15928">The current season SHALL show as a hollow dot</text>
-<text class="rtext" x="12138" y="15942">at the forecast finish, joined to the last</text>
-<text class="rtext" x="12138" y="15956">final season by a dashed line.</text>
-<text class="spec" x="12138" y="15989">manager-pages</text>
-<path class="trace" d="M12260.0,15878 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="12260.0" y="15906" text-anchor="middle"><tspan class="rid">5.2</tspan><tspan class="rname" dx="6">Hot run</tspan></text>
+<text class="rtext" x="12138" y="15928">A hot run SHALL fetch the current week&#x27;s</text>
+<text class="rtext" x="12138" y="15942">matchups and the NFL scoreboard, simulate the</text>
+<text class="rtext" x="12138" y="15956">live week with the cold run&#x27;s model and run</text>
+<text class="rtext" x="12138" y="15970">count, and build this week&#x27;s game cards for…</text>
+<text class="spec" x="12138" y="15989">live-refresh</text>
+<path class="trace" d="M12260.0,15878 V4296 H770.0 V4288" marker-end="url(#openg)"/>
 <rect class="ext" x="12440" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12440.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12570.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="12570.0" y="15906" text-anchor="middle"><tspan class="rid">9.9.7</tspan><tspan class="rname" dx="6">Season timeline</tspan></text>
-<text class="rtext" x="12448" y="15928">At 700 px and wider, Home and Week SHALL show</text>
-<text class="rtext" x="12448" y="15942">one chip each for the Draft, the Preseason,</text>
-<text class="rtext" x="12448" y="15956">every regular-season week and every playoff</text>
-<text class="rtext" x="12448" y="15970">week, marking past, current and future week…</text>
-<text class="spec" x="12448" y="15989">next-site</text>
+<text x="12570.0" y="15906" text-anchor="middle"><tspan class="rid">4.4.7.4.1</tspan><tspan class="rname" dx="6">Current season on the chart</tspan></text>
+<text class="rtext" x="12448" y="15928">The current season SHALL show as a hollow dot</text>
+<text class="rtext" x="12448" y="15942">at the forecast finish, joined to the last</text>
+<text class="rtext" x="12448" y="15956">final season by a dashed line.</text>
+<text class="spec" x="12448" y="15989">manager-pages</text>
 <path class="trace" d="M12570.0,15878 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="12750" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12750.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12880.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="12880.0" y="15906" text-anchor="middle"><tspan class="rid">6.5.3</tspan><tspan class="rname" dx="6">Kickoff lookup</tspan></text>
-<text class="rtext" x="12758" y="15928">The system SHALL answer, for a week and an NFL</text>
-<text class="rtext" x="12758" y="15942">team, the team&#x27;s kickoff time and whether its</text>
-<text class="rtext" x="12758" y="15956">game has kicked off at a given moment, a team</text>
-<text class="rtext" x="12758" y="15970">without a game being on bye.</text>
-<text class="spec" x="12758" y="15989">nfl-schedule</text>
-<path class="trace" d="M12880.0,15878 V4306 H770.0 V4288" marker-end="url(#openg)"/>
+<text x="12880.0" y="15906" text-anchor="middle"><tspan class="rid">9.9.7</tspan><tspan class="rname" dx="6">Season timeline</tspan></text>
+<text class="rtext" x="12758" y="15928">At 700 px and wider, Home and Week SHALL show</text>
+<text class="rtext" x="12758" y="15942">one chip each for the Draft, the Preseason,</text>
+<text class="rtext" x="12758" y="15956">every regular-season week and every playoff</text>
+<text class="rtext" x="12758" y="15970">week, marking past, current and future week…</text>
+<text class="spec" x="12758" y="15989">next-site</text>
+<path class="trace" d="M12880.0,15878 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="13060" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13060.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="13190.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="13190.0" y="15906" text-anchor="middle"><tspan class="rid">7.1</tspan><tspan class="rname" dx="6">Season replay</tspan></text>
-<text class="rtext" x="13068" y="15928">The system SHALL replay every stored completed</text>
-<text class="rtext" x="13068" y="15942">league-season through the season simulation,</text>
-<text class="rtext" x="13068" y="15956">as of every week from 0 (preseason) through</text>
-<text class="rtext" x="13068" y="15970">the week before the final playoff round, us…</text>
-<text class="spec" x="13068" y="15989">odds-calibration</text>
-<path class="trace" d="M13190.0,15878 V410 H460.0 V402" marker-end="url(#openg)"/>
+<text x="13190.0" y="15906" text-anchor="middle"><tspan class="rid">6.5.3</tspan><tspan class="rname" dx="6">Kickoff lookup</tspan></text>
+<text class="rtext" x="13068" y="15928">The system SHALL answer, for a week and an NFL</text>
+<text class="rtext" x="13068" y="15942">team, the team&#x27;s kickoff time and whether its</text>
+<text class="rtext" x="13068" y="15956">game has kicked off at a given moment, a team</text>
+<text class="rtext" x="13068" y="15970">without a game being on bye.</text>
+<text class="spec" x="13068" y="15989">nfl-schedule</text>
+<path class="trace" d="M13190.0,15878 V4296 H770.0 V4288" marker-end="url(#openg)"/>
 <rect class="ext" x="13370" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13370.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="13500.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="13500.0" y="15906" text-anchor="middle"><tspan class="rid">7.1.1</tspan><tspan class="rname" dx="6">Replays stored as history</tspan></text>
-<text class="rtext" x="13378" y="15928">Each replay SHALL be stored in the Forecast</text>
-<text class="rtext" x="13378" y="15942">history under its league, season and as-of</text>
-<text class="rtext" x="13378" y="15956">week.</text>
+<text x="13500.0" y="15906" text-anchor="middle"><tspan class="rid">7.1</tspan><tspan class="rname" dx="6">Season replay</tspan></text>
+<text class="rtext" x="13378" y="15928">The system SHALL replay every stored completed</text>
+<text class="rtext" x="13378" y="15942">league-season through the season simulation,</text>
+<text class="rtext" x="13378" y="15956">as of every week from 0 (preseason) through</text>
+<text class="rtext" x="13378" y="15970">the week before the final playoff round, us…</text>
 <text class="spec" x="13378" y="15989">odds-calibration</text>
-<path class="trace" d="M13500.0,15878 V5373 H460.0 V5360" marker-end="url(#openg)"/>
+<path class="trace" d="M13500.0,15878 V415 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="13680" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13680.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="13810.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="13810.0" y="15906" text-anchor="middle"><tspan class="rid">7.1.3</tspan><tspan class="rname" dx="6">Leave-season-out model</tspan></text>
-<text class="rtext" x="13688" y="15928">A replay&#x27;s error pools and drift fit SHALL</text>
-<text class="rtext" x="13688" y="15942">come only from seasons other than the one</text>
-<text class="rtext" x="13688" y="15956">replayed.</text>
+<text x="13810.0" y="15906" text-anchor="middle"><tspan class="rid">7.1.1</tspan><tspan class="rname" dx="6">Replays stored as history</tspan></text>
+<text class="rtext" x="13688" y="15928">Each replay SHALL be stored in the Forecast</text>
+<text class="rtext" x="13688" y="15942">history under its league, season and as-of</text>
+<text class="rtext" x="13688" y="15956">week.</text>
 <text class="spec" x="13688" y="15989">odds-calibration</text>
-<path class="trace" d="M13810.0,15878 V1492 H770.0 V1474" marker-end="url(#openg)"/>
-<path class="trace" d="M13810.0,15878 V2018 H1080.0 V2010" marker-end="url(#openg)"/>
+<path class="trace" d="M13810.0,15878 V5378 H460.0 V5360" marker-end="url(#openg)"/>
 <rect class="ext" x="13990" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13990.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14120.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="14120.0" y="15906" text-anchor="middle"><tspan class="rid">7.1.4</tspan><tspan class="rname" dx="6">Replacement levels as they st…</tspan></text>
-<text class="rtext" x="13998" y="15928">A replayed week&#x27;s replacement levels SHALL</text>
-<text class="rtext" x="13998" y="15942">come from that week&#x27;s free agents as they</text>
-<text class="rtext" x="13998" y="15956">stood then.</text>
+<text x="14120.0" y="15906" text-anchor="middle"><tspan class="rid">7.1.3</tspan><tspan class="rname" dx="6">Leave-season-out model</tspan></text>
+<text class="rtext" x="13998" y="15928">A replay&#x27;s error pools and drift fit SHALL</text>
+<text class="rtext" x="13998" y="15942">come only from seasons other than the one</text>
+<text class="rtext" x="13998" y="15956">replayed.</text>
 <text class="spec" x="13998" y="15989">odds-calibration</text>
-<path class="trace" d="M14120.0,15878 V1219 H1080.0 V1206" marker-end="url(#openg)"/>
+<path class="trace" d="M14120.0,15878 V1482 H770.0 V1474" marker-end="url(#openg)"/>
+<path class="trace" d="M14120.0,15878 V2023 H1080.0 V2010" marker-end="url(#openg)"/>
 <rect class="ext" x="14300" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14300.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14430.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="14430.0" y="15906" text-anchor="middle"><tspan class="rid">7.4</tspan><tspan class="rname" dx="6">Season outcome calibration</tspan></text>
-<text class="rtext" x="14308" y="15928">For each season outcome (playoffs, bye, final,</text>
-<text class="rtext" x="14308" y="15942">title, losers bracket, last place, avoiding</text>
-<text class="rtext" x="14308" y="15956">the bottom two), the report SHALL give</text>
-<text class="rtext" x="14308" y="15970">10-point reliability bins with observed rat…</text>
+<text x="14430.0" y="15906" text-anchor="middle"><tspan class="rid">7.1.4</tspan><tspan class="rname" dx="6">Replacement levels as they st…</tspan></text>
+<text class="rtext" x="14308" y="15928">A replayed week&#x27;s replacement levels SHALL</text>
+<text class="rtext" x="14308" y="15942">come from that week&#x27;s free agents as they</text>
+<text class="rtext" x="14308" y="15956">stood then.</text>
 <text class="spec" x="14308" y="15989">odds-calibration</text>
-<path class="trace" d="M14430.0,15878 V3100 H770.0 V3082" marker-end="url(#openg)"/>
+<path class="trace" d="M14430.0,15878 V1224 H1080.0 V1206" marker-end="url(#openg)"/>
 <rect class="ext" x="14610" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14610.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14740.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="14740.0" y="15906" text-anchor="middle"><tspan class="rid">7.6</tspan><tspan class="rname" dx="6">Lineup gap</tspan></text>
-<text class="rtext" x="14618" y="15928">For every stored team-week with projections,</text>
-<text class="rtext" x="14618" y="15942">the report SHALL give, per league, the mean</text>
-<text class="rtext" x="14618" y="15956">projected-points and actual-points gap between</text>
-<text class="rtext" x="14618" y="15970">the best projected lineup and the lineup th…</text>
+<text x="14740.0" y="15906" text-anchor="middle"><tspan class="rid">7.4</tspan><tspan class="rname" dx="6">Season outcome calibration</tspan></text>
+<text class="rtext" x="14618" y="15928">For each season outcome (playoffs, bye, final,</text>
+<text class="rtext" x="14618" y="15942">title, losers bracket, last place, avoiding</text>
+<text class="rtext" x="14618" y="15956">the bottom two), the report SHALL give</text>
+<text class="rtext" x="14618" y="15970">10-point reliability bins with observed rat…</text>
 <text class="spec" x="14618" y="15989">odds-calibration</text>
-<path class="trace" d="M14740.0,15878 V1080 H770.0 V1072" marker-end="url(#openg)"/>
+<path class="trace" d="M14740.0,15878 V3090 H770.0 V3082" marker-end="url(#openg)"/>
 <rect class="ext" x="14920" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14920.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15050.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="15050.0" y="15906" text-anchor="middle"><tspan class="rid">7.7.2</tspan><tspan class="rname" dx="6">Roster drift diagnostic</tspan></text>
-<text class="rtext" x="14928" y="15928">The report SHALL give, per league at horizons</text>
-<text class="rtext" x="14928" y="15942">including 2, 5 and 12 weeks, the reversion</text>
-<text class="rtext" x="14928" y="15956">slope and drift spread under both the frozen</text>
-<text class="rtext" x="14928" y="15970">and the replacement-floored roster, with th…</text>
+<text x="15050.0" y="15906" text-anchor="middle"><tspan class="rid">7.6</tspan><tspan class="rname" dx="6">Lineup gap</tspan></text>
+<text class="rtext" x="14928" y="15928">For every stored team-week with projections,</text>
+<text class="rtext" x="14928" y="15942">the report SHALL give, per league, the mean</text>
+<text class="rtext" x="14928" y="15956">projected-points and actual-points gap between</text>
+<text class="rtext" x="14928" y="15970">the best projected lineup and the lineup th…</text>
 <text class="spec" x="14928" y="15989">odds-calibration</text>
-<path class="trace" d="M15050.0,15878 V2023 H1080.0 V2010" marker-end="url(#openg)"/>
+<path class="trace" d="M15050.0,15878 V1085 H770.0 V1072" marker-end="url(#openg)"/>
 <rect class="ext" x="15230" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15230.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15360.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="15360.0" y="15906" text-anchor="middle"><tspan class="rid">7.8.1</tspan><tspan class="rname" dx="6">Repeatable report</tspan></text>
-<text class="rtext" x="15238" y="15928">Given the same stored data, runs and seed,</text>
-<text class="rtext" x="15238" y="15942">calibration SHALL produce an identical report</text>
-<text class="rtext" x="15238" y="15956">apart from its production time.</text>
+<text x="15360.0" y="15906" text-anchor="middle"><tspan class="rid">7.7.2</tspan><tspan class="rname" dx="6">Roster drift diagnostic</tspan></text>
+<text class="rtext" x="15238" y="15928">The report SHALL give, per league at horizons</text>
+<text class="rtext" x="15238" y="15942">including 2, 5 and 12 weeks, the reversion</text>
+<text class="rtext" x="15238" y="15956">slope and drift spread under both the frozen</text>
+<text class="rtext" x="15238" y="15970">and the replacement-floored roster, with th…</text>
 <text class="spec" x="15238" y="15989">odds-calibration</text>
-<path class="trace" d="M15360.0,15878 V4038 H770.0 V4020" marker-end="url(#openg)"/>
+<path class="trace" d="M15360.0,15878 V2028 H1080.0 V2010" marker-end="url(#openg)"/>
 <rect class="ext" x="15540" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15540.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15670.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="15670.0" y="15906" text-anchor="middle"><tspan class="rid">8.1.1</tspan><tspan class="rname" dx="6">Live model numbers</tspan></text>
-<text class="rtext" x="15548" y="15928">The explanation SHALL show each league&#x27;s</text>
-<text class="rtext" x="15548" y="15942">current replacement level per position and how</text>
-<text class="rtext" x="15548" y="15956">much of a 20-point edge the model expects a</text>
-<text class="rtext" x="15548" y="15970">team to keep 2 and 12 weeks ahead, from the…</text>
+<text x="15670.0" y="15906" text-anchor="middle"><tspan class="rid">7.8.1</tspan><tspan class="rname" dx="6">Repeatable report</tspan></text>
+<text class="rtext" x="15548" y="15928">Given the same stored data, runs and seed,</text>
+<text class="rtext" x="15548" y="15942">calibration SHALL produce an identical report</text>
+<text class="rtext" x="15548" y="15956">apart from its production time.</text>
 <text class="spec" x="15548" y="15989">odds-calibration</text>
-<path class="trace" d="M15670.0,15878 V1884 H770.0 V1876" marker-end="url(#openg)"/>
+<path class="trace" d="M15670.0,15878 V4028 H770.0 V4020" marker-end="url(#openg)"/>
 <rect class="ext" x="15850" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15850.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15980.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="15980.0" y="15906" text-anchor="middle"><tspan class="rid">6.3</tspan><tspan class="rname" dx="6">Projection coverage</tspan></text>
-<text class="rtext" x="15858" y="15928">The system SHALL fetch Projections for QB, RB,</text>
-<text class="rtext" x="15858" y="15942">WR, TE, K and DEF for every regular-season</text>
-<text class="rtext" x="15858" y="15956">week of every season a configured league has,</text>
-<text class="rtext" x="15858" y="15970">played weeks and weeks to come alike.</text>
-<text class="spec" x="15858" y="15989">player-projections</text>
-<path class="trace" d="M15980.0,15878 V1487 H770.0 V1474" marker-end="url(#openg)"/>
+<text x="15980.0" y="15906" text-anchor="middle"><tspan class="rid">8.1.1</tspan><tspan class="rname" dx="6">Live model numbers</tspan></text>
+<text class="rtext" x="15858" y="15928">The explanation SHALL show each league&#x27;s</text>
+<text class="rtext" x="15858" y="15942">current replacement level per position and how</text>
+<text class="rtext" x="15858" y="15956">much of a 20-point edge the model expects a</text>
+<text class="rtext" x="15858" y="15970">team to keep 2 and 12 weeks ahead, from the…</text>
+<text class="spec" x="15858" y="15989">odds-calibration</text>
+<path class="trace" d="M15980.0,15878 V1889 H770.0 V1876" marker-end="url(#openg)"/>
 <rect class="ext" x="16160" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="16160.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="16290.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="16290.0" y="15906" text-anchor="middle"><tspan class="rid">6.3.4</tspan><tspan class="rname" dx="6">League-specific projected poi…</tspan></text>
-<text class="rtext" x="16168" y="15928">A Player&#x27;s projected points for a league and</text>
-<text class="rtext" x="16168" y="15942">week SHALL be each projected stat times that</text>
-<text class="rtext" x="16168" y="15956">league&#x27;s scoring value for the stat in force</text>
-<text class="rtext" x="16168" y="15970">that week, overrides included.</text>
+<text x="16290.0" y="15906" text-anchor="middle"><tspan class="rid">6.3</tspan><tspan class="rname" dx="6">Projection coverage</tspan></text>
+<text class="rtext" x="16168" y="15928">The system SHALL fetch Projections for QB, RB,</text>
+<text class="rtext" x="16168" y="15942">WR, TE, K and DEF for every regular-season</text>
+<text class="rtext" x="16168" y="15956">week of every season a configured league has,</text>
+<text class="rtext" x="16168" y="15970">played weeks and weeks to come alike.</text>
 <text class="spec" x="16168" y="15989">player-projections</text>
 <path class="trace" d="M16290.0,15878 V1492 H770.0 V1474" marker-end="url(#openg)"/>
 <rect class="ext" x="16470" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="16470.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="16600.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="16600.0" y="15906" text-anchor="middle"><tspan class="rid">3.1.5.1</tspan><tspan class="rname" dx="6">Shared Manager colours</tspan></text>
-<text class="rtext" x="16478" y="15928">Dot colours SHALL be each Manager&#x27;s colours</text>
-<text class="rtext" x="16478" y="15942">from the other sub-tabs, with former Managers</text>
-<text class="rtext" x="16478" y="15956">in the greys used elsewhere.</text>
-<text class="spec" x="16478" y="15989">positional-rankings-page</text>
-<path class="trace" d="M16600.0,15878 V9388 H770.0 V9380" marker-end="url(#openg)"/>
+<text x="16600.0" y="15906" text-anchor="middle"><tspan class="rid">6.3.4</tspan><tspan class="rname" dx="6">League-specific projected poi…</tspan></text>
+<text class="rtext" x="16478" y="15928">A Player&#x27;s projected points for a league and</text>
+<text class="rtext" x="16478" y="15942">week SHALL be each projected stat times that</text>
+<text class="rtext" x="16478" y="15956">league&#x27;s scoring value for the stat in force</text>
+<text class="rtext" x="16478" y="15970">that week, overrides included.</text>
+<text class="spec" x="16478" y="15989">player-projections</text>
+<path class="trace" d="M16600.0,15878 V1482 H770.0 V1474" marker-end="url(#openg)"/>
 <rect class="ext" x="16780" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="16780.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="16910.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="16910.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8</tspan><tspan class="rname" dx="6">Preseason tab</tspan></text>
-<text class="rtext" x="16788" y="15928">The League sub-tab SHALL have a Preseason tab,</text>
-<text class="rtext" x="16788" y="15942">after Draft, showing each season&#x27;s preseason</text>
-<text class="rtext" x="16788" y="15956">Forecast.</text>
-<text class="spec" x="16788" y="15989">preseason-page</text>
-<path class="trace" d="M16910.0,15878 V9929 H460.0 V9916" marker-end="url(#openg)"/>
+<text x="16910.0" y="15906" text-anchor="middle"><tspan class="rid">3.1.5.1</tspan><tspan class="rname" dx="6">Shared Manager colours</tspan></text>
+<text class="rtext" x="16788" y="15928">Dot colours SHALL be each Manager&#x27;s colours</text>
+<text class="rtext" x="16788" y="15942">from the other sub-tabs, with former Managers</text>
+<text class="rtext" x="16788" y="15956">in the greys used elsewhere.</text>
+<text class="spec" x="16788" y="15989">positional-rankings-page</text>
+<path class="trace" d="M16910.0,15878 V9393 H770.0 V9380" marker-end="url(#openg)"/>
 <rect class="ext" x="17090" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17090.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="17220.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="17220.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8.3</tspan><tspan class="rname" dx="6">Preseason table</tspan></text>
-<text class="rtext" x="17098" y="15928">The tab SHALL show one row per team with the</text>
-<text class="rtext" x="17098" y="15942">columns Grade, Manager, Title, Playoffs, Last,</text>
-<text class="rtext" x="17098" y="15956">Forecast, Pts/Wk, Wins Saved and Finished,</text>
-<text class="rtext" x="17098" y="15970">ordered by title share, highest first, on…</text>
+<text x="17220.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8</tspan><tspan class="rname" dx="6">Preseason tab</tspan></text>
+<text class="rtext" x="17098" y="15928">The League sub-tab SHALL have a Preseason tab,</text>
+<text class="rtext" x="17098" y="15942">after Draft, showing each season&#x27;s preseason</text>
+<text class="rtext" x="17098" y="15956">Forecast.</text>
 <text class="spec" x="17098" y="15989">preseason-page</text>
-<path class="trace" d="M17220.0,15878 V11274 H770.0 V11256" marker-end="url(#openg)"/>
+<path class="trace" d="M17220.0,15878 V9934 H460.0 V9916" marker-end="url(#openg)"/>
 <rect class="ext" x="17400" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17400.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="17530.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="17530.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8.3.4</tspan><tspan class="rname" dx="6">Draft Strength column</tspan></text>
-<text class="rtext" x="17408" y="15928">For a redraft season, the preseason table</text>
-<text class="rtext" x="17408" y="15942">SHALL add a Draft Strength column after Pts/Wk</text>
-<text class="rtext" x="17408" y="15956">giving each team&#x27;s draft strength rank as an</text>
-<text class="rtext" x="17408" y="15970">ordinal.</text>
+<text x="17530.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8.3</tspan><tspan class="rname" dx="6">Preseason table</tspan></text>
+<text class="rtext" x="17408" y="15928">The tab SHALL show one row per team with the</text>
+<text class="rtext" x="17408" y="15942">columns Grade, Manager, Title, Playoffs, Last,</text>
+<text class="rtext" x="17408" y="15956">Forecast, Pts/Wk, Wins Saved and Finished,</text>
+<text class="rtext" x="17408" y="15970">ordered by title share, highest first, on…</text>
 <text class="spec" x="17408" y="15989">preseason-page</text>
-<path class="trace" d="M17530.0,15878 V11934 H1080.0 V11926" marker-end="url(#openg)"/>
+<path class="trace" d="M17530.0,15878 V11264 H770.0 V11256" marker-end="url(#openg)"/>
 <rect class="ext" x="17710" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17710.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="17840.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="17840.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8.5</tspan><tspan class="rname" dx="6">Grades explained</tspan></text>
-<text class="rtext" x="17718" y="15928">The tab SHALL show a key of the grade letters</text>
-<text class="rtext" x="17718" y="15942">with their bands and a note on how the</text>
-<text class="rtext" x="17718" y="15956">preseason Forecast is made, below the table.</text>
+<text x="17840.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8.3.4</tspan><tspan class="rname" dx="6">Draft Strength column</tspan></text>
+<text class="rtext" x="17718" y="15928">For a redraft season, the preseason table</text>
+<text class="rtext" x="17718" y="15942">SHALL add a Draft Strength column after Pts/Wk</text>
+<text class="rtext" x="17718" y="15956">giving each team&#x27;s draft strength rank as an</text>
+<text class="rtext" x="17718" y="15970">ordinal.</text>
 <text class="spec" x="17718" y="15989">preseason-page</text>
-<path class="trace" d="M17840.0,15878 V11537 H770.0 V11524" marker-end="url(#openg)"/>
+<path class="trace" d="M17840.0,15878 V11939 H1080.0 V11926" marker-end="url(#openg)"/>
 <rect class="ext" x="18020" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18020.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="18150.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="18150.0" y="15906" text-anchor="middle"><tspan class="rid">5.1.7</tspan><tspan class="rname" dx="6">Slate-final run</tspan></text>
-<text class="rtext" x="18028" y="15928">When every game of a slate is final, the</text>
-<text class="rtext" x="18028" y="15942">Worker SHALL start one cold run in slate mode,</text>
-<text class="rtext" x="18028" y="15956">which stores the slate Forecast.</text>
-<text class="spec" x="18028" y="15989">refresh-scheduling</text>
-<path class="trace" d="M18150.0,15878 V6182 H770.0 V6164" marker-end="url(#openg)"/>
-<path class="trace" d="M2960.0,15878 V1214 H1080.0 V1206" marker-end="url(#openg)"/>
+<text x="18150.0" y="15906" text-anchor="middle"><tspan class="rid">4.9.8.5</tspan><tspan class="rname" dx="6">Grades explained</tspan></text>
+<text class="rtext" x="18028" y="15928">The tab SHALL show a key of the grade letters</text>
+<text class="rtext" x="18028" y="15942">with their bands and a note on how the</text>
+<text class="rtext" x="18028" y="15956">preseason Forecast is made, below the table.</text>
+<text class="spec" x="18028" y="15989">preseason-page</text>
+<path class="trace" d="M18150.0,15878 V11542 H770.0 V11524" marker-end="url(#openg)"/>
 <rect class="ext" x="18330" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18330.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="18460.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="18460.0" y="15906" text-anchor="middle"><tspan class="rid">5.3.4.2</tspan><tspan class="rname" dx="6">Updated time</tspan></text>
-<text class="rtext" x="18338" y="15928">The page&#x27;s &quot;Updated&quot; time SHALL be the newer</text>
-<text class="rtext" x="18338" y="15942">of the bundle&#x27;s time and the static files&#x27;</text>
-<text class="rtext" x="18338" y="15956">refresh time.</text>
-<text class="spec" x="18338" y="15989">site-updates</text>
-<path class="trace" d="M18460.0,15878 V8857 H770.0 V8844" marker-end="url(#openg)"/>
-<path class="trace" d="M790.0,15878 V3502 H1080.0 V3484" marker-end="url(#openg)"/>
+<text x="18460.0" y="15906" text-anchor="middle"><tspan class="rid">5.1.7</tspan><tspan class="rname" dx="6">Slate-final run</tspan></text>
+<text class="rtext" x="18338" y="15928">When every game of a slate is final, the</text>
+<text class="rtext" x="18338" y="15942">Worker SHALL start one cold run in slate mode,</text>
+<text class="rtext" x="18338" y="15956">which stores the slate Forecast.</text>
+<text class="spec" x="18338" y="15989">refresh-scheduling</text>
+<path class="trace" d="M18460.0,15878 V6172 H770.0 V6164" marker-end="url(#openg)"/>
+<path class="trace" d="M2960.0,15878 V1219 H1080.0 V1206" marker-end="url(#openg)"/>
 <rect class="ext" x="18640" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18640.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="18770.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="18770.0" y="15906" text-anchor="middle"><tspan class="rid">4.10.4.2</tspan><tspan class="rname" dx="6">Upcoming week wins</tspan></text>
-<text class="rtext" x="18648" y="15928">In a week not yet final, a swapped game SHALL</text>
-<text class="rtext" x="18648" y="15942">count the win probability of that pairing from</text>
-<text class="rtext" x="18648" y="15956">the latest season Forecast.</text>
-<text class="spec" x="18648" y="15989">strength-of-schedule</text>
-<path class="trace" d="M18770.0,15878 V3492 H1080.0 V3484" marker-end="url(#openg)"/>
-<path class="trace" d="M6060.0,15878 V14887 H1080.0 V14874" marker-end="url(#openg)"/>
+<text x="18770.0" y="15906" text-anchor="middle"><tspan class="rid">5.3.4.2</tspan><tspan class="rname" dx="6">Updated time</tspan></text>
+<text class="rtext" x="18648" y="15928">The page&#x27;s &quot;Updated&quot; time SHALL be the newer</text>
+<text class="rtext" x="18648" y="15942">of the bundle&#x27;s time and the static files&#x27;</text>
+<text class="rtext" x="18648" y="15956">refresh time.</text>
+<text class="spec" x="18648" y="15989">site-updates</text>
+<path class="trace" d="M18770.0,15878 V8862 H770.0 V8844" marker-end="url(#openg)"/>
+<path class="trace" d="M790.0,15878 V3492 H1080.0 V3484" marker-end="url(#openg)"/>
 <rect class="ext" x="18950" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18950.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="19080.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="19080.0" y="15906" text-anchor="middle"><tspan class="rid">4.7.3</tspan><tspan class="rname" dx="6">Forecast move stories</tspan></text>
-<text class="rtext" x="18958" y="15928">A story SHALL appear when a team&#x27;s playoff</text>
-<text class="rtext" x="18958" y="15942">Forecast changes by at least 10 points in a</text>
-<text class="rtext" x="18958" y="15956">week.</text>
-<text class="spec" x="18958" y="15989">team-news</text>
-<path class="trace" d="M19080.0,15878 V5378 H460.0 V5360" marker-end="url(#openg)"/>
+<text x="19080.0" y="15906" text-anchor="middle"><tspan class="rid">4.10.4.2</tspan><tspan class="rname" dx="6">Upcoming week wins</tspan></text>
+<text class="rtext" x="18958" y="15928">In a week not yet final, a swapped game SHALL</text>
+<text class="rtext" x="18958" y="15942">count the win probability of that pairing from</text>
+<text class="rtext" x="18958" y="15956">the latest season Forecast.</text>
+<text class="spec" x="18958" y="15989">strength-of-schedule</text>
+<path class="trace" d="M19080.0,15878 V3497 H1080.0 V3484" marker-end="url(#openg)"/>
+<path class="trace" d="M6060.0,15878 V14892 H1080.0 V14874" marker-end="url(#openg)"/>
 <rect class="ext" x="19260" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="19260.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="19390.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="19390.0" y="15906" text-anchor="middle"><tspan class="rid">3.2.7</tspan><tspan class="rname" dx="6">Expanded list sorting</tspan></text>
-<text class="rtext" x="19268" y="15928">Every column of the expanded list SHALL sort</text>
-<text class="rtext" x="19268" y="15942">from its header as the Forecast table does:</text>
-<text class="rtext" x="19268" y="15956">descending on the first click (name and</text>
-<text class="rtext" x="19268" y="15970">Manager A to Z), ascending on the second, w…</text>
-<text class="spec" x="19268" y="15989">war-leaderboard-page</text>
-<path class="trace" d="M19390.0,15878 V8182 H770.0 V8174" marker-end="url(#openg)"/>
+<text x="19390.0" y="15906" text-anchor="middle"><tspan class="rid">4.7.3</tspan><tspan class="rname" dx="6">Forecast move stories</tspan></text>
+<text class="rtext" x="19268" y="15928">A story SHALL appear when a team&#x27;s playoff</text>
+<text class="rtext" x="19268" y="15942">Forecast changes by at least 10 points in a</text>
+<text class="rtext" x="19268" y="15956">week.</text>
+<text class="spec" x="19268" y="15989">team-news</text>
+<path class="trace" d="M19390.0,15878 V5368 H460.0 V5360" marker-end="url(#openg)"/>
 <rect class="ext" x="19570" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="19570.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="19700.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="19700.0" y="15906" text-anchor="middle"><tspan class="rid">2.13.1.2</tspan><tspan class="rname" dx="6">Forecast move finding</tspan></text>
-<text class="rtext" x="19578" y="15928">A regular-season week that changes a Manager&#x27;s</text>
-<text class="rtext" x="19578" y="15942">Playoff Forecast by at least 10 points SHALL</text>
-<text class="rtext" x="19578" y="15956">produce a Forecast move finding with the</text>
-<text class="rtext" x="19578" y="15970">before and after values, the season&#x27;s lowes…</text>
-<text class="spec" x="19578" y="15989">weekly-recap</text>
-<path class="trace" d="M19700.0,15878 V281 H150.0 V268" marker-end="url(#openg)"/>
+<text x="19700.0" y="15906" text-anchor="middle"><tspan class="rid">3.2.7</tspan><tspan class="rname" dx="6">Expanded list sorting</tspan></text>
+<text class="rtext" x="19578" y="15928">Every column of the expanded list SHALL sort</text>
+<text class="rtext" x="19578" y="15942">from its header as the Forecast table does:</text>
+<text class="rtext" x="19578" y="15956">descending on the first click (name and</text>
+<text class="rtext" x="19578" y="15970">Manager A to Z), ascending on the second, w…</text>
+<text class="spec" x="19578" y="15989">war-leaderboard-page</text>
+<path class="trace" d="M19700.0,15878 V8187 H770.0 V8174" marker-end="url(#openg)"/>
 <rect class="ext" x="19880" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="19880.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20010.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="20010.0" y="15906" text-anchor="middle"><tspan class="rid">2.13.1.3</tspan><tspan class="rname" dx="6">Clinched or out finding</tspan></text>
-<text class="rtext" x="19888" y="15928">A Manager whose Playoff Forecast reaches 100%</text>
-<text class="rtext" x="19888" y="15942">or 0% for the first time that season SHALL</text>
-<text class="rtext" x="19888" y="15956">produce a clinched or out finding with a score</text>
-<text class="rtext" x="19888" y="15970">of 0.3.</text>
+<text x="20010.0" y="15906" text-anchor="middle"><tspan class="rid">2.13.1.2</tspan><tspan class="rname" dx="6">Forecast move finding</tspan></text>
+<text class="rtext" x="19888" y="15928">A regular-season week that changes a Manager&#x27;s</text>
+<text class="rtext" x="19888" y="15942">Playoff Forecast by at least 10 points SHALL</text>
+<text class="rtext" x="19888" y="15956">produce a Forecast move finding with the</text>
+<text class="rtext" x="19888" y="15970">before and after values, the season&#x27;s lowes…</text>
 <text class="spec" x="19888" y="15989">weekly-recap</text>
 <path class="trace" d="M20010.0,15878 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="20190" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20190.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20320.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="20320.0" y="15906" text-anchor="middle"><tspan class="rid">2.13.5</tspan><tspan class="rname" dx="6">Forecast movement</tspan></text>
-<text class="rtext" x="20198" y="15928">Each regular-season recap SHALL hold every</text>
-<text class="rtext" x="20198" y="15942">Manager&#x27;s Playoff Forecast before and after</text>
-<text class="rtext" x="20198" y="15956">the week.</text>
+<text x="20320.0" y="15906" text-anchor="middle"><tspan class="rid">2.13.1.3</tspan><tspan class="rname" dx="6">Clinched or out finding</tspan></text>
+<text class="rtext" x="20198" y="15928">A Manager whose Playoff Forecast reaches 100%</text>
+<text class="rtext" x="20198" y="15942">or 0% for the first time that season SHALL</text>
+<text class="rtext" x="20198" y="15956">produce a clinched or out finding with a score</text>
+<text class="rtext" x="20198" y="15970">of 0.3.</text>
 <text class="spec" x="20198" y="15989">weekly-recap</text>
 <path class="trace" d="M20320.0,15878 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="20500" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20500.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20630.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="20630.0" y="15906" text-anchor="middle"><tspan class="rid">2.9.3</tspan><tspan class="rname" dx="6">Player in progress</tspan></text>
-<text class="rtext" x="20508" y="15928">A Player whose game is in progress SHALL use</text>
-<text class="rtext" x="20508" y="15942">his projected final, his points so far plus</text>
-<text class="rtext" x="20508" y="15956">the share left times his projection, keeping</text>
-<text class="rtext" x="20508" y="15970">the remaining share of his spread.</text>
-<text class="spec" x="20508" y="15989">win-probability-added</text>
-<path class="trace" d="M20630.0,15878 V5105 H1080.0 V5092" marker-end="url(#openg)"/>
+<text x="20630.0" y="15906" text-anchor="middle"><tspan class="rid">2.13.5</tspan><tspan class="rname" dx="6">Forecast movement</tspan></text>
+<text class="rtext" x="20508" y="15928">Each regular-season recap SHALL hold every</text>
+<text class="rtext" x="20508" y="15942">Manager&#x27;s Playoff Forecast before and after</text>
+<text class="rtext" x="20508" y="15956">the week.</text>
+<text class="spec" x="20508" y="15989">weekly-recap</text>
+<path class="trace" d="M20630.0,15878 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="20810" y="15878" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20810.7" y="15878.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20940.0" y="15891" text-anchor="middle">«requirement»</text>
-<text x="20940.0" y="15906" text-anchor="middle"><tspan class="rid">4.14.2.1</tspan><tspan class="rname" dx="6">Season in progress card</tspan></text>
-<text class="rtext" x="20818" y="15928">While the current season has no champion,</text>
-<text class="rtext" x="20818" y="15942">Overview SHALL show a dashed card after the</text>
-<text class="rtext" x="20818" y="15956">champion cards naming the Title Forecast</text>
-<text class="rtext" x="20818" y="15970">favourite with its Title Forecast and the n…</text>
-<text class="spec" x="20818" y="15989">history-page · proposed</text>
-<path class="trace" d="M20940.0,15878 V420 H460.0 V402" marker-end="url(#openg)"/>
+<text x="20940.0" y="15906" text-anchor="middle"><tspan class="rid">2.9.3</tspan><tspan class="rname" dx="6">Player in progress</tspan></text>
+<text class="rtext" x="20818" y="15928">A Player whose game is in progress SHALL use</text>
+<text class="rtext" x="20818" y="15942">his projected final, his points so far plus</text>
+<text class="rtext" x="20818" y="15956">the share left times his projection, keeping</text>
+<text class="rtext" x="20818" y="15970">the remaining share of his spread.</text>
+<text class="spec" x="20818" y="15989">win-probability-added</text>
+<path class="trace" d="M20940.0,15878 V5110 H1080.0 V5092" marker-end="url(#openg)"/>
 <path class="derive" d="M40,16096 H86" marker-end="url(#open)"/><text class="lg" x="96" y="16100">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,16096 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="16100">«trace»: extra parent</text>
 <path class="verify" d="M680,16096 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="16100">«verify»: test, inspection or analysis</text>
