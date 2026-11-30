@@ -142,6 +142,8 @@ def test_record_band(open_page):
     names = {t["user_id"]: t["display_name"] for t in league_file()["teams"]}
     text = line.inner_text()
     assert names[fresh[0]["user"]] in text and f"{fresh[0]['value']:.1f}" in text
+    href = line.locator("a.record-link").get_attribute("href")
+    assert href.startswith("history.html?") and "tab=records" in href and f"cat={fresh[0]['kind']}" in href, "2.12.7.4.1"
     quiet = next(w for w in range(RECAP_WEEK - 1, 0, -1) if not any(h["new"] for h in recap_file(w)["records_held"]))
     page = open_week(open_page, 1280, quiet)
     assert page.locator("#week-recap .record-line").count() == 0, "no line in a week without a new record"

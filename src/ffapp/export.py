@@ -385,11 +385,15 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
         if store.seasons(key):
             from ffapp.league_records import records_export
 
-            records = records_export(store, config, key)
+            records = records_export(store, config, key, roster=roster_war)
+            book = records.pop("record_book")
             records_path = out_dir / key / "records.json"
             write_json(records_path, records)
             written.append(records_path)
-            records_entry = {"file": f"{key}/records.json"}
+            book_path = out_dir / key / "record-book.json"
+            write_json(book_path, book, compact=True)
+            written.append(book_path)
+            records_entry = {"file": f"{key}/records.json", "book": f"{key}/record-book.json"}
         recaps_entry = None
         if games and records_entry:
             recaps_entry = write_recaps(store, key, payload, games, records, out_dir, written)

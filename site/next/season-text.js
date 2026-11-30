@@ -50,6 +50,7 @@ export const COL = {
 };
 
 export const WORD = {
+  historyCard: /*copy:NX-482*/"History card",
   win: /*copy:NX-336*/"W",
   loss: /*copy:NX-337*/"L",
   tie: /*copy:NX-338*/"T",

@@ -333,14 +333,17 @@ def test_season_records(open_page):
 
 
 def test_former_managers(open_page):
-    """1.6.14: a Manager no longer in the league is grey and not a link."""
+    """1.6.14: a Manager no longer in the league is grey, the name linking to their History card."""
     page, _, _ = open_season(open_page, "past", query="&season=2022")
     managers = read(f"{LEAGUE}/schedule.json")["managers"]
     former = [u for u in read(f"{LEAGUE}/schedule.json")["seasons"]["2022"]["ranks"] if not managers[u["user"]]["current"]]
     assert former, "2022 has a former Manager"
     row = page.locator(f"#sn-standings tr[data-user='{former[0]['user']}']")
     assert "--mgr-former" in row.locator(".sn-mgr-static .tick").get_attribute("style")
-    assert row.locator("a").count() == 0
+    link = row.locator(".sn-mgr-static a.sn-former")
+    assert link.count() == 1 and f"manager={former[0]['user']}" in link.get_attribute("href") and link.get_attribute("href").startswith("history.html?")
+    current = [u for u in read(f"{LEAGUE}/schedule.json")["seasons"]["2022"]["ranks"] if managers[u["user"]]["current"]]
+    assert page.locator(f"#sn-standings tr[data-user='{current[0]['user']}'] a.sn-former").count() == 0, "current Managers stay plain"
 
 
 # -- widths and updates ---------------------------------------------------------------------------------

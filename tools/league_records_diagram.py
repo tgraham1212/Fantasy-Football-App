@@ -36,6 +36,7 @@ STORED = [
     ("Stats", "", "data/stats/", ["Played weeks, kept forever"], False),
     ("Projections", "", "data/projections/", ["Current and earlier weeks"], False),
     ("Game Views", "Calc 11", "data/games-derived/", ["Lineup choices from 2026 on"], True),
+    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["WAR split by roster each season"], True),
 ]
 
 CALCS = [
@@ -43,14 +44,18 @@ CALCS = [
     ("Manager History", "Calc 19", "", ["Identity, final places, all-play", "luck and Player windows, reused"], False),
     ("Past Lineup Choices", "Calc 11, 23", "", ["Default lineup from stored Projections", "against the starters used, 2021-2025"], False),
     ("League Records", "Calc 23", "", ["Champions, all-time standings, weekly", "and season records, Player records;", "top 25, ties share a rank, oldest first;", "each season's bests, team and Player"], False),
+    ("Player WAR and Record Book Lists", "Calc 23, 31", "", ["Best season WAR (main roster holder)", "and career WAR; every entry in a top 25", "for any Manager, season and position"], False),
 ]
 
 OUTPUTS = [
     ("League Records File", "Calc 23", "site/data/<league>/records.json", ["Everything the Records page draws,", "one file per league"], True),
+    ("Record Book File", "Calc 23", "site/data/<league>/record-book.json", ["Filtered lists for History's", "Record Book, compact"], True),
 ]
 
 FEATURES = [
     ("League Page: Records", ["Managers view: Champions, All-Time", "Standings, Weekly and Season Records", "Players view: Best Games, Best Bench", "Games, Career Scoring, Championships", "Each record: a top-25 pop-up"]),
+    ("/next/ Season", ["Season summary: league records set", "and the season's bests"]),
+    ("/next/ History", ["Overview: champions, standings, record", "cards, titles, former Manager card", "Record Book: team and Player lists,", "filters that fill each list, top 25"]),
 ]
 
 RUNS = [

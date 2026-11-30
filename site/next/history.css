@@ -1,0 +1,199 @@
+/* History at /next/ (history-page 4.14, boards R8-History and R8-RecordBook, phone option H2; docs/next-site.md).
+   Colours only from tokens.css; pills and the gold and silver tags come from week.css. At 1000 px and wider
+   the board's 12-column grid; from 700 px two columns; below 700 px one column with champion rows that open,
+   five-column standings that open, and the Record Book as a category picker (4.14.8). */
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* -- sub-tabs (4.14.1) ------------------------------------------------------------------------------------ */
+.hx-tabs { display: flex; gap: var(--space-1); margin: 0 0 var(--space-5); border-bottom: 1px solid var(--rule); }
+.hx-tab { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-4); color: var(--ink-2); text-decoration: none; font-size: var(--step-0); box-shadow: inset 0 -3px 0 transparent; }
+.hx-tab:hover { color: var(--ink); }
+.hx-tab[aria-current="page"] { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px 0 var(--gold); }
+.hx-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* -- the grid ------------------------------------------------------------------------------------------------ */
+.hx-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.hx-grid[hidden], .hx-grid > [hidden], .hx-book[hidden] { display: none; }
+.hx-sec { min-width: 0; padding: 18px 20px; border-radius: var(--radius-card); background: var(--card); }
+@media (min-width: 700px) {
+  .hx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hx-champs, .hx-standings { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .hx-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .hx-champs { grid-column: span 12; }
+  .hx-standings { grid-column: span 7; grid-row: span 2; }
+  .hx-records, .hx-titles { grid-column: span 5; }
+}
+
+.hx-h { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; }
+.hx-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-2); }
+.hx-top .hx-h, .hx-top .rb-h { margin: 0; }
+.hx-link { min-height: var(--target); display: inline-flex; align-items: center; padding: 0; border: 0; background: none; font: inherit; font-size: var(--step--1); font-weight: 700; color: var(--focus); text-decoration: underline; cursor: pointer; }
+.hx-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hx-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.hx-tick { flex: none; width: 4px; height: 18px; border-radius: 2px; }
+.hx-name { overflow-wrap: anywhere; color: var(--ink); }
+a.hx-former { color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+a.hx-former:hover { color: var(--ink); }
+.hx-name.is-former { color: var(--muted); }
+a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hx-toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.hx-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.hx-chev { transition: transform .15s ease; }
+.hx-chev.is-open { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .hx-chev { transition: none; } }
+
+/* -- champions (4.14.2, 4.14.2.1) ------------------------------------------------------------------------- */
+.hc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.hc-card { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: var(--raised); }
+.hc-card.is-champ { box-shadow: inset 0 3px 0 var(--gold); }
+.hc-card.is-progress { background: var(--card); box-shadow: inset 0 0 0 1px var(--rule); border: 1px dashed var(--neutral); }
+.hc-top { display: flex; align-items: center; gap: var(--space-2); }
+.hc-year { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; }
+.tag-progress { background: var(--raised); color: var(--ink); box-shadow: inset 0 0 0 1px var(--neutral); }
+.hc-champ { font-size: 17px; font-weight: 700; }
+.hc-rec { display: none; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hc-more { display: flex; flex-direction: column; gap: 2px; font-size: var(--step--1); color: var(--muted); }
+.hc-team { color: var(--ink-2); }
+
+/* -- all-time standings (4.14.3) ----------------------------------------------------------------------------- */
+.hs-table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.hs-table th, .hs-table td { height: 44px; padding: 0 6px; text-align: left; vertical-align: middle; border-top: 1px solid var(--rule); white-space: nowrap; }
+.hs-table thead th { height: auto; padding-bottom: 8px; border-top: 0; font-size: 12px; font-weight: 400; color: var(--muted); }
+.hs-table th.hs-mgr { font-weight: 400; }
+.hs-rank { width: 28px; color: var(--muted); }
+.hs-seasons, .hs-po { text-align: center !important; }
+.hs-fin { text-align: right !important; }
+.hs-row.is-divider > * { border-top: 2px solid var(--neutral); }
+.hs-row.is-former .hx-tick { background: var(--mgr-former) !important; }
+.hs-tog, .hs-more { display: none; }
+.hx-medals { display: inline-flex; gap: 3px; justify-content: flex-end; }
+.hx-medal { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; color: var(--ink-on-light); }
+.m-gold { background: var(--gold); } .m-silver { background: var(--silver); } .m-bronze { background: var(--bronze); }
+.hx-diff { display: inline-flex; align-items: center; gap: 8px; }
+.hx-track { position: relative; display: block; width: 90px; height: 8px; }
+.hx-axis { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--neutral); }
+.hx-fill { position: absolute; top: 0; bottom: 0; border-radius: 2px; }
+.hx-fill.is-up { background: var(--better-2); } .hx-fill.is-down { background: var(--worse-2); }
+.hx-dv { min-width: 52px; text-align: right; font-weight: 700; }
+.hx-dv.is-up { color: var(--better-1); } .hx-dv.is-down { color: var(--worse-1); }
+
+/* -- league record cards (4.14.4) and most titles (4.14.4.1) -------------------------------------------------- */
+.hr-list { display: flex; flex-direction: column; }
+.hr-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: center; min-height: 52px; border-top: 1px solid var(--rule); color: inherit; text-decoration: none; }
+.hr-card:hover .hr-k { text-decoration: underline; }
+.hr-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hr-txt { display: flex; flex-direction: column; min-width: 0; }
+.hr-k { font-size: 15px; }
+.hr-who { font-size: 12.5px; color: var(--muted); }
+.hr-v { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+.ht-list { margin: 0; padding: 0; list-style: none; }
+.ht-row { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; border-top: 1px solid var(--rule); }
+.ht-name { flex: 1; min-width: 0; }
+.ht-dots { display: inline-flex; gap: 4px; }
+.ht-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--gold); }
+
+/* -- Record Book (4.14.6) ------------------------------------------------------------------------------------- */
+.rb-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-5); }
+.rb-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--card); }
+.rb-seg button { min-height: 40px; min-width: 48px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+.rb-seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); font-weight: 700; }
+.rb-seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.rb-select { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 4px 0 12px; border-radius: 12px; background: var(--card); font-size: 14px; }
+.rb-select-k { color: var(--muted); }
+.rb-select select, .rb-picker select { min-height: 44px; border: 0; border-radius: 9px; background: var(--raised); color: var(--ink); font: inherit; padding: 0 10px; }
+.rb-select select:focus-visible, .rb-picker select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rb-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+@media (min-width: 700px) { .rb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) {
+  .rb-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body[data-history-tab="records"] .rb-grid:has(.rb-card[data-cat="best_games"]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.rb-card .hx-top { flex-wrap: nowrap; align-items: center; }
+.rb-card .rb-h { min-width: 0; }
+.rb-card .rb-top25 { flex: none; }
+.rb-card { min-width: 0; padding: 14px 16px; border-radius: var(--radius-card); background: var(--card); scroll-margin-top: 16px; }
+.rb-card.is-target { box-shadow: 0 0 0 2px var(--focus); }
+.rb-h { margin: 0; font-family: var(--font-display); font-size: var(--step-1); }
+.rb-list { margin: 0; padding: 0; list-style: none; }
+.rb-row { display: grid; grid-template-columns: calc(var(--rk, 2) * .6em + 8px) minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 52px; padding: 4px 0; border-top: 1px solid var(--rule); }
+.rb-row.is-gold { margin: 2px -8px; padding: 6px 8px; border-radius: 8px; border-top-color: transparent; background: var(--playoff-wash); box-shadow: inset 0 0 0 1px var(--gold); }
+.rb-row.is-gold .rb-rank { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--ink); }
+.rb-row.is-gold .rb-v { color: var(--gold); font-size: 18px; }
+.rb-rank { color: var(--muted); font-family: var(--font-display); font-size: 16px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rb-main { display: flex; flex-direction: column; min-width: 0; }
+.rb-main .hx-who { font-size: 14.5px; }
+.rb-pname { min-width: 0; }
+.rb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding-left: 12px; }
+.rb-sub { font-size: 12px; color: var(--muted); }
+.rb-meta .award-tag { flex: none; padding: 0 6px; font-size: 10.5px; line-height: 16px; }
+.rb-main { overflow: hidden; }
+.tag-new { background: var(--better-1); }
+.rb-v { min-width: 44px; text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rb-note, .rb-empty { margin: var(--space-2) 0; font-size: var(--step--1); color: var(--muted); }
+.rb-phone { display: none; }
+.rb-showall { width: 100%; min-height: 48px; margin-top: var(--space-2); border: 0; background: none; font: inherit; font-weight: 700; color: var(--focus); text-decoration: underline; cursor: pointer; }
+.rb-showall:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+/* -- the dialog (4.14.5, 4.14.6.3) ------------------------------------------------------------------------------ */
+.hx-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 20px 22px 16px; border: 0; border-radius: var(--radius-card); background: var(--card); color: var(--ink); }
+.hx-dialog::backdrop { background: var(--scrim); }
+.hx-dialog-body { display: flex; flex-direction: column; gap: var(--space-2); }
+.hx-close { display: block; width: 100%; min-height: 48px; margin-top: var(--space-4); border: 0; border-radius: 10px; background: var(--raised); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.hx-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.hk-head { display: flex; align-items: center; gap: var(--space-2); }
+.hk-name { margin: 0; font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; }
+.hk-sub { margin: 0; color: var(--ink-2); }
+.hk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-2) 0; }
+.hk-facts div { display: flex; flex-direction: column; gap: 2px; }
+.hk-facts dt { font-size: 12px; color: var(--muted); }
+.hk-facts dd { margin: 0; font-size: 15px; }
+.hk-best { margin: 0; color: var(--ink-2); }
+.hk-h3 { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: var(--step-1); }
+.hk-held { margin: 0; padding-left: 18px; color: var(--ink-2); }
+.hk-none { margin: 0; color: var(--muted); }
+
+/* -- phone, below 700 px (PH-History H2; 4.14.8.1, 4.14.8.2) ---------------------------------------------------- */
+@media (max-width: 699.98px) {
+  .hx-tab { flex: 1 1 auto; padding: 0 2px; font-size: 13.5px; white-space: nowrap; }
+  .hx-sec { padding: 14px 14px; }
+  .hx-toggle { display: inline-flex; }
+  .hc-list { display: flex; flex-direction: column-reverse; gap: 0; }   /* newest first on a phone (4.14.8.1) */
+  .hc-card { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 48px; align-items: center; gap: 4px 8px; padding: 0; border-radius: 0; background: none; box-shadow: none !important; border-top: 1px solid var(--rule); min-height: 48px; }
+  .hc-card.is-progress { border: 0; border-top: 1px dashed var(--neutral); grid-template-columns: 52px minmax(0, 1fr) auto; }
+  .hc-top .award-tag { display: none; }
+  .hc-champ { font-size: 15px; min-width: 0; }
+  .hc-rec { display: block; }
+  .hc-more { display: none; grid-column: 2 / -1; padding: 0 0 10px; }
+  .hc-card.is-open .hc-more { display: flex; }
+  .hc-more.is-always { display: flex; }
+  .hs-table { table-layout: fixed; font-size: 13px; }
+  .hs-table th, .hs-table td { padding: 0 3px; }
+  .hs-table td, .hs-table th.hs-mgr { white-space: normal; }
+  .hs-table .hs-rank { width: 22px; }
+  .hs-table .hs-rec { width: 50px; }
+  .hs-table .hs-pct { width: 48px; }
+  .hs-table .hs-fin { width: 46px; }
+  .hs-table .hs-tog { width: 48px; }
+  .hs-table .hx-medals { flex-wrap: wrap; }
+  .hs-table .hx-medal { min-width: 18px; height: 18px; font-size: 10.5px; }
+  .hs-table .hx-name { overflow-wrap: anywhere; }
+  .hs-seasons, .hs-po, .hs-diff { display: none; }
+  .hs-tog { display: table-cell; width: 48px; padding: 0 !important; }
+  .hs-more.is-open { display: table-row; }
+  .hs-more td { height: auto; padding: 4px 4px 10px 32px; border-top: 0; white-space: normal; }
+  .hs-more td > span { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--space-4); font-size: 13px; color: var(--ink-2); }
+  .hs-row.is-open > * { border-bottom: 0; }
+  .rb-filters { flex-direction: column; align-items: stretch; }
+  .rb-seg { display: flex; }
+  .rb-seg button { flex: 1; min-height: var(--target); }
+  .hs-mgr a.hx-former { display: inline-flex; align-items: center; min-height: var(--target); min-width: var(--target); }
+  .rb-select { justify-content: space-between; padding: 0 0 0 12px; }
+  .rb-select select { min-height: var(--target); }
+  .rb-grid { display: none; }
+  .rb-phone { display: flex; flex-direction: column; gap: var(--space-3); }
+  .rb-picker select { width: 100%; min-height: 52px; font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; }
+  .hk-facts { grid-template-columns: minmax(0, 1fr); }
+}

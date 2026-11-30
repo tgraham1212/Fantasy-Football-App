@@ -45,6 +45,8 @@ export function weekTable(entry) {
 
 const tick = (colour) => `<span class="tick" style="background:${colour}"></span>`;
 const who = (row) => `<span class="who">${tick(row.colour)}<span class="sn-name">${escapeHtml(row.name)}</span></span>`;
+/* The same, with a former Manager's name linking to their History card (1.6.14); never inside a button. */
+const whoLink = (row) => row.href ? `<span class="who">${tick(row.colour)}<a class="sn-name sn-former" href="${escapeHtml(row.href)}">${escapeHtml(row.name)}</a></span>` : who(row);
 
 function formHtml(form) {
   return `<span class="sn-form">${form.map((r) => `<span class="sn-res res-${r}" aria-label="${r === "W" ? WORD.won : r === "L" ? WORD.lost : CELL.resultTied}">${r === "W" ? WORD.win : r === "L" ? WORD.loss : WORD.tie}</span>`).join("")}</span>`;
@@ -92,7 +94,7 @@ export function standingsHtml(rows, opts) {
     const elo = r.elo == null ? "" : `${Math.round(r.elo)}${ch ? `<span class="sn-elo-ch ${ch > 0 ? "is-up" : "is-down"}">${ch > 0 ? "+" : "−"}${Math.abs(ch)}</span>` : ""}`;
     const cells = [
       `<td class="sn-rank">${r.rank}${lock}</td>`,
-      `<th scope="row" class="sn-mgr"><button type="button" class="sn-open" aria-expanded="${open ? "true" : "false"}" data-user="${escapeHtml(r.user)}" aria-label="${escapeHtml(WORD.open(r.name))}">${who(r)}</button><span class="sn-mgr-static">${who(r)}</span>${tag}</th>`,
+      `<th scope="row" class="sn-mgr"><button type="button" class="sn-open" aria-expanded="${open ? "true" : "false"}" data-user="${escapeHtml(r.user)}" aria-label="${escapeHtml(WORD.open(r.name))}">${who(r)}</button><span class="sn-mgr-static">${whoLink(r)}</span>${tag}${r.href ? `<a class="sn-hist" href="${escapeHtml(r.href)}">${WORD.historyCard}</a>` : ""}</th>`,
       `<td class="sn-rec">${recordText(r.record)}</td>`,
       `<td class="sn-pf sd" data-label="${COL.pf}">${fmt(r.pf)}</td>`,
       `<td class="sn-pa sd" data-label="${COL.pa}">${fmt(r.pa)}</td>`,
@@ -117,7 +119,7 @@ export function sosHtml(entry, ctx, link) {
   const bar = (v) => v == null ? "<span></span>" : `<span class="sos-bar"><i class="${v < 6.5 ? "is-tough" : "is-easy"}" style="width:${(((12 - v) / 11) * 100).toFixed(1)}%"></i><b>${v.toFixed(1)}</b></span>`;
   const cols = [anyPlayed, anyAhead].filter(Boolean).length;
   const head = `<div class="sos-row sos-head" style="--sos:${cols}"><span></span>${anyPlayed ? `<span>${COL.played}</span>` : ""}${anyAhead ? `<span>${COL.toPlay}</span>` : ""}<span class="sos-season">${COL.season}</span></div>`;
-  const body = rows.map((r) => `<div class="sos-row" style="--sos:${cols}" data-user="${escapeHtml(r.user)}">${who({ name: ctx.nameOf(r.user), colour: ctx.colourOf(r.user) })}
+  const body = rows.map((r) => `<div class="sos-row" style="--sos:${cols}" data-user="${escapeHtml(r.user)}">${whoLink({ name: ctx.nameOf(r.user), colour: ctx.colourOf(r.user), href: ctx.formerHref ? ctx.formerHref(r.user) : null })}
     ${anyPlayed ? bar(r.played) : ""}${anyAhead ? bar(r.upcoming) : ""}<strong class="sos-season">${r.season.toFixed(1)}</strong></div>`).join("");
   return `<div class="sn-sec-top"><h2 class="sn-h" id="sn-sos-title">${T.sos}</h2><a class="sn-link" href="${escapeHtml(link)}">${T.sosLink}</a></div>
     <div class="sos-rows">${head}${body}</div>`;
@@ -131,7 +133,7 @@ function heatRow(table, r, cells, items, cols, open) {
   const grid = items.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
   return `<tr data-user="${escapeHtml(r.user)}"><th scope="row" class="sn-mgr">
       <button type="button" class="hx-open" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${id}" data-heat="${table}" data-user="${escapeHtml(r.user)}">${who(r)}</button>
-      <span class="sn-mgr-static">${who(r)}</span></th>${cells}</tr>
+      <span class="sn-mgr-static">${whoLink(r)}</span></th>${cells}</tr>
     <tr class="hx-detail${isOpen ? " is-open" : ""}" id="${id}" data-user="${escapeHtml(r.user)}"><td colspan="${cols}"><ul class="hx-grid">${grid}</ul></td></tr>`;
 }
 

@@ -8,14 +8,28 @@
   <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="week.css?v=__BUILD__">
+  <link rel="stylesheet" href="history.css?v=__BUILD__">
 </head>
 <body data-tab="history" data-old="league">
   <header id="site-header" class="site-header"></header>
-  <main id="main" class="main" tabindex="-1">
+  <main id="main" class="main history-main" tabindex="-1">
     <h1 data-copy="NX-17" class="page-title">History</h1>
-    <p data-copy="NX-18" class="placeholder">This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.</p>
+    <nav id="hx-tabs" class="hx-tabs"></nav>
+    <div id="hx-overview" class="hx-grid">
+      <section id="hx-champs" class="hx-sec hx-champs" hidden></section>
+      <section id="hx-standings" class="hx-sec hx-standings" hidden></section>
+      <section id="hx-records" class="hx-sec hx-records" hidden></section>
+      <section id="hx-titles" class="hx-sec hx-titles" hidden></section>
+    </div>
+    <div id="hx-book" class="hx-book" hidden></div>
+    <dialog id="hx-dialog" class="hx-dialog" aria-labelledby="hk-title">
+      <div id="hx-dialog-body" class="hx-dialog-body"></div>
+      <button type="button" class="hx-close"></button>
+    </dialog>
   </main>
   <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
   <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="history.js?v=__BUILD__"></script>
 </body>
 </html>

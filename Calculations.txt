@@ -793,7 +793,7 @@ Data sources:  Every stored season's matchups (team points, starters, rostered p
                stats (each player's NFL team that week); stored weekly projections for
                past-season lineup choices. Exported as
                site/data/<league>/records.json (derived data).
-Depends on:    7, 8, 11, 16, 19
+Depends on:    7, 8, 11, 16, 19, 31
 Formula:
   Meaningful Games: regular-season games; winners-bracket games with no placement or
     placement 1 (Championship) or 3 (3rd Place); in a toilet-bowl league, losers-bracket games
@@ -829,6 +829,20 @@ Formula:
   season bests, per season: the season's top entry (same ranking) in each weekly record and in
     best games, overall and at each position the season's lineup starts (roster_positions),
     marked league_record when it is also rank 1 of the all-time list.
+  Player WAR records (section 16, roster split from section 31): best season WAR = every
+    Player-season's WAR, top 25 overall and per position, each naming the roster with the largest
+    WAR credit that season (none for a season on no roster) and how many other rosters shared it;
+    career WAR = WAR summed over every stored season, with the first and last season (one row per
+    Player, ties by name).
+  Record Book lists (record-book.json): every list ranked in full (not cut at 25); kept are the
+    entries in the top 25 for any filter combination: Manager (everyone or one), season (all or
+    the current season) and, for Player lists, position (all or the Player's own). Each keeps its
+    league rank (rank) and, for Players, its rank within the position (prank). Biggest blowout
+    counts only the winner; highest and lowest combined and closest game count both Managers.
+    Under a Manager, a Player's career points count for the Manager with the most of his points
+    on the roster, career WAR for the one with the most roster WAR credit (section 31) and titles
+    for the one he won most titles with; ties go to more weeks of him on the roster. Career lists
+    ignore the season filter.
   past-season lineup choices (weeks before the 2026 game log): the default lineup from that
     week's rostered players at its stored projections against the starters from the matchup;
     the section 11 formula.

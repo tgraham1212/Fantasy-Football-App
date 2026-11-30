@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26740 7024" width="26740" height="7024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27670 7024" width="27670" height="7024">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="26740" height="7024"/>
+<rect class="bg" width="27670" height="7024"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">48 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1363,9 +1363,9 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="ster" x="20320.0" y="6779" text-anchor="middle">«requirement»</text>
 <text x="20320.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.14</tspan><tspan class="rname" dx="6">Former Managers</tspan></text>
 <text class="rtext" x="20198" y="6816">In past seasons, a Manager no longer in the</text>
-<text class="rtext" x="20198" y="6830">league SHALL appear in the grey former colour</text>
-<text class="rtext" x="20198" y="6844">and without a link.</text>
-<text class="spec" x="20198" y="6877">season-page</text>
+<text class="rtext" x="20198" y="6830">league SHALL appear in the grey former colour,</text>
+<text class="rtext" x="20198" y="6844">the name linking to their History card.</text>
+<text class="spec" x="20198" y="6877">season-page · proposed</text>
 <path class="trace" d="M20320.0,6766 V5105 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="20500" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20500.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
@@ -1560,6 +1560,34 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="26398" y="6858">joined by a line, blue for a rise and red f…</text>
 <text class="spec" x="26398" y="6877">week-page</text>
 <path class="trace" d="M26520.0,6766 V6172 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="26700" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="26700.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="26830.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="26830.0" y="6794" text-anchor="middle"><tspan class="rid">4.14</tspan><tspan class="rname" dx="6">History page</tspan></text>
+<text class="rtext" x="26708" y="6816">The History tab at /next/history.html SHALL</text>
+<text class="rtext" x="26708" y="6830">show the shown league&#x27;s history in the sub-</text>
+<text class="rtext" x="26708" y="6844">tabs Overview, Record Book, Trades and Drafts.</text>
+<text class="spec" x="26708" y="6877">history-page · proposed</text>
+<path class="trace" d="M26830.0,6766 V5373 H770.0 V5360" marker-end="url(#openg)"/>
+<rect class="ext" x="27010" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="27010.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="27140.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="27140.0" y="6794" text-anchor="middle"><tspan class="rid">4.14.3.1</tspan><tspan class="rname" dx="6">Former Managers listed last</tspan></text>
+<text class="rtext" x="27018" y="6816">Former Managers SHALL follow the current</text>
+<text class="rtext" x="27018" y="6830">Managers below a divider, in the grey former</text>
+<text class="rtext" x="27018" y="6844">colour and without a rank.</text>
+<text class="spec" x="27018" y="6877">history-page · proposed</text>
+<path class="trace" d="M27140.0,6766 V5110 H770.0 V5092" marker-end="url(#openg)"/>
+<rect class="ext" x="27320" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="27320.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="27450.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="27450.0" y="6794" text-anchor="middle"><tspan class="rid">4.14.8</tspan><tspan class="rname" dx="6">History layout by width</tspan></text>
+<text class="rtext" x="27328" y="6816">History SHALL lay out Overview and the Record</text>
+<text class="rtext" x="27328" y="6830">Book in the board&#x27;s grid at 1000 px and wider</text>
+<text class="rtext" x="27328" y="6844">and in one column below 700 px, with no</text>
+<text class="rtext" x="27328" y="6858">sideways scrolling at 360 to 440 px.</text>
+<text class="spec" x="27328" y="6877">history-page · proposed</text>
+<path class="trace" d="M27450.0,6766 V5368 H770.0 V5360" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6984 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6988">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6984 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6988">«trace»: extra parent</text>
 <path class="verify" d="M680,6984 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6988">«verify»: test, inspection or analysis</text>

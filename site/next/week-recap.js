@@ -6,6 +6,7 @@
 import { storyText, awardText, RECORD_TEXT } from "./recap-text.js?v=__BUILD__";
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
 import { movementChart } from "./movement.js?v=__BUILD__";
+import { withLeague } from "./shell.js?v=__BUILD__";
 
 export const BEING_WRITTEN = /*copy:NX-166*/"The recap for this week is being written. The results are below.";
 const RESULT_TEXT = { W: /*copy:NX-170*/"won", L: /*copy:NX-171*/"lost", T: /*copy:NX-172*/"tied" };
@@ -49,7 +50,7 @@ function movementHtml(moves, ctx) {
 }
 
 /* One gold line, only in a week that set a league record: the record and how many of the league's
-   weekly records the season now holds (2.12.7.4). */
+   weekly records the season now holds (2.12.7.4), linking to its Record Book category (2.12.7.4.1). */
 function recordLineHtml(recap, ctx) {
   const held = recap.records_held || [];
   const fresh = held.find((h) => h.new);
@@ -60,6 +61,7 @@ function recordLineHtml(recap, ctx) {
   return `<section class="record-line">
     <span class="award-tag tag-gold">${/*copy:NX-195*/"League record"}</span>
     <p class="record-text">${escapeHtml(text)}</p>
+    <a class="record-link" href="${withLeague(`history.html?tab=records&cat=${encodeURIComponent(fresh.kind)}`)}">${/*copy:NX-481*/"Open the Record Book"}</a>
   </section>`;
 }
 

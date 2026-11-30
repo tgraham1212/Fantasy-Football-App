@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9070 16940" width="9070" height="16940">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10620 16940" width="10620" height="16940">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="9070" height="16940"/>
+<rect class="bg" width="10620" height="16940"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 3, Player Value</text>
 <text class="sub" x="40" y="66">122 requirements derived from need 3 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -2071,6 +2071,54 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="8728" y="16774">week, marking the ones set that week.</text>
 <text class="spec" x="8728" y="16793">weekly-recap</text>
 <path class="trace" d="M8850.0,16682 V276 H150.0 V268" marker-end="url(#openg)"/>
+<rect class="ext" x="9030" y="16682" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9030.7" y="16682.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="9160.0" y="16695" text-anchor="middle">«requirement»</text>
+<text x="9160.0" y="16710" text-anchor="middle"><tspan class="rid">4.14.4.1</tspan><tspan class="rname" dx="6">Most titles</tspan></text>
+<text class="rtext" x="9038" y="16732">Overview SHALL list the five Players with the</text>
+<text class="rtext" x="9038" y="16746">most titles, one gold dot per title.</text>
+<text class="spec" x="9038" y="16793">history-page · proposed</text>
+<path class="trace" d="M9160.0,16682 V15959 H460.0 V15946" marker-end="url(#openg)"/>
+<rect class="ext" x="9340" y="16682" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9340.7" y="16682.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="9470.0" y="16695" text-anchor="middle">«requirement»</text>
+<text x="9470.0" y="16710" text-anchor="middle"><tspan class="rid">4.14.6.1</tspan><tspan class="rname" dx="6">Record Book Player categories</tspan></text>
+<text class="rtext" x="9348" y="16732">The Record Book SHALL list the top five of</text>
+<text class="rtext" x="9348" y="16746">best game, best season WAR and best game on a</text>
+<text class="rtext" x="9348" y="16760">bench, then career WAR, career points and most</text>
+<text class="rtext" x="9348" y="16774">titles, filtered to all positions or one…</text>
+<text class="spec" x="9348" y="16793">history-page · proposed</text>
+<path class="trace" d="M9470.0,16682 V15964 H460.0 V15946" marker-end="url(#openg)"/>
+<rect class="ext" x="9650" y="16682" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9650.7" y="16682.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="9780.0" y="16695" text-anchor="middle">«requirement»</text>
+<text x="9780.0" y="16710" text-anchor="middle"><tspan class="rid">4.8.8</tspan><tspan class="rname" dx="6">Best season WAR</tspan></text>
+<text class="rtext" x="9658" y="16732">The league records file SHALL give, overall</text>
+<text class="rtext" x="9658" y="16746">and per position, the top 25 Player seasons by</text>
+<text class="rtext" x="9658" y="16760">WAR, each with the Manager who earned the most</text>
+<text class="rtext" x="9658" y="16774">of it on the roster and the number of other…</text>
+<text class="spec" x="9658" y="16793">league-records · proposed</text>
+<path class="trace" d="M9780.0,16682 V10594 H770.0 V10586" marker-end="url(#openg)"/>
+<rect class="ext" x="9960" y="16682" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="9960.7" y="16682.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="10090.0" y="16695" text-anchor="middle">«requirement»</text>
+<text x="10090.0" y="16710" text-anchor="middle"><tspan class="rid">4.8.8.1</tspan><tspan class="rname" dx="6">Career WAR</tspan></text>
+<text class="rtext" x="9968" y="16732">The league records file SHALL give, overall</text>
+<text class="rtext" x="9968" y="16746">and per position, the top 25 Players by WAR</text>
+<text class="rtext" x="9968" y="16760">summed over every stored season, each with his</text>
+<text class="rtext" x="9968" y="16774">first and last season.</text>
+<text class="spec" x="9968" y="16793">league-records · proposed</text>
+<path class="trace" d="M10090.0,16682 V7651 H460.0 V7638" marker-end="url(#openg)"/>
+<rect class="ext" x="10270" y="16682" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="10270.7" y="16682.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="10400.0" y="16695" text-anchor="middle">«requirement»</text>
+<text x="10400.0" y="16710" text-anchor="middle"><tspan class="rid">4.8.9.1</tspan><tspan class="rname" dx="6">Career entries by Manager</tspan></text>
+<text class="rtext" x="10278" y="16732">For the Manager filter, a Player&#x27;s career</text>
+<text class="rtext" x="10278" y="16746">points, career WAR and titles SHALL count for</text>
+<text class="rtext" x="10278" y="16760">the Manager who gained the most of that value</text>
+<text class="rtext" x="10278" y="16774">with him on the roster, ties going to the…</text>
+<text class="spec" x="10278" y="16793">league-records · proposed</text>
+<path class="trace" d="M10400.0,16682 V10604 H770.0 V10586" marker-end="url(#openg)"/>
 <path class="derive" d="M40,16900 H86" marker-end="url(#open)"/><text class="lg" x="96" y="16904">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,16900 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="16904">«trace»: extra parent</text>
 <path class="verify" d="M680,16900 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="16904">«verify»: test, inspection or analysis</text>

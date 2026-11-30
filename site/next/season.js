@@ -73,6 +73,7 @@ function people(snap) {
     nameOf: (u) => (byUser.get(String(u)) || {}).display_name || (known[u] && known[u].name) || String(u ?? ""),
     colourOf: (u) => { const t = byUser.get(String(u)); return t && t.colour ? `var(--mgr-${t.colour})` : "var(--mgr-former)"; },
     current: (u) => byUser.has(String(u)),
+    formerHref: (u) => (byUser.has(String(u)) ? null : withLeague(`history.html?manager=${encodeURIComponent(u)}`)),   /* 1.6.14 */
     teamByUser: (u) => byUser.get(String(u)) || null,
     playoffTeams: snap.leagueData.playoff_teams || 6,
   };
@@ -114,7 +115,7 @@ function standingRows(year, state, snap, ctx, table) {
     const p = pre.get(user) || {};
     const upcoming = [...weeks.values()].filter((x) => x.upcoming).sort((a, b) => a.week - b.week).slice(0, 3);
     return {
-      user, name: ctx.nameOf(user), colour: ctx.colourOf(user), record: rec,
+      user, name: ctx.nameOf(user), colour: ctx.colourOf(user), href: ctx.formerHref(user), record: rec,
       pf: team ? team.points_for : played.reduce((s, x) => s + x.pts, 0),
       pa: team ? team.points_against : played.reduce((s, x) => s + x.oppPts, 0),
       elo: e.elo, eloChange: e.change, grade: p.grade || null, preseason: p.playoffs ?? null,

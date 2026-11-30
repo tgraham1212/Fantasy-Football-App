@@ -83,6 +83,7 @@ def _games_states(page):
 
 PAST_SEASON = "2024"
 RETIRED = "TateFM"  # a dynasty manager who left after 2023
+RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: the former Manager card on History (history-page 4.14.5)
 TRADE = "878107333237170176"           # Trades tab: the Sep 21, 2022 dynasty trade (the longest tree)
 TRADE_UID = "785995674914312192"       # alwaysflexin, whose side of it has the tree
 REDRAFT_TRADE = "891498445729611776"   # a redraft trade: the panel has no Tree view
@@ -181,10 +182,16 @@ VIEWS = {
     "next-season-preseason": View("next-season-preseason", f"next/season.html?league={LEAGUE}", _season("preseason")),
     "next-season-playoffs": View("next-season-playoffs", f"next/season.html?league={LEAGUE}", _season("playoffs")),
     "next-season-past": View("next-season-past", f"next/season.html?league={LEAGUE}&season=2024"),
+    # History (history-page 4.14): Overview, the Record Book (teams and Players), the former Manager card
+    "next-history-dynasty": View("next-history-dynasty", f"next/history.html?league={LEAGUE}"),
+    "next-history-records": View("next-history-records", f"next/history.html?league={LEAGUE}&tab=records"),
+    "next-history-players": View("next-history-players", f"next/history.html?league={LEAGUE}&tab=records&kind=players&mgr={RETIRED_ID}"),
+    "next-history-card": View("next-history-card", f"next/history.html?league={LEAGUE}&manager={RETIRED_ID}"),
 }
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
               "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
-              "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past")
+              "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past",
+              "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card")
 
 
 def _bench_group(page, relay, ctx):
@@ -640,6 +647,21 @@ CONTROLS: tuple[Control, ...] = (
     Control("next season schedule link", "next-season", "a.sn-link"),
     Control("next season movement chart", "next-season", ".sn-pre .move-row"),
     Control("next season bracket", "next-season-past", ".sn-summary .bracket-game"),
+    Control("next season former link", "next-season-past", "a.sn-former"),
+    Control("next recap record link", "next-week-final", "a.record-link"),
+    # History (history-page 4.14): sub-tabs, record links, former Manager names and their card, Record Book filters
+    Control("next history sub-tab", "next-history-dynasty", "a.hx-tab"),
+    Control("next history champion row", "next-history-dynasty", "button.hc-open"),
+    Control("next history standings row", "next-history-dynasty", ".hs-tog button"),
+    Control("next history former link", "next-history-dynasty", "a.hx-former"),
+    Control("next history record cards", "next-history-dynasty", "a.hr-card"),
+    Control("next history record book link", "next-history-dynasty", "a.hx-link"),
+    Control("next history record filter", "next-history-records", ".rb-seg button"),
+    Control("next history manager filter", "next-history-records", "select[data-filter='mgr']"),
+    Control("next history top 25", "next-history-records", "button.rb-top25"),
+    Control("next history category picker", "next-history-records", "select[data-filter='cat']"),
+    Control("next history show all", "next-history-records", "button.rb-showall"),
+    Control("next history card close", "next-history-card", "button.hx-close"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

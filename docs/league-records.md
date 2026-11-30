@@ -6,7 +6,7 @@ already stored for the league, at build time, into one file per league; the page
 document follows the data from where it comes from to where it shows. The formulas are in
 `Calculations.txt`. "Calc N" in the diagram and below means section N there.
 
-- **Code:** `src/ffapp/league_records.py` (the league records and the export), `src/ffapp/views.py`
+- **Code:** `src/ffapp/league_records.py` (the league records and the export; the roster WAR split comes from `src/ffapp/roster_war.py`), `src/ffapp/views.py`
   (`season_lineup_choices`, lineup choices for past seasons), `site/league.js` (the page, and the League
   sub-tab's tabs and URL, which also open the Strength of Schedule tab in `docs/strength-of-schedule.md`
   the Draft tab in `docs/draft.md`, the Preseason tab in `docs/preseason.md` and the Trades tab in
@@ -67,12 +67,23 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
 5. **Season bests (Calc 23).** For every season, its top entry in each weekly record and in Best Games
    (overall and at each position that season's lineup starts), marked when it is also the league record.
    The Season page at `/next/` lists them under the season's league records.
+6. **Player WAR records (Calc 16, 23, 31).** Best season WAR: every Player-season's WAR, naming the
+   Manager who earned the most of it on the roster (from the roster WAR split, `docs/roster-war.md`) and
+   how many others shared it. Career WAR: each Player's WAR summed over every season, with his first and
+   last season. Both keep their top 25, overall and per position.
+7. **Record Book lists (Calc 23).** Every team and Player list ranked in full, keeping each entry that makes a
+   top 25 under some filter: a Manager (or everyone), the current season (or all seasons) and, for Players, a
+   position (or all). Each entry keeps its league rank and its position rank, so a filtered list fills its top 5
+   and top 25 while still showing where each entry stands in the league. Under a Manager, career points,
+   career WAR and titles count for the Manager who gained the most of them with the Player (ties to more
+   weeks on the roster). The lists go to their own compact file, loaded only by the Record Book.
 
 ## 4. What It Produces
 
 | Output | Path | Tier |
 |---|---|---|
-| The league records file (Calc 23): Managers, champions, standings, weekly and season records with their top 25, Player records for every position, and each season's bests (`season_bests`) | `site/data/<league>/records.json` | Rebuilt (derived data, deployed with the site) |
+| The Record Book file (Calc 23): every entry in a top 25 under any Manager, season and position filter, with its league and position rank; compact | `site/data/<league>/record-book.json` | Rebuilt (derived data, deployed with the site) |
+| The league records file (Calc 23): Managers, champions, standings, weekly and season records with their top 25, Player records for every position (with best season WAR and career WAR), and each season's bests (`season_bests`) | `site/data/<league>/records.json` | Rebuilt (derived data, deployed with the site) |
 
 ## 5. Where It Shows
 
@@ -82,6 +93,8 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
 | League: Records, Players view | Best Games, Best Bench Games, Career Scoring and Championships, filtered by position | `site/data/<league>/records.json` |
 | `/next/` Season, season summary | The league records the season set and its team and Player season bests, gold or silver tagged | `site/data/<league>/records.json` |
 | Every record's pop-up | Its top 25 entries; on a phone, a sheet from the bottom of the screen | `site/data/<league>/records.json` |
+| `/next/` History: Overview | Champion cards, all-time standings, league record cards, Players with the most titles, the former Manager card | `site/data/<league>/records.json` |
+| `/next/` History: Record Book | Eight team and six Player categories (best season WAR, career WAR); season, Manager and position filters fill each list and its top 25, league ranks kept | `site/data/<league>/record-book.json` |
 
 ## Keeping This Document Current
 

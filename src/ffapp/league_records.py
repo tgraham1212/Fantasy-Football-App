@@ -502,11 +502,13 @@ def _player_lists(ctx: _Context, games: list[dict], career: dict[str, dict]) -> 
         squad = {str(p) for p in (row.get("players") or [])} | {str(p) for p in (roster.get("reserve") or [])} | {str(p) for p in (roster.get("taxi") or [])}
         champ = ctx.owners[season].get(rid)
         for pid in squad:
-            t = titles.setdefault(pid, {"player_id": pid, "value": 0, "seasons": [], "users": [], "war": 0.0})
+            t = titles.setdefault(pid, {"player_id": pid, "value": 0, "seasons": [], "users": [], "war": 0.0, "by_user": {}})
             t["value"] += 1
             t["seasons"].append(season)
             if champ and champ not in t["users"]:
                 t["users"].append(champ)
+            if champ:
+                t["by_user"][champ] = t["by_user"].get(champ, 0) + 1
             t["war"] += float(((ctx.war.get(season) or {}).get(pid) or {}).get("war") or 0.0)
 
     def by_position(rows: list[dict], position_of, **kw) -> dict[str, list[dict]]:
@@ -527,19 +529,150 @@ def _player_lists(ctx: _Context, games: list[dict], career: dict[str, dict]) -> 
             for e in rows:
                 e["name"] = ctx.player(e["player_id"])[0]
                 e["team"] = ctx.nfl_team(e["player_id"], e["season"], e["week"])
+    ctx.all_titles = list(titles.values())     # every title holder and career, for the Record Book file (4.8.9)
+    ctx.all_careers = careers
     return {"best_games": best, "bench_games": bench, "career": careers_ranked, "championships": champs}
 
 
-def records_export(store: Store, config, league_key: str, lineup: dict[tuple[str, int, str], float] | None = None) -> dict:
-    """The league records file for one league. ``lineup`` is (season, week, user) -> lineup choices;
-    computed from the stored data when not given."""
+
+MATCHUP_EITHER_SIDE = {"high_matchup", "low_matchup", "closest"}   # a game record both Managers share
+
+
+def _player_war(ctx: _Context, roster: dict | None) -> tuple[dict[str, list[dict]], dict[str, list[dict]], list[dict], list[dict]]:
+    """(best season WAR by position, career WAR by position, every Player-season entry, every career entry)
+    (4.8.8, 4.8.8.1).
+
+    A season names the roster with the largest WAR credit in the roster WAR split (roster-war 3.3.9)
+    and how many other rosters shared it; a season spent on no roster names nobody."""
+    split = (roster or {}).get("players") or {}
+    seasons: list[dict] = []
+    career: dict[str, dict] = {}
+    for season in sorted(ctx.war):
+        for pid, p in ctx.war[season].items():
+            war = float(p.get("war") or 0.0)
+            pos = p.get("position")
+            rosters = (((split.get(pid) or {}).get("seasons") or {}).get(str(season)) or {}).get("rosters") or {}
+            user = max(sorted(rosters), key=lambda u: rosters[u]) if rosters else None
+            seasons.append({"player_id": pid, "name": p.get("name") or pid, "position": pos, "season": str(season), "value": round(war, 2),
+                            "user": user, "others": max(0, len(rosters) - 1), "current": str(season) == ctx.current})
+            c = career.setdefault(pid, {"player_id": pid, "position": pos, "value": 0.0, "first": str(season), "last": str(season)})
+            c["value"] += war
+            c["last"] = str(season)
+            c["name"], c["position"] = p.get("name") or pid, pos or c["position"]
+    careers = [{**c, "value": round(c["value"], 2)} for c in career.values()]
+
+    def by_position(rows, **kw):
+        return {pos: ranked([r for r in rows if pos == "ALL" or r["position"] == pos], **kw) for pos in POSITIONS}
+
+    return by_position(seasons), by_position(careers, tiebreak=lambda e: e["name"], distinct=True), seasons, careers
+
+
+def _record_book(ctx: _Context, cand: dict[str, list[dict]], games: list[dict], war_seasons: list[dict],
+                 war_careers: list[dict], roster: dict | None) -> dict:
+    """The Record Book file (4.8.9): for every team list, and every Player list at every position, each entry
+    in the top 25 under any Manager filter (everyone or one Manager) and season filter (all seasons or the
+    current season), with its league rank in the full list. Biggest blowout counts the winner; the other
+    game records count both Managers in the game. Career points, career WAR and titles count for the
+    Manager who gained the most of that value with the Player, ties to the one with more weeks of him on
+    the roster (4.8.9.1), and ignore the season filter."""
+    split = (roster or {}).get("managers") or {}
+    weeks: dict[tuple[str, str], int] = {}
+    war_by: dict[str, dict[str, float]] = {}
+    for uid, m in split.items():
+        for row in m.get("players") or []:
+            pid = str(row["player_id"])
+            weeks[(pid, uid)] = sum(int(c.get("weeks") or 0) for c in (row.get("seasons") or {}).values())
+            war_by.setdefault(pid, {})[uid] = float(row.get("war") or 0.0)
+    points_by: dict[str, dict[str, float]] = {}
+    for g in games:
+        if g.get("user"):
+            d = points_by.setdefault(g["player_id"], {})
+            d[g["user"]] = d.get(g["user"], 0.0) + g["value"]
+
+    def owner_of(pid: str, amounts: dict[str, float]) -> str | None:
+        best = [(round(v, 4), weeks.get((pid, u), 0), u) for u, v in amounts.items() if v > 0]
+        return max(best)[2] if best else None
+
+    def pick(full: list[dict], keys_of) -> list[dict]:
+        """The entries (in rank order) that make the top 25 for any filter combination keys_of(e) names."""
+        keep: list[dict] = []
+        counts: dict[tuple, int] = {}
+        for e in full:
+            wanted = False
+            for k in keys_of(e):
+                if counts.get(k, 0) < TOP:
+                    counts[k] = counts.get(k, 0) + 1
+                    wanted = True
+            if wanted:
+                keep.append(e)
+        return keep
+
+    def seasons_of(e: dict, seasonal: bool) -> tuple:
+        return (None, ctx.current) if seasonal and ctx.current and str(e.get("season")) == str(ctx.current) else (None,)
+
+    def slim(e: dict) -> dict:
+        return {k: v for k, v in e.items() if k not in ("score", "kind", "status", "by_user", "current", "_i")}
+
+    teams = {}
+    for k, v in cand.items():
+        full = ranked(v, low=k in LOW_WEEKLY, top=len(v))
+        either = k in MATCHUP_EITHER_SIDE
+
+        def team_keys(e, either=either):
+            who = [x for x in ((e.get("user"), e.get("opp")) if either else (e.get("user"),)) if x]
+            return [(w, s) for w in (None, *who) for s in seasons_of(e, True)]
+        teams[k] = [slim(e) for e in pick(full, team_keys)]
+
+    careers = [{**c, "user": owner_of(c["player_id"], points_by.get(c["player_id"], {}))} for c in ctx.all_careers]
+    war_careers = [{**c, "user": owner_of(c["player_id"], war_by.get(c["player_id"], {}))} for c in war_careers]
+    titles = [{**x, "user": owner_of(x["player_id"], {u: float(n) for u, n in (x.get("by_user") or {}).items()})} for x in ctx.all_titles]
+    bench = [g for g in games if g["status"] == "bench"]
+    lists = {
+        "best_games": (games, {}, True), "bench_games": (bench, {}, True), "season_war": (war_seasons, {}, True),
+        "career_war": (war_careers, {"tiebreak": lambda e: e["name"], "distinct": True}, False),
+        "career": (careers, {"tiebreak": lambda e: e["name"], "distinct": True}, False),
+        "championships": (titles, {"tiebreak": lambda e: -e["war"], "distinct": True}, False),
+    }
+    players: dict[str, list[dict]] = {}
+    for key, (rows, kw, seasonal) in lists.items():
+        rows = [{**r, "_i": n} for n, r in enumerate(rows)]
+        full = ranked(rows, top=len(rows), **kw)                       # rank: among every position
+        prank: dict[int, int] = {}
+        for pos in POSITIONS[1:]:
+            pool = [r for r in rows if r.get("position") == pos]
+            for e in ranked(pool, top=len(pool), **kw):
+                prank[e["_i"]] = e["rank"]                             # prank: within the Player's position
+
+        def player_keys(e, seasonal=seasonal):
+            who = [e["user"]] if e.get("user") else []
+            return [(w, s, pos) for w in (None, *who) for s in seasons_of(e, seasonal) for pos in ("ALL", e.get("position"))]
+        chosen = []
+        for e in pick(full, player_keys):
+            out = slim(e)
+            out["prank"] = prank.get(e["_i"])
+            if key in ("best_games", "bench_games"):
+                out["name"] = ctx.player(e["player_id"])[0]
+            chosen.append(out)
+        players[key] = chosen
+    return {"league_key": ctx.key, "current_season": ctx.current, "teams": teams, "players": players}
+
+
+def records_export(store: Store, config, league_key: str, lineup: dict[tuple[str, int, str], float] | None = None,
+                   roster: dict | None = None) -> dict:
+    """The league records file for one league. ``lineup`` is (season, week, user) -> lineup choices and
+    ``roster`` the roster WAR file (roster-war 3.3.9.7); each is computed from the stored data when not given."""
     ctx = _Context(store, config, league_key)
     if lineup is None:
         lineup = league_lineup_choices(store, config, league_key, ctx)
+    if roster is None:
+        from ffapp.roster_war import roster_war_export
+        roster = roster_war_export(store, league_key)
     cand = _weekly_candidates(ctx)
     weekly = _weekly(ctx, cand)
     played = _player_games(ctx)
     players = _players(ctx, played)
+    season_war, career_war, war_seasons, war_careers = _player_war(ctx, roster)
+    players["season_war"], players["career_war"] = season_war, career_war
     return {
         "league_key": league_key,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -553,6 +686,7 @@ def records_export(store: Store, config, league_key: str, lineup: dict[tuple[str
         "season": _season(ctx, lineup),
         "players": players,
         "season_bests": _season_bests(ctx, cand, weekly, played[0], players["best_games"]),
+        "record_book": _record_book(ctx, cand, played[0], war_seasons, war_careers, roster),
     }
 
 

@@ -48,14 +48,18 @@ _WEEK_RE = re.compile(r"^week_(\d{2})\.json$")
 _ASOF_RE = re.compile(r"^asof_(\d{2})\.json$")
 
 
-def write_json(path: Path, payload: Any) -> None:
-    """Atomically write ``payload`` as pretty JSON to ``path``."""
+def write_json(path: Path, payload: Any, compact: bool = False) -> None:
+    """Atomically write ``payload`` as pretty JSON to ``path`` (``compact``: no spaces or line breaks, for
+    large derived files the site loads whole)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
     tmp = Path(tmp_name)
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
-            json.dump(payload, fh, indent=1, sort_keys=True, ensure_ascii=False)
+            if compact:
+                json.dump(payload, fh, separators=(",", ":"), sort_keys=True, ensure_ascii=False)
+            else:
+                json.dump(payload, fh, indent=1, sort_keys=True, ensure_ascii=False)
             fh.write("\n")
         os.replace(tmp, path)
     except BaseException:

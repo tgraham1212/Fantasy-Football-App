@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1574 636.5" width="1574" height="636.5" role="img" aria-labelledby="lr-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1574 713.0" width="1574" height="713.0" role="img" aria-labelledby="lr-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
 <style>
 .grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
 .g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
@@ -11,11 +11,11 @@
 .e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
 .lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
 </style>
-<rect width="1574" height="636.5" fill="#ffffff"/>
+<rect width="1574" height="713.0" fill="#ffffff"/>
 <title id="lr-t">How league records are made: their sources, where the data is stored, the calculations in order, the records file and the page that shows it</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
 <text x="24" y="34" class="gl" text-anchor="start">HOW LEAGUE RECORDS ARE MADE</text>
-<rect x="24" y="64" width="250" height="444.5" rx="10" class="grp g1"/>
+<rect x="24" y="64" width="250" height="521.0" rx="10" class="grp g1"/>
 <text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
 <text x="38" y="106" class="gs" text-anchor="start">Fetched by each cold run</text>
 <rect x="36" y="122" width="226" height="76.5" rx="8" class="st"/>
@@ -30,7 +30,7 @@
 <text x="48" y="288.0" class="stt" text-anchor="start">Sleeper: Projections</text>
 <text x="48" y="305.5" class="sd" text-anchor="start">Each Player&#x27;s expected stat line,</text>
 <text x="48" y="321.0" class="sd" text-anchor="start">for past-season lineup choices</text>
-<rect x="308" y="64" width="270" height="444.5" rx="10" class="grp g2"/>
+<rect x="308" y="64" width="270" height="521.0" rx="10" class="grp g2"/>
 <text x="322" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
 <text x="322" y="106" class="gs" text-anchor="start">Records in git; rebuilt files in the build cache</text>
 <rect x="320" y="122" width="246" height="61.0" rx="8" class="st"/>
@@ -56,7 +56,12 @@
 <text x="556" y="449.5" class="ref" text-anchor="end">Calc 11</text>
 <text x="332" y="467.0" class="path" text-anchor="start">data/games-derived/</text>
 <text x="332" y="482.5" class="sd" text-anchor="start">Lineup choices from 2026 on</text>
-<rect x="612" y="64" width="290" height="444.5" rx="10" class="grp g3"/>
+<rect x="320" y="502.5" width="246" height="61.0" rx="8" class="st rebuilt"/>
+<text x="332" y="522.5" class="stt" text-anchor="start">Roster WAR File</text>
+<text x="556" y="522.5" class="ref" text-anchor="end">Calc 31</text>
+<text x="332" y="540.0" class="path" text-anchor="start">site/data/&lt;league&gt;/roster-war.json</text>
+<text x="332" y="555.5" class="sd" text-anchor="start">WAR split by roster each season</text>
+<rect x="612" y="64" width="290" height="521.0" rx="10" class="grp g3"/>
 <text x="626" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
 <text x="626" y="106" class="gs" text-anchor="start">In this order, every build</text>
 <rect x="624" y="122" width="266" height="76.5" rx="8" class="st"/>
@@ -85,7 +90,14 @@
 <text x="636" y="443.0" class="sd" text-anchor="start">top 25, ties share a rank, oldest first;</text>
 <text x="636" y="458.5" class="sd" text-anchor="start">each season&#x27;s bests, team and Player</text>
 <path d="M757.0 357.5 V371.5" class="e" marker-end="url(#a)"/>
-<rect x="936" y="64" width="300" height="444.5" rx="10" class="grp g4"/>
+<rect x="624" y="484.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="636" y="504.5" class="stt" text-anchor="start">Player WAR and Record Book Lists</text>
+<text x="880" y="504.5" class="ref" text-anchor="end">Calc 23, 31</text>
+<text x="636" y="522.0" class="sd" text-anchor="start">Best season WAR (main roster holder)</text>
+<text x="636" y="537.5" class="sd" text-anchor="start">and career WAR; every entry in a top 25</text>
+<text x="636" y="553.0" class="sd" text-anchor="start">for any Manager, season and position</text>
+<path d="M757.0 467.5 V481.5" class="e" marker-end="url(#a)"/>
+<rect x="936" y="64" width="300" height="521.0" rx="10" class="grp g4"/>
 <text x="950" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
 <text x="950" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
 <rect x="948" y="122" width="276" height="76.5" rx="8" class="st rebuilt"/>
@@ -94,7 +106,13 @@
 <text x="960" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;/records.json</text>
 <text x="960" y="175.0" class="sd" text-anchor="start">Everything the Records page draws,</text>
 <text x="960" y="190.5" class="sd" text-anchor="start">one file per league</text>
-<rect x="1270" y="64" width="280" height="444.5" rx="10" class="grp g5"/>
+<rect x="948" y="210.5" width="276" height="76.5" rx="8" class="st rebuilt"/>
+<text x="960" y="230.5" class="stt" text-anchor="start">Record Book File</text>
+<text x="1214" y="230.5" class="ref" text-anchor="end">Calc 23</text>
+<text x="960" y="248.0" class="path" text-anchor="start">site/data/&lt;league&gt;/record-book.json</text>
+<text x="960" y="263.5" class="sd" text-anchor="start">Filtered lists for History&#x27;s</text>
+<text x="960" y="279.0" class="sd" text-anchor="start">Record Book, compact</text>
+<rect x="1270" y="64" width="280" height="521.0" rx="10" class="grp g5"/>
 <text x="1284" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
 <text x="1284" y="106" class="gs" text-anchor="start">fantasyfoosball.net</text>
 <rect x="1282" y="122" width="256" height="107.5" rx="8" class="st"/>
@@ -104,15 +122,25 @@
 <text x="1294" y="190.5" class="sd" text-anchor="start">Players view: Best Games, Best Bench</text>
 <text x="1294" y="206.0" class="sd" text-anchor="start">Games, Career Scoring, Championships</text>
 <text x="1294" y="221.5" class="sd" text-anchor="start">Each record: a top-25 pop-up</text>
-<path d="M277 286.25 H304" class="e" marker-end="url(#a)"/>
-<path d="M581 286.25 H608" class="e" marker-end="url(#a)"/>
-<path d="M905 286.25 H932" class="e" marker-end="url(#a)"/>
-<path d="M1239 286.25 H1266" class="e" marker-end="url(#a)"/>
-<rect x="26" y="527.5" width="22" height="13" rx="3" class="st"/>
-<text x="56" y="538.5" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
-<rect x="366" y="527.5" width="22" height="13" rx="3" class="st rebuilt"/>
-<text x="396" y="538.5" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
-<text x="1550" y="538.5" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
-<text x="24" y="564.5" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the records file from the stored data</text>
-<text x="24" y="588.5" class="lg"><tspan class="lgn">Records:</tspan> the stored league data, WAR files, stats and Projections are records; the records file is derived data</text>
+<rect x="1282" y="241.5" width="256" height="61.0" rx="8" class="st"/>
+<text x="1294" y="261.5" class="stt" text-anchor="start">/next/ Season</text>
+<text x="1294" y="279.0" class="sd" text-anchor="start">Season summary: league records set</text>
+<text x="1294" y="294.5" class="sd" text-anchor="start">and the season&#x27;s bests</text>
+<rect x="1282" y="314.5" width="256" height="92.0" rx="8" class="st"/>
+<text x="1294" y="334.5" class="stt" text-anchor="start">/next/ History</text>
+<text x="1294" y="352.0" class="sd" text-anchor="start">Overview: champions, standings, record</text>
+<text x="1294" y="367.5" class="sd" text-anchor="start">cards, titles, former Manager card</text>
+<text x="1294" y="383.0" class="sd" text-anchor="start">Record Book: team and Player lists,</text>
+<text x="1294" y="398.5" class="sd" text-anchor="start">filters that fill each list, top 25</text>
+<path d="M277 324.5 H304" class="e" marker-end="url(#a)"/>
+<path d="M581 324.5 H608" class="e" marker-end="url(#a)"/>
+<path d="M905 324.5 H932" class="e" marker-end="url(#a)"/>
+<path d="M1239 324.5 H1266" class="e" marker-end="url(#a)"/>
+<rect x="26" y="604.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="615.0" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="604.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="615.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1550" y="615.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="641.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the records file from the stored data</text>
+<text x="24" y="665.0" class="lg"><tspan class="lgn">Records:</tspan> the stored league data, WAR files, stats and Projections are records; the records file is derived data</text>
 </svg>

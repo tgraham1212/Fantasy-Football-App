@@ -216,6 +216,7 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     ("ink-on-light", "pos-def"), ("ink-on-light", "pos-k"),
     ("ink-on-light", "gold"), ("ink-on-light", "silver"), ("ink-on-light", "bronze"), ("ink-on-light", "worse-1"),  # tags and bracket marks
     ("ink", "heat-b3"), ("ink", "heat-b2"), ("ink", "heat-b1"), ("ink", "heat-w1"), ("ink", "heat-w2"), ("ink", "heat-w3"),  # season table
+    ("ink-on-light", "better-1"), ("gold", "playoff-wash"), ("focus", "playoff-wash"),  # History tags and gold rows, the recap record link
 )
 NEXT_EXEMPT = {
     "rule": "decorative dividers and chip outlines next to text",

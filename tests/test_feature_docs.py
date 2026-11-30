@@ -34,7 +34,8 @@ FEATURE_DOCS = {
                  "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js",
                  "site/next/week-recap.js", "site/next/week-bracket.js",
                  "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js",
-                 "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js"),
+                 "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js",
+                 "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js"),
     },
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",

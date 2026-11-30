@@ -232,6 +232,8 @@
 .record-line { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); background: var(--playoff-wash); }
 .record-line .award-tag { align-self: center; }
 .record-text { margin: 0; font-family: var(--font-display); font-size: var(--step-1); flex: 1 1 320px; }
+.record-link { min-height: var(--target); display: inline-flex; align-items: center; font-size: var(--step--1); font-weight: 700; color: var(--focus); }
+.record-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .season-table { padding: var(--space-4); border-radius: var(--radius-card); background: var(--card); min-width: 0; }
 .st-headrow { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2) var(--space-4); }

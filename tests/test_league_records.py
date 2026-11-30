@@ -228,7 +228,7 @@ def test_player_records_example(seeded_store, dynasty_config):
     assert [e["name"] for e in players["best_games"]["QB"]] == ["Started Guy"] and players["best_games"]["K"] == []
     career = players["career"]["ALL"][0]
     assert (career["name"], career["games"], career["points"], career["ppg"]) == ("Free Agent", 1, 49.3, 49.3)
-    assert set(players) == {"best_games", "bench_games", "career", "championships"} and set(players["career"]) == set(LR.POSITIONS)
+    assert set(players) == {"best_games", "bench_games", "career", "championships", "season_war", "career_war"} and set(players["career"]) == set(LR.POSITIONS)
 
 
 def test_championships_count_the_whole_roster(seeded_store, dynasty_config):
@@ -265,10 +265,14 @@ def test_export_writes_league_records(seeded_store, dynasty_config, tmp_path):
     out = tmp_path / "site-data"
     export_site(seeded_store, dynasty_config, out)
     records = json.loads((out / "dynasty" / "records.json").read_text(encoding="utf-8"))
+    assert "record_book" not in records
     assert set(records) >= {"managers", "champions", "standings", "weekly", "season", "players", "current_season", "toilet_bowl"}
     assert set(records["weekly"]) == set(LR.WEEKLY_KEYS) and set(records["season"]) == set(LR.SEASON_KEYS)
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
-    assert index["leagues"][0]["records"] == {"file": "dynasty/records.json"}
+    assert index["leagues"][0]["records"] == {"file": "dynasty/records.json", "book": "dynasty/record-book.json"}
+    book = json.loads((out / "dynasty" / "record-book.json").read_text(encoding="utf-8"))
+    raw = (out / "dynasty" / "record-book.json").read_text(encoding="utf-8").strip()
+    assert set(book["teams"]) == set(LR.WEEKLY_KEYS) and raw.count(chr(10)) == 0, "compact"
 
 
 def test_season_bests(seeded_store, dynasty_config):
@@ -288,3 +292,62 @@ def test_season_bests(seeded_store, dynasty_config):
                                           and out["weekly"][k][0]["week"] == e["week"] and out["weekly"][k][0]["user"] == e["user"])
         for pos, e in b["players"].items():
             assert e["season"] == season and e["name"] and (pos == "ALL" or e["position"] == pos)
+
+
+def test_player_war_records():
+    """4.8.8 and 4.8.8.1: best season WAR names the roster with the most credit and how many others shared
+    it; a season on no roster names nobody; career WAR sums every season with its first and last."""
+    from types import SimpleNamespace
+
+    ctx = SimpleNamespace(current="2023", war={
+        "2022": {"a": {"name": "Josh Jacobs", "position": "RB", "war": 2.64}, "b": {"name": "Bo", "position": "WR", "war": 1.0}},
+        "2023": {"a": {"name": "Josh Jacobs", "position": "RB", "war": 3.0}},
+    })
+    roster = {"players": {"a": {"seasons": {"2022": {"rosters": {"u2": 0.64, "u1": 2.0}}}},
+                          "b": {"seasons": {"2022": {"rosters": {"u3": 1.0}}}}}}
+    seasons, careers, every, _ = LR._player_war(ctx, roster)
+    top = seasons["ALL"]
+    assert [(e["player_id"], e["season"], e["value"], e["user"], e["others"]) for e in top] == [
+        ("a", "2023", 3.0, None, 0), ("a", "2022", 2.64, "u1", 1), ("b", "2022", 1.0, "u3", 0)]
+    assert top[0]["current"] and not top[1]["current"]
+    assert [e["player_id"] for e in seasons["WR"]] == ["b"] and seasons["QB"] == []
+    lead = careers["ALL"][0]
+    assert (lead["name"], lead["value"], lead["first"], lead["last"], lead["rank"]) == ("Josh Jacobs", 5.64, "2022", "2023", 1)
+    assert len(every) == 3
+
+
+def test_record_book_lists():
+    """4.8.9 and 4.8.9.1: every entry in a top 25 under some Manager, season or position filter, with its league
+    and position rank; biggest blowout counts the winner, closest game both Managers; career points, career
+    WAR and titles count for the Manager with the most of them, ties to more weeks on the roster."""
+    games = [P("2022", w % 17 + 1, 1, 2, 150 + w, 60) for w in range(40)] + [P("2023", w + 1, 3, 4, 80, 79.5 - w * 0.01) for w in range(5)]
+    games += [P("2023", 10 + w, 4, 1, 20 + w, 200) for w in range(30)]          # u4's 30 lowest scores, all far below the top 25
+    ctx = ctx_for(games, current="2023")
+    ctx.key = "test"
+    ctx.player = lambda pid: (pid.upper(), "QB")
+    pg = lambda pid, user, pts, season="2022", pos="QB": {"player_id": pid, "position": pos, "season": season, "week": 1, "value": pts,  # noqa: E731
+                                                         "user": user, "status": "started", "current": season == "2023"}
+    played = [pg("q", "u1", 700.0), pg("q", "u2", 800.0), pg("t", "u1", 500.0), pg("t", "u2", 500.0)]
+    ctx.all_careers = [{"player_id": "q", "position": "QB", "value": 1500.0, "name": "Q", "games": 2, "points": 1500.0, "ppg": 750.0},
+                       {"player_id": "t", "position": "QB", "value": 1000.0, "name": "T", "games": 2, "points": 1000.0, "ppg": 500.0}]
+    ctx.all_titles = [{"player_id": "t", "position": "QB", "value": 2, "seasons": ["2022", "2023"], "users": ["u1", "u2"], "war": 1.0,
+                       "by_user": {"u1": 1, "u2": 1}, "name": "T"}]
+    roster = {"managers": {"u1": {"players": [{"player_id": "t", "war": 0.5, "seasons": {"2022": {"weeks": 10}}}]},
+                           "u2": {"players": [{"player_id": "t", "war": 0.5, "seasons": {"2022": {"weeks": 3}}}]}}}
+    book = LR._record_book(ctx, LR._weekly_candidates(ctx), played, [], [], roster)
+
+    low4 = [e for e in book["teams"]["high_team"] if e["user"] == "u4"]
+    assert len(low4) == 25 and low4[0]["value"] == 79.5 and low4[0]["rank"] > 25, "u4's top 25, ranked against the league"
+    blow = book["teams"]["blowout"]
+    assert all(e["rank"] <= 25 or e["user"] in ("u3", "u1") for e in blow)
+    assert not [e for e in blow if e["user"] == "u2"], "a loser's games do not count toward their blowouts"
+    close_u2 = [e for e in book["teams"]["closest"] if "u2" in (e["user"], e["opp"])]
+    assert len(close_u2) == 25, "closest game counts both Managers"
+    season_rows = [e for e in book["teams"]["high_team"] if e["season"] == "2023"]
+    assert len(season_rows) >= 25, "the current season's top 25 is kept"
+
+    career = {e["player_id"]: e for e in book["players"]["career"]}
+    assert career["q"]["user"] == "u2" and career["q"]["rank"] == 1 and career["q"]["prank"] == 1, "most points"
+    assert career["t"]["user"] == "u1", "equal points: more weeks on the roster"
+    assert book["players"]["championships"][0]["user"] == "u1", "equal titles: more weeks on the roster"
+    assert all("current" not in e and "score" not in e for e in book["teams"]["high_team"]), "slim entries"
