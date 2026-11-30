@@ -36,6 +36,10 @@ FEATURE_DOCS = {
                  "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js",
                  "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js"),
     },
+    "roster-war.md": {
+        "diagram": "tools/roster_war_diagram.py",
+        "code": ("src/ffapp/roster_war.py", "tools/club_tiers_analysis.py", "tests/test_roster_war.py"),
+    },
     "recap.md": {
         "diagram": "tools/recap_diagram.py",
         "code": ("src/ffapp/recap.py", "site/next/recap-text.js"),

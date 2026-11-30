@@ -489,6 +489,22 @@ def roster_weeks(store: Store, league_key: str) -> tuple[list[tuple[str, int]], 
     return timeline, held
 
 
+def started_weeks(store: Store, league_key: str) -> dict[str, dict[tuple[str, int], set[str]]]:
+    """user -> (season, week) -> the Players in that roster's starting lineup, from the matchup
+    ``starters`` (roster-war 3.3.9.1). Empty slots ("0") are left out."""
+    out: dict[str, dict[tuple[str, int], set[str]]] = {}
+    for season in store.seasons(league_key):
+        data = store.read_season(league_key, season)
+        owners = roster_owners(store, league_key, season)
+        for week in sorted(data.matchups):
+            for r in data.matchups[week]:
+                uid = owners.get(int(r["roster_id"]))
+                starters = {str(p) for p in r.get("starters") or [] if p and str(p) != "0"}
+                if uid and starters:
+                    out.setdefault(uid, {})[(season, week)] = starters
+    return out
+
+
 @dataclass
 class Window:
     player: str

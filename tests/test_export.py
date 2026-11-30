@@ -69,7 +69,7 @@ def test_exported_schema(seeded_store, dynasty_config, tmp_path):
     assert index["calibration"] is None, "no calibration report stored yet"
     assert index["leagues"][0] == {
         "key": "dynasty", "name": "Taco Tuesdays", "season": "2026", "as_of_week": 3,
-        "generated_at": index["leagues"][0]["generated_at"], "file": "dynasty.json", "war": None, "games": None,
+        "generated_at": index["leagues"][0]["generated_at"], "file": "dynasty.json", "war": None, "roster_war": None, "games": None,
         "positions": {"file": "dynasty/positions/index.json", "current": "2026"},
         "managers": {"file": "dynasty/managers.json", "count": 16},
         "records": {"file": "dynasty/records.json"},
@@ -254,10 +254,11 @@ def test_export_writes_war_leaderboards_index_and_walkthrough(seeded_store, dyna
     }, cut="weekly", through_week=2))
     out = tmp_path / "site-data"
     written = {p.relative_to(out).as_posix() for p in export_site(seeded_store, dynasty_config, out) if "positions" not in p.parts}
-    assert written == {"dynasty.json", "index.json", "dynasty/managers.json", "dynasty/records.json", "dynasty/schedule.json", "dynasty/draft.json", "dynasty/war/2024.json", "dynasty/war/2026.json", "dynasty/war/index.json"}
+    assert written == {"dynasty.json", "index.json", "dynasty/managers.json", "dynasty/records.json", "dynasty/schedule.json", "dynasty/draft.json", "dynasty/war/2024.json", "dynasty/war/2026.json", "dynasty/war/index.json", "dynasty/roster-war.json"}
 
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert index["leagues"][0]["war"] == {"file": "dynasty/war/index.json", "seasons": 2, "current": "2026"}
+    assert index["leagues"][0]["roster_war"] == {"file": "dynasty/roster-war.json"}
     war_index = json.loads((out / "dynasty" / "war" / "index.json").read_text(encoding="utf-8"))
     assert war_index == {
         "seasons": [{"season": "2024", "cut": "yearly", "through_week": 14, "file": "2024.json"}, {"season": "2026", "cut": "weekly", "through_week": 2, "file": "2026.json"}],

@@ -15,6 +15,7 @@ from ffapp.store import Store, read_json, write_if_changed, write_json
 from ffapp.games_export import games_export
 from ffapp.pick_values import pick_values_export
 from ffapp.positions import positions_export
+from ffapp.roster_war import roster_war_export
 from ffapp.war import read_war, war_seasons
 
 log = logging.getLogger(__name__)
@@ -338,6 +339,13 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             write_json(index_path, war["index"])
             written.append(index_path)
             war_entry = {"file": f"{key}/war/index.json", "seasons": len(war["files"]), "current": war["index"]["current"]}
+        roster_war = roster_war_export(store, key)
+        roster_war_entry = None
+        if roster_war:
+            roster_war_path = out_dir / key / "roster-war.json"
+            write_json(roster_war_path, roster_war)
+            written.append(roster_war_path)
+            roster_war_entry = {"file": f"{key}/roster-war.json"}
         owners = {t["roster_id"]: {"display_name": t.get("display_name"), "team_name": t.get("team_name")} for t in payload["teams"]}
         games = games_export(store, config, key, owners)
         games_entry = None
@@ -434,6 +442,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 "generated_at": payload["generated_at"],
                 "file": path.name,
                 "war": war_entry,
+                "roster_war": roster_war_entry,
                 "games": games_entry,
                 "positions": positions_entry,
                 "managers": managers_entry,

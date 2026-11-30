@@ -49,6 +49,7 @@ Sections
  28. Trade values
  29. Weekly recap
  30. What each game is worth
+ 31. WAR by roster and club score
 
 
 ================================================================
@@ -1285,3 +1286,65 @@ Assumptions and decisions:
   - Regular season only. In the playoffs a loss ends the season, so the stake is the Title
     Forecast itself (Home's playoff movement chart shows that instead).
   - Home leaves the line out when the two figures round to the same whole percent (clinched or out).
+
+
+================================================================
+31. WAR BY ROSTER AND CLUB SCORE
+================================================================
+Code:          src/ffapp/roster_war.py (roster_war, meaningful_games, tier_of, roster_war_export), using
+               weekly_war, roster_weeks, started_weeks, roster_owners and bracket_places from
+               src/ffapp/managers.py; written by python -m ffapp build (src/ffapp/export.py);
+               cutoffs checked with tools/club_tiers_analysis.py
+Data sources:  The WAR files (section 16, data/war/<league>/<season>.json: each Player's weekly win
+               probability and the season replacement level), the weekly matchup rosters (players and
+               starters) and the stored brackets in data/leagues/<league>/<season>/. Written to
+               site/data/<league>/roster-war.json (derived, not committed).
+Depends on:    8, 16, 19, 21
+Formula:
+  weekly WAR      war[s, w, p] = p_win(s, w, p) - p_win(replacement of p's position)   (section 16)
+  roster credit   credit[m, s, p] = sum of war[s, w, p] over weeks w with p in m's matchup roster
+  started credit  started[m, s, p] = the same sum over weeks with p in m's starters
+  free agent      free[s, p] = sum of war[s, w, p] over weeks on no roster (or no roster stored)
+  check           sum over m of credit[m, s, p] + free[s, p] = season WAR of p   (within 0.01)
+
+  meaningful games of team m in season s, G[m, s]: regular-season weeks played with an opponent,
+    plus winners-bracket games except the 5th place game, plus (toilet bowl leagues only) losers-
+    bracket games except its 3rd and 5th place games; consolation games never count; only games
+    already played
+  season share    share[m, s, p] = (games in G[m, s] with p on m's matchup roster) / |G[m, s]|
+  started share   starts[m, s, p] = (regular-season WAR weeks started for m) / (regular-season
+                  WAR weeks on m's roster); 0 when he had none
+  place           place[m, s, p] = m's final place (section 19) when p was on m's roster in the
+                  season's last stored matchup week and the brackets are done; else none
+  club score      club[m, p] = sum over seasons s of
+                    credit[m, s, p] + 0.5 x share[m, s, p]
+                    + bonus(place) x share[m, s, p] x starts[m, s, p],  bonus = 1.5 / 1.0 / 0.5
+                      for 1st / 2nd / 3rd, 0 otherwise
+  tier            Legend if club >= L, else Icon if club >= I, else Favorite if club >= F
+                    dynasty  L = 6.0, I = 3.0, F = 1.5
+                    redraft  L = 4.0, I = 2.5, F = 1.5
+                  DEF and K: a club score, never a tier
+  titles of p     the seasons with place[m, s, p] = 1, with that Manager
+  Manager totals  sum of credit (and started) per season and over all seasons, also by position
+In plain English:
+  A Player's WAR is earned week by week, so each week goes to whichever Manager had him that week,
+  on the bench or in the lineup. A Player traded in week 6 splits his season between the two
+  Managers, and weeks he sat unrostered are his free-agent share. The club score asks how much a
+  Player meant to one Manager: the WAR he earned there, half a point for each full season with the
+  club (less for part of one), and a bonus for a 1st, 2nd or 3rd place season, which only counts in
+  full for a Player who was there all year and started. Example: Jahmyr Gibbs with Gixxersean1 in
+  dynasty, 8.36 WAR over four seasons with two titles and a 3rd place, scores 13.4, the league's
+  highest.
+Assumptions and decisions:
+  - A week on the roster in any slot is the main credit (owner, 2026-11-29), the same weeks as the
+    move windows and Best Player All-Time (sections 19 and 21); started WAR is stored beside it.
+  - Season share over meaningful games (owner, 2026-11-29): the games the brackets show.
+  - Place bonus halved from 3 / 2 / 1 and scaled by season share and started share (owner,
+    2026-11-29, after a sensitivity analysis): with a flat bonus, places made up about 37% of the
+    top scores and a final-week pickup collected the full 3 points.
+  - Cutoffs per league, chosen 2026-11-29 from tools/club_tiers_analysis.py: dynasty keeps Players
+    for years, so its scores run about twice as high (top 13.4 against redraft's 7.0). The cutoffs
+    give each league about two Legends per Manager (dynasty 27 Legends, 51 Icons, 74 Favorites;
+    redraft 26, 55, 115). Review them yearly as seasons accumulate.
+  - Regular-season WAR only, as in section 16; playoff weeks count only toward the season share.
+
