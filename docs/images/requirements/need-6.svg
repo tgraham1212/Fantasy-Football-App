@@ -1387,30 +1387,30 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="11200" y="9446" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11200.7" y="9446.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11330.0" y="9459" text-anchor="middle">«requirement»</text>
-<text x="11330.0" y="9474" text-anchor="middle"><tspan class="rid">4.7.19</tspan><tspan class="rname" dx="6">Trending adds saved</tspan></text>
-<text class="rtext" x="11208" y="9496">Each cold run SHALL save Sleeper&#x27;s trending</text>
-<text class="rtext" x="11208" y="9510">adds, the most-added Players over the last 24</text>
-<text class="rtext" x="11208" y="9524">hours, with the time saved.</text>
-<text class="spec" x="11208" y="9557">team-news</text>
+<text x="11330.0" y="9474" text-anchor="middle"><tspan class="rid">3.3.9.7</tspan><tspan class="rname" dx="6">Roster WAR file exported</tspan></text>
+<text class="rtext" x="11208" y="9496">The build SHALL write, per league, a roster</text>
+<text class="rtext" x="11208" y="9510">WAR file holding the credits, Manager totals,</text>
+<text class="rtext" x="11208" y="9524">free-agent shares, titles, club scores and</text>
+<text class="rtext" x="11208" y="9538">tiers for every season with a WAR file, the…</text>
+<text class="spec" x="11208" y="9557">roster-war</text>
 <path class="trace" d="M11330.0,9446 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="11510" y="9446" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11510.7" y="9446.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11640.0" y="9459" text-anchor="middle">«requirement»</text>
-<text x="11640.0" y="9474" text-anchor="middle"><tspan class="rid">2.13.7</tspan><tspan class="rname" dx="6">Same recap on rebuild</tspan></text>
-<text class="rtext" x="11518" y="9496">Rebuilding a week&#x27;s recap from the same</text>
-<text class="rtext" x="11518" y="9510">committed records SHALL give the same file,</text>
-<text class="rtext" x="11518" y="9524">apart from its generation time.</text>
-<text class="spec" x="11518" y="9557">weekly-recap</text>
+<text x="11640.0" y="9474" text-anchor="middle"><tspan class="rid">4.7.19</tspan><tspan class="rname" dx="6">Trending adds saved</tspan></text>
+<text class="rtext" x="11518" y="9496">Each cold run SHALL save Sleeper&#x27;s trending</text>
+<text class="rtext" x="11518" y="9510">adds, the most-added Players over the last 24</text>
+<text class="rtext" x="11518" y="9524">hours, with the time saved.</text>
+<text class="spec" x="11518" y="9557">team-news</text>
 <path class="trace" d="M11640.0,9446 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="11820" y="9446" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11820.7" y="9446.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11950.0" y="9459" text-anchor="middle">«requirement»</text>
-<text x="11950.0" y="9474" text-anchor="middle"><tspan class="rid">3.3.9.7</tspan><tspan class="rname" dx="6">Roster WAR file exported</tspan></text>
-<text class="rtext" x="11828" y="9496">The build SHALL write, per league, a roster</text>
-<text class="rtext" x="11828" y="9510">WAR file holding the credits, Manager totals,</text>
-<text class="rtext" x="11828" y="9524">free-agent shares, titles, club scores and</text>
-<text class="rtext" x="11828" y="9538">tiers for every season with a WAR file, the…</text>
-<text class="spec" x="11828" y="9557">roster-war · proposed</text>
+<text x="11950.0" y="9474" text-anchor="middle"><tspan class="rid">2.13.7</tspan><tspan class="rname" dx="6">Same recap on rebuild</tspan></text>
+<text class="rtext" x="11828" y="9496">Rebuilding a week&#x27;s recap from the same</text>
+<text class="rtext" x="11828" y="9510">committed records SHALL give the same file,</text>
+<text class="rtext" x="11828" y="9524">apart from its generation time.</text>
+<text class="spec" x="11828" y="9557">weekly-recap</text>
 <path class="trace" d="M11950.0,9446 V276 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,9664 H86" marker-end="url(#open)"/><text class="lg" x="96" y="9668">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,9664 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="9668">«trace»: extra parent</text>

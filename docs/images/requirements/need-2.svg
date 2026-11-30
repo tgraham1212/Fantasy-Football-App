@@ -3018,23 +3018,23 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="12130" y="24722" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12130.7" y="24722.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12260.0" y="24735" text-anchor="middle">«requirement»</text>
-<text x="12260.0" y="24750" text-anchor="middle"><tspan class="rid">1.6.11</tspan><tspan class="rname" dx="6">Playoffs</tspan></text>
-<text class="rtext" x="12138" y="24772">In a playoff week, Season SHALL show the</text>
-<text class="rtext" x="12138" y="24786">playoff bracket under Standings, drawn as on</text>
-<text class="rtext" x="12138" y="24800">the Week page, and show only the Semis, Final</text>
-<text class="rtext" x="12138" y="24814">and Title Forecast columns.</text>
-<text class="spec" x="12138" y="24833">season-page</text>
-<path class="trace" d="M12260.0,24722 V17969 H1080.0 V17956" marker-end="url(#openg)"/>
+<text x="12260.0" y="24750" text-anchor="middle"><tspan class="rid">3.3.9.6.3</tspan><tspan class="rname" dx="6">Meaningful games share</tspan></text>
+<text class="rtext" x="12138" y="24772">A Player&#x27;s season share SHALL be the team&#x27;s</text>
+<text class="rtext" x="12138" y="24786">meaningful games played with him on its</text>
+<text class="rtext" x="12138" y="24800">matchup roster divided by its meaningful games</text>
+<text class="rtext" x="12138" y="24814">played: regular-season games and the bracke…</text>
+<text class="spec" x="12138" y="24833">roster-war</text>
+<path class="trace" d="M12260.0,24722 V18505 H1390.0 V18492" marker-end="url(#openg)"/>
 <rect class="ext" x="12440" y="24722" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12440.7" y="24722.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12570.0" y="24735" text-anchor="middle">«requirement»</text>
-<text x="12570.0" y="24750" text-anchor="middle"><tspan class="rid">3.3.9.6.3</tspan><tspan class="rname" dx="6">Meaningful games share</tspan></text>
-<text class="rtext" x="12448" y="24772">A Player&#x27;s season share SHALL be the team&#x27;s</text>
-<text class="rtext" x="12448" y="24786">meaningful games played with him on its</text>
-<text class="rtext" x="12448" y="24800">matchup roster divided by its meaningful games</text>
-<text class="rtext" x="12448" y="24814">played: regular-season games and the bracke…</text>
-<text class="spec" x="12448" y="24833">roster-war · proposed</text>
-<path class="trace" d="M12570.0,24722 V18510 H1390.0 V18492" marker-end="url(#openg)"/>
+<text x="12570.0" y="24750" text-anchor="middle"><tspan class="rid">1.6.11</tspan><tspan class="rname" dx="6">Playoffs</tspan></text>
+<text class="rtext" x="12448" y="24772">In a playoff week, Season SHALL show the</text>
+<text class="rtext" x="12448" y="24786">playoff bracket under Standings, drawn as on</text>
+<text class="rtext" x="12448" y="24800">the Week page, and show only the Semis, Final</text>
+<text class="rtext" x="12448" y="24814">and Title Forecast columns.</text>
+<text class="spec" x="12448" y="24833">season-page</text>
+<path class="trace" d="M12570.0,24722 V17974 H1080.0 V17956" marker-end="url(#openg)"/>
 <path class="derive" d="M40,24940 H86" marker-end="url(#open)"/><text class="lg" x="96" y="24944">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,24940 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="24944">«trace»: extra parent</text>
 <path class="verify" d="M680,24940 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="24944">«verify»: test, inspection or analysis</text>
