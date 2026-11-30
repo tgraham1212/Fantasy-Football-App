@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-copy="NX-584">How Trades Are Scored: Taco Tuesdays at Chris Carter's (Redesign)</title>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="history.css?v=__BUILD__">
+  <link rel="stylesheet" href="history-trades.css?v=__BUILD__">
+</head>
+<body data-tab="history" data-old="league">
+  <header id="site-header" class="site-header"></header>
+  <main id="main" class="main" tabindex="-1">
+    <article class="sc-page">
+      <a id="sc-back" class="hx-link sc-back" href="history.html?tab=trades" data-copy="NX-585">‹ Trades</a>
+      <h1 data-copy="NX-586" class="page-title">How Trades Are Scored</h1>
+      <p data-copy="NX-587">Every value is WAR (wins above replacement) for the team that got the asset, counted only while it was on that team.</p>
+
+      <h2 id="sc-initial" data-copy="NX-588">Initial WAR</h2>
+      <p data-copy="NX-589">Initial WAR adds up what one side got in the trade: the WAR each Player earned from the trade until he left that roster, whether he was traded on, dropped or is still there.</p>
+
+      <h2 id="sc-chain" data-copy="NX-590">Full Chain WAR</h2>
+      <p data-copy="NX-591">Full Chain WAR follows the assets further. It adds the Initial WAR of every later trade the Manager made with those assets, and with what those trades brought back, all the way down the tree.</p>
+      <p data-copy="NX-592">Each later trade gets full credit from every tree that leads to it, so two trees can count the same Player. Redraft rosters reset each season, so the redraft league has no trees and no Full Chain WAR.</p>
+
+      <h2 id="sc-result" data-copy="NX-593">Won, Lost or Even</h2>
+      <p data-copy="NX-594">A side wins a trade when its Initial WAR beats every other side's by 0.5 WAR or more. A smaller gap is even. The amount on each chip is that side's Initial WAR.</p>
+      <p data-copy="NX-595">A Manager's net totals in Trade Results are what they got minus the mean of what the other sides got, added over all their trades.</p>
+
+      <h2 id="sc-picks" data-copy="NX-596">Picks</h2>
+      <p data-copy="NX-597">A pick kept to its draft counts as the Player taken with it. A pick traded on before its draft counts nothing for the side that passed it on; the page names the Player it became.</p>
+      <p data-copy="NX-598">A pick not used yet counts its pick value: what picks in that round and third of the draft (early, middle or late) have been worth. Until the draft order is set, the third comes from the Forecast, so the value moves as the season does, and the trade is marked Still open. <a href="../pick-values.html">How Pick Values Work</a> explains the values.</p>
+      <p data-copy="NX-599">A redraft pick not used yet counts the average slot WAR of its round.</p>
+    </article>
+  </main>
+  <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
+  <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="trades-scored.js?v=__BUILD__"></script>
+</body>
+</html>

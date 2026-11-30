@@ -47,16 +47,20 @@ def test_history_page(open_page):
 
 
 def test_sub_tabs(open_page):
-    """4.14.1: the Record Book in the address; Trades and Drafts on the current site."""
+    """4.14.1: the Record Book in the address; Trades a tab of the page; Drafts on the current site."""
     page = open_history(open_page, league="redraft")
     page.click("#hx-tabs a[data-tab-link='records']")
     page.wait_for_selector("#hx-book .rb-card")
     assert "tab=records" in page.url
-    assert page.locator("#hx-tabs a", has_text="Trades").get_attribute("href") == "../#redraft/league/trades"
+    trades = page.locator("#hx-tabs a", has_text="Trades").get_attribute("href")
+    assert trades.startswith("history.html?") and "tab=trades" in trades and "league=redraft" in trades
     assert page.locator("#hx-tabs a", has_text="Drafts").get_attribute("href") == "../#redraft/league/draft"
     page.go_back()
     page.wait_for_selector("#hx-champs .hc-card")
     assert "tab=records" not in page.url
+    page.click("#hx-tabs a[data-tab-link='trades']")
+    page.wait_for_selector("#tx-all .tl-row")
+    assert "tab=trades" in page.url and page.locator("#hx-tabs a[aria-current='page']").inner_text() == "Trades"
 
 
 # -- Overview ------------------------------------------------------------------------------------------------

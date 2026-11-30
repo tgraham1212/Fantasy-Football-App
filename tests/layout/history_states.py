@@ -1,7 +1,7 @@
 """History's states for the layout check (history-page 4.14; next-history-a design.md).
 
 Each state is the league's real files, edited: records.json and record-book.json (a champion for the current
-season, one finished season, tied ranks) or schedule.json (the latest finished week). ``install_history(page, state)`` serves the
+season, one finished season, tied ranks), schedule.json (the latest finished week) or trades.json (no trades). ``install_history(page, state)`` serves the
 edited files and reloads History. "now" serves the files unchanged.
 """
 
@@ -12,7 +12,7 @@ import json
 
 from tests.layout.controls import LEAGUE, SITE_DATA
 
-STATES = ("now", "complete", "first", "fresh", "tied")
+STATES = ("now", "complete", "first", "fresh", "tied", "notrades")
 
 
 def read(rel: str) -> dict:
@@ -69,12 +69,19 @@ def files_for(state: str) -> dict[str, dict]:
         raise ValueError(state)
     if state == "now":
         return {}
+    if state == "notrades":  # a league before its first trade (4.14.9.6.1)
+        t = read(f"{LEAGUE}/trades.json")
+        return {f"{LEAGUE}/trades.json": {**t, "trades": [], "nodes": {}, "rankings": [], "superlatives": {}}}
     return {f"{LEAGUE}/records.json": records_for(state), f"{LEAGUE}/record-book.json": book_for(state), f"{LEAGUE}/schedule.json": schedule_for(state)}
 
 
 def install_history(page, state: str) -> dict[str, dict]:
     """Serve one state's files and reload History; returns the files served."""
     files = files_for(state)
+    page.set_default_timeout(15000)
+    if not files:  # "now": the page already shows the built files, so a second load would only cost time
+        page.wait_for_selector("body[data-history-ready]", state="attached", timeout=15000)
+        return files
 
     def handler(body):
         return lambda route: route.fulfill(status=200, json=body)

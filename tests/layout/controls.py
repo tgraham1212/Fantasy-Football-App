@@ -87,6 +87,7 @@ RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: the former Manager car
 TRADE = "878107333237170176"           # Trades tab: the Sep 21, 2022 dynasty trade (the longest tree)
 TRADE_UID = "785995674914312192"       # alwaysflexin, whose side of it has the tree
 REDRAFT_TRADE = "891498445729611776"   # a redraft trade: the panel has no Tree view
+NEXT_TRADE = "896122270311948288"      # /next/ trade page: week 10, 2022, Gixxersean1 and corygraham12 (a four-trade tree)
 
 
 def _moves_card(page):
@@ -187,11 +188,18 @@ VIEWS = {
     "next-history-records": View("next-history-records", f"next/history.html?league={LEAGUE}&tab=records"),
     "next-history-players": View("next-history-players", f"next/history.html?league={LEAGUE}&tab=records&kind=players&mgr={RETIRED_ID}"),
     "next-history-card": View("next-history-card", f"next/history.html?league={LEAGUE}&manager={RETIRED_ID}"),
+    # History's Trades tab (history-page 4.14.9): the tab, redraft, one trade, the longest tree, How Trades Are Scored
+    "next-history-trades": View("next-history-trades", f"next/history.html?league={LEAGUE}&tab=trades"),
+    "next-history-trades-redraft": View("next-history-trades-redraft", "next/history.html?league=redraft&tab=trades"),
+    "next-history-trade": View("next-history-trade", f"next/history.html?league={LEAGUE}&tab=trades&trade={NEXT_TRADE}"),
+    "next-history-tree": View("next-history-tree", f"next/history.html?league={LEAGUE}&tab=trades&trade={TRADE}&view=tree&side={TRADE_UID}"),
+    "next-trades-scored": View("next-trades-scored", f"next/trades-scored.html?league={LEAGUE}"),
 }
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
               "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
               "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past",
-              "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card")
+              "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card",
+              "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored")
 
 
 def _bench_group(page, relay, ctx):
@@ -662,6 +670,26 @@ CONTROLS: tuple[Control, ...] = (
     Control("next history category picker", "next-history-records", "select[data-filter='cat']"),
     Control("next history show all", "next-history-records", "button.rb-showall"),
     Control("next history card close", "next-history-card", "button.hx-close"),
+    # History's Trades tab and the trade page (history-page 4.14.9)
+    Control("next trades standout card", "next-history-trades", "a.ts-card"),
+    Control("next trades longest tree card", "next-history-trades", "a.lt-card"),
+    Control("next trades links", "next-history-trades", "a.hx-link"),
+    Control("next trades season picker", "next-history-trades", "select[data-filter='tseason']"),
+    Control("next trades manager picker", "next-history-trades", "select[data-filter='tmgr']"),
+    Control("next trades sort", "next-history-trades", ".tl-sorts button"),
+    Control("next trades sort picker", "next-history-trades", "select[data-filter='tsort']"),
+    Control("next trades direction", "next-history-trades", "button.tl-dir"),
+    Control("next trades row", "next-history-trades", "a.tl-link"),
+    Control("next trades show all", "next-history-trades", "button.tl-showall"),
+    Control("next trades rankings row", "next-history-trades", "button.tw-pick"),
+    Control("next trades measure help", "next-history-trades", "button.tx-help"),
+    Control("next trade links", "next-history-trade", "a.hx-link"),
+    Control("next trade view switch", "next-history-trade", ".tp-views button"),
+    Control("next trade side switch", "next-history-tree", ".tt-sides button"),
+    Control("next trade tree card", "next-history-tree", "a.tn-open"),
+    Control("next trade tree branch", "next-history-tree", "button.tn-branch"),
+    Control("next trade tree box", "next-history-tree", ".tt-desk"),
+    Control("next trades scored links", "next-trades-scored", ".sc-page a"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

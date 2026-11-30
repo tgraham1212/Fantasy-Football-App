@@ -13,6 +13,7 @@ date. "Calc N" means section N of `Calculations.txt`.
     (transaction ids, rosters, each pick's original roster, each Player's window and exit).
   - `src/ffapp/draft.py`: the round's mean slot WAR for an unused redraft pick.
   - `site/trades.js`: the tab; `site/league.js` adds it to the League sub-tab and its URL.
+  - `site/next/history-trades.js` and `site/next/history-trade.js`: the Trades tab and the trade page of the redesign at `/next/`.
 - **Runs:**
   - `python -m ffapp build`, and the export at the end of every cold run, write
     `site/data/<league>/trades.json`. See `docs/refresh-modes.md` for when cold runs happen.
@@ -86,6 +87,7 @@ Redraft rosters reset each season, so redraft trades have no chains or trees.
 | Page | What it shows | Reads |
 |---|---|---|
 | League: Trades | Rankings, the default (superlatives and the Managers table; a row opens that Manager's trades with each trade's net Initial and net Full Chain WAR), and History (Season and Manager filters; newest first, or by most Initial or Full Chain WAR); a trade's panel with its sides and asset cards, and the Tree view: group boxes from 768 px, an indented list that opens one "Traded for" at a time below that | `site/data/<league>/trades.json` |
+| History: Trades at `/next/` ([next-site.md](next-site.md)) | Standout Trades (the superlatives), The Longest Tree, All Trades (Season and Manager filters; by date, Initial WAR, Full Chain WAR or tree length, either way), Trade Results (the Managers table); a trade's own page with its sides and asset cards, and the Tree view: cards joined by lines from 700 px, branches that open under their asset below that; How Trades Are Scored | `site/data/<league>/trades.json` |
 
 ## Keeping This Document Current
 

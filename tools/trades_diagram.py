@@ -50,6 +50,7 @@ OUTPUTS = [
 
 FEATURES = [
     ("League: Trades", ["Rankings (a Manager's trades), History", "with filters and order, trade panel", "with Trade and Tree (dynasty)"]),
+    ("History: Trades at /next/", ["Standout trades, the longest tree,", "All Trades with filters and sorts,", "Trade Results; a trade's page with", "Trade and Tree (dynasty)"]),
 ]
 
 RUNS = [

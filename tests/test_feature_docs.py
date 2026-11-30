@@ -35,7 +35,8 @@ FEATURE_DOCS = {
                  "site/next/week-recap.js", "site/next/week-bracket.js",
                  "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js",
                  "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js",
-                 "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js"),
+                 "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js",
+                 "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js"),
     },
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",
@@ -71,7 +72,7 @@ FEATURE_DOCS = {
     },
     "trades.md": {
         "diagram": "tools/trades_diagram.py",
-        "code": ("src/ffapp/trades.py", "site/trades.js"),
+        "code": ("src/ffapp/trades.py", "site/trades.js", "site/next/history-trades.js", "site/next/history-trade.js"),
     },
     "preseason.md": {
         "diagram": "tools/preseason_diagram.py",

@@ -1,0 +1,211 @@
+/* History's Trades tab, the trade page and How Trades Are Scored at /next/ (history-page 4.14.9, boards
+   R8-Trades, R8-TradeTree and PH-Trades; docs/next-site.md). Colours only from tokens.css; pills, tags and
+   Player names come from week.css, and the sub-tabs, cards, pickers and bars from history.css. At 1000 px
+   and wider the board's grid; below 700 px one column, 48 px targets, the rankings without bars and the
+   tree as branches that open (4.14.9.8). */
+
+.tx-grid, .tx-trade { display: flex; flex-direction: column; gap: var(--space-5); }
+.tx-grid[hidden], .tx-grid > [hidden], .tx-trade[hidden] { display: none; }
+.tx-none { margin: 0; }
+
+/* blue for a gain, red for a loss (9.9.4) */
+.ta-war.is-up, .tw-v.is-up, .tn-totals .is-up, .lt-meta .is-up, .tx-chip.is-chain.is-up { color: var(--better-1); }
+.ta-war.is-down, .tw-v.is-down, .tn-totals .is-down, .lt-meta .is-down, .tx-chip.is-chain.is-down { color: var(--worse-1); }
+
+/* -- result chips (4.14.9.3) ------------------------------------------------------------------------------- */
+.tx-chip { flex: none; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tx-chip.is-won { background: var(--heat-b3); }
+.tx-chip.is-lost { background: var(--heat-w3); }
+.tx-chip.is-even { background: var(--raised); box-shadow: inset 0 0 0 1px var(--neutral); }
+.tx-chip.is-chain { background: var(--raised); }
+
+/* -- Standout Trades (4.14.9.1) ------------------------------------------------------------------------------ */
+.ts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); }
+.ts-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px; border-radius: var(--radius-card); background: var(--card); color: inherit; text-decoration: none; }
+.ts-card:hover .ts-k { text-decoration: underline; }
+.ts-card:focus-visible, .lt-card:focus-visible, .tl-link:focus-visible, .tn-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ts-k { font-size: var(--step--1); color: var(--ink-2); }
+.ts-v { font-family: var(--font-display); font-size: var(--step-2); line-height: 1; font-variant-numeric: tabular-nums; }
+.ts-line { font-size: var(--step--1); color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* -- The Longest Tree (4.14.9.2) ------------------------------------------------------------------------------- */
+.lt-line { margin: 0 0 var(--space-3); font-size: 13.5px; color: var(--ink-2); }
+.lt-cols { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; align-items: center; }
+@media (min-width: 1240px) { .lt-cols { grid-template-columns: repeat(var(--steps, 8), minmax(0, 1fr)); } }
+.lt-col { display: flex; flex-direction: column; justify-content: center; gap: 8px; min-width: 0; padding-left: 10px; border-left: 1px solid var(--rule); }
+.lt-col:first-child { padding-left: 0; border-left: 0; }
+.lt-step { font-size: 11.5px; color: var(--muted); }
+.lt-card { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 8px 10px; border-radius: 10px; background: var(--raised); color: inherit; text-decoration: none; }
+.lt-card.is-root { box-shadow: inset 0 0 0 1.5px var(--mc); }
+.lt-card:hover .lt-with { text-decoration: underline; }
+.lt-with { display: flex; align-items: center; gap: 6px; font-size: 12.5px; overflow-wrap: anywhere; }
+.lt-with .hx-tick { height: 14px; }
+.lt-meta { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* -- All Trades (4.14.9.3 to 4.14.9.3.5) ------------------------------------------------------------------------ */
+.tl-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+.tx-all .rb-select, .tx-all .rb-seg, .tt-sec .rb-seg { background: var(--page); }
+.tl-sortpick { display: none; }
+.tl-dir { min-height: 48px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--raised); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.tl-dir:focus-visible, .tw-pick:focus-visible, .tx-help:focus-visible, .tn-branch:focus-visible, .tt-desk:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.tl-count { margin: 0 0 var(--space-1); font-size: 12.5px; color: var(--muted); }
+.tl-list { margin: 0; padding: 0; list-style: none; }
+.tl-row { border-top: 1px solid var(--rule); }
+.tl-link { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 6px var(--space-4); align-items: start; padding: 10px 0; color: inherit; text-decoration: none; }
+.tl-link:hover .tl-when { text-decoration: underline; }
+.tl-top { grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 2px; }
+.tl-when { font-size: 14px; }
+.tl-tree { font-size: 12px; color: var(--muted); }
+.tl-side { grid-column: 2; display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; min-width: 0; }
+.tl-who { font-size: 14px; font-weight: 700; }
+.tl-got { min-width: 0; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.tl-asset { white-space: nowrap; }
+.tl-showall.is-phone-only { display: none; }
+
+/* -- Who Has Won the Trades (4.14.9.4) and the measure explanations (4.14.9.7) ------------------------------------- */
+.tw-table th, .tw-table td { height: 40px; }
+.tw-table .tw-mgr { width: 24%; }
+.tw-table .tw-n { width: 64px; text-align: center; }
+.tw-table .tw-rec { width: 118px; }
+.tw-table .tw-v { width: 64px; text-align: right; font-weight: 700; }
+.tw-table .tw-hv { text-align: center; }
+.tw-track { width: 100%; }
+.tw-pick { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.tw-pick:hover .hx-name { text-decoration: underline; }
+.tx-helpwrap { position: relative; display: inline-flex; }
+.tx-help { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: help; }
+.tx-q { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--neutral); font-size: 11px; font-weight: 700; color: var(--ink-2); }
+.tx-short { display: none; }
+.tx-tip { display: none; position: absolute; top: 100%; right: 0; z-index: 5; width: 250px; padding: 8px 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 4px 16px var(--shadow), inset 0 0 0 1px var(--rule); color: var(--ink); font-size: 13px; line-height: 1.4; text-align: left; white-space: normal; }
+.tx-help.is-open + .tx-tip { display: block; }
+
+/* -- one trade: header (4.14.9.5, 4.14.9.5.4) ------------------------------------------------------------------ */
+.tp-back { align-self: flex-start; gap: 6px; text-decoration: none; }
+.tp-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+.tp-when { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; }
+.tp-when:focus { outline: none; }
+.tp-sides { display: flex; flex-wrap: wrap; gap: var(--space-3) 28px; }
+.tp-side { display: flex; flex-direction: column; gap: 6px; }
+.tp-who { font-size: var(--step-1); font-weight: 700; }
+.tp-who .hx-tick { width: 5px; height: 24px; }
+.tp-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 13px; }
+.tp-switch { display: flex; justify-content: center; }
+
+/* -- Trade view (4.14.9.5.1, 4.14.9.5.2): one table, every asset a row of one height ------------------------------- */
+.tv-table { display: flex; flex-direction: column; --cols: 36px minmax(0, 1fr) 76px 56px; --cell: 66px; }
+.tv-cols, .ta-row { display: grid; grid-template-columns: var(--cols) calc(var(--seasons, 1) * var(--cell)); gap: 0 10px; align-items: center; }
+.tv-cols { padding: 0 0 4px; font-size: 12px; color: var(--muted); }
+.tv-colwar { text-align: right; }
+.tv-coly { text-align: center; }
+.tv-side + .tv-side { margin-top: var(--space-4); }
+.tv-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; min-height: 40px; font-family: var(--font-text); font-size: var(--step-0); border-bottom: 1px solid var(--neutral); }
+.tv-got { font-size: var(--step--1); font-weight: 400; color: var(--muted); }
+.tv-list { margin: 0; padding: 0; list-style: none; }
+.ta-row { box-sizing: border-box; height: 52px; border-bottom: 1px solid var(--rule); }
+.tn-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 48px; }
+.ta-row .pill, .tn-row .pill { width: 36px; font-size: 10.5px; }
+.ta-txt { display: flex; flex-direction: column; min-width: 0; }
+.ta-name { font-size: 14px; }
+.ta-sub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ta-war { min-width: 44px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+.ta-exit { justify-self: start; padding: 2px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; white-space: nowrap; background: var(--page); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--rule); }
+.ta-exit.is-roster { background: var(--ink-2); color: var(--ink-on-light); box-shadow: none; }
+.ta-exit.is-open { box-shadow: inset 0 0 0 1px var(--neutral); color: var(--ink); }
+.ta-seasons { display: grid; grid-template-columns: repeat(var(--seasons, 1), minmax(0, 1fr)); gap: 0 4px; align-self: stretch; align-items: center; }
+.ta-season { display: flex; align-items: center; justify-content: center; height: 32px; border-radius: 6px; font-size: 12.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ta-y { display: none; }
+.ta-season.is-none { box-shadow: inset 0 0 0 1px var(--rule); }
+.ta-season.is-flat { background: var(--raised); }
+.ta-season.is-up.heat-1 { background: var(--heat-b1); } .ta-season.is-up.heat-2 { background: var(--heat-b2); } .ta-season.is-up.heat-3 { background: var(--heat-b3); }
+.ta-season.is-down.heat-1 { background: var(--heat-w1); } .ta-season.is-down.heat-2 { background: var(--heat-w2); } .ta-season.is-down.heat-3 { background: var(--heat-w3); }
+
+/* -- trees (4.14.9.5.3) ------------------------------------------------------------------------------------------ */
+.tt-top { display: flex; margin-bottom: var(--space-3); }
+.tt-desk { overflow-x: auto; padding-bottom: var(--space-2); }
+/* the tree takes the window's width, 32 px in from each edge, past the page column (4.14.9.5.3.2) */
+@media (min-width: 700px) { .tt-sec { box-sizing: border-box; width: calc(100vw - 64px); max-width: none; margin-left: calc((100% - (100vw - 64px)) / 2); } }
+.tt-canvas { position: relative; margin: 0 auto; }
+.tt-steps { position: relative; height: 28px; }
+.tt-step { position: absolute; top: 0; font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+.tt-plane { position: relative; }
+.tt-lines { position: absolute; left: 0; top: 0; }
+.tt-lines path { fill: none; stroke: var(--neutral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tn-card { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 12px; border-radius: 12px; background: var(--raised); overflow: hidden; }
+.tn-card.is-root { box-shadow: inset 0 0 0 1.5px var(--mc); }
+.tn-head { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; height: 52px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.tn-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tn-totals { font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tn-open { display: block; color: inherit; text-decoration: none; }
+.tn-open:hover .tn-title { text-decoration: underline; }
+.tt-desk .tn-row { box-sizing: border-box; height: 48px; border-top: 1px solid var(--rule); }
+.tt-desk .tn-head + .tn-row, .tt-desk .tn-open + .tn-row { border-top: 0; }
+.tt-phone { display: none; }
+
+/* -- How Trades Are Scored (4.14.9.7.1) ---------------------------------------------------------------------------- */
+.sc-page { max-width: 68ch; }
+.sc-page h2 { margin: var(--space-5) 0 var(--space-2); font-family: var(--font-display); font-size: var(--step-1); }
+.sc-page p { margin: 0 0 var(--space-3); color: var(--ink-2); line-height: 1.55; }
+.sc-page a { color: var(--focus); }
+.sc-back { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 700; }
+
+/* -- phone, below 700 px (PH-Trades; 4.14.9.8, 4.14.9.8.1, 4.14.9.5.3.3) ------------------------------------------- */
+@media (max-width: 699.98px) {
+  .tx-standout { padding: 14px; border-radius: var(--radius-card); background: var(--card); }
+  .ts-grid { display: flex; flex-direction: column; gap: 0; }
+  .ts-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: center; min-height: 56px; padding: 6px 0; border-radius: 0; border-top: 1px solid var(--rule); background: none; }
+  .ts-k { grid-column: 1; grid-row: 1; font-size: 12px; color: var(--muted); }
+  .ts-line { grid-column: 1; grid-row: 2; font-size: 13.5px; color: var(--ink); }
+  .ts-v { grid-column: 2; grid-row: 1 / span 2; font-size: 20px; }
+  .lt-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lt-col { padding-left: 0; border-left: 0; }
+  .lt-card { min-height: var(--target); box-sizing: border-box; justify-content: center; }
+  .tl-filters { align-items: stretch; }
+  .tl-filters .rb-select { flex: 1 1 100%; }
+  .tl-sorts { display: none; }
+  .tl-sortpick { display: inline-flex; flex: 1 1 0 !important; }
+  .tl-dir { flex: none; }
+  .tl-list:not(.is-all) .tl-row:nth-child(n + 6) { display: none; }
+  .tl-showall.is-phone-only { display: block; }
+  .tl-link { grid-template-columns: minmax(0, 1fr); min-height: var(--target); }
+  .tl-top { grid-row: auto; flex-direction: row; justify-content: space-between; }
+  .tl-when { font-size: 12.5px; color: var(--muted); }
+  .tl-side { grid-column: 1; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; }
+  .tl-who { grid-column: 1; grid-row: 1; }
+  .tl-side .tx-chip { grid-column: 2; grid-row: 1; }
+  .tl-got { grid-column: 1 / -1; grid-row: 2; padding-left: 12px; font-size: 12.5px; }
+  .tw-table { table-layout: fixed; }
+  .tw-table .tw-n, .tw-table .tw-bar { display: none; }
+  .tw-table .tw-mgr { width: auto; }
+  .tw-table .tw-rec { width: 62px; }
+  .tw-table .tw-v, .tw-table .tw-hv { width: 62px; text-align: right; }
+  .tw-table thead th { white-space: normal; }
+  .tw-pick { min-height: var(--target); min-width: var(--target); }
+  .tx-help { min-height: var(--target); min-width: var(--target); justify-content: flex-end; gap: 4px; }
+  .tx-long { display: none; }
+  .tx-short { display: inline; }
+  .tx-scored, .tp-back { min-height: var(--target); }
+  .tp-head { align-items: stretch; flex-direction: column; }
+  .tp-switch, .tp-views, .tt-sides { display: flex; }
+  .tp-views, .tt-sides { flex: 1; }
+  .tp-views button, .tt-sides button { flex: 1; min-height: var(--target); }
+  .tv-cols { display: none; }
+  .tv-table { --cols: 36px minmax(0, 1fr) auto 48px; }
+  .ta-row { grid-template-columns: var(--cols); height: auto; min-height: 96px; padding: 6px 0; align-content: center; row-gap: 6px; }
+  .ta-row > .ta-seasons { grid-column: 1 / -1; }
+  .ta-season { flex-direction: column; height: 34px; font-size: 11px; line-height: 1.2; }
+  .ta-y { display: block; color: var(--ink-2); }
+  .ta-sub { white-space: normal; }
+  .tt-desk { display: none; }
+  .tt-phone { display: block; }
+  .tn-card.is-phone { position: static; overflow: visible; padding: 8px 10px 4px; }
+  .tn-card.is-phone .tn-head { height: auto; min-height: 44px; padding-bottom: 6px; }
+  .tn-card.is-phone .tn-title { white-space: normal; }
+  .tn-card.is-phone .tn-row { border-top: 1px solid var(--rule); }
+  .tn-card.is-phone .tn-head + .tn-row { border-top: 0; }
+  .tn-branch { width: 100%; grid-template-columns: 36px minmax(0, 1fr) auto auto 14px; padding: 0; border: 0; border-top: 1px solid var(--rule); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .tn-branch .hx-chev { color: var(--muted); }
+  .tn-kids { margin: 0 0 8px 4px; padding-left: 8px; border-left: 2px solid var(--neutral); }
+  .tn-kids.is-flat { margin-left: 0; padding-left: 0; border-left: 0; border-top: 2px solid var(--neutral); }
+  .tn-kids > .tn-card.is-phone { padding: 4px 0 0; border-radius: 0; background: none; box-shadow: none; }
+  .tn-above { margin: 0; padding: 0 0 8px 44px; font-size: 11.5px; color: var(--muted); }
+}
