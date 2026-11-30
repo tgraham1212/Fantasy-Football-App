@@ -146,7 +146,7 @@
 .sc-page h2 { margin: var(--space-5) 0 var(--space-2); font-family: var(--font-display); font-size: var(--step-1); }
 .sc-page p { margin: 0 0 var(--space-3); color: var(--ink-2); line-height: 1.55; }
 .sc-page a { color: var(--focus); }
-.sc-back { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 700; }
+.sc-back { position: relative; z-index: 1; display: flex; width: max-content; align-items: center; min-height: var(--target); margin-bottom: var(--space-3); font-weight: 700; }
 
 /* -- phone, below 700 px (PH-Trades; 4.14.9.8, 4.14.9.8.1, 4.14.9.5.3.3) ------------------------------------------- */
 @media (max-width: 699.98px) {
@@ -179,7 +179,9 @@
   .tw-table .tw-rec { width: 62px; }
   .tw-table .tw-v, .tw-table .tw-hv { width: 62px; text-align: right; }
   .tw-table thead th { white-space: normal; }
-  .tw-pick { min-height: var(--target); min-width: var(--target); }
+  .tw-table .tw-mgr { overflow: hidden; }
+  .tw-pick { width: 100%; min-width: 0; min-height: var(--target); }
+  .tw-pick .hx-who { min-width: 0; }
   .tx-help { min-height: var(--target); min-width: var(--target); justify-content: flex-end; gap: 4px; }
   .tx-long { display: none; }
   .tx-short { display: inline; }
@@ -193,7 +195,7 @@
   .ta-row { grid-template-columns: var(--cols); height: auto; min-height: 96px; padding: 6px 0; align-content: center; row-gap: 6px; }
   .ta-row > .ta-seasons { grid-column: 1 / -1; }
   .ta-season { flex-direction: column; height: 34px; font-size: 11px; line-height: 1.2; }
-  .ta-y { display: block; color: var(--ink-2); }
+  .ta-y { display: block; }
   .ta-sub { white-space: normal; }
   .tt-desk { display: none; }
   .tt-phone { display: block; }
