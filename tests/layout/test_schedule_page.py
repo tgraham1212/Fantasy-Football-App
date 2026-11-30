@@ -11,6 +11,13 @@ PHONES = (360, 390, 414, 440)
 LEAGUE = "dynasty"
 
 
+
+def fixed(value: float, digits: int) -> str:
+    """The number as the page's JavaScript toFixed() writes it: the stored binary value rounded half up
+    (Python's format rounds an exact half to even, so 8.25 reads 8.2 there and 8.3 on the page)."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(value).quantize(Decimal(1).scaleb(-digits), rounding=ROUND_HALF_UP))
+
 def schedule(page, league=LEAGUE):
     return page.evaluate("async (k) => (await fetch(`data/${k}/schedule.json`)).json()", league)
 
@@ -103,7 +110,7 @@ def test_weekly_ranks_table(open_page):
     assert rows.first.locator("td.sos-c").count() == len(season["weeks"])
     first = rows.first.locator("td.sos-rank").inner_text().split()
     assert first == ["1st", "Hardest"]
-    assert page.locator("#sos-ranks tbody tr").first.locator("td.num").first.inner_text() == f"{season['ranks'][0]['season']:.2f}"
+    assert page.locator("#sos-ranks tbody tr").first.locator("td.num").first.inner_text() == fixed(season['ranks'][0]['season'], 2)
 
 
 def test_week_cell(open_page):
@@ -113,7 +120,7 @@ def test_week_cell(open_page):
     season = data["seasons"][page.input_value("#sos-season")]
     cell = season["ranks"][0]["cells"][0]
     td = page.locator("#sos-ranks tbody tr").first.locator("td.sos-c").first
-    assert td.locator(".sos-pts").inner_text() == f"{cell['points']:.1f}"
+    assert td.locator(".sos-pts").inner_text() == fixed(cell['points'], 1)
     assert td.locator(".sos-rk").inner_text() == str(cell["opp_rank"])
     assert td.locator(".mgr-crest").count() == 1
     name = data["managers"][cell["opp"]]["name"]
@@ -172,9 +179,9 @@ def test_schedule_swap_table(open_page):
         own = swap["order"].index(r["user"])
         assert "own" in cells.nth(own).get_attribute("class")
         assert cells.nth(own).evaluate("e => getComputedStyle(e).outlineStyle") == "solid"
-        assert cells.nth(own).inner_text() == f"{r['own']:.1f}"
+        assert cells.nth(own).inner_text() == fixed(r['own'], 1)
     assert swap["order"] == [r["user"] for r in swap["rows"]], "the default order puts own schedules on the diagonal"
-    assert rows.first.locator("td.sos-range").inner_text() == f"{swap['rows'][0]['lo']:.1f} – {swap['rows'][0]['hi']:.1f}"
+    assert rows.first.locator("td.sos-range").inner_text() == f"{fixed(swap['rows'][0]['lo'], 1)} – {fixed(swap['rows'][0]['hi'], 1)}"
 
 
 def test_schedule_swap_colours(open_page):

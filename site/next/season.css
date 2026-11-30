@@ -149,6 +149,9 @@ body[data-season="predraft"] .sn-cards { order: -1; }
   .sn-table tr.is-cut > * { border-top: 0; }
   .sn-table th, .sn-table td { display: block; height: auto; min-height: 48px; padding: 0; border: 0; display: flex; align-items: center; }
   .sn-table tr:first-child th { min-height: 0; padding-bottom: 6px; }
+  .sn-table th, .sn-table td { min-width: 0; overflow: hidden; }
+  .sn-table tr:first-child th { font-size: 11px; overflow-wrap: anywhere; }
+  .sd-table th, .wk-table th { overflow: hidden; }
   .sn-table tr > * { order: 0; }
   .sn-table .sd { display: none; order: 1; grid-column: 2 / -1; min-height: 32px; justify-content: space-between; gap: var(--space-3); white-space: normal; }
   .sn-table tr.is-open .sd { display: flex; }
@@ -160,7 +163,7 @@ body[data-season="predraft"] .sn-cards { order: -1; }
   .sn-table .sn-nx .sn-next { min-width: 0; flex: 1; max-width: 240px; }
   .sn-table tr.is-gold > .sn-mgr, .sn-table tr.is-silver > .sn-mgr, .sn-table tr.is-bronze > .sn-mgr, .sn-table tr.is-toilet > .sn-mgr { padding-left: 10px; }
   .sn-open { display: flex; align-items: center; width: 100%; min-height: var(--target); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .sn-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+  .sn-open:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 6px; }
   .sn-mgr-static { display: none; }
   .sn-tag { display: none; }
   .sn-form { gap: 3px; }
@@ -174,7 +177,7 @@ body[data-season="predraft"] .sn-cards { order: -1; }
   /* heat tables: cells without numbers; the Manager's name opens the row's numbers below it */
   .sd-table .sn-mgr-static, .wk-table .sn-mgr-static { display: none; }
   .hx-open { display: flex; align-items: center; width: 100%; min-height: var(--target); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-  .hx-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+  .hx-open:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: 6px; }
   .hx-detail.is-open { display: table-row; }
   .hx-detail td { padding: 4px 0 10px; }
   .hx-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px var(--space-3); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
