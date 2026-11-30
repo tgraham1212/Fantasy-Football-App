@@ -314,6 +314,17 @@ When fewer than 200 runs fall on one side of a game, the Forecast SHALL report t
 - **WHEN** a team wins its next game in 9,900 of 10,000 runs
 - **THEN** its Playoff Forecast with a win is reported and its figure with a loss is empty
 
+### Requirement: 1.1.9.5 Losers bracket winner
+A Forecast SHALL report, for each team, the share of runs in which it wins the losers bracket, the toilet bowl champion in a toilet-bowl league.
+
+**Rationale:** Season's seed table leads with the TB Title in a toilet-bowl league (owner 2026-11-29); the runs already play the losers bracket.
+**Traces to:** 1.1.9; 1.6.5.1
+**Verified by:** Test: `tests/test_simulate.py::test_outcome_rates_sum_correctly`
+
+#### Scenario: One winner per run
+- **WHEN** a Forecast is made for a 12-team league
+- **THEN** the teams' losers bracket winner shares add to 1 within 0.01, and no team's share exceeds its losers bracket share
+
 ### Requirement: 1.1.10 Repeatability
 Given the same stored data and random seed, the simulation SHALL produce identical results.
 
