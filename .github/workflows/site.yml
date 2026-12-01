@@ -56,17 +56,19 @@ jobs:
       - name: Install WebKit and Firefox
         # Ubuntu's package servers sometimes cannot serve two extra font packages that Playwright
         # asks for (runs of 2026-12-01), which failed shards before any test ran. One full try;
-        # if it fails, the same package list is installed without those two fonts (the site uses
+        # if it fails, Playwright lists the system packages still missing (its dry run prints one
+        # per line, indented), and they are installed without those two fonts (the site uses
         # neither), then the browsers. A browser still missing a package fails to start, and the
         # tests fail (LAYOUT_REQUIRED), so nothing passes by accident.
         timeout-minutes: 20
         run: |
-          printf '%s\n' 'Acquire::Retries "1";' 'Acquire::http::Timeout "20";' 'Acquire::https::Timeout "20";' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
+          printf '%s\n' 'Acquire::Retries "1";' 'Acquire::http::Timeout "20";' 'Acquire::https::Timeout "20";' 'DPkg::Lock::Timeout "180";' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
           timeout 5m python -m playwright install --with-deps webkit firefox && exit 0
           echo "Full install failed; installing the system packages without the two extra fonts"
-          deps=$(python -m playwright install-deps --dry-run webkit firefox | sed -e 's/ fonts-ipafont-gothic//' -e 's/ fonts-wqy-zenhei//')
-          echo "$deps"
-          eval "$deps"
+          missing=$(python -m playwright install-deps --dry-run webkit firefox || true)
+          echo "$missing"
+          packages=$(echo "$missing" | grep -E '^  [a-z0-9]' | grep -vE '^  (fonts-ipafont-gothic|fonts-wqy-zenhei)$' | tr -d ' ' | tr '\n' ' ' || true)
+          if [ -n "$packages" ]; then sudo apt-get install -y --no-install-recommends $packages; fi
           python -m playwright install webkit firefox
 
       # The layout check must not skip here.
