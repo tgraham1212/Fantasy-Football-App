@@ -58,6 +58,8 @@ jobs:
         # failed a shard before any test ran.
         timeout-minutes: 20
         run: |
+          # a stalled download gives up after 30 seconds and is tried again, up to five times
+          printf 'Acquire::Retries "5";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
           for attempt in 1 2 3; do
             timeout 6m python -m playwright install --with-deps webkit firefox && exit 0
             echo "Install attempt $attempt failed; trying again in 20 seconds"
