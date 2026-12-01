@@ -152,8 +152,10 @@ def open_page(browser, base_url, relay_url):
                 return route.fulfill(status=code, json=body, headers=cors)
 
             page.route(f"{relay_url}/**", handle)
-        page.goto(f"{base_url}/{path}")
-        page.wait_for_load_state("networkidle")
+        # Loading gets 30 seconds, not the 8 that every later step gets: on a busy runner Firefox once
+        # took longer than 8 to go quiet, which failed a test before it had checked anything.
+        page.goto(f"{base_url}/{path}", timeout=30000)
+        page.wait_for_load_state("networkidle", timeout=30000)
         page.wait_for_timeout(300)
         return page, relay
 
