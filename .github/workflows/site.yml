@@ -54,21 +54,19 @@ jobs:
       # Chromium tests use the Chrome preinstalled on the runner; WebKit (Safari's engine) and
       # Firefox come from Playwright's own builds.
       - name: Install WebKit and Firefox
-        # Ubuntu's package servers sometimes cannot serve a package (two extra font packages, in the
-        # runs of 2026-12-01), which failed a shard before any test ran. A stalled download gives up
-        # after 30 seconds and is retried; a package that still cannot be fetched is left out
-        # (Fix-Missing) and the rest are installed. The site uses none of the fonts concerned. If a
-        # package a browser needs were left out, that browser would fail to start and the tests
-        # would fail, so nothing passes by accident.
+        # Ubuntu's package servers sometimes cannot serve two extra font packages that Playwright
+        # asks for (runs of 2026-12-01), which failed shards before any test ran. One full try;
+        # if it fails, the same package list is installed without those two fonts (the site uses
+        # neither), then the browsers. A browser still missing a package fails to start, and the
+        # tests fail (LAYOUT_REQUIRED), so nothing passes by accident.
         timeout-minutes: 20
         run: |
-          printf '%s\n' 'Acquire::Retries "3";' 'Acquire::http::Timeout "30";' 'Acquire::https::Timeout "30";' 'APT::Get::Fix-Missing "true";' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
-          for attempt in 1 2; do
-            timeout 8m python -m playwright install --with-deps webkit firefox && exit 0
-            echo "Install attempt $attempt failed; trying again in 20 seconds"
-            sleep 20
-          done
-          echo "Installing the browsers without their system packages"
+          printf '%s\n' 'Acquire::Retries "1";' 'Acquire::http::Timeout "20";' 'Acquire::https::Timeout "20";' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
+          timeout 5m python -m playwright install --with-deps webkit firefox && exit 0
+          echo "Full install failed; installing the system packages without the two extra fonts"
+          deps=$(python -m playwright install-deps --dry-run webkit firefox | sed -e 's/ fonts-ipafont-gothic//' -e 's/ fonts-wqy-zenhei//')
+          echo "$deps"
+          eval "$deps"
           python -m playwright install webkit firefox
 
       # The layout check must not skip here.
