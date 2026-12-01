@@ -30,6 +30,7 @@ SOURCES = [
     ("Player WAR and Stats", "Calc 2, 16", "", ["Each Player's WAR per season; weekly", "stats for games played and each", "NFL team's games"], False),
     ("nflverse: Injury Reports", "", "", ["Weekly IR, PUP and Out statuses by", "Sleeper id (completed seasons once,", "the current one daily at most)"], False),
     ("League Configuration", "", "", ["The redraft league's keepers from", "2025 on, by Sleeper id"], False),
+    ("Pick Values, WAR by Roster, Trades", "Calc 27, 31, 28", "", ["Rookie expected WAR by round and", "third; WAR on the drafter's roster;", "which trade holds a traded pick"], False),
 ]
 
 STORED = [
@@ -41,19 +42,21 @@ STORED = [
 
 CALCS = [
     ("Steal/Reach", "Calc 25", "", ["Pick minus ADP (redraft) or ADP rank", "(rookie draft); +/-12 or +/-6 picks;", "best RB/WR left is never a reach"], False),
-    ("Slot WAR", "Calc 25", "", ["Mean window WAR of picks within 6", "(redraft) or 3 slots (rookie draft);", "scaled while the window is in progress"], False),
-    ("Hit/Bust and Unlucky", "Calc 25", "", ["WAR minus slot WAR: +/-0.75 or +/-1.0;", "over half his team's games missed", "injured (IR, PUP, Out): Unlucky"], False),
+    ("Slot WAR and Expected WAR", "Calc 25", "", ["Redraft: mean WAR of picks within 6", "slots. Rookie: the pick values' season", "means over three seasons, so far"], False),
+    ("Hit/Bust and Unlucky", "Calc 25", "", ["WAR minus slot WAR +/-0.75, or minus", "expected WAR +/-1.0; over half his", "team's games missed injured: Unlucky"], False),
+    ("Rookie Picks Over Time", "Calc 25", "", ["Record by season, career on every", "roster and the drafter's, draft", "classes; a traded pick's trade"], False),
     ("Keepers (Redraft)", "Calc 25", "", ["Kept all season by the drafting", "Manager: eligible at one round higher;", "kept this year: a 1st; never a third"], False),
-    ("Managers Summary", "Calc 25", "", ["Per draft and all drafts: picks, mean", "ADP difference and WAR above slot,", "total WAR, best pick, unlucky picks"], False),
+    ("Managers Summary", "Calc 25", "", ["Per draft and all drafts: picks, mean", "and total WAR above slot or expected,", "counts of steals to unlucky picks"], False),
 ]
 
 OUTPUTS = [
-    ("Draft File", "Calc 25", "site/data/<league>/draft.json", ["Every stored draft's graded picks", "and both Managers summaries"], True),
+    ("Draft File", "Calc 25", "site/data/<league>/draft.json", ["Every stored draft's graded picks,", "both Managers summaries and the", "dynasty league's draft classes"], True),
 ]
 
 FEATURES = [
     ("League Page: Draft", ["Board: rounds by slots, position", "colours, Draft Day | Results badges", "Table: every pick, ranks, WAR,", "Slot WAR, Hit/Bust, Games Played", "Managers card; Keeper Eligible matrix"]),
     ("Managers Page: Roster Card", ["Gold KE badge on keeper-eligible", "Players (redraft)"]),
+    ("/next/ History: Drafts", ["Board by the draft's state: Steal or", "Reach, then Hit, Bust or Unlucky,", "then each pick's graph; Table;", "selected picks chart; classes ranked"]),
 ]
 
 RUNS = [

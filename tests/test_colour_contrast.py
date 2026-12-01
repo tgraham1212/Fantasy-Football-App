@@ -217,6 +217,10 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     ("ink-on-light", "gold"), ("ink-on-light", "silver"), ("ink-on-light", "bronze"), ("ink-on-light", "worse-1"),  # tags and bracket marks
     ("ink", "heat-b3"), ("ink", "heat-b2"), ("ink", "heat-b1"), ("ink", "heat-w1"), ("ink", "heat-w2"), ("ink", "heat-w3"),  # season table
     ("ink-on-light", "better-1"), ("gold", "playoff-wash"), ("focus", "playoff-wash"),  # History tags and gold rows, the recap record link
+    # the draft board's Manager band (4.14.10.1): dark text on the light and former colours, white on the deep ones
+    *(("ink-on-light", f"mgr-h{n}-light") for n in range(1, 7)), ("ink-on-light", "mgr-former"),
+    *(("ink-on-deep", f"mgr-h{n}-deep") for n in range(1, 7)),
+    ("worse-2", "page"), ("gold", "card"), ("gold", "ink-on-light"),  # the Unlucky pill's cross, the six-picks note, the kept-this-season mark
 )
 NEXT_EXEMPT = {
     "rule": "decorative dividers and chip outlines next to text",

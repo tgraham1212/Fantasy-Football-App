@@ -36,7 +36,8 @@ FEATURE_DOCS = {
                  "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js",
                  "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js",
                  "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js",
-                 "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js"),
+                 "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js",
+                 "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js"),
     },
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",
@@ -80,7 +81,7 @@ FEATURE_DOCS = {
     },
     "draft.md": {
         "diagram": "tools/draft_diagram.py",
-        "code": ("src/ffapp/draft.py", "src/ffapp/injury_reports.py", "site/draft.js"),
+        "code": ("src/ffapp/draft.py", "src/ffapp/injury_reports.py", "site/draft.js", "site/next/history-drafts.js", "site/next/history-draft-charts.js"),
     },
     "games-page-states.md": {
         "diagram": None,  # drawn by hand before the standard (baseline)

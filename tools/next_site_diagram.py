@@ -43,12 +43,12 @@ CALCS = [
 ]
 
 OUTPUTS = [
-    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js,", "week-recap.js, week-bracket.js;", "Home: home.js, home-watch.js,", "home-text.js; movement.js;", "Season: season.js, season-tables.js,", "season-text.js; History: history.js,", "history-overview.js, history-records.js,", "history-text.js, history-trades.js,", "history-trade.js, trades-scored.html"], False),
+    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js,", "week-recap.js, week-bracket.js;", "Home: home.js, home-watch.js,", "home-text.js; movement.js;", "Season: season.js, season-tables.js,", "season-text.js; History: history.js,", "history-overview.js, history-records.js,", "history-text.js, history-trades.js,", "history-trade.js, trades-scored.html,", "history-drafts.js,", "history-draft-charts.js,", "drafts-graded.html"], False),
     ("Chart Libraries", "", "site/vendor/", ["Observable Plot on D3, bundled"], False),
 ]
 
 FEATURES = [
-    ("fantasyfoosball.net/next/", ["Not linked, noindex", "Six tabs; phone tab bar below 700 px", "League switch keeps the tab", "Season timeline on Home and Week;", "stepper and season sheet on phones", "Week: games closest first, lineups", "and benches side by side, live", "Home: game board or matchups,", "movement, record watch, stories", "Season: standings, Forecasts,", "schedule, every season's bracket", "History: champions, standings,", "Record Book, former Manager card,", "Trades with trade trees", "Live from the NFL scoreboard", "The current site at / is unchanged"]),
+    ("fantasyfoosball.net/next/", ["Not linked, noindex", "Six tabs; phone tab bar below 700 px", "League switch keeps the tab", "Season timeline on Home and Week;", "stepper and season sheet on phones", "Week: games closest first, lineups", "and benches side by side, live", "Home: game board or matchups,", "movement, record watch, stories", "Season: standings, Forecasts,", "schedule, every season's bracket", "History: champions, standings,", "Record Book, former Manager card,", "Trades with trade trees,", "Drafts by state with draft classes", "Live from the NFL scoreboard", "The current site at / is unchanged"]),
 ]
 
 RUNS = [

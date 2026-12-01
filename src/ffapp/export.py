@@ -407,11 +407,21 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(schedule_path, schedule)
                 written.append(schedule_path)
                 schedule_entry = {"file": f"{key}/schedule.json"}
+        trades_entry, trades = None, None
+        if store.seasons(key):
+            from ffapp.trades import trades_export
+
+            trades = trades_export(store, config, key)
+            if trades["trades"]:
+                trades_path = out_dir / key / "trades.json"
+                write_json(trades_path, trades)
+                written.append(trades_path)
+                trades_entry = {"file": f"{key}/trades.json"}
         draft_entry = None
         if store.seasons(key):
             from ffapp.draft import draft_export
 
-            draft = draft_export(store, config, key)
+            draft = draft_export(store, config, key, trades, roster_war)   # after the trades export: a traded pick names its trade
             if draft["seasons"]:
                 draft_path = out_dir / key / "draft.json"
                 write_json(draft_path, draft)
@@ -427,16 +437,6 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(preseason_path, preseason)
                 written.append(preseason_path)
                 preseason_entry = {"file": f"{key}/preseason.json"}
-        trades_entry = None
-        if store.seasons(key):
-            from ffapp.trades import trades_export
-
-            trades = trades_export(store, config, key)
-            if trades["trades"]:
-                trades_path = out_dir / key / "trades.json"
-                write_json(trades_path, trades)
-                written.append(trades_path)
-                trades_entry = {"file": f"{key}/trades.json"}
         index["leagues"].append(
             {
                 "key": key,

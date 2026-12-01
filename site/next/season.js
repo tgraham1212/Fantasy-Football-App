@@ -209,7 +209,7 @@ function preseasonToNow(rows, state, ctx) {
 function cardsHtml(year, key) {
   const old = (path) => `../#${key}/league/${path}/${year}`;
   const one = (title, text, link, href) => `<a class="sn-card" href="${href}"><h2 class="sn-card-h">${escapeHtml(title)}</h2><span class="sn-card-text">${escapeHtml(text)}</span><span class="sn-card-link">${escapeHtml(link)}</span></a>`;
-  return one(CARD.draft(year), CARD.draftText, CARD.draftLink, old("draft")) + one(CARD.preseason(year), CARD.preseasonText, CARD.preseasonLink, old("preseason"));
+  return one(CARD.draft(year), CARD.draftText, CARD.draftLink, withLeague(`history.html?tab=drafts&draft=${year}`)) + one(CARD.preseason(year), CARD.preseasonText, CARD.preseasonLink, old("preseason"));
 }
 
 function recordsHtml(year, ctx) {

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28600 7024" width="28600" height="7024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29530 7024" width="29530" height="7024">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="28600" height="7024"/>
+<rect class="bg" width="29530" height="7024"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">48 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1618,6 +1618,36 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="28258" y="6858">joined by a line, blue for a rise and red f…</text>
 <text class="spec" x="28258" y="6877">week-page</text>
 <path class="trace" d="M28380.0,6766 V6172 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="28560" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="28560.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="28690.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="28690.0" y="6794" text-anchor="middle"><tspan class="rid">4.14.10.12</tspan><tspan class="rname" dx="6">Draft measures explained</tspan></text>
+<text class="rtext" x="28568" y="6816">The headers for Steal and Reach, for Hit and</text>
+<text class="rtext" x="28568" y="6830">Bust, and for WAR against expected SHALL each</text>
+<text class="rtext" x="28568" y="6844">carry a short explanation that opens on hover,</text>
+<text class="rtext" x="28568" y="6858">focus and tap, with a link to the page How…</text>
+<text class="spec" x="28568" y="6877">history-page · proposed</text>
+<path class="trace" d="M28690.0,6766 V281 H150.0 V268" marker-end="url(#openg)"/>
+<rect class="ext" x="28870" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="28870.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="29000.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="29000.0" y="6794" text-anchor="middle"><tspan class="rid">4.14.10.13</tspan><tspan class="rname" dx="6">Drafts on a phone</tspan></text>
+<text class="rtext" x="28878" y="6816">At widths below 700 px, the tab SHALL show the</text>
+<text class="rtext" x="28878" y="6830">draft as a map of one shaded square per pick,</text>
+<text class="rtext" x="28878" y="6844">a Manager picker, and one list of picks by</text>
+<text class="rtext" x="28878" y="6858">round in rows at least 48 px tall holding w…</text>
+<text class="spec" x="28878" y="6877">history-page · proposed</text>
+<path class="trace" d="M29000.0,6766 V5378 H770.0 V5360" marker-end="url(#openg)"/>
+<rect class="ext" x="29180" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="29180.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="29310.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="29310.0" y="6794" text-anchor="middle"><tspan class="rid">4.14.10.14</tspan><tspan class="rname" dx="6">Player names on the board</tspan></text>
+<text class="rtext" x="29188" y="6816">Each cell and row SHALL show the Player&#x27;s full</text>
+<text class="rtext" x="29188" y="6830">name, shortened to first initial and last name</text>
+<text class="rtext" x="29188" y="6844">only when it does not fit, with the full name</text>
+<text class="rtext" x="29188" y="6858">in the tooltip.</text>
+<text class="spec" x="29188" y="6877">history-page · proposed</text>
+<path class="trace" d="M29310.0,6766 V276 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6984 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6988">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6984 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6988">«trace»: extra parent</text>
 <path class="verify" d="M680,6984 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6988">«verify»: test, inspection or analysis</text>

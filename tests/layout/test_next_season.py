@@ -199,10 +199,14 @@ def test_week_by_week(open_page):
 
 
 def test_detail_cards(open_page):
-    """1.6.7: the Draft and Preseason cards open that season's tabs on the current site."""
+    """1.6.7: the Draft card opens that draft on History's Drafts tab; the Preseason card opens the current site's tab."""
     page, _, _ = open_season(open_page)
     hrefs = page.eval_on_selector_all("a.sn-card", "els => els.map(e => e.getAttribute('href'))")
-    assert hrefs == [f"../#{LEAGUE}/league/draft/{season()}", f"../#{LEAGUE}/league/preseason/{season()}"]
+    assert hrefs[1] == f"../#{LEAGUE}/league/preseason/{season()}"
+    assert hrefs[0].startswith("history.html?") and all(part in hrefs[0] for part in ("tab=drafts", f"draft={season()}", f"league={LEAGUE}"))
+    page.click("a.sn-card >> nth=0")
+    page.wait_for_selector("#dr-board .dc-cell", state="attached")
+    assert page.locator("#dr-title").inner_text().strip().startswith(season())
 
 
 # -- states -----------------------------------------------------------------------------------------------

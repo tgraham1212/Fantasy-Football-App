@@ -926,7 +926,7 @@ Data sources:  Each season's draft as Sleeper names it in the league settings, w
                (config/leagues.yaml `keepers`), its transactions and rosters. Exported as
                site/data/<league>/draft.json (derived data), and the keeper-eligible ids to the
                Managers page (site/data/<league>/managers.json).
-Depends on:    2, 16
+Depends on:    2, 16, 27, 28, 31
 Formula:
   draft type: the dynasty league (Sleeper settings.type 2) holds rookie drafts; the redraft league
     a full draft. Only the season's named draft counts.
@@ -937,13 +937,30 @@ Formula:
     position with a lower ADP are still available (not yet picked, not keepers; the pool is every
     Player with an ADP in redraft, the draft's Players in a rookie draft).
   keepers and Players without an ADP: no Steal/Reach grade.
-  grading window: the draft season (redraft) or the draft season and the next (rookie draft);
+  grading window: the draft season (redraft) or the draft season and the next two (rookie draft);
     window WAR = sum of the Player's WAR (section 16) over the window, on every roster.
-  slot WAR(n) = mean window WAR of the non-keeper picks numbered n-6 .. n+6 (redraft) or n-3 .. n+3
-    (rookie draft) in the league's drafts whose window is complete; while a pick's window is in
-    progress, slot WAR x (regular-season weeks played in the window / regular-season weeks in it).
-  gap = window WAR - slot WAR (to 0.01); hit: gap >= +0.75 (redraft) or +1.0 (rookie draft);
-    bust: gap <= -0.75 or -1.0.
+  slot WAR(n), redraft = mean window WAR of the non-keeper picks numbered n-6 .. n+6 in the
+    league's drafts whose window is complete; while the season is in progress, slot WAR x
+    (regular-season weeks played / regular-season weeks in the season).
+  expected WAR, rookie draft (rounds 1 to 3) = sum over the window's stored seasons k = 1, 2, 3 of
+    m(g, k) x share(k), where g is the pick's round and third of the round (Early: picks 1 to 4,
+    Middle: 5 to 8, Late: 9 to 12), m(g, k) is the mean WAR of that group's picks in their k-th
+    season from the pick values (section 27, site/data/pick-values.json), and share(k) is 1 for a
+    finished season, else regular-season weeks played / regular-season weeks in it. Exported in
+    the pick's slot_war field. A pick outside rounds 1 to 3 has no expected WAR.
+  gap = window WAR - slot WAR or expected WAR (to 0.01); hit: gap >= +0.75 (redraft) or +1.0
+    (rookie draft); bust: gap <= -0.75 or -1.0.
+  record by season (rookie draft): after each window season so far, cumulative WAR, cumulative
+    expected WAR and their difference (to 0.01). The pick's gap is the last of these.
+  career (rookie draft): the same sums over every stored season since the draft (expected WAR for
+    at most the eight seasons the pick values hold), with the WAR earned on the roster of the
+    Manager who made the pick (section 31, WAR by roster).
+  draft classes (rookie drafts): per class, and per Manager in it, picks, total career WAR, total
+    career expected WAR and the difference, over picks with an expected WAR; best pick = highest
+    career difference. Listed by the class's difference, highest first.
+  traded pick's trade: for a pick made from another Manager's slot, the latest trade side of the
+    Manager who made it that holds the drafted pick in the trades export (section 28); failing
+    that (the roster changed Managers), the latest trade of that pick by anyone; else none.
   unlucky: injured misses > half of the games his NFL team played in the window so far, where an
     injured miss is a team game he did not play while listed IR (nflverse R01, R48), PUP (R04) or
     Out (the week's injury report). A team's games are the regular-season weeks in which any of its
@@ -960,17 +977,23 @@ Formula:
   ranks: overall and position rank among the draft's Players by ADP (lowest first) and by window
     WAR (highest first).
   Managers summary, per draft and across all of the league's drafts, each pick counted for the
-    Manager whose roster made it: picks; mean d over graded picks (0.1); mean gap (0.01); total
-    window WAR; best pick (highest gap); unlucky picks. Listed by mean gap, highest first.
+    Manager whose roster made it: picks; mean d over graded picks (0.1); mean gap and total gap
+    (0.01); total window WAR; best pick (highest gap); counts of steals, reaches, hits, busts and
+    unlucky picks. Listed by mean gap, highest first.
 In plain English:
   Every pick gets two grades. On draft day, was the Player taken well before or well after where
   the wider market (ADP) took him? A steal went at least a round later than his ADP in redraft,
   or half a round later in the 3-round rookie draft; a reach went as much earlier. In
-  retrospect, did he produce more or less than that draft spot usually does in this league?
-  "Slot WAR" is the WAR the picks around that spot have averaged here, so a first-rounder has to
-  beat a high bar and a late pick only a low one. A hit beat it by three-quarters of a win
-  (redraft) or a full win over two seasons (rookie draft); a bust fell as far short. A Player who
-  missed most of his team's games injured is Unlucky rather than a bust.
+  retrospect, did he produce more or less than that draft spot usually does? In redraft, "Slot
+  WAR" is the WAR the picks around that spot have averaged in this league, so a first-rounder
+  has to beat a high bar and a late pick only a low one; a hit beat it by three-quarters of a
+  win, a bust fell as far short. A rookie pick is measured over his first three seasons against
+  "expected WAR": what picks in his round and third of the round have earned by that point
+  across the classes behind the pick values. The bar rises season by season with that curve, and
+  a hit is a full win above it, a bust a full win below, so a pick's grade can change until his
+  third season ends. A Player who missed most of his team's games injured is Unlucky rather than
+  a bust. Past the window his career WAR keeps counting, which is how whole draft classes are
+  ranked by year and by Manager.
   In redraft, a Manager may keep a Player he drafted and held all season, for a pick one round
   higher than the one he used; keeping him a second year costs a first, and there is no third.
 Assumptions and decisions:
@@ -984,9 +1007,17 @@ Assumptions and decisions:
     not a reach. It removes about 8 of the 43 redraft reaches per draft.
   - Rank differences for Hit/Bust were rejected: WAR bunches near zero (0.2 WAR spans about two
     rounds of ranks), early picks could only bust and late kickers and defences became "hits".
-  - A rookie pick is judged over two seasons on every roster, so drafts of different ages compare
-    like for like and a Player traded away still counts for the pick. The trade trees will show
-    who kept the value.
+  - A rookie pick is judged over three seasons on every roster (two until 2026-11-30), so a
+    Player traded away still counts for the pick; his WAR on the drafting Manager's roster is
+    kept beside it.
+  - Rookie Hit/Bust lines (analysis 2026-11-30, all 180 stored rookie picks): the pick values
+    hold a mean per season and no spread, so the lines are the expected curve plus and minus a
+    margin. A fixed 1.0 WAR margin gives 4% hits and 5% busts after one season and 17% and 26%
+    after three, and takes back 5 labels; a margin growing by a third of a WAR per season named
+    30% busts after one season and took back 38 labels. Fixed was chosen.
+  - Expected WAR is by round and third of the round, so picks 1.01 to 1.04 share one line, and
+    most groups after round 1 expect less than zero WAR: a late pick who only holds a roster
+    spot grades about level.
   - Slot WAR rests on few rookie drafts (three complete windows in 2026, about 21 picks per slot)
     and settles as drafts are added.
   - ADP is the preseason figure fixed when the drafts end; for past seasons Sleeper still serves

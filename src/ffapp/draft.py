@@ -11,11 +11,19 @@ Calculations.txt section 25.
   half-PPR ADP; steal / reach at +/-6 (half a round). A running back or wide receiver with one of
   the two lowest ADPs at his position still available is never a reach. Keepers and Players
   without an ADP have no Steal/Reach grade.
-- Grading window: the draft season (redraft) or the draft season and the next (rookie draft), WAR
-  on every roster. Slot WAR = mean window WAR of picks within 6 (redraft) or 3 (rookie) slots across
-  the league's drafts whose window is complete, keepers left out; while a window is in progress it
-  is scaled by the share of the window's regular-season weeks played. Hit at +0.75 / +1.0 WAR above
-  slot WAR, bust at as much below.
+- Grading window: the draft season (redraft) or the draft season and the next two (rookie draft),
+  WAR on every roster.
+- Redraft: slot WAR = mean window WAR of picks within 6 slots across the league's drafts whose
+  window is complete, keepers left out, scaled by the share of the season played. Hit at +0.75 WAR
+  above slot WAR, bust at as much below.
+- Rookie draft: expected WAR = the sum, over the window's seasons so far, of the mean season WAR of
+  the pick's round and third of the round in the pick values (``ffapp.pick_values``), a season in
+  progress counted by its share of weeks played. Hit at +1.0 WAR above expected, bust at as much
+  below. Each rookie pick also carries its record after each window season (``track``), its career
+  record on every roster and on the drafting Manager's roster (``career``), and the league file its
+  draft classes (``classes``).
+- A pick made from another Manager's slot names the trade that brought it (``trade``), when the
+  trades export holds it.
 - Unlucky: missed more than half of his NFL team's regular-season games in the window so far while
   listed IR, PUP or Out (nflverse injury reports, ``ffapp.injury_reports``);
   an unlucky pick is graded Unlucky in place of Bust (a hit stays a hit).
@@ -34,8 +42,8 @@ from ffapp.store import Store
 log = logging.getLogger(__name__)
 
 DYNASTY_LEAGUE_TYPE = 2  # Sleeper settings.type: 0 redraft, 1 keeper, 2 dynasty (rookie drafts)
-REDRAFT = {"kind": "redraft", "adp": "adp_half_ppr", "steal": 12, "hit": 0.75, "slots": 6, "window": 1}
-ROOKIE = {"kind": "rookie", "adp": "adp_dynasty_half_ppr", "steal": 6, "hit": 1.0, "slots": 3, "window": 2}
+REDRAFT = {"kind": "redraft", "adp": "adp_half_ppr", "steal": 12, "hit": 0.75, "slots": 6, "window": 1, "expected": "slot"}
+ROOKIE = {"kind": "rookie", "adp": "adp_dynasty_half_ppr", "steal": 6, "hit": 1.0, "slots": 3, "window": 3, "expected": "pick-values"}
 EXEMPT_POSITIONS = ("RB", "WR")
 EXEMPT_DEPTH = 2  # the two lowest ADPs left at the position
 
@@ -202,6 +210,46 @@ def window_for(pick: dict, season: str, rules: dict, facts: dict[str, SeasonFact
     return Window(round(war, 4), games, possible, (played / weeks) if weeks else 0.0, complete, injured)
 
 
+def rookie_curve(pick: dict, model: dict | None) -> list[float] | None:
+    """The mean season WAR, season by season, of the pick's round and third of the round in the pick
+    values (4.11.2.4); None outside the rounds the pick values cover or without a model."""
+    from ffapp.pick_values import PER_ROUND, group_key, group_of
+
+    rnd, slot = int(pick["round"]), int(pick["draft_slot"])
+    if not model or not 1 <= slot <= PER_ROUND:
+        return None
+    group = (model.get("groups") or {}).get(group_key(*group_of((rnd - 1) * PER_ROUND + slot)))
+    return [float(x["mean"]) for x in group["seasons"]] if group else None
+
+
+def rookie_record(pick: dict, season: str, rules: dict, facts: dict[str, SeasonFacts | None], model: dict | None,
+                  own: dict[str, dict[str, float]] | None = None) -> tuple[list[dict], dict]:
+    """(track, career) of one rookie pick.
+
+    ``track`` (4.11.2.5): after each season of the grading window so far, the cumulative WAR, the
+    cumulative expected WAR and their difference. ``career`` (4.11.7): the same through the latest
+    stored season, with the WAR on the drafting Manager's roster (``own``: season -> WAR there). A
+    season in progress counts its expected WAR by the share of its weeks played (4.11.2.2.1)."""
+    pid, curve = pick["player_id"], rookie_curve(pick, model)
+    track, war, expected, mine, through = [], 0.0, 0.0, 0.0, None
+    n = 0
+    while (f := facts.get(str(int(season) + n))) is not None:
+        s = str(int(season) + n)
+        share = 1.0 if f.complete else (f.played / f.weeks if f.weeks else 0.0)
+        war += f.war.get(pid, 0.0)
+        mine += (own or {}).get(s, 0.0)
+        if curve is not None and n < len(curve):
+            expected += curve[n] * share
+        through = s
+        if n < rules["window"]:
+            exp = None if curve is None else round(expected, 2)
+            track.append({"season": s, "war": round(war, 2), "expected": exp, "gap": None if exp is None else round(war - expected, 2)})
+        n += 1
+    exp = None if curve is None else round(expected, 2)
+    career = {"war": round(war, 2), "own": round(mine, 2), "expected": exp, "gap": None if exp is None else round(war - expected, 2), "through": through}
+    return track, career
+
+
 def regular_weeks_guess(facts: dict[str, SeasonFacts | None], season: str) -> int:
     f = facts.get(season)
     return f.weeks if f else 14
@@ -214,8 +262,10 @@ def slot_war(pick_no: int, history: list[tuple[int, float]], slots: int) -> floa
 
 
 def grade_draft(draft: dict, season: str, rules: dict, adp: dict, facts: dict, history: list[tuple[int, float]],
-                owners: dict[int, str], slot_owner: dict[int, str]) -> list[dict]:
-    """Every pick of one draft with both grades, ranks and games."""
+                owners: dict[int, str], slot_owner: dict[int, str], model: dict | None = None,
+                own: dict[str, dict[str, dict[str, float]]] | None = None) -> list[dict]:
+    """Every pick of one draft with both grades, ranks and games. ``model`` is the pick values model
+    (rookie drafts); ``own`` is Player id -> season -> Manager -> WAR on that Manager's roster."""
     picks = sorted(draft.get("picks") or [], key=lambda p: p["pick_no"])
     teams = int(((draft.get("draft") or {}).get("settings") or {}).get("teams") or 12)
     diffs = adp_differences(picks, adp, rules)
@@ -230,9 +280,19 @@ def grade_draft(draft: dict, season: str, rules: dict, adp: dict, facts: dict, h
     out = []
     for p in picks:
         pid, meta, w = p["player_id"], p.get("metadata") or {}, windows[p["player_id"]]
-        base = slot_war(p["pick_no"], history, rules["slots"]) if not p.get("is_keeper") else None
-        scaled = None if base is None else round(base * (1.0 if w.complete else w.share), 2)
+        user = owners.get(int(p["roster_id"])) if p.get("roster_id") is not None else None
+        record = {}
+        if rules["kind"] == "rookie":
+            mine = {s: by.get(user, 0.0) for s, by in ((own or {}).get(pid) or {}).items()}
+            track, career = rookie_record(p, season, rules, facts, model, mine)
+            scaled = track[-1]["expected"] if track else None       # expected WAR over the window so far (4.11.2.4)
+            record = {"track": track, "career": career}
+        else:
+            base = slot_war(p["pick_no"], history, rules["slots"]) if not p.get("is_keeper") else None
+            scaled = None if base is None else round(base * (1.0 if w.complete else w.share), 2)
         gap = None if scaled is None else round(w.war - scaled, 2)
+        if record and record["track"]:
+            gap = record["track"][-1]["gap"]       # one rounding for the pick's grade and its record by season
         unlucky = w.possible > 0 and w.injured > w.possible / 2   # missed over half his team's games injured (4.11.2.3)
         hit_bust = None
         if gap is not None and gap >= rules["hit"]:
@@ -241,7 +301,6 @@ def grade_draft(draft: dict, season: str, rules: dict, adp: dict, facts: dict, h
             hit_bust = "unlucky"        # in place of a bust (4.11.2.3.1)
         elif gap is not None and gap <= -rules["hit"]:
             hit_bust = "bust"
-        user = owners.get(int(p["roster_id"])) if p.get("roster_id") is not None else None
         slot_user = slot_owner.get(int(p["draft_slot"]), user)
         out.append({
             "no": p["pick_no"], "round": p["round"], "slot": p["draft_slot"], "label": pick_label(p["round"], p["pick_no"], teams),
@@ -251,6 +310,7 @@ def grade_draft(draft: dict, season: str, rules: dict, adp: dict, facts: dict, h
             **diffs[pid],
             "war": round(w.war, 2), "war_rank": war_rank[pid], "war_pos_rank": war_pos_rank[pid],
             "slot_war": scaled, "war_gap": gap, "hit_bust": hit_bust, "games": w.games, "games_possible": w.possible, "games_injured": w.injured,
+            **record,
         })
     return out
 
@@ -262,8 +322,9 @@ def pick_label(round_no: int, pick_no: int, teams: int) -> str:
 
 
 def summary(picks: list[dict], seasons: dict[int, str] | None = None) -> list[dict]:
-    """Per Manager: picks, mean ADP difference (0.1), mean WAR above slot WAR (0.01), total WAR, best
-    pick and unlucky picks, each pick counted for the Manager who made it (4.11.4, 4.11.4.1)."""
+    """Per Manager: picks, mean ADP difference (0.1), mean and total WAR above slot or expected WAR
+    (0.01), total WAR, best pick, and the counts of steals, reaches, hits, busts and unlucky picks,
+    each pick counted for the Manager who made it (4.11.4, 4.11.4.1)."""
     rows: dict[str, list[dict]] = {}
     for p in picks:
         if p["user"]:
@@ -277,6 +338,11 @@ def summary(picks: list[dict], seasons: dict[int, str] | None = None) -> list[di
             "user": user, "picks": len(mine),
             "adp_diff": round(mean(diffs), 1) if diffs else None,
             "war_gap": round(mean(p["war_gap"] for p in gaps), 2) if gaps else None,
+            "war_gap_total": round(sum(p["war_gap"] for p in gaps), 2) if gaps else None,
+            "steals": sum(1 for p in mine if p.get("steal_reach") == "steal"),
+            "reaches": sum(1 for p in mine if p.get("steal_reach") == "reach"),
+            "hits": sum(1 for p in mine if p["hit_bust"] == "hit"),
+            "busts": sum(1 for p in mine if p["hit_bust"] == "bust"),
             "war": round(sum(p["war"] for p in mine), 2),
             "best": None if best is None else {"label": best["label"], "season": best.get("season"), "player": best["player"],
                                                "war_gap": best["war_gap"]},
@@ -400,9 +466,72 @@ def round_slot_war(store: Store, config, league_key: str, rnd: int, teams: int =
     return round(mean(vals), 2) if vals else None
 
 
-def draft_export(store: Store, config, league_key: str) -> dict:
-    """The draft file for one league: every stored draft, graded, with both Managers summaries (4.11)."""
+def draft_classes(seasons: dict[str, dict]) -> list[dict]:
+    """Each rookie draft class on career WAR against expected, with the same per Manager (4.11.7.1)."""
+    out = []
+    for s, entry in seasons.items():
+        graded = [p for p in entry["picks"] if (p.get("career") or {}).get("gap") is not None]
+        if not graded:
+            continue
+        total = lambda rows: {"picks": len(rows), "war": round(sum(p["career"]["war"] for p in rows), 2),        # noqa: E731
+                              "expected": round(sum(p["career"]["expected"] for p in rows), 2),
+                              "gap": round(sum(p["career"]["war"] - p["career"]["expected"] for p in rows), 2)}
+        best = max(graded, key=lambda p: (p["career"]["gap"], -p["no"]))
+        by: dict[str, list[dict]] = {}
+        for p in graded:
+            if p["user"]:
+                by.setdefault(p["user"], []).append(p)
+        out.append({"season": s, **total(graded), "best": {"label": best["label"], "player": best["player"], "gap": best["career"]["gap"]},
+                    "managers": {u: total(rows) for u, rows in by.items()}})
+    out.sort(key=lambda c: (-c["gap"], c["season"]))
+    return out
+
+
+def trade_of(trades: dict | None, season: str, pick: dict) -> str | None:
+    """The trade that brought a pick to the Manager who made it (4.11.8), from the trades export:
+    the latest trade side of that Manager holding the drafted pick; failing that (the roster changed
+    Managers between the trade and the draft), the latest trade of that pick by anyone. None when
+    the trades export holds no trade of the pick."""
+    if not trades or not pick.get("user") or pick["user"] == pick.get("slot_user"):
+        return None
+    when = {t["tx"]: t.get("ts") or 0 for t in trades.get("trades") or []}
+    pid, mine, anyone = str(pick["player"]["id"]), [], []
+    for node_id, node in (trades.get("nodes") or {}).items():
+        tx, _, user = node_id.partition(":")
+        for a in node.get("assets") or []:
+            if a.get("kind") != "pick" or str(a.get("season")) != season:
+                continue
+            if str(a.get("pid")) == pid and user == pick["user"]:
+                mine.append((when.get(tx, 0), tx))
+            elif str(a.get("pid")) == pid or str((a.get("became") or {}).get("pid")) == pid:
+                anyone.append((when.get(tx, 0), tx))
+    found = mine or anyone
+    return max(found)[1] if found else None
+
+
+def own_roster_war(store: Store, league_key: str, roster_war: dict | None = None) -> dict[str, dict[str, dict[str, float]]]:
+    """Player id -> season -> Manager -> WAR on that Manager's roster, from the roster WAR records (3.3.9):
+    the build's own ``roster_war`` export when given, else built here."""
+    if roster_war is None:
+        from ffapp.roster_war import roster_war_export
+
+        roster_war = roster_war_export(store, league_key)
+    body = roster_war or {}
+    return {pid: {s: dict(rec.get("rosters") or {}) for s, rec in (p.get("seasons") or {}).items()}
+            for pid, p in (body.get("players") or {}).items()}
+
+
+def draft_export(store: Store, config, league_key: str, trades: dict | None = None, roster_war: dict | None = None) -> dict:
+    """The draft file for one league: every stored draft, graded, with both Managers summaries (4.11).
+    ``trades`` is the league's trades export, used to name each traded pick's trade (4.11.8);
+    ``roster_war`` is its WAR by roster export, so the build makes those records once."""
     seasons, facts, rules, windows_by_season, history = slot_history(store, config, league_key)
+    rookie = rules["kind"] == "rookie"
+    model = own = None
+    if rookie and seasons:
+        from ffapp.pick_values import read_model
+
+        model, own = read_model(store), own_roster_war(store, league_key, roster_war)
 
     out_seasons, everything = {}, []
     for s in seasons:
@@ -410,9 +539,11 @@ def draft_export(store: Store, config, league_key: str) -> dict:
         owners = roster_owners(store, league_key, s)
         slot_roster = {int(k): int(v) for k, v in ((stored.get("draft") or {}).get("slot_to_roster_id") or {}).items() if v is not None}
         slot_owner = {slot: owners.get(rid) for slot, rid in slot_roster.items()}
-        picks = grade_draft(stored, s, rules, store.read_adp(s), facts, history, owners, slot_owner)
+        picks = grade_draft(stored, s, rules, store.read_adp(s), facts, history, owners, slot_owner, model, own)
         for p in picks:
             p["season"] = s
+            if (tx := trade_of(trades, s, p)):
+                p["trade"] = tx
         everything += picks
         d = stored.get("draft") or {}
         teams = int((d.get("settings") or {}).get("teams") or len(slot_owner) or 12)
@@ -431,9 +562,10 @@ def draft_export(store: Store, config, league_key: str) -> dict:
         "league_key": league_key,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "latest": seasons[-1] if seasons else None,
-        "rules": {k: rules[k] for k in ("kind", "steal", "hit", "slots", "window")},
+        "rules": {k: rules[k] for k in ("kind", "steal", "hit", "slots", "window", "expected")},
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "logo": m.logo, "avatar": m.avatar, "current": m.current}
                      for u, m in managers.items()},
         "seasons": out_seasons,
         "all_drafts": summary(everything),
+        **({"classes": draft_classes(out_seasons)} if rookie else {}),
     }

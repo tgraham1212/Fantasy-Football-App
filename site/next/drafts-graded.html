@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title data-copy="NX-707">How Drafts Are Graded: Taco Tuesdays at Chris Carter's (Redesign)</title>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="history.css?v=__BUILD__">
+  <link rel="stylesheet" href="history-trades.css?v=__BUILD__">
+</head>
+<body data-tab="history" data-old="league">
+  <header id="site-header" class="site-header"></header>
+  <main id="main" class="main" tabindex="-1">
+    <article class="sc-page">
+      <a id="sc-back" class="hx-link sc-back" href="history.html?tab=drafts" data-copy="NX-708">‹ Drafts</a>
+      <h1 data-copy="NX-709" class="page-title">How Drafts Are Graded</h1>
+      <p data-copy="NX-710">Every pick gets two grades: one for draft day and one for what the Player went on to do. Both show in the pick's cell, and the cell's shading follows whichever the draft has reached.</p>
+
+      <h2 id="dg-day" data-copy="NX-711">Steal and Reach</h2>
+      <p data-copy="NX-712">Draft day compares the pick with ADP, the wider market's order. In the redraft league a Steal went 12 or more picks later than the Player's ADP, and a Reach went 12 or more earlier. In a rookie draft the Players are ranked by ADP among that draft's Players, and the margin is 6 picks.</p>
+      <p data-copy="NX-713">The best running back or wide receiver left at his position is never a Reach. Keepers and Players without an ADP get no draft-day grade.</p>
+
+      <h2 id="dg-window" data-copy="NX-714">The Grading Window</h2>
+      <p data-copy="NX-715">A redraft pick is judged on that season alone. A rookie pick is judged on his first three seasons. WAR counts on every roster, so a Player traded away still counts for the pick that took him.</p>
+
+      <h2 id="dg-slot" data-copy="NX-716">Slot WAR (Redraft)</h2>
+      <p data-copy="NX-717">Slot WAR is what picks around that draft spot have averaged in this league: the mean WAR of the picks within six spots, across every finished draft, keepers left out. A first-round pick has a high bar to clear and a late pick a low one.</p>
+
+      <h2 id="dg-expected" data-copy="NX-718">Expected WAR (Rookie Drafts)</h2>
+      <p data-copy="NX-719">Expected WAR is what picks in that round and third of the round (early, middle or late) have earned by the same point in their careers, from the classes behind the pick values. It builds up season by season, so the bar a pick has to clear rises with it. <a href="../pick-values.html">How Pick Values Work</a> explains where those figures come from.</p>
+      <p data-copy="NX-720">Picks 1.01 to 1.04 share one expected line, as do the other thirds. Most groups after the first round expect less than zero WAR, so a late pick who only holds a roster spot grades about level.</p>
+      <p data-copy="NX-721">While a season is in progress, slot WAR and expected WAR count that season by the share of its weeks played.</p>
+
+      <h2 id="dg-result" data-copy="NX-722">Hit, Bust and Unlucky</h2>
+      <p data-copy="NX-723">A redraft pick is a Hit at 0.75 WAR or more above its slot WAR and a Bust at 0.75 or more below. A rookie pick is a Hit at 1.0 WAR or more above expected and a Bust at 1.0 or more below. A rookie pick's grade can change until his third season ends.</p>
+      <p data-copy="NX-724">A pick is Unlucky, not a Bust, when the Player missed more than half of his team's games while listed out, on injured reserve or unable to perform. A Hit stays a Hit.</p>
+      <p data-copy="NX-725">The graph in a rookie pick's cell shows his WAR minus expected after each season, between the Hit line and the Bust line.</p>
+
+      <h2 id="dg-career" data-copy="NX-726">Careers and Draft Classes</h2>
+      <p data-copy="NX-727">After the window a rookie pick's career WAR goes on counting against expected WAR, for up to eight seasons. A draft class is the sum over its picks, which is how classes are ranked by year and by Manager. Each pick counts for the Manager who made it, traded picks included.</p>
+    </article>
+  </main>
+  <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
+  <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="drafts-graded.js?v=__BUILD__"></script>
+</body>
+</html>

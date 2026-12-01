@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1604 728.5" width="1604" height="728.5" role="img" aria-labelledby="draft-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1604 823.0" width="1604" height="823.0" role="img" aria-labelledby="draft-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
 <style>
 .grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
 .g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
@@ -11,11 +11,11 @@
 .e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
 .lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
 </style>
-<rect width="1604" height="728.5" fill="#ffffff"/>
+<rect width="1604" height="823.0" fill="#ffffff"/>
 <title id="draft-t">How the draft grades are made: their sources, where the data is stored, the calculations in order, the draft file and the page that shows it</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
 <text x="24" y="34" class="gl" text-anchor="start">HOW THE DRAFT GRADES ARE MADE</text>
-<rect x="24" y="64" width="250" height="536.5" rx="10" class="grp g1"/>
+<rect x="24" y="64" width="250" height="631.0" rx="10" class="grp g1"/>
 <text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
 <text x="38" y="106" class="gs" text-anchor="start">Fetched by each cold run</text>
 <rect x="36" y="122" width="226" height="76.5" rx="8" class="st"/>
@@ -43,7 +43,13 @@
 <text x="48" y="496.0" class="stt" text-anchor="start">League Configuration</text>
 <text x="48" y="513.5" class="sd" text-anchor="start">The redraft league&#x27;s keepers from</text>
 <text x="48" y="529.0" class="sd" text-anchor="start">2025 on, by Sleeper id</text>
-<rect x="308" y="64" width="270" height="536.5" rx="10" class="grp g2"/>
+<rect x="36" y="549.0" width="226" height="76.5" rx="8" class="st"/>
+<text x="48" y="569.0" class="stt" text-anchor="start">Pick Values, WAR by Roster, Trades</text>
+<text x="252" y="569.0" class="ref" text-anchor="end">Calc 27, 31, 28</text>
+<text x="48" y="586.5" class="sd" text-anchor="start">Rookie expected WAR by round and</text>
+<text x="48" y="602.0" class="sd" text-anchor="start">third; WAR on the drafter&#x27;s roster;</text>
+<text x="48" y="617.5" class="sd" text-anchor="start">which trade holds a traded pick</text>
+<rect x="308" y="64" width="270" height="631.0" rx="10" class="grp g2"/>
 <text x="322" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
 <text x="322" y="106" class="gs" text-anchor="start">Records in git; rebuilt files in the build cache</text>
 <rect x="320" y="122" width="246" height="76.5" rx="8" class="st"/>
@@ -64,7 +70,7 @@
 <text x="332" y="376.5" class="stt" text-anchor="start">Injury Reports</text>
 <text x="332" y="394.0" class="path" text-anchor="start">data/injury-reports/</text>
 <text x="332" y="409.5" class="sd" text-anchor="start">One file per season, by week</text>
-<rect x="612" y="64" width="290" height="536.5" rx="10" class="grp g3"/>
+<rect x="612" y="64" width="290" height="631.0" rx="10" class="grp g3"/>
 <text x="626" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
 <text x="626" y="106" class="gs" text-anchor="start">In this order, every build</text>
 <rect x="624" y="122" width="266" height="76.5" rx="8" class="st"/>
@@ -74,43 +80,51 @@
 <text x="636" y="175.0" class="sd" text-anchor="start">(rookie draft); +/-12 or +/-6 picks;</text>
 <text x="636" y="190.5" class="sd" text-anchor="start">best RB/WR left is never a reach</text>
 <rect x="624" y="216.5" width="266" height="76.5" rx="8" class="st"/>
-<text x="636" y="236.5" class="stt" text-anchor="start">Slot WAR</text>
+<text x="636" y="236.5" class="stt" text-anchor="start">Slot WAR and Expected WAR</text>
 <text x="880" y="236.5" class="ref" text-anchor="end">Calc 25</text>
-<text x="636" y="254.0" class="sd" text-anchor="start">Mean window WAR of picks within 6</text>
-<text x="636" y="269.5" class="sd" text-anchor="start">(redraft) or 3 slots (rookie draft);</text>
-<text x="636" y="285.0" class="sd" text-anchor="start">scaled while the window is in progress</text>
+<text x="636" y="254.0" class="sd" text-anchor="start">Redraft: mean WAR of picks within 6</text>
+<text x="636" y="269.5" class="sd" text-anchor="start">slots. Rookie: the pick values&#x27; season</text>
+<text x="636" y="285.0" class="sd" text-anchor="start">means over three seasons, so far</text>
 <path d="M757.0 199.5 V213.5" class="e" marker-end="url(#a)"/>
 <rect x="624" y="311.0" width="266" height="76.5" rx="8" class="st"/>
 <text x="636" y="331.0" class="stt" text-anchor="start">Hit/Bust and Unlucky</text>
 <text x="880" y="331.0" class="ref" text-anchor="end">Calc 25</text>
-<text x="636" y="348.5" class="sd" text-anchor="start">WAR minus slot WAR: +/-0.75 or +/-1.0;</text>
-<text x="636" y="364.0" class="sd" text-anchor="start">over half his team&#x27;s games missed</text>
-<text x="636" y="379.5" class="sd" text-anchor="start">injured (IR, PUP, Out): Unlucky</text>
+<text x="636" y="348.5" class="sd" text-anchor="start">WAR minus slot WAR +/-0.75, or minus</text>
+<text x="636" y="364.0" class="sd" text-anchor="start">expected WAR +/-1.0; over half his</text>
+<text x="636" y="379.5" class="sd" text-anchor="start">team&#x27;s games missed injured: Unlucky</text>
 <path d="M757.0 294.0 V308.0" class="e" marker-end="url(#a)"/>
 <rect x="624" y="405.5" width="266" height="76.5" rx="8" class="st"/>
-<text x="636" y="425.5" class="stt" text-anchor="start">Keepers (Redraft)</text>
+<text x="636" y="425.5" class="stt" text-anchor="start">Rookie Picks Over Time</text>
 <text x="880" y="425.5" class="ref" text-anchor="end">Calc 25</text>
-<text x="636" y="443.0" class="sd" text-anchor="start">Kept all season by the drafting</text>
-<text x="636" y="458.5" class="sd" text-anchor="start">Manager: eligible at one round higher;</text>
-<text x="636" y="474.0" class="sd" text-anchor="start">kept this year: a 1st; never a third</text>
+<text x="636" y="443.0" class="sd" text-anchor="start">Record by season, career on every</text>
+<text x="636" y="458.5" class="sd" text-anchor="start">roster and the drafter&#x27;s, draft</text>
+<text x="636" y="474.0" class="sd" text-anchor="start">classes; a traded pick&#x27;s trade</text>
 <path d="M757.0 388.5 V402.5" class="e" marker-end="url(#a)"/>
 <rect x="624" y="500.0" width="266" height="76.5" rx="8" class="st"/>
-<text x="636" y="520.0" class="stt" text-anchor="start">Managers Summary</text>
+<text x="636" y="520.0" class="stt" text-anchor="start">Keepers (Redraft)</text>
 <text x="880" y="520.0" class="ref" text-anchor="end">Calc 25</text>
-<text x="636" y="537.5" class="sd" text-anchor="start">Per draft and all drafts: picks, mean</text>
-<text x="636" y="553.0" class="sd" text-anchor="start">ADP difference and WAR above slot,</text>
-<text x="636" y="568.5" class="sd" text-anchor="start">total WAR, best pick, unlucky picks</text>
+<text x="636" y="537.5" class="sd" text-anchor="start">Kept all season by the drafting</text>
+<text x="636" y="553.0" class="sd" text-anchor="start">Manager: eligible at one round higher;</text>
+<text x="636" y="568.5" class="sd" text-anchor="start">kept this year: a 1st; never a third</text>
 <path d="M757.0 483.0 V497.0" class="e" marker-end="url(#a)"/>
-<rect x="936" y="64" width="310" height="536.5" rx="10" class="grp g4"/>
+<rect x="624" y="594.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="636" y="614.5" class="stt" text-anchor="start">Managers Summary</text>
+<text x="880" y="614.5" class="ref" text-anchor="end">Calc 25</text>
+<text x="636" y="632.0" class="sd" text-anchor="start">Per draft and all drafts: picks, mean</text>
+<text x="636" y="647.5" class="sd" text-anchor="start">and total WAR above slot or expected,</text>
+<text x="636" y="663.0" class="sd" text-anchor="start">counts of steals to unlucky picks</text>
+<path d="M757.0 577.5 V591.5" class="e" marker-end="url(#a)"/>
+<rect x="936" y="64" width="310" height="631.0" rx="10" class="grp g4"/>
 <text x="950" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
 <text x="950" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
-<rect x="948" y="122" width="286" height="76.5" rx="8" class="st rebuilt"/>
+<rect x="948" y="122" width="286" height="92.0" rx="8" class="st rebuilt"/>
 <text x="960" y="142" class="stt" text-anchor="start">Draft File</text>
 <text x="1224" y="142" class="ref" text-anchor="end">Calc 25</text>
 <text x="960" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;/draft.json</text>
-<text x="960" y="175.0" class="sd" text-anchor="start">Every stored draft&#x27;s graded picks</text>
-<text x="960" y="190.5" class="sd" text-anchor="start">and both Managers summaries</text>
-<rect x="1280" y="64" width="300" height="536.5" rx="10" class="grp g5"/>
+<text x="960" y="175.0" class="sd" text-anchor="start">Every stored draft&#x27;s graded picks,</text>
+<text x="960" y="190.5" class="sd" text-anchor="start">both Managers summaries and the</text>
+<text x="960" y="206.0" class="sd" text-anchor="start">dynasty league&#x27;s draft classes</text>
+<rect x="1280" y="64" width="300" height="631.0" rx="10" class="grp g5"/>
 <text x="1294" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
 <text x="1294" y="106" class="gs" text-anchor="start">fantasyfoosball.net</text>
 <rect x="1292" y="122" width="276" height="107.5" rx="8" class="st"/>
@@ -124,15 +138,21 @@
 <text x="1304" y="261.5" class="stt" text-anchor="start">Managers Page: Roster Card</text>
 <text x="1304" y="279.0" class="sd" text-anchor="start">Gold KE badge on keeper-eligible</text>
 <text x="1304" y="294.5" class="sd" text-anchor="start">Players (redraft)</text>
-<path d="M277 332.25 H304" class="e" marker-end="url(#a)"/>
-<path d="M581 332.25 H608" class="e" marker-end="url(#a)"/>
-<path d="M905 332.25 H932" class="e" marker-end="url(#a)"/>
-<path d="M1249 332.25 H1276" class="e" marker-end="url(#a)"/>
-<rect x="26" y="619.5" width="22" height="13" rx="3" class="st"/>
-<text x="56" y="630.5" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
-<rect x="366" y="619.5" width="22" height="13" rx="3" class="st rebuilt"/>
-<text x="396" y="630.5" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
-<text x="1580" y="630.5" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
-<text x="24" y="656.5" class="lg"><tspan class="lgn">Sync:</tspan> every cold run fetches a draft until it is complete, and each season&#x27;s ADP once its drafts are complete</text>
-<text x="24" y="680.5" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the draft file from the stored data</text>
+<rect x="1292" y="314.5" width="276" height="92.0" rx="8" class="st"/>
+<text x="1304" y="334.5" class="stt" text-anchor="start">/next/ History: Drafts</text>
+<text x="1304" y="352.0" class="sd" text-anchor="start">Board by the draft&#x27;s state: Steal or</text>
+<text x="1304" y="367.5" class="sd" text-anchor="start">Reach, then Hit, Bust or Unlucky,</text>
+<text x="1304" y="383.0" class="sd" text-anchor="start">then each pick&#x27;s graph; Table;</text>
+<text x="1304" y="398.5" class="sd" text-anchor="start">selected picks chart; classes ranked</text>
+<path d="M277 379.5 H304" class="e" marker-end="url(#a)"/>
+<path d="M581 379.5 H608" class="e" marker-end="url(#a)"/>
+<path d="M905 379.5 H932" class="e" marker-end="url(#a)"/>
+<path d="M1249 379.5 H1276" class="e" marker-end="url(#a)"/>
+<rect x="26" y="714.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="725.0" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="714.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="725.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1580" y="725.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="751.0" class="lg"><tspan class="lgn">Sync:</tspan> every cold run fetches a draft until it is complete, and each season&#x27;s ADP once its drafts are complete</text>
+<text x="24" y="775.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the draft file from the stored data</text>
 </svg>

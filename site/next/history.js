@@ -2,11 +2,12 @@
    docs/next-site.md).
 
    The address holds what is shown (next-history-a design.md, decision 2; next-history-b design.md, decision 2):
-   tab (overview | records | trades), cat, pos, season, mgr, manager (the former Manager card), and on Trades
-   sort, dir, all, trade, view and side. Overview and the Record Book are drawn from records.json, managers.json,
-   schedule.json (the latest finished week) and the league export (the Title Forecast); Trades from trades.json,
-   fetched when the tab first opens. Drafts opens the current site until next-history-c. The shell calls the
-   draw again on every update; opened rows, filters, focus and the scroll position survive the redraw. */
+   tab (overview | records | trades | drafts), cat, pos, season, mgr, manager (the former Manager card), on Trades
+   sort, dir, all, trade, view and side, and on Drafts draft, dview, dmgr and picks (next-history-c design.md,
+   decision 6). Overview and the Record Book are drawn from records.json, managers.json, schedule.json (the
+   latest finished week) and the league export (the Title Forecast); Trades from trades.json and Drafts from
+   draft.json, each fetched when its tab first opens. The shell calls the draw again on every update; opened
+   rows, filters, focus and the scroll position survive the redraw. */
 
 import { onShell, withLeague } from "./shell.js?v=__BUILD__";
 import { fetchData } from "../data.js?v=__BUILD__";
@@ -17,10 +18,16 @@ import { championsHtml, standingsHtml, leagueRecordsHtml, titlesHtml, cardHtml }
 import { recordBookHtml, top25Html, kindOf, TEAM_CATS, PLAYER_CATS } from "./history-records.js?v=__BUILD__";
 import { tradesTabHtml } from "./history-trades.js?v=__BUILD__";
 import { tradePageHtml } from "./history-trade.js?v=__BUILD__";
+import { draftsTabHtml, MAX_PICKS } from "./history-drafts.js?v=__BUILD__";
 
-const page = { snap: null, files: {}, open: new Set(), branches: new Set(), opener: null, drawn: false, scrolledTo: null, focusTitle: false };
+const page = { snap: null, files: {}, open: new Set(), branches: new Set(), opener: null, drawn: false, scrolledTo: null, focusTitle: false,
+  dsort: { key: "no", dir: "asc" }, pickFull: false };
 const TRADE_KEYS = ["sort", "dir", "all", "trade", "view", "side"];
-const tabOf = (p) => (p.get("tab") === "records" ? "records" : p.get("tab") === "trades" ? "trades" : "overview");
+const DRAFT_KEYS = ["draft", "dview", "dmgr", "picks"];
+const TABS = ["records", "trades", "drafts"];
+const tabOf = (p) => (TABS.includes(p.get("tab")) ? p.get("tab") : "overview");
+const picksOf = (p) => (p.get("picks") || "").split(",").filter(Boolean);
+const PHONE = window.matchMedia("(max-width: 699px)");   /* Drafts draws its phone layout or its board, not both */
 const params = () => new URLSearchParams(location.search);
 
 function setParams(changes, push = false) {
@@ -38,7 +45,8 @@ function ctxOf(snap) {
   const byUser = new Map(((page.files.managers || {}).managers || []).map((m) => [String(m.user_id), m]));
   const teams = new Map((L.teams || []).map((t) => [String(t.user_id), t]));
   const T = page.files.trades || null;
-  const known = { ...((T || {}).managers || {}), ...(R.managers || {}) };
+  const D = page.files.drafts || null;
+  const known = { ...((D || {}).managers || {}), ...((T || {}).managers || {}), ...(R.managers || {}) };
   const isCurrent = (u) => teams.has(String(u)) || !!(known[u] && known[u].current);
   const p = params();
   const listQuery = (changes = {}) => {
@@ -70,15 +78,23 @@ function ctxOf(snap) {
     listHref: (changes) => withLeague(`history.html?${listQuery(changes)}`),
     tradeHref: (tx, extra = {}) => withLeague(`history.html?${listQuery({ trade: tx, ...extra })}`),
     scoredHref: withLeague("trades-scored.html"),
+    D, df: { draft: p.get("draft") || "", view: p.get("dview") === "table" ? "table" : "board", mgr: p.get("dmgr") || "", picks: picksOf(p),
+      sort: page.dsort.key, dir: page.dsort.dir, full: page.pickFull, phone: PHONE.matches },
+    draftHref: (changes = {}) => {
+      const q = new URLSearchParams({ tab: "drafts" });
+      for (const [k, v] of Object.entries(changes)) if (v != null && v !== "") q.set(k, v);
+      return withLeague(`history.html?${q}`);
+    },
+    gradedHref: withLeague("drafts-graded.html"),
   };
 }
 
-function tabsHtml(tab, key) {
+function tabsHtml(tab) {
   const link = (k, href, on) => `<a class="hx-tab" href="${href}"${on ? ' aria-current="page"' : ""}${k ? ` data-tab-link="${k}"` : ""}>${escapeHtml(H.tabs[k || "trades"])}</a>`;
   return link("overview", withLeague("history.html"), tab === "overview")
     + link("records", withLeague("history.html?tab=records"), tab === "records")
     + link("trades", withLeague("history.html?tab=trades"), tab === "trades")
-    + `<a class="hx-tab" href="../#${key}/league/draft">${escapeHtml(H.tabs.drafts)}</a>`;
+    + link("drafts", withLeague("history.html?tab=drafts"), tab === "drafts");
 }
 
 function fill(id, html) {
@@ -91,9 +107,10 @@ function fill(id, html) {
 /* The focused filter control, found again after a redraw. */
 function focusKey() {
   const a = document.activeElement;
-  const box = a && a.closest && a.closest("#hx-book, #hx-trades, #hx-trade");
+  const box = a && a.closest && a.closest("#hx-book, #hx-trades, #hx-trade, #hx-drafts");
   if (!box) return null;
-  for (const attr of ["data-kind", "data-season-f", "data-pos", "data-filter", "data-tsort", "data-tdir", "data-tall", "data-tmgr-row", "data-tview", "data-tside", "data-branch"]) {
+  for (const attr of ["data-kind", "data-season-f", "data-pos", "data-filter", "data-tsort", "data-tdir", "data-tall", "data-tmgr-row", "data-tview", "data-tside", "data-branch",
+    "data-dview", "data-pick", "data-dsort", "data-dmgr-row", "data-clearpicks"]) {   /* data-pick: the card's button */
     if (a.hasAttribute(attr)) return `#${box.id} [${attr}="${a.getAttribute(attr)}"]`;
   }
   return null;
@@ -113,23 +130,34 @@ function drawTrades(ctx, on) {
   document.body.dataset.historyTrade = trade ? ctx.tx : "";
 }
 
+/* The Drafts tab's sections (4.14.10). */
+const DRAFT_SLOTS = ["empty", "head", "board", "chart", "scatter", "managers", "ranked", "each", "all", "keepers"];
+function drawDrafts(ctx, on) {
+  const parts = on && page.files.drafts ? draftsTabHtml(ctx) : {};
+  for (const k of DRAFT_SLOTS) fill(`dr-${k}`, parts[k] || "");
+  document.getElementById("hx-drafts").hidden = !on;
+}
+
 function draw() {
   const snap = page.snap;
   if (!snap || !page.files.records) return;
   const keepY = window.scrollY;
   const keepTreeX = (document.querySelector(".tt-desk") || {}).scrollLeft || 0;   /* a wide tree keeps its place (4.14.9.5.3.2) */
+  const keepBoardX = (document.querySelector(".dc-scroll, .dt-scroll") || {}).scrollLeft || 0;
   const refocus = focusKey();
   const ctx = ctxOf(snap);
   const tab = tabOf(params());
   document.body.dataset.historyTab = tab;
   const nav = document.getElementById("hx-tabs");
   nav.setAttribute("aria-label", H.tabsLabel);
-  nav.innerHTML = tabsHtml(tab, snap.league.key);
+  nav.innerHTML = tabsHtml(tab);
   const overview = tab === "overview";
   const trades = tab === "trades";
   if (tab === "records" && !page.files.book) loadBook();
   if (trades && !page.files.trades) loadTrades();
-  const waiting = (tab === "records" && !page.files.book) || (trades && !page.files.trades);
+  const drafts = tab === "drafts";
+  if (drafts && !page.files.drafts) loadDrafts();
+  const waiting = (tab === "records" && !page.files.book) || (trades && !page.files.trades) || (drafts && !page.files.drafts);
   fill("hx-champs", overview ? championsHtml(ctx) : "");
   fill("hx-standings", overview ? standingsHtml(ctx) : "");
   fill("hx-records", overview ? leagueRecordsHtml(ctx) : "");
@@ -137,6 +165,7 @@ function draw() {
   document.getElementById("hx-overview").hidden = !overview;
   fill("hx-book", tab === "records" && page.files.book ? recordBookHtml(ctx) : "");
   drawTrades(ctx, trades);
+  drawDrafts(ctx, drafts);
   if (waiting) return;
   document.querySelector("#hx-dialog .hx-close").textContent = RB.close;
   fitNames(document.getElementById("main"));
@@ -145,6 +174,7 @@ function draw() {
 
   if (page.drawn) window.scrollTo(0, keepY);
   if (page.drawn && keepTreeX) { const tree = document.querySelector(".tt-desk"); if (tree) tree.scrollLeft = keepTreeX; }
+  if (page.drawn && keepBoardX) { const board = document.querySelector(".dc-scroll, .dt-scroll"); if (board) board.scrollLeft = keepBoardX; }
   if (tab === "records" && ctx.target && window.matchMedia("(min-width: 700px)").matches) {
     const el = document.getElementById(`rb-${ctx.target}`);
     if (el) el.scrollIntoView({ block: "start" });
@@ -190,7 +220,8 @@ function wire() {
     if (tabLink) {
       e.preventDefault();
       const to = tabLink.dataset.tabLink;
-      setParams({ tab: to === "overview" ? null : to, cat: null, kind: null, season: null, mgr: null, pos: null, ...Object.fromEntries(TRADE_KEYS.map((k) => [k, null])) }, true);
+      setParams({ tab: to === "overview" ? null : to, cat: null, kind: null, season: null, mgr: null, pos: null, ...Object.fromEntries([...TRADE_KEYS, ...DRAFT_KEYS].map((k) => [k, null])) }, true);
+      page.pickFull = false;
       window.scrollTo(0, 0);
       page.drawn = false;
       return draw();
@@ -204,6 +235,29 @@ function wire() {
       page.focusTitle = !!params().get("trade");
       return draw();
     }
+    /* Drafts (4.14.10.5, 4.14.10.6, 4.14.10.8.1) */
+    const dview = t.closest("[data-dview]");
+    if (dview) { setParams({ dview: dview.dataset.dview === "table" ? "table" : null }); return draw(); }
+    const card = t.closest("a, select") ? null : t.closest("[data-select]");      /* anywhere in the card, links aside */
+    if (card) {
+      const now = picksOf(params());
+      const label = card.dataset.select;
+      page.pickFull = !now.includes(label) && now.length >= MAX_PICKS;        /* a seventh pick is refused (4.14.10.6) */
+      if (!page.pickFull) setParams({ picks: (now.includes(label) ? now.filter((l) => l !== label) : [...now, label]).join(",") });
+      return draw();
+    }
+    const unpick = t.closest("[data-unpick]");
+    if (unpick) { page.pickFull = false; setParams({ picks: picksOf(params()).filter((l) => l !== unpick.dataset.unpick).join(",") }); return draw(); }
+    if (t.closest("[data-clearpicks]")) { page.pickFull = false; setParams({ picks: null }); return draw(); }
+    const dsort = t.closest("[data-dsort]");
+    if (dsort) {
+      const key = dsort.dataset.dsort;
+      const text = key === "no" || key === "mgr" || key === "player" || key === "adp";
+      page.dsort = page.dsort.key === key ? { key, dir: page.dsort.dir === "asc" ? "desc" : "asc" } : { key, dir: text ? "asc" : "desc" };
+      return draw();
+    }
+    const dmgrRow = t.closest("[data-dmgr-row]");
+    if (dmgrRow) { setParams({ dmgr: params().get("dmgr") === dmgrRow.dataset.dmgrRow ? null : dmgrRow.dataset.dmgrRow }); return draw(); }
     const sortBtn = t.closest("[data-tsort]");
     if (sortBtn) { setParams({ sort: sortBtn.dataset.tsort === "date" ? null : sortBtn.dataset.tsort }); return draw(); }
     const dirBtn = t.closest("[data-tdir]");
@@ -269,6 +323,8 @@ function wire() {
     if (sel.dataset.filter === "tseason") setParams({ season: sel.value, all: null });
     if (sel.dataset.filter === "tmgr") setParams({ mgr: sel.value, all: null });
     if (sel.dataset.filter === "tsort") setParams({ sort: sel.value === "date" ? null : sel.value });
+    if (sel.dataset.filter === "dseason") { page.pickFull = false; setParams({ draft: sel.value, picks: null, dmgr: null }, true); }
+    if (sel.dataset.filter === "dmgr") setParams({ dmgr: sel.value });
     draw();
   });
 
@@ -293,9 +349,10 @@ async function load(snap) {
   const entry = leagueEntry(snap);
   const get = (e) => (e && e.file ? fetchData(`data/${e.file}`).catch(() => null) : null);
   const [records, managers, schedule] = await Promise.all([get(entry.records), get(entry.managers), get(entry.schedule)]);
-  page.files = { records, managers, schedule, book: null, trades: null };
+  page.files = { records, managers, schedule, book: null, trades: null, drafts: null };
   page.bookLoading = null;
   page.tradesLoading = null;
+  page.draftsLoading = null;
   page.branches.clear();
   draw();
 }
@@ -320,9 +377,20 @@ function loadTrades() {
   });
 }
 
+/* The draft file (about 25 kB compressed for dynasty) loads only when the Drafts tab is opened (decision 11). */
+function loadDrafts() {
+  if (page.draftsLoading) return;
+  const entry = (leagueEntry(page.snap) || {}).draft || {};
+  page.draftsLoading = (entry.file ? fetchData(`data/${entry.file}`).catch(() => null) : Promise.resolve(null)).then((drafts) => {
+    page.files.drafts = drafts || { seasons: {}, managers: {}, rules: {} };
+    draw();
+  });
+}
+
 /* Categories known to the Record Book, for links from Week and Season (4.14.6.5). */
 export const CATEGORIES = [...TEAM_CATS, ...PLAYER_CATS];
 
 wire();
 onShell((snap) => { load(snap); });
 window.addEventListener("resize", () => fitNames(document.getElementById("main")));
+PHONE.addEventListener("change", () => { if (tabOf(params()) === "drafts") draw(); });

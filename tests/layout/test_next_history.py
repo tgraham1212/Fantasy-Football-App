@@ -47,20 +47,25 @@ def test_history_page(open_page):
 
 
 def test_sub_tabs(open_page):
-    """4.14.1: the Record Book in the address; Trades a tab of the page; Drafts on the current site."""
+    """4.14.1: the Record Book in the address; Trades and Drafts tabs of the page."""
     page = open_history(open_page, league="redraft")
     page.click("#hx-tabs a[data-tab-link='records']")
     page.wait_for_selector("#hx-book .rb-card")
     assert "tab=records" in page.url
     trades = page.locator("#hx-tabs a", has_text="Trades").get_attribute("href")
     assert trades.startswith("history.html?") and "tab=trades" in trades and "league=redraft" in trades
-    assert page.locator("#hx-tabs a", has_text="Drafts").get_attribute("href") == "../#redraft/league/draft"
+    drafts = page.locator("#hx-tabs a", has_text="Drafts").get_attribute("href")
+    assert drafts.startswith("history.html?") and "tab=drafts" in drafts and "league=redraft" in drafts
     page.go_back()
     page.wait_for_selector("#hx-champs .hc-card")
     assert "tab=records" not in page.url
     page.click("#hx-tabs a[data-tab-link='trades']")
     page.wait_for_selector("#tx-all .tl-row")
     assert "tab=trades" in page.url and page.locator("#hx-tabs a[aria-current='page']").inner_text() == "Trades"
+    page.click("#hx-tabs a[data-tab-link='drafts']")
+    page.wait_for_selector("#dr-board .dc-cell", state="attached")
+    assert "tab=drafts" in page.url and page.locator("#hx-tabs a[aria-current='page']").inner_text() == "Drafts"
+    assert page.locator("#hx-trades").is_hidden() and page.locator("#hx-overview").is_hidden()
 
 
 # -- Overview ------------------------------------------------------------------------------------------------

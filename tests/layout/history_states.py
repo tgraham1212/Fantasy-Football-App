@@ -1,7 +1,8 @@
 """History's states for the layout check (history-page 4.14; next-history-a design.md).
 
 Each state is the league's real files, edited: records.json and record-book.json (a champion for the current
-season, one finished season, tied ranks), schedule.json (the latest finished week) or trades.json (no trades). ``install_history(page, state)`` serves the
+season, one finished season, tied ranks), schedule.json (the latest finished week), trades.json (no trades), or for Drafts the league file (no week
+played yet) and draft.json (no stored ADP, no drafts). ``install_history(page, state)`` serves the
 edited files and reloads History. "now" serves the files unchanged.
 """
 
@@ -12,7 +13,7 @@ import json
 
 from tests.layout.controls import LEAGUE, SITE_DATA
 
-STATES = ("now", "complete", "first", "fresh", "tied", "notrades")
+STATES = ("now", "complete", "first", "fresh", "tied", "notrades", "predraft", "noadp", "nodrafts")
 
 
 def read(rel: str) -> dict:
@@ -72,6 +73,18 @@ def files_for(state: str) -> dict[str, dict]:
     if state == "notrades":  # a league before its first trade (4.14.9.6.1)
         t = read(f"{LEAGUE}/trades.json")
         return {f"{LEAGUE}/trades.json": {**t, "trades": [], "nodes": {}, "rankings": [], "superlatives": {}}}
+    if state == "nodrafts":  # a league with no stored draft (4.14.10.15)
+        return {f"{LEAGUE}/draft.json": {**read(f"{LEAGUE}/draft.json"), "seasons": {}, "classes": [], "all_drafts": [], "latest": None}}
+    if state in ("predraft", "noadp"):  # the latest draft before week 1 (4.14.10.2); "noadp" also has no stored ADP (4.14.10.15)
+        files = {f"{LEAGUE}.json": {**read(f"{LEAGUE}.json"), "as_of_week": 0}}
+        if state == "noadp":
+            d = copy.deepcopy(read(f"{LEAGUE}/draft.json"))
+            entry = d["seasons"][d["latest"]]
+            entry["has_adp"] = False
+            for p in entry["picks"]:
+                p.update({"adp": None, "adp_rank": None, "adp_pos_rank": None, "adp_diff": None, "steal_reach": None})
+            files[f"{LEAGUE}/draft.json"] = d
+        return files
     return {f"{LEAGUE}/records.json": records_for(state), f"{LEAGUE}/record-book.json": book_for(state), f"{LEAGUE}/schedule.json": schedule_for(state)}
 
 

@@ -1,11 +1,13 @@
-"""Draft grades (league-draft): Steal/Reach against ADP, Hit/Bust against slot WAR, Unlucky, summaries, export."""
+"""Draft grades (league-draft): Steal/Reach against ADP, Hit/Bust against slot WAR (redraft) or expected WAR (rookie
+drafts), Unlucky, the record by season, careers, classes, summaries, export."""
 from __future__ import annotations
 
 import json
 
 import pytest
 
-from ffapp.draft import REDRAFT, ROOKIE, adp_differences, draft_export, grade_draft, pick_label, season_facts, slot_war, summary
+from ffapp.draft import (REDRAFT, ROOKIE, adp_differences, draft_classes, draft_export, grade_draft, pick_label, season_facts, slot_war,
+                         summary, trade_of)
 from ffapp.store import Store, write_json
 
 
@@ -101,18 +103,95 @@ def full_stats(players, weeks=14, team="NYJ", skip=None):
 # -- 4.11.2 windows, slot WAR, hits, busts, unlucky -----------------------------------------------
 
 
+MODEL = {"groups": {"1-Early": {"seasons": [{"mean": m} for m in (0.41, 0.60, 0.53, 0.55)]}}}
+
+
+def rookie_seasons(store, picks, war_by_season, last_through=14, last_status="complete"):
+    """One stored dynasty season per entry of ``war_by_season`` (season -> pid -> WAR); the last may be in progress."""
+    seasons = sorted(war_by_season)
+    pids = [p["player_id"] for p in picks]
+    for s_ in seasons:
+        last = s_ == seasons[-1]
+        through = last_through if last else 14
+        write_season(store, "dyn", s_, "rookie", picks, war_by_season[s_], through=through, status=last_status if last else "complete",
+                     stats=full_stats(pids, through))
+    return {s_: season_facts(store, "dyn", s_) for s_ in seasons}
+
+
 def test_grading_window(tmp_path):
     store = Store(tmp_path)
     picks = [pick(1, "r", "RB", roster=1)]
-    write_season(store, "dyn", "2025", "rookie", picks, {"r": 0.6}, stats=full_stats(["r"]))
-    write_json(store.season_dir("dyn", "2026") / "league.json", league("2026", "rookie", "in_season"))
-    write_json(store.root / "war" / "dyn" / "2026.json", {"through_week": 12, "players": {"r": {"war": 0.8}}})
-    for w in range(1, 13):
-        write_json(store.stats_path("2026", w), full_stats(["r"], 12, team="DAL")[w])
-    facts = {s: season_facts(store, "dyn", s) for s in ("2025", "2026")}
-    out = grade_draft(store.read_draft("dyn", "2025"), "2025", ROOKIE, {}, facts, [], {1: "u1"}, {1: "u1"})
-    assert out[0]["war"] == 1.4, "WAR on every roster over the draft season and the next"
-    assert out[0]["games"] == 26 and out[0]["games_possible"] == 26
+    facts = rookie_seasons(store, picks, {"2024": {"r": 0.6}, "2025": {"r": 0.8}, "2026": {"r": 0.3}}, last_through=12, last_status="in_season")
+    out = grade_draft(store.read_draft("dyn", "2024"), "2024", ROOKIE, {}, facts, [], {1: "u1"}, {1: "u1"})
+    assert ROOKIE["window"] == 3 and REDRAFT["window"] == 1
+    assert out[0]["war"] == 1.7, "WAR on every roster over the draft season and the next two"
+    assert out[0]["games"] == 40 and out[0]["games_possible"] == 40
+
+
+def test_rookie_expected_war(tmp_path):
+    """4.11.2.4: the sum of the group's season means over the window's seasons so far."""
+    store = Store(tmp_path)
+    picks = [pick(2, "a", "RB", roster=1), pick(40, "late", "WR", rnd=4, slot=4, roster=2)]
+    facts = rookie_seasons(store, picks, {"2022": {"a": 0.2}, "2023": {"a": 0.2}, "2024": {"a": 0.1}, "2025": {"a": 3.0}})
+    out = {p["player"]["id"]: p for p in grade_draft(store.read_draft("dyn", "2022"), "2022", ROOKIE, {}, facts, [], {1: "u1", 2: "u2"}, {}, MODEL)}
+    assert out["a"]["slot_war"] == 1.54, "0.41 + 0.60 + 0.53; the fourth season is outside the window"
+    assert out["a"]["war"] == 0.5 and out["a"]["war_gap"] == -1.04 and out["a"]["hit_bust"] == "bust"
+    assert out["late"]["slot_war"] is None and out["late"]["hit_bust"] is None, "no pick values past round 3"
+    no_model = grade_draft(store.read_draft("dyn", "2022"), "2022", ROOKIE, {}, facts, [], {1: "u1", 2: "u2"}, {})
+    assert no_model[0]["slot_war"] is None
+
+
+def test_record_by_season(tmp_path):
+    """4.11.2.5: cumulative WAR, expected WAR and their difference after each season of the window so far."""
+    store = Store(tmp_path)
+    picks = [pick(1, "a", "RB", roster=1)]
+    facts = rookie_seasons(store, picks, {"2025": {"a": 0.9}, "2026": {"a": 1.4}})
+    out = grade_draft(store.read_draft("dyn", "2025"), "2025", ROOKIE, {}, facts, [], {1: "u1"}, {}, MODEL)[0]
+    assert out["track"] == [{"season": "2025", "war": 0.9, "expected": 0.41, "gap": 0.49},
+                            {"season": "2026", "war": 2.3, "expected": 1.01, "gap": 1.29}]
+    assert out["hit_bust"] == "hit"
+
+
+def test_career_record(tmp_path):
+    """4.11.7: career WAR on every roster, on the drafting Manager's roster, and career expected WAR."""
+    store = Store(tmp_path)
+    picks = [pick(1, "a", "RB", roster=1)]
+    facts = rookie_seasons(store, picks, {"2022": {"a": 0.4}, "2023": {"a": 0.6}, "2024": {"a": 1.0}, "2025": {"a": 2.0}})
+    own = {"a": {"2022": {"u1": 0.4}, "2023": {"u1": 0.6}, "2024": {"u9": 1.0}, "2025": {"u9": 2.0}}}
+    out = grade_draft(store.read_draft("dyn", "2022"), "2022", ROOKIE, {}, facts, [], {1: "u1"}, {}, MODEL, own)[0]
+    assert out["career"] == {"war": 4.0, "own": 1.0, "expected": 2.09, "gap": 1.91, "through": "2025"}
+    assert len(out["track"]) == 3 and out["war"] == 2.0, "the grade stays on the three-season window"
+
+
+def test_draft_classes():
+    """4.11.7.1: each class and each Manager in it, on career WAR against expected, highest first."""
+    def p(no, user, war, exp):
+        return {"no": no, "label": f"1.{no:02d}", "user": user, "player": {"id": str(no)},
+                "career": {"war": war, "own": 0.0, "expected": exp, "gap": round(war - exp, 2), "through": "2026"}}
+    seasons = {"2023": {"picks": [p(1, "u1", 4.0, 1.5), p(2, "u2", 0.9, 0.5)]},
+               "2024": {"picks": [p(1, "u1", -0.4, 1.5), p(2, "u1", 0.0, 2.5), {"no": 3, "label": "4.01", "user": "u2", "career": {"gap": None}}]}}
+    classes = draft_classes(seasons)
+    assert [(c["season"], c["picks"], c["war"], c["expected"], c["gap"]) for c in classes] == [("2023", 2, 4.9, 2.0, 2.9), ("2024", 2, -0.4, 4.0, -4.4)]
+    assert classes[0]["best"]["label"] == "1.01" and classes[0]["best"]["gap"] == 2.5
+    assert classes[0]["managers"] == {"u1": {"picks": 1, "war": 4.0, "expected": 1.5, "gap": 2.5}, "u2": {"picks": 1, "war": 0.9, "expected": 0.5, "gap": 0.4}}
+
+
+def test_traded_pick_names_its_trade():
+    """4.11.8: the trade that brought the pick to the Manager who made it; none when no stored trade holds it."""
+    asset = {"kind": "pick", "season": "2023", "pid": "77", "drafted": True}
+    trades = {"trades": [{"tx": "t1", "ts": 100}, {"tx": "t2", "ts": 200}],
+              "nodes": {"t1:second": {"assets": [asset]}, "t1:first": {"assets": []},
+                        "t2:third": {"assets": [asset, {"kind": "player", "pid": "5"}]}, "t2:second": {"assets": []}}}
+    made = {"user": "third", "slot_user": "first", "player": {"id": "77"}}
+    assert trade_of(trades, "2023", made) == "t2", "traded twice: the trade between the second and third Managers"
+    assert trade_of(trades, "2024", made) is None, "another season's pick"
+    assert trade_of(trades, "2023", {"user": "first", "slot_user": "first", "player": {"id": "77"}}) is None, "not a traded pick"
+    assert trade_of({"trades": [], "nodes": {}}, "2023", made) is None and trade_of(None, "2023", made) is None
+    # the roster changed Managers after the trade: the latest trade of the pick by anyone, a pick traded on included
+    took_over = {"user": "newcomer", "slot_user": "first", "player": {"id": "77"}}
+    assert trade_of(trades, "2023", took_over) == "t2"
+    onward = {"trades": [{"tx": "t9", "ts": 5}], "nodes": {"t9:second": {"assets": [{"kind": "pick", "season": "2023", "became": {"pid": "77"}}]}}}
+    assert trade_of(onward, "2023", took_over) == "t9"
 
 
 def test_slot_war():
@@ -129,6 +208,11 @@ def test_slot_war_scaled_in_season(tmp_path):
     history = [(n, 0.90) for n in range(14, 27)]
     out = grade_draft(store.read_draft("red", "2026"), "2026", REDRAFT, {}, facts, history, {1: "u1"}, {})
     assert out[0]["slot_war"] == 0.45
+    # a rookie pick in its second season: the first season whole, the second by its share of weeks played
+    rookie = [pick(1, "r", "RB")]
+    facts = rookie_seasons(store, rookie, {"2025": {"r": 0.2}, "2026": {"r": 0.1}}, last_through=7, last_status="in_season")
+    out = grade_draft(store.read_draft("dyn", "2025"), "2025", ROOKIE, {}, facts, [], {1: "u1"}, {}, MODEL)
+    assert out[0]["slot_war"] == 0.71, "0.41 + 0.60 x 7/14"
 
 
 def test_hit_and_bust_thresholds(tmp_path):
@@ -141,8 +225,14 @@ def test_hit_and_bust_thresholds(tmp_path):
     assert out["h"]["war_gap"] == 2.03 and out["h"]["hit_bust"] == "hit"
     assert out["e"]["war_gap"] == 0.57 and out["e"]["hit_bust"] is None
     assert out["b"]["war_gap"] == -0.83 and out["b"]["hit_bust"] == "bust"
-    # rookie drafts need 1.0 WAR
+    # rookie drafts need 1.0 WAR, against expected WAR from the pick values
     assert ROOKIE["hit"] == 1.0 and REDRAFT["hit"] == 0.75
+    rookies = [pick(1, "up", "RB"), pick(2, "mid", "RB"), pick(3, "down", "RB")]
+    facts = rookie_seasons(store, rookies, {"2022": {"up": 2.54, "mid": 2.5, "down": 0.5}, "2023": {}, "2024": {}})
+    out = {p["player"]["id"]: p for p in grade_draft(store.read_draft("dyn", "2022"), "2022", ROOKIE, {}, facts, [], {1: "u1"}, {}, MODEL)}
+    assert (out["up"]["war_gap"], out["up"]["hit_bust"]) == (1.0, "hit")
+    assert (out["mid"]["war_gap"], out["mid"]["hit_bust"]) == (0.96, None)
+    assert (out["down"]["war_gap"], out["down"]["hit_bust"]) == (-1.04, "bust")
 
 
 def injured(store, season, pid, weeks, status="IR"):
@@ -221,19 +311,21 @@ def test_position_ranks(tmp_path):
     assert (out["w3"]["war_rank"], out["w3"]["war_pos_rank"]) == (2, 1)
 
 
-def graded(user, label, diff, gap, war, hb=None, pid="x"):
-    return {"user": user, "label": label, "adp_diff": diff, "war_gap": gap, "war": war, "hit_bust": hb,
+def graded(user, label, diff, gap, war, hb=None, pid="x", sr=None):
+    return {"user": user, "label": label, "adp_diff": diff, "war_gap": gap, "war": war, "hit_bust": hb, "steal_reach": sr,
             "player": {"id": pid, "first": "A", "last": "B", "pos": "WR"}}
 
 
 def test_managers_summary():
-    picks = [graded("u1", "1.01", 10, 0.5, 2.0), graded("u1", "2.12", -2, -0.3, 0.1, "unlucky"), graded("u1", "3.01", 4, 1.1, 1.5),
-             graded("u2", "1.02", None, None, 0.0)]
+    picks = [graded("u1", "1.01", 10, 0.5, 2.0, sr="steal"), graded("u1", "2.12", -2, -0.3, 0.1, "unlucky"), graded("u1", "3.01", 4, 1.1, 1.5, "hit"),
+             graded("u2", "1.02", None, None, 0.0), graded("u2", "2.11", -8, -1.2, 0.0, "bust", sr="reach")]
     rows = {r["user"]: r for r in summary(picks)}
     u1 = rows["u1"]
     assert (u1["picks"], u1["adp_diff"], u1["war_gap"], u1["war"], u1["unlucky"]) == (3, 4.0, 0.43, 3.6, 1)
     assert u1["best"]["label"] == "3.01"
-    assert rows["u2"]["adp_diff"] is None and rows["u2"]["war_gap"] is None
+    assert (u1["steals"], u1["reaches"], u1["hits"], u1["busts"], u1["war_gap_total"]) == (1, 0, 1, 0, 1.3)
+    u2 = rows["u2"]
+    assert (u2["adp_diff"], u2["war_gap"], u2["reaches"], u2["busts"], u2["war_gap_total"]) == (-8.0, -1.2, 1, 1, -1.2)
     assert [r["user"] for r in summary(picks)] == ["u1", "u2"], "highest mean WAR above slot first"
 
 
@@ -245,6 +337,19 @@ def test_traded_pick_counts_for_its_maker(tmp_path):
     out = grade_draft(store.read_draft("dyn", "2025"), "2025", ROOKIE, {}, facts, [], {3: "z28", 4: "cheef"}, {4: "cheef"})
     assert out[0]["user"] == "z28" and out[0]["slot_user"] == "cheef"
     assert [r["user"] for r in summary(out)] == ["z28"]
+
+
+def test_export_uses_the_builds_roster_war(tmp_path, monkeypatch):
+    """The draft export takes the WAR on the drafting Manager's roster from the build's own WAR by roster
+    export, and builds those records itself only when none is handed in."""
+    import ffapp.roster_war as rw
+    from ffapp.draft import own_roster_war
+
+    calls = []
+    monkeypatch.setattr(rw, "roster_war_export", lambda store, key: calls.append(key) or {"players": {"a": {"seasons": {"2024": {"rosters": {"u1": 0.7}}}}}})
+    given = {"players": {"a": {"seasons": {"2024": {"war": 1.0, "rosters": {"u1": 0.4, "u2": 0.6}}}}}}
+    assert own_roster_war(Store(tmp_path), "dyn", given) == {"a": {"2024": {"u1": 0.4, "u2": 0.6}}} and calls == []
+    assert own_roster_war(Store(tmp_path), "dyn") == {"a": {"2024": {"u1": 0.7}}} and calls == ["dyn"]
 
 
 # -- 4.11 export ----------------------------------------------------------------------------------

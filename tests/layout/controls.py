@@ -194,12 +194,20 @@ VIEWS = {
     "next-history-trade": View("next-history-trade", f"next/history.html?league={LEAGUE}&tab=trades&trade={NEXT_TRADE}"),
     "next-history-tree": View("next-history-tree", f"next/history.html?league={LEAGUE}&tab=trades&trade={TRADE}&view=tree&side={TRADE_UID}"),
     "next-trades-scored": View("next-trades-scored", f"next/trades-scored.html?league={LEAGUE}"),
+    # History's Drafts tab (history-page 4.14.10): this season's rookie draft, redraft, an earlier rookie draft with
+    # picks selected, the Table, How Drafts Are Graded
+    "next-history-drafts": View("next-history-drafts", f"next/history.html?league={LEAGUE}&tab=drafts"),
+    "next-history-drafts-redraft": View("next-history-drafts-redraft", "next/history.html?league=redraft&tab=drafts"),
+    "next-history-drafts-earlier": View("next-history-drafts-earlier", f"next/history.html?league={LEAGUE}&tab=drafts&draft=2023&picks=1.01,2.11"),
+    "next-history-drafts-table": View("next-history-drafts-table", f"next/history.html?league={LEAGUE}&tab=drafts&draft=2023&dview=table"),
+    "next-drafts-graded": View("next-drafts-graded", f"next/drafts-graded.html?league={LEAGUE}"),
 }
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
               "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
               "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past",
               "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card",
-              "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored")
+              "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored",
+              "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded")
 
 
 def _bench_group(page, relay, ctx):
@@ -690,6 +698,26 @@ CONTROLS: tuple[Control, ...] = (
     Control("next trade tree branch", "next-history-tree", "button.tn-branch"),
     Control("next trade tree box", "next-history-tree", ".tt-desk"),
     Control("next trades scored links", "next-trades-scored", ".sc-page a"),
+    # History's Drafts tab (history-page 4.14.10)
+    Control("next drafts links", "next-history-drafts", "#hx-drafts a.hx-link"),
+    Control("next drafts draft picker", "next-history-drafts", "select[data-filter='dseason']"),
+    Control("next drafts manager picker", "next-history-drafts", "select[data-filter='dmgr']"),
+    Control("next drafts view switch", "next-history-drafts", ".dr-views button"),
+    Control("next drafts measure help", "next-history-drafts", "#dr-head button.tx-help"),
+    Control("next drafts board box", "next-history-drafts", ".dc-scroll"),
+    Control("next drafts traded pick tag", "next-history-drafts", "a.dc-from"),
+    Control("next drafts managers row", "next-history-drafts", "button[data-dmgr-row]"),
+    Control("next drafts class row", "next-history-drafts", "a.dk-link"),
+    Control("next drafts classes box", "next-history-drafts", "#dr-each .dt-scroll"),
+    Control("next drafts redraft traded pick tag", "next-history-drafts-redraft", "a.dc-from"),
+    Control("next drafts redraft managers row", "next-history-drafts-redraft", "button[data-dmgr-row]"),
+    Control("next drafts keeper eligible box", "next-history-drafts-redraft", "#dr-keepers .dt-scroll"),
+    Control("next drafts pick cell", "next-history-drafts-earlier", "button.dc-pick"),
+    Control("next drafts selection chip", "next-history-drafts-earlier", "button.ds-chip"),
+    Control("next drafts clear selection", "next-history-drafts-earlier", "button.ds-clear"),
+    Control("next drafts table header", "next-history-drafts-table", "button.dt-sort"),
+    Control("next drafts table box", "next-history-drafts-table", "#dr-board .dt-scroll"),
+    Control("next drafts graded links", "next-drafts-graded", ".sc-page a"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

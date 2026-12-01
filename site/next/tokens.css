@@ -30,6 +30,7 @@
   --ink-2: oklch(.86 .01 60);
   --muted: oklch(.78 .01 60);
   --ink-on-light: oklch(.18 .02 60);  /* text on light fills (pills, the current week chip) */
+  --ink-on-deep: oklch(1 0 0);        /* text on the deep Manager colours (the draft board's Manager band) */
 
   /* Better (blue, hue 250) and worse (red, hue 25), one diverging scale with grey in the middle (9.9.4) */
   --better-1: oklch(.84 .08 250);

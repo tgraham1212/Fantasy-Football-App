@@ -740,7 +740,7 @@ Draft Day compares each pick with the Player's ADP: a steal went a full round (1
 [LG-78] paragraph
 WHERE: site/index.html line 290
 TEXT:
-Draft Day compares each pick with the Player's ADP rank among this draft's Players: a steal went half a round (6 picks) or more after it, a reach as far before, though the best running back or wide receiver left at his position is never a reach. Results compares his WAR over his first two seasons, on every roster, with what the picks around that spot have averaged in this league (Slot WAR): a hit beat it by 1.0 WAR or more, a bust fell as far short. Unlucky: he played fewer than half of his team's games.
+Draft Day compares each pick with the Player's ADP rank among this draft's Players: a steal went half a round (6 picks) or more after it, a reach as far before, though the best running back or wide receiver left at his position is never a reach. Results compares his WAR over his first three seasons, on every roster, with what picks in that round and third of the round are expected to have earned by then, from the pick values (shown as Slot WAR): a hit beat it by 1.0 WAR or more, a bust fell as far short. Unlucky: he played fewer than half of his team's games.
 
 [LG-79] heading
 WHERE: site/index.html line 294
@@ -2028,7 +2028,7 @@ TEXT:
 History: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-17] page title
-WHERE: site/next/history.html line 18
+WHERE: site/next/history.html line 19
 TEXT:
 History
 
@@ -4881,6 +4881,661 @@ No games here
 WHERE: site/next/history-trades-text.js line 84 (generated)
 TEXT:
 WAR
+
+[NX-602] generated text
+WHERE: site/next/history-drafts-text.js line 5 (generated)
+TEXT:
+No drafts on record yet.
+
+[NX-603] generated text
+WHERE: site/next/history-drafts-text.js line 6 (generated)
+TEXT:
+${season} Rookie Draft
+
+[NX-604] generated text
+WHERE: site/next/history-drafts-text.js line 7 (generated)
+TEXT:
+${season} Draft
+
+[NX-605] generated text
+WHERE: site/next/history-drafts-text.js line 8 (generated)
+TEXT:
+Draft
+
+[NX-606] generated text
+WHERE: site/next/history-drafts-text.js line 9 (generated)
+TEXT:
+Manager
+
+[NX-607] generated text
+WHERE: site/next/history-drafts-text.js line 10 (generated)
+TEXT:
+All Managers
+
+[NX-608] generated text
+WHERE: site/next/history-drafts-text.js line 11 (generated)
+TEXT:
+Show the draft as
+
+[NX-609] generated text
+WHERE: site/next/history-drafts-text.js line 12 (generated)
+TEXT:
+Board
+
+[NX-610] generated text
+WHERE: site/next/history-drafts-text.js line 13 (generated)
+TEXT:
+Table
+
+[NX-611] generated text
+WHERE: site/next/history-drafts-text.js line 14 (generated)
+TEXT:
+How drafts are graded
+
+[NX-612] generated text
+WHERE: site/next/history-drafts-text.js line 17 (generated)
+TEXT:
+Steal
+
+[NX-613] generated text
+WHERE: site/next/history-drafts-text.js line 18 (generated)
+TEXT:
+Reach
+
+[NX-614] generated text
+WHERE: site/next/history-drafts-text.js line 19 (generated)
+TEXT:
+Above
+
+[NX-615] generated text
+WHERE: site/next/history-drafts-text.js line 20 (generated)
+TEXT:
+Below
+
+[NX-616] generated text
+WHERE: site/next/history-drafts-text.js line 23 (generated)
+TEXT:
+Steal
+
+[NX-617] generated text
+WHERE: site/next/history-drafts-text.js line 24 (generated)
+TEXT:
+Reach
+
+[NX-618] generated text
+WHERE: site/next/history-drafts-text.js line 25 (generated)
+TEXT:
+Hit
+
+[NX-619] generated text
+WHERE: site/next/history-drafts-text.js line 26 (generated)
+TEXT:
+Bust
+
+[NX-620] generated text
+WHERE: site/next/history-drafts-text.js line 27 (generated)
+TEXT:
+Unlucky
+
+[NX-621] generated text
+WHERE: site/next/history-drafts-text.js line 28 (generated)
+TEXT:
+Keeper
+
+[NX-622] generated text
+WHERE: site/next/history-drafts-text.js line 29 (generated)
+TEXT:
+Played ${games} of his team's ${possible} games
+
+[NX-623] generated text
+WHERE: site/next/history-drafts-text.js line 32 (generated)
+TEXT:
+ADP ${rank}
+
+[NX-624] generated text
+WHERE: site/next/history-drafts-text.js line 33 (generated)
+TEXT:
+from ${name}
+
+[NX-625] generated text
+WHERE: site/next/history-drafts-text.js line 34 (generated)
+TEXT:
+Traded from ${name}: open the trade
+
+[NX-626] generated text
+WHERE: site/next/history-drafts-text.js line 35 (generated)
+TEXT:
+exp ${v}
+
+[NX-627] generated text
+WHERE: site/next/history-drafts-text.js line 36 (generated)
+TEXT:
+slot ${v}
+
+[NX-628] generated text
+WHERE: site/next/history-drafts-text.js line 37 (generated)
+TEXT:
+WAR ${v}
+
+[NX-629] generated text
+WHERE: site/next/history-drafts-text.js line 38 (generated)
+TEXT:
+Draft board, scrolls sideways
+
+[NX-630] generated text
+WHERE: site/next/history-drafts-text.js line 39 (generated)
+TEXT:
+Round ${n}
+
+[NX-631] generated text
+WHERE: site/next/history-drafts-text.js line 40 (generated)
+TEXT:
+${name}, WAR against expected: ${text}
+
+[NX-632] generated text
+WHERE: site/next/history-drafts-text.js line 41 (generated)
+TEXT:
+${gap} after ${season}
+
+[NX-633] generated text
+WHERE: site/next/history-drafts-text.js line 42 (generated)
+TEXT:
+${label} ${name}: add to the chart
+
+[NX-634] generated text
+WHERE: site/next/history-drafts-text.js line 43 (generated)
+TEXT:
+${label} ${name}: remove from the chart
+
+[NX-635] generated text
+WHERE: site/next/history-drafts-text.js line 46 (generated)
+TEXT:
+Steal and Reach
+
+[NX-636] generated text
+WHERE: site/next/history-drafts-text.js line 47 (generated)
+TEXT:
+Steal, Reach
+
+[NX-637] generated text
+WHERE: site/next/history-drafts-text.js line 48 (generated)
+TEXT:
+Draft day against ADP. A Steal went 6 or more picks later than the Player's ADP rank among this draft's Players; a Reach went 6 or more earlier.
+
+[NX-638] generated text
+WHERE: site/next/history-drafts-text.js line 49 (generated)
+TEXT:
+Draft day against ADP. A Steal went 12 or more picks later than the Player's ADP; a Reach went 12 or more earlier.
+
+[NX-639] generated text
+WHERE: site/next/history-drafts-text.js line 50 (generated)
+TEXT:
+Hit and Bust
+
+[NX-640] generated text
+WHERE: site/next/history-drafts-text.js line 51 (generated)
+TEXT:
+Hit, Bust
+
+[NX-641] generated text
+WHERE: site/next/history-drafts-text.js line 52 (generated)
+TEXT:
+A Hit is 1.0 WAR or more above expected over the pick's first three seasons; a Bust is 1.0 or more below. Unlucky replaces Bust when the Player missed more than half of his team's games injured.
+
+[NX-642] generated text
+WHERE: site/next/history-drafts-text.js line 53 (generated)
+TEXT:
+A Hit is 0.75 WAR or more above the draft slot's usual WAR that season; a Bust is 0.75 or more below. Unlucky replaces Bust when the Player missed more than half of his team's games injured.
+
+[NX-643] generated text
+WHERE: site/next/history-drafts-text.js line 54 (generated)
+TEXT:
+WAR against expected
+
+[NX-644] generated text
+WHERE: site/next/history-drafts-text.js line 55 (generated)
+TEXT:
+vs expected
+
+[NX-645] generated text
+WHERE: site/next/history-drafts-text.js line 56 (generated)
+TEXT:
+The Player's WAR since the draft, on any roster, minus what picks in that round and third of the round have earned by the same point. A season in progress counts by the weeks played.
+
+[NX-646] generated text
+WHERE: site/next/history-drafts-text.js line 57 (generated)
+TEXT:
+The Player's WAR this season, on any roster, minus what picks around that draft slot have averaged in this league. A season in progress counts by the weeks played.
+
+[NX-647] generated text
+WHERE: site/next/history-drafts-text.js line 60 (generated)
+TEXT:
+Pick
+
+[NX-648] generated text
+WHERE: site/next/history-drafts-text.js line 61 (generated)
+TEXT:
+Player
+
+[NX-649] generated text
+WHERE: site/next/history-drafts-text.js line 62 (generated)
+TEXT:
+ADP Rank
+
+[NX-650] generated text
+WHERE: site/next/history-drafts-text.js line 63 (generated)
+TEXT:
+Draft Day
+
+[NX-651] generated text
+WHERE: site/next/history-drafts-text.js line 64 (generated)
+TEXT:
+WAR
+
+[NX-652] generated text
+WHERE: site/next/history-drafts-text.js line 65 (generated)
+TEXT:
+Expected
+
+[NX-653] generated text
+WHERE: site/next/history-drafts-text.js line 66 (generated)
+TEXT:
+Slot WAR
+
+[NX-654] generated text
+WHERE: site/next/history-drafts-text.js line 67 (generated)
+TEXT:
+Difference
+
+[NX-655] generated text
+WHERE: site/next/history-drafts-text.js line 68 (generated)
+TEXT:
+Result
+
+[NX-656] generated text
+WHERE: site/next/history-drafts-text.js line 69 (generated)
+TEXT:
+Games
+
+[NX-657] generated text
+WHERE: site/next/history-drafts-text.js line 70 (generated)
+TEXT:
+After ${season}
+
+[NX-658] generated text
+WHERE: site/next/history-drafts-text.js line 71 (generated)
+TEXT:
+Career WAR
+
+[NX-659] generated text
+WHERE: site/next/history-drafts-text.js line 72 (generated)
+TEXT:
+Sort by ${col}
+
+[NX-660] generated text
+WHERE: site/next/history-drafts-text.js line 73 (generated)
+TEXT:
+Draft table, scrolls sideways
+
+[NX-661] generated text
+WHERE: site/next/history-drafts-text.js line 76 (generated)
+TEXT:
+Selected Picks Against Expected
+
+[NX-662] generated text
+WHERE: site/next/history-drafts-text.js line 77 (generated)
+TEXT:
+Select picks on the board to compare them here, up to six.
+
+[NX-663] generated text
+WHERE: site/next/history-drafts-text.js line 78 (generated)
+TEXT:
+Six picks is the most. Remove one to add another.
+
+[NX-664] generated text
+WHERE: site/next/history-drafts-text.js line 79 (generated)
+TEXT:
+Clear
+
+[NX-665] generated text
+WHERE: site/next/history-drafts-text.js line 80 (generated)
+TEXT:
+Remove ${label}
+
+[NX-666] generated text
+WHERE: site/next/history-drafts-text.js line 81 (generated)
+TEXT:
+Hit line
+
+[NX-667] generated text
+WHERE: site/next/history-drafts-text.js line 82 (generated)
+TEXT:
+Bust line
+
+[NX-668] generated text
+WHERE: site/next/history-drafts-text.js line 83 (generated)
+TEXT:
+Draft
+
+[NX-669] generated text
+WHERE: site/next/history-drafts-text.js line 84 (generated)
+TEXT:
+${n} selected picks: WAR minus expected WAR after each season, with the Hit and Bust lines
+
+[NX-670] generated text
+WHERE: site/next/history-drafts-text.js line 87 (generated)
+TEXT:
+Draft Day Against the Result
+
+[NX-671] generated text
+WHERE: site/next/history-drafts-text.js line 88 (generated)
+TEXT:
+Picks later (+) or earlier (−) than ADP
+
+[NX-672] generated text
+WHERE: site/next/history-drafts-text.js line 89 (generated)
+TEXT:
+WAR against expected
+
+[NX-673] generated text
+WHERE: site/next/history-drafts-text.js line 90 (generated)
+TEXT:
+WAR against slot WAR
+
+[NX-674] generated text
+WHERE: site/next/history-drafts-text.js line 91 (generated)
+TEXT:
+Steal and Hit
+
+[NX-675] generated text
+WHERE: site/next/history-drafts-text.js line 92 (generated)
+TEXT:
+Reach and Bust
+
+[NX-676] generated text
+WHERE: site/next/history-drafts-text.js line 93 (generated)
+TEXT:
+${label} ${name}, ${mgr}: ${day} against ADP, ${gap} WAR
+
+[NX-677] generated text
+WHERE: site/next/history-drafts-text.js line 94 (generated)
+TEXT:
+${n} picks by ADP difference and WAR against expected
+
+[NX-678] generated text
+WHERE: site/next/history-drafts-text.js line 97 (generated)
+TEXT:
+Managers in the ${season} Draft
+
+[NX-679] generated text
+WHERE: site/next/history-drafts-text.js line 98 (generated)
+TEXT:
+Picks
+
+[NX-680] generated text
+WHERE: site/next/history-drafts-text.js line 99 (generated)
+TEXT:
+Steals
+
+[NX-681] generated text
+WHERE: site/next/history-drafts-text.js line 100 (generated)
+TEXT:
+Reaches
+
+[NX-682] generated text
+WHERE: site/next/history-drafts-text.js line 101 (generated)
+TEXT:
+Hits
+
+[NX-683] generated text
+WHERE: site/next/history-drafts-text.js line 102 (generated)
+TEXT:
+Busts
+
+[NX-684] generated text
+WHERE: site/next/history-drafts-text.js line 103 (generated)
+TEXT:
+Unlucky
+
+[NX-685] generated text
+WHERE: site/next/history-drafts-text.js line 104 (generated)
+TEXT:
+WAR vs Expected
+
+[NX-686] generated text
+WHERE: site/next/history-drafts-text.js line 105 (generated)
+TEXT:
+WAR vs Slot
+
+[NX-687] generated text
+WHERE: site/next/history-drafts-text.js line 106 (generated)
+TEXT:
+Per Pick
+
+[NX-688] generated text
+WHERE: site/next/history-drafts-text.js line 107 (generated)
+TEXT:
+Best Pick
+
+[NX-689] generated text
+WHERE: site/next/history-drafts-text.js line 108 (generated)
+TEXT:
+Show ${name}'s picks
+
+[NX-690] generated text
+WHERE: site/next/history-drafts-text.js line 111 (generated)
+TEXT:
+Draft Classes, Ranked
+
+[NX-691] generated text
+WHERE: site/next/history-drafts-text.js line 112 (generated)
+TEXT:
+Career WAR of each class's picks against expected
+
+[NX-692] generated text
+WHERE: site/next/history-drafts-text.js line 113 (generated)
+TEXT:
+Each Manager's Classes
+
+[NX-693] generated text
+WHERE: site/next/history-drafts-text.js line 114 (generated)
+TEXT:
+Career WAR against expected; the small number is the picks made
+
+[NX-694] generated text
+WHERE: site/next/history-drafts-text.js line 115 (generated)
+TEXT:
+Best: ${label} ${name} ${gap}
+
+[NX-695] generated text
+WHERE: site/next/history-drafts-text.js line 116 (generated)
+TEXT:
+All
+
+[NX-696] generated text
+WHERE: site/next/history-drafts-text.js line 117 (generated)
+TEXT:
+Open the ${season} draft
+
+[NX-697] generated text
+WHERE: site/next/history-drafts-text.js line 120 (generated)
+TEXT:
+All Drafts
+
+[NX-698] generated text
+WHERE: site/next/history-drafts-text.js line 121 (generated)
+TEXT:
+Mean vs ADP
+
+[NX-699] generated text
+WHERE: site/next/history-drafts-text.js line 122 (generated)
+TEXT:
+Mean vs Slot
+
+[NX-700] generated text
+WHERE: site/next/history-drafts-text.js line 123 (generated)
+TEXT:
+${label}, ${season}: ${name}
+
+[NX-701] generated text
+WHERE: site/next/history-drafts-text.js line 126 (generated)
+TEXT:
+Keeper Eligible for ${season}
+
+[NX-702] generated text
+WHERE: site/next/history-drafts-text.js line 127 (generated)
+TEXT:
+Not final until the season ends
+
+[NX-703] generated text
+WHERE: site/next/history-drafts-text.js line 128 (generated)
+TEXT:
+Rd ${round}
+
+[NX-704] generated text
+WHERE: site/next/history-drafts-text.js line 129 (generated)
+TEXT:
+None eligible
+
+[NX-705] generated text
+WHERE: site/next/history-drafts-text.js line 137 (generated)
+TEXT:
+${title}: ${n} picks, one square each, shaded as in the list below
+
+[NX-706] generated text
+WHERE: site/next/history-drafts-text.js line 138 (generated)
+TEXT:
+${name}'s Picks
+
+[NX-707] browser tab title
+WHERE: site/next/drafts-graded.html line 7
+TEXT:
+How Drafts Are Graded: Taco Tuesdays at Chris Carter's (Redesign)
+
+[NX-708] a
+WHERE: site/next/drafts-graded.html line 18
+TEXT:
+‹ Drafts
+
+[NX-709] page title
+WHERE: site/next/drafts-graded.html line 19
+TEXT:
+How Drafts Are Graded
+
+[NX-710] paragraph
+WHERE: site/next/drafts-graded.html line 20
+TEXT:
+Every pick gets two grades: one for draft day and one for what the Player went on to do. Both show in the pick's cell, and the cell's shading follows whichever the draft has reached.
+
+[NX-711] heading
+WHERE: site/next/drafts-graded.html line 22
+TEXT:
+Steal and Reach
+
+[NX-712] paragraph
+WHERE: site/next/drafts-graded.html line 23
+TEXT:
+Draft day compares the pick with ADP, the wider market's order. In the redraft league a Steal went 12 or more picks later than the Player's ADP, and a Reach went 12 or more earlier. In a rookie draft the Players are ranked by ADP among that draft's Players, and the margin is 6 picks.
+
+[NX-713] paragraph
+WHERE: site/next/drafts-graded.html line 24
+TEXT:
+The best running back or wide receiver left at his position is never a Reach. Keepers and Players without an ADP get no draft-day grade.
+
+[NX-714] heading
+WHERE: site/next/drafts-graded.html line 26
+TEXT:
+The Grading Window
+
+[NX-715] paragraph
+WHERE: site/next/drafts-graded.html line 27
+TEXT:
+A redraft pick is judged on that season alone. A rookie pick is judged on his first three seasons. WAR counts on every roster, so a Player traded away still counts for the pick that took him.
+
+[NX-716] heading
+WHERE: site/next/drafts-graded.html line 29
+TEXT:
+Slot WAR (Redraft)
+
+[NX-717] paragraph
+WHERE: site/next/drafts-graded.html line 30
+TEXT:
+Slot WAR is what picks around that draft spot have averaged in this league: the mean WAR of the picks within six spots, across every finished draft, keepers left out. A first-round pick has a high bar to clear and a late pick a low one.
+
+[NX-718] heading
+WHERE: site/next/drafts-graded.html line 32
+TEXT:
+Expected WAR (Rookie Drafts)
+
+[NX-719] paragraph
+WHERE: site/next/drafts-graded.html line 33
+TEXT:
+Expected WAR is what picks in that round and third of the round (early, middle or late) have earned by the same point in their careers, from the classes behind the pick values. It builds up season by season, so the bar a pick has to clear rises with it. <a href="../pick-values.html">How Pick Values Work</a> explains where those figures come from.
+
+[NX-720] paragraph
+WHERE: site/next/drafts-graded.html line 34
+TEXT:
+Picks 1.01 to 1.04 share one expected line, as do the other thirds. Most groups after the first round expect less than zero WAR, so a late pick who only holds a roster spot grades about level.
+
+[NX-721] paragraph
+WHERE: site/next/drafts-graded.html line 35
+TEXT:
+While a season is in progress, slot WAR and expected WAR count that season by the share of its weeks played.
+
+[NX-722] heading
+WHERE: site/next/drafts-graded.html line 37
+TEXT:
+Hit, Bust and Unlucky
+
+[NX-723] paragraph
+WHERE: site/next/drafts-graded.html line 38
+TEXT:
+A redraft pick is a Hit at 0.75 WAR or more above its slot WAR and a Bust at 0.75 or more below. A rookie pick is a Hit at 1.0 WAR or more above expected and a Bust at 1.0 or more below. A rookie pick's grade can change until his third season ends.
+
+[NX-724] paragraph
+WHERE: site/next/drafts-graded.html line 39
+TEXT:
+A pick is Unlucky, not a Bust, when the Player missed more than half of his team's games while listed out, on injured reserve or unable to perform. A Hit stays a Hit.
+
+[NX-725] paragraph
+WHERE: site/next/drafts-graded.html line 40
+TEXT:
+The graph in a rookie pick's cell shows his WAR minus expected after each season, between the Hit line and the Bust line.
+
+[NX-726] heading
+WHERE: site/next/drafts-graded.html line 42
+TEXT:
+Careers and Draft Classes
+
+[NX-727] paragraph
+WHERE: site/next/drafts-graded.html line 43
+TEXT:
+After the window a rookie pick's career WAR goes on counting against expected WAR, for up to eight seasons. A draft class is the sum over its picks, which is how classes are ranked by year and by Manager. Each pick counts for the Manager who made it, traded picks included.
+
+[NX-728] generated text
+WHERE: site/next/history-drafts-text.js line 130 (generated)
+TEXT:
+K
+
+[NX-729] generated text
+WHERE: site/next/history-drafts-text.js line 131 (generated)
+TEXT:
+kept this season
+
+[NX-730] generated text
+WHERE: site/next/history-drafts-text.js line 132 (generated)
+TEXT:
+${name}, ${pos} ${team}. Drafted in round ${drafted}. Price: a pick in round ${price}.
+
+[NX-731] generated text
+WHERE: site/next/history-drafts-text.js line 133 (generated)
+TEXT:
+${name}, ${pos} ${team}. Drafted in round ${drafted} (kept this season). Price: a pick in round ${price}.
+
+[NX-732] generated text
+WHERE: site/next/history-drafts-text.js line 134 (generated)
+TEXT:
+Keeper Eligible table, scrolls sideways
 
 
 ##############################################################################

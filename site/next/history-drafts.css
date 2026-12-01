@@ -1,0 +1,189 @@
+/* History's Drafts tab at /next/ (history-page 4.14.10 and children, boards R10-Drafts-3 and PH-Drafts-2;
+   docs/next-site.md). Layout: one column of sections; at 1000 px and wider the two class sections sit side by
+   side. The board is a grid of one row per round and one column per draft slot inside a box that scrolls
+   sideways when the window is narrower than the board. Below 700 px the board and table give way to a map
+   of the draft and one list of picks (4.14.10.13). Colours are tokens only; shading uses the season table's
+   heat ramp, whose pairing with --ink text is checked in tests/test_colour_contrast.py. */
+
+.dr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+.dr-grid > * { min-width: 0; }
+.dr-sub { margin: calc(-1 * var(--space-2)) 0 var(--space-3); font-size: var(--step--1); color: var(--muted); }
+.dr-phone { display: none; }
+
+/* -- shading: blue above, red below, neutral in the middle ------------------------------------------------------ */
+.sh-b3 { background: var(--heat-b3); } .sh-b2 { background: var(--heat-b2); } .sh-b1 { background: var(--heat-b1); }
+.sh-0 { background: var(--raised); }
+.sh-w1 { background: var(--heat-w1); } .sh-w2 { background: var(--heat-w2); } .sh-w3 { background: var(--heat-w3); }
+
+/* -- the head (4.14.10, 4.14.10.12) ------------------------------------------------------------------------------ */
+.dr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.dr-legend { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; color: var(--muted); }
+.dr-ramp { display: inline-flex; gap: 2px; }
+.dr-ramp i { width: 14px; height: 10px; border-radius: 2px; }
+.dr-helps { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-top: var(--space-2); }
+.dr-helps .tx-short { display: none; }
+
+/* -- the board (4.14.10.1 to 4.14.10.4) ---------------------------------------------------------------------------- */
+.dc-scroll, .dt-scroll { overflow-x: auto; }
+.dc-scroll:focus-visible, .dt-scroll:focus-visible, .dc-pick:focus-visible, .dt-sort:focus-visible, .ds-chip:focus-visible, .dc-from:focus-visible, .dk-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dc-board { display: grid; grid-template-columns: 26px repeat(var(--teams), minmax(70px, 1fr)); gap: 6px; padding: 3px; }
+.dc-col { font-size: 12px; text-align: center; color: var(--muted); }
+.dc-round { display: grid; place-items: center; font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.dc-cell { display: flex; flex-direction: column; min-width: 0; border-radius: 10px; color: var(--ink); }
+.dc-cell.is-mgr { outline: 2px solid var(--ink); outline-offset: 1px; }
+.dc-cell.is-sel { box-shadow: 0 0 0 3px var(--focus); }
+.dc-cell[data-select] { cursor: pointer; }
+.dc-cell[data-select]:hover .dc-name { text-decoration: underline; }
+.dc-band { padding: 4px 7px; border-radius: 10px 10px 0 0; font-size: 11.5px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.dc-band.is-light, .dc-band.is-former { color: var(--ink-on-light); }
+.dc-band.is-deep { color: var(--ink-on-deep); }
+.dc-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 4px; align-items: center; width: 100%; padding: 6px 7px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+button.dc-pick { cursor: pointer; }
+button.dc-pick:hover .dc-name { text-decoration: underline; }
+.dc-label { grid-column: 1 / -1; font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dc-name { grid-column: 1 / -1; font-size: 14px; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
+.dc-team { font-size: 11px; }
+.dc-pick .pill { justify-self: end; }
+.dc-from { display: inline-flex; align-items: center; gap: 4px; margin: 3px 8px 0; font-size: 11px; line-height: 1.2; color: inherit; overflow-wrap: anywhere; }
+a.dc-from { min-height: 24px; text-decoration: underline; text-underline-offset: 2px; }   /* WCAG 2.2 target size */
+.dc-swap { flex: none; }
+.dc-foot { margin-top: auto; display: flex; flex-direction: column; gap: 4px; padding: 6px 8px 8px; }
+.dc-pills { display: flex; flex-wrap: wrap; gap: 4px; min-height: 18px; }
+.dc-pill { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 4px; background: var(--page); color: var(--ink); font-size: 11px; font-weight: 700; line-height: 1.45; white-space: nowrap; }
+.dc-cross { flex: none; color: var(--worse-2); }
+.dc-figs { display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 11px; font-variant-numeric: tabular-nums; }
+.dc-figs span { white-space: nowrap; }
+
+/* -- charts (4.14.10.4, 4.14.10.6, 4.14.10.7): history-draft-charts.js -------------------------------------------- */
+.dg-cell { display: block; width: 100%; height: auto; border-radius: 5px; background: var(--page); }
+.dg-chart { display: block; width: 100%; height: auto; }
+.dg-hit, .dg-bust { stroke-width: 1.5; stroke-dasharray: 4 3; }
+.dg-hit { stroke: var(--better-3); } .dg-bust { stroke: var(--worse-3); }
+.dg-zero { stroke: var(--neutral); stroke-width: 1; }
+.dg-grid { stroke: var(--grid); stroke-width: 1; }
+.dg-mark { stroke: var(--neutral); stroke-width: 1; stroke-dasharray: 3 4; }
+.dg-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.dg-end { fill: var(--ink); }
+.dg-band { fill: var(--raised); opacity: .45; }
+.dg-pick { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+.dg-tick { fill: var(--muted); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+.dg-lab { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.dg-lab.is-hit { fill: var(--better-1); } .dg-lab.is-bust { fill: var(--worse-1); }
+.dg-quad.is-good { fill: var(--heat-b1); } .dg-quad.is-bad { fill: var(--heat-w1); }
+.dg-dot { stroke: var(--card); stroke-width: 1.5; }
+.dg-name { display: none; fill: var(--ink); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--card); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.dg-pt.is-named .dg-name, .dg-pt:hover .dg-name { display: inline; }
+.dg-pt:hover .dg-dot { stroke: var(--ink); stroke-width: 2; }
+.ds-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); }
+.ds-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.ds-chip i { width: 10px; height: 10px; border-radius: 50%; }
+.ds-full { margin: 0 0 var(--space-2); font-size: var(--step--1); color: var(--gold); }
+
+/* -- the Table (4.14.10.5) ------------------------------------------------------------------------------------------ */
+.dt-table th, .dt-table td, .dmg-table th, .dmg-table td, .dk-table th, .dk-table td { height: 40px; }
+.hs-table .is-num { text-align: right; }
+.dt-sort { min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.dt-table th[aria-sort] .dt-sort { color: var(--ink); font-weight: 700; }
+.dt-table td.is-shaded:not(.sh-0) { color: var(--ink); }
+.dt-table td.sh-0.is-shaded { background: none; }
+.dt-table td[data-col="player"], .dt-table td[data-col="day"], .dt-table td[data-col="result"] { display: table-cell; }
+.dt-table td[data-col="player"] .pill { display: inline-block; margin-right: 8px; text-align: center; }
+.dt-table td[data-col="day"] .dc-pill { margin-right: 6px; }
+.dt-name { display: inline-block; max-width: 200px; vertical-align: bottom; }
+
+/* -- Managers in the draft (4.14.10.8) and All Drafts (4.14.10.10) -------------------------------------------------- */
+.dmg-table th[scope="row"] { font-weight: 400; }
+.dmg-table tr.is-on th[scope="row"] .hx-name { font-weight: 700; text-decoration: underline; }
+.dmg-table .is-none { color: var(--muted); }
+.dmg-table .dmg-total { text-align: center; }
+.dmg-chip { display: inline-flex; justify-content: center; min-width: 64px; padding: 4px 8px; border-radius: 6px; color: var(--ink); font-weight: 700; }
+.dmg-bestcell { padding-left: var(--space-4) !important; }
+.dmg-best { display: inline-flex; align-items: baseline; gap: 6px; }
+.da-table .is-up { color: var(--better-1); } .da-table .is-down { color: var(--worse-1); }
+
+/* -- draft classes (4.14.10.9) ---------------------------------------------------------------------------------------- */
+.dk-list { margin: 0; padding: 0; list-style: none; }
+.dk-row { border-top: 1px solid var(--rule); }
+.dk-link { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; gap: 2px var(--space-3); align-items: center; min-height: 56px; padding: 6px 0; color: inherit; text-decoration: none; }
+.dk-link:hover .dk-season { text-decoration: underline; }
+.dk-season { font-family: var(--font-display); font-size: var(--step-1); }
+.dk-track { width: 100%; }
+.dk-v { text-align: right; font-variant-numeric: tabular-nums; }
+.dk-v.is-up, .dk-all.is-up { color: var(--better-1); } .dk-v.is-down, .dk-all.is-down { color: var(--worse-1); }
+.dk-best { grid-column: 2 / -1; font-size: 12px; color: var(--muted); }
+.dk-table .dk-cell { text-align: center; }
+.dk-table td.dk-cell { border-left: 3px solid var(--card); border-right: 3px solid var(--card); }
+.dk-table td.dk-cell.sh-0 { background: none; }
+.dk-table td.dk-cell.is-shaded:not(.sh-0) { color: var(--ink); }
+.dk-cell small { margin-left: 6px; font-size: 10.5px; }
+.dk-all { font-weight: 700; }
+
+/* -- Keeper Eligible (4.14.10.11) ------------------------------------------------------------------------------------- */
+.dke-open { font-size: 12.5px; color: var(--muted); }
+.dke-matrix th, .dke-matrix td { height: auto; padding: 6px 4px; vertical-align: top; white-space: normal; }
+.dke-matrix thead th { text-align: center; }
+.dke-matrix thead th.dke-mgr { text-align: left; }
+.dke-matrix .dke-mgr { font-weight: 400; white-space: nowrap; padding-right: 12px; }
+.dke-matrix td { min-width: 76px; }
+.dke-chip { display: flex; align-items: center; gap: 4px; margin: 0 0 3px; padding: 3px 6px; border-radius: 6px; color: var(--ink-on-light); font-size: 12px; font-weight: 700; line-height: 1.25; }
+.dke-chip.pos-qb { background: var(--pos-qb); } .dke-chip.pos-rb { background: var(--pos-rb); } .dke-chip.pos-wr { background: var(--pos-wr); }
+.dke-chip.pos-te { background: var(--pos-te); } .dke-chip.pos-k { background: var(--pos-k); } .dke-chip.pos-def { background: var(--pos-def); }
+.dke-name { min-width: 0; overflow-wrap: anywhere; }
+.dke-kept { flex: none; margin-left: auto; padding: 0 4px; border-radius: 3px; background: var(--ink-on-light); color: var(--gold); font-size: 10.5px; }
+.dke-rows { display: none; margin: 0; padding: 0; list-style: none; }
+.dke-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+.dke-items { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.dke-item { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+.dke-item .dke-chip { margin: 0; }
+.dke-none { font-size: 12px; color: var(--muted); }
+
+/* The board and Keeper Eligible take the window's width, less 24 px a side, so twelve slots fit without scrolling (owner 2026-11-30). */
+@media (min-width: 700px) {
+  .dr-grid > .dr-board, .dr-grid > .dr-keepers { box-sizing: border-box; width: calc(100vw - 48px); max-width: none; margin-left: calc((100% - (100vw - 48px)) / 2); padding: 14px 12px; }
+}
+
+@media (min-width: 1000px) {
+  .dr-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .dr-grid > * { grid-column: 1 / -1; }
+  .dr-grid > .dr-ranked { grid-column: span 5; }
+  .dr-grid > .dr-each { grid-column: span 7; }
+}
+
+/* -- phones (4.14.10.13): a map of the draft, the Manager picker and one list ------------------------------------- */
+@media (max-width: 699px) {
+  .dr-wide, .dr-views, .dr-chart { display: none !important; }
+  .dr-phone { display: block; }
+  .dr-legend { margin-left: 0; }
+  .dr-helps .tx-long { display: inline; }
+  .dm-map { display: grid; grid-template-columns: 18px repeat(var(--teams), minmax(0, 1fr)); gap: 2px; align-items: center; margin-bottom: var(--space-3); }
+  .dm-round { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dm-sq { height: 20px; border-radius: 3px; }
+  .dm-sq.is-mgr { outline: 2px solid var(--ink); outline-offset: -1px; }
+  .dl-h { margin: var(--space-3) 0 var(--space-1); font-family: var(--font-display); font-size: var(--step-1); }
+  .dl-list { margin: 0; padding: 0; list-style: none; }
+  .dl-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 64px; padding: 6px 0; border-top: 1px solid var(--rule); }
+  .dl-shade { display: grid; place-items: center; height: 44px; border-radius: 8px; color: var(--ink); font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .dl-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .dl-name { font-size: 15px; font-weight: 700; }
+  .dl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12px; color: var(--muted); }
+  .dl-meta .hx-tick { height: 14px; }
+  .dl-figs { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dl-row .dc-from { margin: 0; font-size: 12px; color: var(--ink-2); }
+  .dl-row a.dc-from { min-height: var(--target); min-width: var(--target); color: var(--focus); }
+  .dl-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .dl-side .dc-pills { justify-content: flex-end; min-height: 0; }
+  .dl-side .dc-pill { background: var(--raised); }
+  .dl-side .dg-cell { width: 84px; }
+  .dmg-table { table-layout: fixed; }
+  .dmg-table th:first-child { width: 38%; white-space: normal; overflow: hidden; }
+  .dmg-table thead th { white-space: normal; line-height: 1.2; vertical-align: bottom; }
+  .dmg-table th.dmg-total { width: 26%; }
+  .dmg-table .tw-pick { width: 100%; min-width: 0; min-height: var(--target); }
+  .dmg-table:not(.da-table):not(.is-before) :is(th, td):nth-child(3), .dmg-table:not(.da-table):not(.is-before) :is(th, td):nth-child(4),
+  .dmg-table:not(.da-table) :is(th, td):nth-child(7), .dmg-table:not(.da-table) :is(th, td):nth-child(9), .dmg-table:not(.da-table) :is(th, td):nth-child(10),
+  .da-table :is(th, td):nth-child(3), .da-table :is(th, td):nth-child(7) { display: none; }
+  .dmg-chip { min-width: 52px; }
+  .dk-link { min-height: var(--target); }
+  .dke-wide { display: none; }
+  .dke-rows { display: block; }
+}
