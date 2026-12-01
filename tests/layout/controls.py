@@ -727,3 +727,10 @@ CONTROLS: tuple[Control, ...] = (
 
 def controls_for(view: str) -> list[Control]:
     return [c for c in CONTROLS if c.view == view]
+
+
+def fixed1(v: float) -> str:
+    """One decimal as the page's toFixed(1) writes it: an exact half rounds up (5.25 is "5.3"), where
+    Python's own formatting rounds it to even ("5.2")."""
+    from decimal import ROUND_HALF_UP, Decimal
+    return str(Decimal(v).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))

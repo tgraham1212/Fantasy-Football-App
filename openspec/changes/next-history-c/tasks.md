@@ -32,7 +32,7 @@
 - [x] 4.2 Add the views `next-history-drafts`, `next-history-drafts-redraft`, `next-history-drafts-earlier`, `next-history-drafts-table` and `next-drafts-graded`, and the controls (draft picker, Manager picker, Board and Table switch, a pick cell, a traded pick tag, a table header, a selection chip, Clear, a Managers row, a class row, the explanation buttons) to `tests/layout/controls.py`.
 - [x] 4.3 Point the Season page's Draft card at the Drafts tab in `site/next/season.js` (1.6.7). Update `test_detail_cards` in `tests/layout/test_next_season.py`. Verify it passes.
 - [x] 4.4 Run `python -X utf8 -m ffapp site-copy`, then `python -X utf8 -m pytest tests/test_site_copy.py tests/test_nomenclature.py`. Ask the owner before any `--apply`.
-- [ ] 4.5 Run the two whole-site checks by name and verify both pass: `python -X utf8 -m pytest "tests/layout/test_accessibility.py::test_touch_targets_on_phones" "tests/layout/test_accessibility.py::test_accessibility_wcag_22_aa"`.
+- [x] 4.5 Run the two whole-site checks by name and verify both pass: `python -X utf8 -m pytest "tests/layout/test_accessibility.py::test_touch_targets_on_phones" "tests/layout/test_accessibility.py::test_accessibility_wcag_22_aa"`.
 
 ## 5. Docs and Requirements
 
@@ -41,7 +41,7 @@
 
 ## 6. Integration
 
-- [ ] 6.1 Run the full unit suite, `python -X utf8 -m pytest tests --ignore=tests/layout`, and the layout, accessibility and behaviour checks for the History and Season files at every width in Chromium, WebKit and Firefox. Verify all pass by exit code.
+- [x] 6.1 Run the full unit suite, `python -X utf8 -m pytest tests --ignore=tests/layout`, and the layout, accessibility and behaviour checks for the History and Season files at every width in Chromium, WebKit and Firefox. Verify all pass by exit code.
 - [x] 6.2 Compare with the current site, by a script reading both pages: for the dynasty 2023 and redraft 2025 drafts, every pick's Manager, Player, Steal or Reach, WAR, slot or expected WAR and Hit, Bust or Unlucky match. Record the result in `notes.md`.
 - [x] 6.3 List in `notes.md` any optimization a professional engineer would see, with its cost and benefit.
 

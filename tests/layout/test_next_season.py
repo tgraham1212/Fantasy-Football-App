@@ -9,7 +9,7 @@ from __future__ import annotations
 import copy
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
 from tests.layout.season_states import _schedule, install_season, read, season
 
 WIDE = 1280
@@ -99,8 +99,8 @@ def test_standings(open_page):
     pre = {str(p["user"]): p for p in read(f"{LEAGUE}/preseason.json")["seasons"][season()]["teams"]}
     row = rows(page).nth(L["playoff_teams"])
     assert row.locator(".sn-rec").inner_text() == f"{t['wins']}-{t['losses']}" + (f"-{t['ties']}" if t["ties"] else "")
-    assert row.locator(".sn-pf").inner_text() == f"{t['points_for']:.1f}"
-    assert row.locator(".sn-pa").inner_text() == f"{t['points_against']:.1f}"
+    assert row.locator(".sn-pf").inner_text() == fixed1(t["points_for"])
+    assert row.locator(".sn-pa").inner_text() == fixed1(t["points_against"])
     assert row.locator(".sn-elo").inner_text().startswith(str(round(t["elo"])))
     assert row.locator(".sn-gr").inner_text() == pre[str(t["user_id"])]["grade"]
     assert row.locator(".sn-fc").first.inner_text() == pct(t["playoffs"])
@@ -159,8 +159,8 @@ def test_strength_of_schedule(open_page):
     first = min(ranks, key=lambda r: r["season"])
     row = page.locator("#sn-sos .sos-row[data-user]").first
     assert row.get_attribute("data-user") == first["user"]
-    assert row.locator(".sos-bar b").all_inner_texts() == [f"{first['played']:.1f}", f"{first['upcoming']:.1f}"]
-    assert row.locator("strong.sos-season").inner_text() == f"{first['season']:.1f}"
+    assert row.locator(".sos-bar b").all_inner_texts() == [fixed1(first["played"]), fixed1(first["upcoming"])]
+    assert row.locator("strong.sos-season").inner_text() == fixed1(first["season"])
     assert page.get_attribute("#sn-sos a.sn-link", "href").endswith(f"#{LEAGUE}/league/schedule/{season()}")
 
 
@@ -329,7 +329,7 @@ def test_season_records(open_page):
     assert rows.count() == len(bests["team"]) + len(bests["players"])
     hi = bests["team"]["high_team"]
     text = page.locator("#sn-summary .sn-rec-row[data-record='high_team']").inner_text()
-    assert f"{hi['value']:.1f}" in text and ("League record" in text) == hi["league_record"]
+    assert fixed1(hi["value"]) in text and ("League record" in text) == hi["league_record"]
     for pos, e in bests["players"].items():
         row = page.locator(f"#sn-summary .sn-rec-row[data-record='player-{pos}']").inner_text()
         assert e["name"] in row and ("League record" if e["league_record"] else "Season best") in row
@@ -377,7 +377,7 @@ def test_phone_standings(open_page):
     assert row.locator(".sn-pf").is_hidden() and row.locator(".sn-fc").first.is_visible()
     row.locator("button.sn-open").click()
     assert row.locator("button.sn-open").get_attribute("aria-expanded") == "true"
-    assert row.locator(".sn-pf").is_visible() and f"{t['points_for']:.1f}" in row.locator(".sn-pf").inner_text()
+    assert row.locator(".sn-pf").is_visible() and fixed1(t["points_for"]) in row.locator(".sn-pf").inner_text()
     assert row.locator(".sn-nx").is_visible() and row.locator(".sn-gr").is_visible()
 
 

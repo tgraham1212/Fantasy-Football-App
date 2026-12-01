@@ -9,7 +9,7 @@ from __future__ import annotations
 import copy
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
 from tests.layout.home_states import files_for, install_home, league_with_stakes, scoreboard, stakes_for
 
 WIDE = 1280
@@ -171,7 +171,7 @@ def test_record_watch(open_page):
     assert band.get_attribute("data-tag") == "season_best" and band.get_attribute("data-scope") == "ALL"
     text = band.inner_text()
     assert "Season best, live" in text and r["name"] in text and t["display_name"] in text
-    assert f"League record {record:.1f}" in text
+    assert f"League record {fixed1(record)}" in text
     width = page.eval_on_selector("#home-watch .watch-bar i", "e => parseFloat(e.style.width)")
     assert abs(width - r["points"] / record * 100) <= 0.5
     _quiet(week)
@@ -303,7 +303,9 @@ def test_live_bundle_redraws_in_place(open_page):
     path = f"{LEAGUE}/games/week_{n:02d}.json"
     week = copy.deepcopy(files[path])
     first = ordered(week["games"])[0]
-    team = next(t for g in week["games"] if g["key"] == first["key"] for t in g["teams"])
+    game = next(g for g in week["games"] if g["key"] == first["key"])
+    game["state"] = "scoring"      # before kickoff the card shows the projection, not points so far
+    team = game["teams"][0]
     team["points_so_far"] = round((team["points_so_far"] or 0) + 6.0, 2)
     page.evaluate("window.scrollTo(0, 500)")
     page.wait_for_timeout(200)
@@ -313,5 +315,5 @@ def test_live_bundle_redraws_in_place(open_page):
     page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
     page.wait_for_timeout(2000)
     card = page.locator(f'#home-games a.home-card[data-key="{first["key"]}"]').inner_text()
-    assert f"{team['points_so_far']:.1f}" in card
+    assert fixed1(team["points_so_far"]) in card
     assert abs(page.evaluate("scrollY") - y) <= 2
