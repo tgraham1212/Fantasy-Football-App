@@ -508,5 +508,10 @@ def test_lineup_columns_never_overlap(open_page, width, wide, view):
       }
       return { out, kicks };
     }""")
+    if view == "games" and not found["kicks"]:
+        # between a week's last game and the next week opening, the real week holds no kickoff times;
+        # the made-up states view always does, so the kickoff column stays checked there
+        assert not found["out"], f"{width}px:\n" + "\n".join(found["out"][:12])
+        pytest.skip("this week's games are all played: no kickoff times to check (games-states covers them)")
     assert found["kicks"], "the Games view shows no kickoff times, so the check proves nothing"
     assert not found["out"], f"{width}px:\n" + "\n".join(found["out"][:12])
