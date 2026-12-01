@@ -54,21 +54,29 @@ jobs:
       # Chromium tests use the Chrome preinstalled on the runner; WebKit (Safari's engine) and
       # Firefox come from Playwright's own builds.
       - name: Install WebKit and Firefox
-        # Ubuntu's package servers sometimes cannot serve two extra font packages that Playwright
-        # asks for (runs of 2026-12-01), which failed shards before any test ran. One full try;
-        # if it fails, Playwright lists the system packages still missing (its dry run prints one
-        # per line, indented), and they are installed without those two fonts (the site uses
-        # neither), then the browsers. A browser still missing a package fails to start, and the
-        # tests fail (LAYOUT_REQUIRED), so nothing passes by accident.
-        timeout-minutes: 20
+        # The system packages are installed here, not by "playwright install --with-deps": on
+        # 2026-12-01 Ubuntu's package servers stalled on two extra font packages that Playwright
+        # asks for, which failed shards before any test ran. Playwright lists the packages still
+        # missing (its dry run prints one per line, indented); they are installed without those two
+        # fonts (the site uses neither), with stalled downloads given up after 20 seconds and the
+        # whole install tried up to three times (apt keeps what it has already downloaded). A
+        # browser still missing a package fails to start, and the tests fail (LAYOUT_REQUIRED),
+        # so nothing passes by accident.
+        timeout-minutes: 25
         run: |
-          printf '%s\n' 'Acquire::Retries "1";' 'Acquire::http::Timeout "20";' 'Acquire::https::Timeout "20";' 'DPkg::Lock::Timeout "180";' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
-          timeout 5m python -m playwright install --with-deps webkit firefox && exit 0
-          echo "Full install failed; installing the system packages without the two extra fonts"
+          printf '%s\n' 'Acquire::Retries "2";' 'Acquire::http::Timeout "20";' 'Acquire::https::Timeout "20";' 'DPkg::Lock::Timeout "120";' | sudo tee /etc/apt/apt.conf.d/80-retries > /dev/null
+          sudo apt-get update
           missing=$(python -m playwright install-deps --dry-run webkit firefox || true)
-          echo "$missing"
           packages=$(echo "$missing" | grep -E '^  [a-z0-9]' | grep -vE '^  (fonts-ipafont-gothic|fonts-wqy-zenhei)$' | tr -d ' ' | tr '\n' ' ' || true)
-          if [ -n "$packages" ]; then sudo apt-get install -y --no-install-recommends $packages; fi
+          echo "System packages to install: ${packages:-none}"
+          if [ -n "$packages" ]; then
+            for attempt in 1 2 3; do
+              if sudo apt-get install -y --no-install-recommends $packages; then break; fi
+              if [ "$attempt" = 3 ]; then echo "The system packages could not be installed"; exit 1; fi
+              echo "Install attempt $attempt failed; trying again in 15 seconds"
+              sleep 15
+            done
+          fi
           python -m playwright install webkit firefox
 
       # The layout check must not skip here.
