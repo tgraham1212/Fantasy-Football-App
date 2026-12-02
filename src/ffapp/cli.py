@@ -200,6 +200,15 @@ def cmd_snapshot(ctx: Context) -> int:
         state = ctx.client.state()
         saved = save_injuries(ctx.store, state, players_payload)
         details = save_player_details(ctx.store, state, players_payload, rostered_players(ctx.store, ctx.config.leagues))
+        from datetime import date
+
+        from ffapp.bios import save_bios
+
+        bios = save_bios(ctx.store, players_payload, state.get("league_season") or state.get("season"), date.today())
+        if bios == "saved":
+            print(f"wrote    {ctx.store.bios_path()}")
+        elif bios == "failed":
+            print("FAILED   bios: the Player list was empty or unreadable", file=sys.stderr)
     except SleeperError as exc:
         print(f"FAILED   crosswalk: {exc}", file=sys.stderr)
         return 1

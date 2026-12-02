@@ -1393,3 +1393,86 @@ Assumptions and decisions:
     redraft 26, 55, 115). Review them yearly as seasons accumulate.
   - Regular-season WAR only, as in section 16; playoff weeks count only toward the season share.
 
+
+================================================================
+32. SEASON AWARDS
+================================================================
+Code:          src/ffapp/awards.py (season_awards, mvp_scores, pool_sizes, all_fantasy, all_rookie_team,
+               comeback_scores, improved_scores, twelfth_man_scores, playoff_mvp, manager_of_the_year,
+               wins_per_point, season_inputs, awards_export), using weekly_war, roster_weeks,
+               started_weeks and roster_owners from src/ffapp/managers.py, season_lineup_choices from
+               src/ffapp/views.py and rookie_seasons from src/ffapp/bios.py; written by python -m ffapp
+               build (src/ffapp/export.py); variants compared with tools/awards_analysis.py
+Data sources:  The WAR files (section 16: season WAR, games, points, replacement levels, the opponent
+               spread), the weekly matchup rosters, starters and Player points, the winners bracket,
+               the recorded IR and taxi groups (data/games/, from Week 10 of 2026), the Player bios
+               (data/players/bios.json: rookie seasons), and the build's roster WAR, trades, draft and
+               managers exports. Written to site/data/<league>/awards.json (derived, not committed).
+Depends on:    8, 11, 14, 16, 21, 25, 28, 31
+Formula:
+  starter pool    pool(p) = the n highest season WARs at p's position other than p's own,
+                    n = the position's named starting slots x the number of teams (flex slots excluded)
+  MVP score       mvp(p) = (WAR(p) - mean(pool(p))) / sd(pool(p)),  population sd; QB, RB, WR, TE only;
+                    no score when the pool has fewer than 3 Players or no spread
+  MVP             the highest mvp(p); a tie goes to the higher WAR
+  All-Fantasy     first team: each position slot by WAR, then each flex slot from the Players left;
+                    second team the same from the Players the first team left
+  Rookie          highest WAR with rookie season = this season (DEF excluded)
+  All-Rookie      most points at 1 QB, 2 RB, 2 WR, 1 TE among the rookies
+  Comeback        highest WAR with games(previous season) <= 8 and WAR >= 1.0 in some earlier season
+  Most Improved   largest WAR(season) - WAR(previous) with 10 or more games in both seasons, third
+                    season or later, the Comeback Player excluded
+  12th Man        sum over bench weeks of max(0, points - level(position)),  level = the season
+                    replacement level of section 16; a bench week = on a matchup roster, outside the
+                    starters, the IR slot and the taxi squad
+  playoff MVP     for the championship game and each semi-final of the winners bracket:
+                    above(p) = points(p) - level(position); the winning side's highest above(p),
+                    or the losing side's when it leads that by 15.0 or more
+  credit          a season-long award: the Manager whose roster held p in the last stored week;
+                    a playoff MVP: the Manager who started him in the game
+  Manager of the Year   total(m) = lineup(m) + trades(m) + draft(m) + pickups(m), in WAR
+    lineup        (sum of m's regular-season lineup choices, section 11, in points) x r,
+                    r = 1 / (opponent_sd x sqrt(2 pi)): the slope of the section 16 win probability at
+                    the mean, about 0.017 to 0.019 wins a point
+    trades        for each of the season's trades: season WAR from the trade's week of the assets
+                    received minus that of the assets given
+    draft         over m's picks in the season's draft (keepers excluded): the Player's season WAR on
+                    m's roster minus the slot's expected WAR (section 25)
+    pickups       season WAR in m's starting lineup of each Player m added that season, from the
+                    add's week until he left the roster
+  race            the season in progress: the five leaders of each list and first minus second
+In plain English:
+  The awards name the season's best in the league's own terms. The Most Valuable Player is the Player
+  who stood furthest above the other starters at his position, so a tight end in a thin year can beat
+  a running back with more raw WAR; the WAR is always shown beside the score. The All-Fantasy teams
+  fill the league's real lineup. The 12th Man is the Player who kept producing from a bench: only his
+  good weeks count, so a backup quarterback's ordinary weeks add nothing. Playoff MVPs come from the
+  winning side unless a losing Player's game was far better. Manager of the Year adds up, in wins,
+  what a Manager gained from setting lineups, trading, drafting and working the waiver wire.
+  Example: through Week 12 of 2026 in dynasty, Jaxon Smith-Njigba (2.45 WAR) scores 4.39 and Jahmyr
+  Gibbs (3.56 WAR) 3.66, because the running backs' pool is stronger and more spread out.
+Assumptions and decisions:
+  - The award list, MVP for every Player on a roster or not, the Player left out of his own pool,
+    credit to the season-end Manager, one Semi-Finals MVP per game, the 12th Man counting good weeks
+    only, and awards for every stored season (owner, 2026-12-01).
+  - Raw WAR named a running back MVP in each of dynasty's five seasons; the score names four
+    positions over the two leagues' eleven seasons. A tight outlier can score very high (Travis
+    Kelce 10.65 in 2022): the pool of twelve tight ends had little spread that season.
+  - Comeback and Most Improved need a previous season, so a league's first stored season has
+    neither, and its second has a Comeback Player only where a 1.0 WAR season is on record.
+  - IR and taxi groups are on record from Week 10 of 2026. Earlier weeks of the latest season keep
+    today's taxi squads; in earlier seasons every non-starter week is a bench week. The IR slot
+    matters little there: an injured Player scores nothing, and a week of no points adds nothing to
+    the 12th Man. Only a Player who played from a taxi squad before the record began is miscounted.
+    Each season's entry says how many of its weeks have groups on record.
+  - Playoff MVPs use points above the regular-season replacement level for every season; win
+    probability added is stored from 2026 only.
+  - Settled 2026-12-02 from tools/awards_analysis.py's output (owner): Most Improved by WAR gain
+    (the MVP-score gain named that season's MVP in seven of eleven seasons); a 15.0 point
+    losing-side margin (one losing-side Player in 27 games cleared 10, 15 and 20 points alike:
+    Amari Cooper, redraft 2023); the wins-per-point rate from the WAR win probability (the slope of
+    a whole game's score difference changed one Manager of the Year).
+  - Pickups count started weeks only (owner, 2026-12-02): holding a strong starter's backup on the
+    bench is sound play, and his below-replacement bench weeks put Managers as low as -2.34 WAR.
+    The change moved no Manager of the Year. Trades and draft picks still count every roster week.
+  - Regular-season WAR only, as in section 16.

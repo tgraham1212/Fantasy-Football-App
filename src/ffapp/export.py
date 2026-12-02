@@ -369,7 +369,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             write_json(positions_index, positions["index"])
             written.append(positions_index)
             positions_entry = {"file": f"{key}/positions/index.json", "current": positions["index"]["current"]}
-        managers_entry = None
+        managers_entry, managers = None, None
         if store.seasons(key):
             from ffapp.managers import managers_export
 
@@ -427,6 +427,16 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(draft_path, draft)
                 written.append(draft_path)
                 draft_entry = {"file": f"{key}/draft.json"}
+        awards_entry = None
+        if roster_war:
+            from ffapp.awards import awards_export
+
+            awards = awards_export(store, config, key, roster_war, trades, draft if store.seasons(key) else None, managers)   # after the exports it reads
+            if awards:
+                awards_path = out_dir / key / "awards.json"
+                write_json(awards_path, awards)
+                written.append(awards_path)
+                awards_entry = {"file": f"{key}/awards.json"}
         preseason_entry = None
         if store.seasons(key):
             from ffapp.preseason import preseason_export
@@ -456,6 +466,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 "draft": draft_entry,
                 "preseason": preseason_entry,
                 "trades": trades_entry,
+                "awards": awards_entry,
             }
         )
     index["refresh_url"] = config.site.refresh_url

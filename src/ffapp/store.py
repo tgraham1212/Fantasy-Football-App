@@ -469,6 +469,17 @@ class Store:
     def write_player_details(self, season: str, week: int, details: dict[str, dict]) -> None:
         write_json(self.player_details_path(season, week), details)
 
+    def bios_path(self) -> Path:
+        return self.root / "players" / "bios.json"
+
+    def read_bios(self) -> dict | None:
+        """The Player bios record (player-bios 6.8): ``{saved_at, players: {id: bio}}``."""
+        path = self.bios_path()
+        return read_json(path) if path.exists() else None
+
+    def write_bios(self, bios: dict) -> None:
+        write_json(self.bios_path(), bios)
+
     def read_games(self, league_key: str, season: str, week: int) -> dict | None:
         """The week's game file: its committed record part merged with its rebuilt part."""
         path = self.games_path(league_key, season, week)

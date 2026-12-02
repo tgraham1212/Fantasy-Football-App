@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1594 721.5" width="1594" height="721.5" role="img" aria-labelledby="pa-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<style>
+.grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
+.g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
+.gl { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; fill: #4c5058; }
+.gs { font-size: 11.5px; fill: #4c5058; }
+.st { fill: #ffffff; stroke: #2b2f36; stroke-width: 1.4; } .st.rebuilt { stroke-dasharray: 5 3; }
+.stt { font-weight: 700; font-size: 12.5px; fill: #14161a; } .sd { font-size: 11.5px; fill: #4c5058; }
+.ref { font-size: 10.5px; font-weight: 700; fill: #b4530b; font-family: ui-monospace, Consolas, monospace; }
+.path { font-size: 11px; fill: #2b2f36; font-family: ui-monospace, Consolas, monospace; }
+.e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
+.lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
+</style>
+<rect width="1594" height="721.5" fill="#ffffff"/>
+<title id="pa-t">How the season awards are made: their sources, where the data is stored, the calculations in order, the awards file and the pages that will read it</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE SEASON AWARDS ARE MADE</text>
+<rect x="24" y="64" width="270" height="505.5" rx="10" class="grp g1"/>
+<text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
+<text x="38" y="106" class="gs" text-anchor="start">WAR files, Sleeper and the build</text>
+<rect x="36" y="122" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="142" class="stt" text-anchor="start">Player WAR</text>
+<text x="272" y="142" class="ref" text-anchor="end">Calc 16</text>
+<text x="48" y="159.5" class="sd" text-anchor="start">Season WAR, games, points, replacement</text>
+<text x="48" y="175.0" class="sd" text-anchor="start">levels and the opponent spread</text>
+<rect x="36" y="195.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="215.0" class="stt" text-anchor="start">Sleeper: League Data</text>
+<text x="48" y="232.5" class="sd" text-anchor="start">Weekly rosters, starters and Player</text>
+<text x="48" y="248.0" class="sd" text-anchor="start">points; the winners bracket</text>
+<rect x="36" y="268.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="288.0" class="stt" text-anchor="start">Sleeper: Player List</text>
+<text x="48" y="305.5" class="sd" text-anchor="start">Birth date, college, height, weight,</text>
+<text x="48" y="321.0" class="sd" text-anchor="start">number, experience (weekly save)</text>
+<rect x="36" y="341.0" width="246" height="76.5" rx="8" class="st rebuilt"/>
+<text x="48" y="361.0" class="stt" text-anchor="start">Build Exports</text>
+<text x="272" y="361.0" class="ref" text-anchor="end">Calc 21, 25, 28, 31</text>
+<text x="48" y="378.5" class="sd" text-anchor="start">Roster WAR, trades, draft and</text>
+<text x="48" y="394.0" class="sd" text-anchor="start">managers (moves), made earlier</text>
+<text x="48" y="409.5" class="sd" text-anchor="start">in the same build</text>
+<rect x="328" y="64" width="270" height="505.5" rx="10" class="grp g2"/>
+<text x="342" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
+<text x="342" y="106" class="gs" text-anchor="start">Records in git; rebuilt files in the build cache</text>
+<rect x="340" y="122" width="246" height="61.0" rx="8" class="st"/>
+<text x="352" y="142" class="stt" text-anchor="start">WAR Files</text>
+<text x="576" y="142" class="ref" text-anchor="end">Calc 16</text>
+<text x="352" y="159.5" class="path" text-anchor="start">data/war/&lt;league&gt;/&lt;season&gt;.json</text>
+<text x="352" y="175.0" class="sd" text-anchor="start">One file per league and season</text>
+<rect x="340" y="195.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="352" y="215.0" class="stt" text-anchor="start">League Data</text>
+<text x="352" y="232.5" class="path" text-anchor="start">data/leagues/</text>
+<text x="352" y="248.0" class="sd" text-anchor="start">One folder per league and season</text>
+<rect x="340" y="268.0" width="246" height="76.5" rx="8" class="st"/>
+<text x="352" y="288.0" class="stt" text-anchor="start">Roster Groups</text>
+<text x="352" y="305.5" class="path" text-anchor="start">data/games/</text>
+<text x="352" y="321.0" class="sd" text-anchor="start">IR and taxi by week, from</text>
+<text x="352" y="336.5" class="sd" text-anchor="start">Week 10 of 2026</text>
+<rect x="340" y="356.5" width="246" height="76.5" rx="8" class="st"/>
+<text x="352" y="376.5" class="stt" text-anchor="start">Player Bios</text>
+<text x="352" y="394.0" class="path" text-anchor="start">data/players/bios.json</text>
+<text x="352" y="409.5" class="sd" text-anchor="start">One bio per fantasy Player, with</text>
+<text x="352" y="425.0" class="sd" text-anchor="start">his rookie season, kept for good</text>
+<rect x="632" y="64" width="290" height="505.5" rx="10" class="grp g3"/>
+<text x="646" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
+<text x="646" y="106" class="gs" text-anchor="start">In this order, every build</text>
+<rect x="644" y="122" width="266" height="76.5" rx="8" class="st"/>
+<text x="656" y="142" class="stt" text-anchor="start">MVP Score</text>
+<text x="900" y="142" class="ref" text-anchor="end">Calc 32</text>
+<text x="656" y="159.5" class="sd" text-anchor="start">WAR in standard deviations above the</text>
+<text x="656" y="175.0" class="sd" text-anchor="start">position&#x27;s starter pool, the Player</text>
+<text x="656" y="190.5" class="sd" text-anchor="start">himself left out</text>
+<rect x="644" y="216.5" width="266" height="61.0" rx="8" class="st"/>
+<text x="656" y="236.5" class="stt" text-anchor="start">Teams and Season Awards</text>
+<text x="900" y="236.5" class="ref" text-anchor="end">Calc 32</text>
+<text x="656" y="254.0" class="sd" text-anchor="start">All-Fantasy by lineup slot; Rookie,</text>
+<text x="656" y="269.5" class="sd" text-anchor="start">All-Rookie, Comeback, Most Improved</text>
+<path d="M777.0 199.5 V213.5" class="e" marker-end="url(#a)"/>
+<rect x="644" y="295.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="656" y="315.5" class="stt" text-anchor="start">12th Man and Playoff MVPs</text>
+<text x="900" y="315.5" class="ref" text-anchor="end">Calc 32</text>
+<text x="656" y="333.0" class="sd" text-anchor="start">Points above the replacement level:</text>
+<text x="656" y="348.5" class="sd" text-anchor="start">good bench weeks; best starter of the</text>
+<text x="656" y="364.0" class="sd" text-anchor="start">final and of each semi-final</text>
+<path d="M777.0 278.5 V292.5" class="e" marker-end="url(#a)"/>
+<rect x="644" y="390.0" width="266" height="76.5" rx="8" class="st"/>
+<text x="656" y="410.0" class="stt" text-anchor="start">Manager of the Year</text>
+<text x="900" y="410.0" class="ref" text-anchor="end">Calc 32</text>
+<text x="656" y="427.5" class="sd" text-anchor="start">Lineup choices x wins per point</text>
+<text x="656" y="443.0" class="sd" text-anchor="start">+ trades + draft picks + pickups,</text>
+<text x="656" y="458.5" class="sd" text-anchor="start">all in WAR</text>
+<path d="M777.0 373.0 V387.0" class="e" marker-end="url(#a)"/>
+<rect x="644" y="484.5" width="266" height="61.0" rx="8" class="st"/>
+<text x="656" y="504.5" class="stt" text-anchor="start">Credit and Races</text>
+<text x="900" y="504.5" class="ref" text-anchor="end">Calc 32</text>
+<text x="656" y="522.0" class="sd" text-anchor="start">Season-end Manager; five leaders and</text>
+<text x="656" y="537.5" class="sd" text-anchor="start">the gap for the season in progress</text>
+<path d="M777.0 467.5 V481.5" class="e" marker-end="url(#a)"/>
+<rect x="956" y="64" width="300" height="505.5" rx="10" class="grp g4"/>
+<text x="970" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
+<text x="970" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
+<rect x="968" y="122" width="276" height="92.0" rx="8" class="st rebuilt"/>
+<text x="980" y="142" class="stt" text-anchor="start">Awards File</text>
+<text x="1234" y="142" class="ref" text-anchor="end">Calc 32</text>
+<text x="980" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;/awards.json</text>
+<text x="980" y="175.0" class="sd" text-anchor="start">Per season: status, every award&#x27;s</text>
+<text x="980" y="190.5" class="sd" text-anchor="start">leaders, teams, playoff MVPs, Manager</text>
+<text x="980" y="206.0" class="sd" text-anchor="start">of the Year; per Player: honours</text>
+<rect x="1290" y="64" width="280" height="505.5" rx="10" class="grp g5"/>
+<text x="1304" y="88" class="gl" text-anchor="start">5. WHERE IT WILL SHOW</text>
+<text x="1304" y="106" class="gs" text-anchor="start">/next/ pages still to come</text>
+<rect x="1302" y="122" width="256" height="45.5" rx="8" class="st"/>
+<text x="1314" y="142" class="stt" text-anchor="start">Players Hub (next-players-a)</text>
+<text x="1314" y="159.5" class="sd" text-anchor="start">Award races, All-Fantasy teams</text>
+<rect x="1302" y="179.5" width="256" height="45.5" rx="8" class="st"/>
+<text x="1314" y="199.5" class="stt" text-anchor="start">Player Profile (next-players-b)</text>
+<text x="1314" y="217.0" class="sd" text-anchor="start">Honours, age and bio line</text>
+<rect x="1302" y="237.0" width="256" height="45.5" rx="8" class="st"/>
+<text x="1314" y="257.0" class="stt" text-anchor="start">Manager Pages (next-managers)</text>
+<text x="1314" y="274.5" class="sd" text-anchor="start">Manager of the Year, credited awards</text>
+<path d="M297 316.75 H324" class="e" marker-end="url(#a)"/>
+<path d="M601 316.75 H628" class="e" marker-end="url(#a)"/>
+<path d="M925 316.75 H952" class="e" marker-end="url(#a)"/>
+<path d="M1259 316.75 H1286" class="e" marker-end="url(#a)"/>
+<rect x="26" y="588.5" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="599.5" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="588.5" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="599.5" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1570" y="599.5" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="625.5" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the awards file from the stored data</text>
+<text x="24" y="649.5" class="lg"><tspan class="lgn">Refresh:</tspan> the snapshot step saves the Player bios from the Player list it already downloads, at most once in 7 days</text>
+<text x="24" y="673.5" class="lg"><tspan class="lgn">Analysis:</tspan> python -X utf8 tools/awards_analysis.py prints every award&#x27;s leaders and the rule variants as a CSV</text>
+</svg>

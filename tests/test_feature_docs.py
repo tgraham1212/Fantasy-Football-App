@@ -39,6 +39,10 @@ FEATURE_DOCS = {
                  "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js",
                  "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js"),
     },
+    "player-awards.md": {
+        "diagram": "tools/player_awards_diagram.py",
+        "code": ("src/ffapp/awards.py", "src/ffapp/bios.py", "tools/awards_analysis.py", "tests/test_awards.py", "tests/test_bios.py"),
+    },
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",
         "code": ("src/ffapp/roster_war.py", "tools/club_tiers_analysis.py", "tests/test_roster_war.py"),

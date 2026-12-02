@@ -30,6 +30,11 @@ Style is APA, with title case for titles and headings.
 - **Replacement level:** the points per week a Player freely available on waivers would score at a position (`Calculations.txt`, section 14).
 - **WAR:** wins above replacement, how many wins a Player added over a replacement-level Player.
 - **Win probability added (WPA):** how far a Player's scoring moved their team's win probability in a game.
+- **Starter pool:** the highest season WARs at a Player's position other than his own, numbering the position's starting slots times the league's teams; the group his MVP score is measured against.
+- **MVP score:** a Player's season WAR in standard deviations above the mean of his starter pool (`Calculations.txt`, section 32).
+- **Bench week:** a week a Player was on a Manager's matchup roster outside the starting lineup, the injured reserve slot and the taxi squad.
+- **Wins per point:** the wins one fantasy point is worth at an even game, which turns lineup-choice points into WAR for Manager of the Year.
+- **Rookie season:** a Player's first NFL season, set once from Sleeper's years of experience and kept in his bio.
 - **Default lineup:** the best legal lineup of a team's rostered Players at their pre-kickoff Sleeper Projections; lineup choices are measured against it (`Calculations.txt`, section 11).
 - **Residual:** a Player's actual points minus their projected points in one week.
 - **Error pool:** the residuals of Players at the same position and projection level, from which the simulation draws each simulated miss; `Calculations.txt`, section 4, calls it a noise pool.
