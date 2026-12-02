@@ -155,7 +155,15 @@ def open_page(browser, base_url, relay_url):
         # Loading gets 30 seconds, not the 8 that every later step gets: on a busy runner Firefox once
         # took longer than 8 to go quiet, which failed a test before it had checked anything.
         page.goto(f"{base_url}/{path}", timeout=30000)
-        page.wait_for_load_state("networkidle", timeout=30000)
+        # "Network idle" is a settling aid, not a check: Firefox on a runner has twice sat past 30 seconds
+        # without reporting it on a page that had loaded. The page's load event has fired by now (goto
+        # waits for it), so when the idle signal does not come the test goes on, and its own waits and
+        # assertions fail it if the page really is not ready.
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception as exc:
+            if "Timeout" not in type(exc).__name__:
+                raise
         page.wait_for_timeout(300)
         return page, relay
 
