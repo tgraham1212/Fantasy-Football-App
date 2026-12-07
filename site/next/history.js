@@ -13,6 +13,7 @@ import { onShell, withLeague } from "./shell.js?v=__BUILD__";
 import { fetchData } from "../data.js?v=__BUILD__";
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
 import { fitNames } from "./names.js?v=__BUILD__";
+import { closeHelp, wireHelpHover } from "./help.js?v=__BUILD__";
 import { H, RB } from "./history-text.js?v=__BUILD__";
 import { championsHtml, standingsHtml, leagueRecordsHtml, titlesHtml, cardHtml } from "./history-overview.js?v=__BUILD__";
 import { recordBookHtml, top25Html, kindOf, TEAM_CATS, PLAYER_CATS } from "./history-records.js?v=__BUILD__";
@@ -329,17 +330,9 @@ function wire() {
   });
 
   /* The measure explanations (4.14.9.7): shown on hover, focus or tap; Escape or a tap elsewhere hides them. */
-  for (const [on, off] of [["mouseover", "mouseout"], ["focusin", "focusout"]]) {
-    document.addEventListener(on, (e) => { const h = e.target.closest && e.target.closest("[data-help]"); if (h) h.classList.add("is-open"); });
-    document.addEventListener(off, (e) => { const h = e.target.closest && e.target.closest("[data-help]"); if (h) h.classList.remove("is-open"); });
-  }
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHelp(null); });
+  wireHelpHover();
 
   window.addEventListener("popstate", () => { page.drawn = false; draw(); });
-}
-
-function closeHelp(keep) {
-  for (const h of document.querySelectorAll("[data-help].is-open")) if (h !== keep) h.classList.remove("is-open");
 }
 
 /* -- loading -------------------------------------------------------------------------------------------------- */

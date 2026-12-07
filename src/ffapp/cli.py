@@ -46,6 +46,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("injury-reports", help="Save nflverse's weekly IR, PUP and Out statuses into data/injury-reports")
     sub.add_parser("preseason", help="Make each season's preseason Forecast once its draft is complete (data/preseason)")
     sub.add_parser("history-fetch", help="By hand, once: 2013-2021 Sleeper stats (slimmed) and ESPN season snapshots into data/history for pick values")
+    sub.add_parser("age-history-fetch", help="By hand, once: 2009-2012 Sleeper stats (slimmed) into data/history/stats for the Players hub's age curves")
     sub.add_parser("rookie-adp-fetch", help="By hand, once: cache the 2013-2021 DLF rookie ADP pages locally and write data/pick-values/rookie-order.json")
     sub.add_parser("pick-values", help="Build the rookie pick value model from committed records into data/pick-values/model.json")
     sub.add_parser("ratings", help="Rate every manager across all stored seasons and write data/ratings")
@@ -271,6 +272,15 @@ def cmd_history_fetch(ctx: Context) -> int:
     report = history_fetch(ctx.client, EspnClient(ctx.client), ctx.store,
                            progress=lambda season, weeks: print(f"history  {season}: {len(weeks)} weeks stored"))
     print(f"fetched  {report.weeks} stat weeks, {report.snapshots} ESPN snapshots ({report.skipped} weeks already stored)")
+    return 0
+
+
+def cmd_age_history_fetch(ctx: Context) -> int:
+    """By hand, never in a cold run: the seasons before 2013 that only the age curves read."""
+    from ffapp.players_hub import early_history_fetch
+
+    fetched, skipped = early_history_fetch(ctx.client, ctx.store, progress=lambda season, weeks: print(f"history  {season}: {len(weeks)} weeks stored"))
+    print(f"fetched  {fetched} stat weeks ({skipped} already stored)")
     return 0
 
 
@@ -644,6 +654,7 @@ HANDLERS = {
     "hot": cmd_hot,
     "calibrate": cmd_calibrate,
     "history-fetch": cmd_history_fetch,
+    "age-history-fetch": cmd_age_history_fetch,
     "rookie-adp-fetch": cmd_rookie_adp_fetch,
     "pick-values": cmd_pick_values,
 }

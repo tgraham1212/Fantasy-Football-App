@@ -29,6 +29,8 @@ export function groupName(game, payload) {
 }
 
 export const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+/* The red cross that marks an injured Player (drafts' Unlucky pill, the Positions dots). */
+export const crossHtml = (cls, size = 9) => `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 0.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="currentColor"/></svg>`;
 export const fmt = (v) => (v == null ? "" : Number(v).toFixed(1));
 
 const TIME = new Intl.DateTimeFormat(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });

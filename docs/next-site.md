@@ -243,6 +243,15 @@ R8-RecordBook, R8-States and, for phones, PH-History H2.
   - **Charts** are SVG text from `history-draft-charts.js`, with no chart library, styled by classes in `history-drafts.css`.
 - **Layout:** at 1000 px and wider the board: champion cards in a row, standings in 7 of 12 columns beside the record cards and titles, the Record Book in four (Teams) or three (Players) columns. From 700 px two columns. Below 700 px (H2) champion rows open on a tap, the standings show rank, Manager, record, win % and finishes with a button opening the rest, and the Record Book shows one list at a time from a picker, top 10 and Show all 25.
 
+## Players
+
+The Players tab is described in full in [players-hub.md](players-hub.md); the requirements are in `openspec/specs/players-page/spec.md` (3.8 and below) and the boards are R11-PlayersHub and PH-Players.
+
+- **Sub-tabs:** Awards, Standings, Charts and Positions, kept in the address as `tab`. At 700 px and wider the first three are sections of one page; below that each shows alone.
+- **Data:** the hub index and the picked season's hub file (`site/data/<league>/players/`), the awards file, and the positions file when Positions opens.
+- **Shared pieces:** `site/next/list.js` (the labelled picker, the segmented buttons and "show more") and `site/next/help.js` (the "?" explanation) were lifted out of the Trades tab's files; History and Players both import them, and their styles are in `shell.css`.
+- **Text fit:** the page's text must stay inside its card and clear of other text. `tests/layout/textfit.py` measures it; it can be pointed at any other `/next/` page.
+
 ## The Week Tab
 
 The requirements are in `openspec/specs/week-page/spec.md` (2.12 and below); the boards are R4-Week, R4-WeekStates, R4-WeekFinal, R4-Playoffs and, for phones, PH-Week W1.

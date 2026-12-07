@@ -79,6 +79,7 @@ def test_exported_schema(seeded_store, dynasty_config, tmp_path):
         "preseason": None,
         "trades": None,
         "awards": None,
+        "players": None,
     }
 
     payload = json.loads((out / "dynasty.json").read_text(encoding="utf-8"))
@@ -255,7 +256,7 @@ def test_export_writes_war_leaderboards_index_and_walkthrough(seeded_store, dyna
     }, cut="weekly", through_week=2))
     out = tmp_path / "site-data"
     written = {p.relative_to(out).as_posix() for p in export_site(seeded_store, dynasty_config, out) if "positions" not in p.parts}
-    assert written == {"dynasty.json", "index.json", "dynasty/managers.json", "dynasty/records.json", "dynasty/record-book.json", "dynasty/schedule.json", "dynasty/draft.json", "dynasty/war/2024.json", "dynasty/war/2026.json", "dynasty/war/index.json", "dynasty/roster-war.json", "dynasty/awards.json"}
+    assert written == {"dynasty.json", "index.json", "dynasty/managers.json", "dynasty/records.json", "dynasty/record-book.json", "dynasty/schedule.json", "dynasty/draft.json", "dynasty/war/2024.json", "dynasty/war/2026.json", "dynasty/war/index.json", "dynasty/roster-war.json", "dynasty/awards.json", "dynasty/players/2024.json", "dynasty/players/2026.json", "dynasty/players/index.json"}
 
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert index["leagues"][0]["war"] == {"file": "dynasty/war/index.json", "seasons": 2, "current": "2026"}

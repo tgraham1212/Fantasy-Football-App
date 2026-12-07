@@ -14,15 +14,15 @@
    ctx (from history.js) adds: D (draft.json), df { draft, view, mgr, picks, sort, dir, full, phone },
    draftHref(changes), gradedHref, tradeHref(tx). */
 
-import { escapeHtml } from "./week-util.js?v=__BUILD__";
+import { escapeHtml, crossHtml } from "./week-util.js?v=__BUILD__";
 import { nameHtml } from "./names.js?v=__BUILD__";
 import { DR } from "./history-drafts-text.js?v=__BUILD__";
 import { whoHtml, posPill } from "./history-overview.js?v=__BUILD__";
-import { helpHtml } from "./history-trades.js?v=__BUILD__";
+import { helpHtml } from "./help.js?v=__BUILD__";
 import { cellGraphSvg, picksChartSvg, scatterSvg, signed } from "./history-draft-charts.js?v=__BUILD__";
 
 export const MAX_PICKS = 6;
-const CROSS = `<svg class="dc-cross" width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 0.5h3v3h3v3h-3v3h-3v-3h-3v-3h3z" fill="currentColor"/></svg>`;
+const CROSS = crossHtml("dc-cross");
 const SWAP = `<svg class="dc-swap" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>`;
 
 export const seasonsOf = (D) => Object.keys((D && D.seasons) || {}).sort();

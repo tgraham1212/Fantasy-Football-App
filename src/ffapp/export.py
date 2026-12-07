@@ -437,6 +437,20 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(awards_path, awards)
                 written.append(awards_path)
                 awards_entry = {"file": f"{key}/awards.json"}
+        players_entry = None
+        if war:
+            from ffapp.players_hub import hub_export
+
+            hub = hub_export(store, config, key, games, managers)   # the Players hub (players-page 3.8.11)
+            if hub:
+                for season, season_payload in hub["files"].items():
+                    season_path = out_dir / key / "players" / f"{season}.json"
+                    write_json(season_path, season_payload, compact=True)
+                    written.append(season_path)
+                hub_index = out_dir / key / "players" / "index.json"
+                write_json(hub_index, hub["index"])
+                written.append(hub_index)
+                players_entry = {"file": f"{key}/players/index.json", "current": hub["index"]["current"]}
         preseason_entry = None
         if store.seasons(key):
             from ffapp.preseason import preseason_export
@@ -467,6 +481,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 "preseason": preseason_entry,
                 "trades": trades_entry,
                 "awards": awards_entry,
+                "players": players_entry,
             }
         )
     index["refresh_url"] = config.site.refresh_url

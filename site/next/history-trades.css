@@ -72,12 +72,6 @@
 .tw-track { width: 100%; }
 .tw-pick { display: inline-flex; align-items: center; min-height: 40px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 .tw-pick:hover .hx-name { text-decoration: underline; }
-.tx-helpwrap { position: relative; display: inline-flex; }
-.tx-help { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: help; }
-.tx-q { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--neutral); font-size: 11px; font-weight: 700; color: var(--ink-2); }
-.tx-short { display: none; }
-.tx-tip { display: none; position: absolute; top: 100%; right: 0; z-index: 5; width: 250px; padding: 8px 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 4px 16px var(--shadow), inset 0 0 0 1px var(--rule); color: var(--ink); font-size: 13px; line-height: 1.4; text-align: left; white-space: normal; }
-.tx-help.is-open + .tx-tip { display: block; }
 
 /* -- one trade: header (4.14.9.5, 4.14.9.5.4) ------------------------------------------------------------------ */
 .tp-back { align-self: flex-start; gap: 6px; text-decoration: none; }
@@ -182,9 +176,6 @@
   .tw-table .tw-mgr { overflow: hidden; }
   .tw-pick { width: 100%; min-width: 0; min-height: var(--target); }
   .tw-pick .hx-who { min-width: 0; }
-  .tx-help { min-height: var(--target); min-width: var(--target); justify-content: flex-end; gap: 4px; }
-  .tx-long { display: none; }
-  .tx-short { display: inline; }
   .tx-scored, .tp-back { min-height: var(--target); }
   .tp-head { align-items: stretch; flex-direction: column; }
   .tp-switch, .tp-views, .tt-sides { display: flex; }

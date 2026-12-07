@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21160 52584" width="21160" height="52584">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22400 52584" width="22400" height="52584">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="21160" height="52584"/>
+<rect class="bg" width="22400" height="52584"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 4, Manager History</text>
 <text class="sub" x="40" y="66">388 requirements derived from need 4 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -6268,6 +6268,46 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="20818" y="52418">the recap&#x27;s week, with the record and point…</text>
 <text class="spec" x="20818" y="52437">weekly-recap</text>
 <path class="trace" d="M20940.0,52326 V286 H150.0 V268" marker-end="url(#openg)"/>
+<rect class="ext" x="21120" y="52326" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="21120.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="21250.0" y="52339" text-anchor="middle">«requirement»</text>
+<text x="21250.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.3.4</tspan><tspan class="rname" dx="6">Manager of the Year card</tspan></text>
+<text class="rtext" x="21128" y="52376">The Awards sub-tab SHALL show the picked</text>
+<text class="rtext" x="21128" y="52390">season&#x27;s first five Managers for Manager of</text>
+<text class="rtext" x="21128" y="52404">the Year, each with total WAR and win-loss</text>
+<text class="rtext" x="21128" y="52418">record, and the first Manager&#x27;s lineup…</text>
+<text class="spec" x="21128" y="52437">players-page · proposed</text>
+<path class="trace" d="M21250.0,52326 V51598 H460.0 V51590" marker-end="url(#openg)"/>
+<rect class="ext" x="21430" y="52326" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="21430.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="21560.0" y="52339" text-anchor="middle">«requirement»</text>
+<text x="21560.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.3.1</tspan><tspan class="rname" dx="6">Seasons before the league</tspan></text>
+<text class="rtext" x="21438" y="52376">The age curves SHALL count every stored NFL</text>
+<text class="rtext" x="21438" y="52390">season from 2012 on, scoring seasons before</text>
+<text class="rtext" x="21438" y="52404">the league&#x27;s first WAR record from the stored</text>
+<text class="rtext" x="21438" y="52418">stat history with the league&#x27;s latest scori…</text>
+<text class="spec" x="21438" y="52437">players-page · proposed</text>
+<path class="trace" d="M21560.0,52326 V38873 H1080.0 V38860" marker-end="url(#openg)"/>
+<rect class="ext" x="21740" y="52326" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="21740.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="21870.0" y="52339" text-anchor="middle">«requirement»</text>
+<text x="21870.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.3.1.1</tspan><tspan class="rname" dx="6">Stat history before 2013</tspan></text>
+<text class="rtext" x="21748" y="52376">The command python -m ffapp age-history-fetch</text>
+<text class="rtext" x="21748" y="52390">SHALL store Sleeper&#x27;s weekly stat lines for</text>
+<text class="rtext" x="21748" y="52404">weeks 1 to 14 of 2009 to 2012 under</text>
+<text class="rtext" x="21748" y="52418">data/history/stats/, in the form of the 201…</text>
+<text class="spec" x="21748" y="52437">players-page · proposed</text>
+<path class="trace" d="M21870.0,52326 V38878 H1080.0 V38860" marker-end="url(#openg)"/>
+<rect class="ext" x="22050" y="52326" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="22050.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="22180.0" y="52339" text-anchor="middle">«requirement»</text>
+<text x="22180.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.4</tspan><tspan class="rname" dx="6">Pickup lists</tspan></text>
+<text class="rtext" x="22058" y="52376">The build SHALL write each season&#x27;s five</text>
+<text class="rtext" x="22058" y="52390">pickups with the most WAR and the five with</text>
+<text class="rtext" x="22058" y="52404">the most over all stored seasons, each with</text>
+<text class="rtext" x="22058" y="52418">Player, position, Manager, season, week, bi…</text>
+<text class="spec" x="22058" y="52437">players-page · proposed</text>
+<path class="trace" d="M22180.0,52326 V12202 H770.0 V12194" marker-end="url(#openg)"/>
 <path class="derive" d="M40,52544 H86" marker-end="url(#open)"/><text class="lg" x="96" y="52548">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,52544 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="52548">«trace»: extra parent</text>
 <path class="verify" d="M680,52544 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="52548">«verify»: test, inspection or analysis</text>

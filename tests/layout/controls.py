@@ -122,6 +122,14 @@ def _home(state):
     return setup
 
 
+def _players(state="now"):
+    """Players in one of its states (players-page 3.8; tests/layout/players_states.py)."""
+    def setup(page):
+        from tests.layout.players_states import install_players  # imports this module, so loaded late
+        install_players(page, state)
+    return setup
+
+
 def _season(state):
     """Season in one of its states (season-page 1.6; tests/layout/season_states.py)."""
     def setup(page):
@@ -165,7 +173,12 @@ VIEWS = {
     "next-week": View("next-week", f"next/week.html?league={LEAGUE}"),
     "next-season": View("next-season", f"next/season.html?league={LEAGUE}"),
     "next-managers": View("next-managers", f"next/managers.html?league={LEAGUE}"),
-    "next-players": View("next-players", f"next/players.html?league={LEAGUE}"),
+    # Players (players-page 3.8): the hub, Positions, an earlier final season, redraft, a league with no hub files
+    "next-players": View("next-players", f"next/players.html?league={LEAGUE}", _players()),
+    "next-players-positions": View("next-players-positions", f"next/players.html?league={LEAGUE}&tab=positions", _players()),
+    "next-players-earlier": View("next-players-earlier", f"next/players.html?league={LEAGUE}&season=2022&tab=standings", _players()),
+    "next-players-redraft": View("next-players-redraft", "next/players.html?league=redraft&tab=charts", _players()),
+    "next-players-nodata": View("next-players-nodata", f"next/players.html?league={LEAGUE}", _players("nodata")),
     "next-history": View("next-history", "next/history.html?league=redraft"),
     "next-week-sheet": View("next-week-sheet", f"next/week.html?league={LEAGUE}", _next_sheet),
     # the Week page with one game open (week-page 2.12.2): the game's own page below 1000 px
@@ -207,7 +220,8 @@ NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-pl
               "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past",
               "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card",
               "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored",
-              "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded")
+              "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded",
+              "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata")
 
 
 def _bench_group(page, relay, ctx):
@@ -718,6 +732,16 @@ CONTROLS: tuple[Control, ...] = (
     Control("next drafts table header", "next-history-drafts-table", "button.dt-sort"),
     Control("next drafts table box", "next-history-drafts-table", "#dr-board .dt-scroll"),
     Control("next drafts graded links", "next-drafts-graded", ".sc-page a"),
+    # Players (players-page 3.8)
+    Control("next players sub-tabs", "next-players", "a.px-tab"),
+    Control("next players pickers", "next-players", ".px-main select[data-filter]"),
+    Control("next players switches", "next-players", ".px-main .rb-seg button"),
+    Control("next players explanations", "next-players", ".px-main button.tx-help"),
+    Control("next players sort headers", "next-players", "button.ps-sort"),
+    Control("next players show more", "next-players", "button.ps-more"),
+    Control("next players steady or streaky dots", "next-players", "svg.pc-steady"),
+    Control("next players positions Manager rows", "next-players-positions", ".pp-track[tabindex]"),
+    Control("next players current site link", "next-players-nodata", "a.px-link"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

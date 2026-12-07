@@ -41,7 +41,7 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("Players Hub (next-players-a)", ["Award races, All-Fantasy teams"]),
+    ("Players: Awards (built)", ["Award races, All-Fantasy teams"]),
     ("Player Profile (next-players-b)", ["Honours, age and bio line"]),
     ("Manager Pages (next-managers)", ["Manager of the Year, credited awards"]),
 ]
@@ -57,7 +57,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git; rebuilt files in the build cache", "g2", 270),
     ("3. HOW IT IS CALCULATED", "In this order, every build", "g3", 290),
     ("4. WHAT IT PRODUCES", "Derived data, deployed with the site", "g4", 300),
-    ("5. WHERE IT WILL SHOW", "/next/ pages still to come", "g5", 280),
+    ("5. WHERE IT SHOWS", "Players now; two pages to come", "g5", 280),
 ]
 
 

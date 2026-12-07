@@ -1476,3 +1476,88 @@ Assumptions and decisions:
     bench is sound play, and his below-replacement bench weeks put Managers as low as -2.34 WAR.
     The change moved no Manager of the Year. Trades and draft picks still count every roster week.
   - Regular-season WAR only, as in section 16.
+
+
+================================================================
+33. PLAYERS HUB MEASURES
+================================================================
+Code:          src/ffapp/players_hub.py (spread, season_wpa, player_rows, age_in, age_curves, history_totals,
+               pickup_lists, hub_export), using mvp_scores and pool_sizes from src/ffapp/awards.py;
+               written by python -m ffapp build (src/ffapp/export.py)
+Data sources:  The stored WAR records (section 16: each Player's weekly scores, games, points, season
+               WAR and season-end Manager), the build's week files (section 13: each starter's WPA in
+               a finished game; 2026 onward), the build's managers export (section 21: each pickup's
+               WAR), the Player bios (data/players/bios.json: birth dates) and, for the age
+               curves, the stat history (data/history/stats, weeks 1 to 14: 2013 to 2021 kept
+               for pick values, 2009 to 2012 fetched once by python -m ffapp age-history-fetch,
+               early_history_fetch). Written to
+               site/data/<league>/players/<season>.json and players/index.json (derived, not
+               committed).
+Depends on:    13, 16, 21, 32
+Formula:
+  points per game ppg(p) = points(p) / games(p)
+  spread          spread(p) = population standard deviation of p's points over the weeks he played,
+                    to 0.01 point; none under two weeks played
+  season WPA      wpa(p) = sum of p's stored WPA over the season's finished games, to 0.001;
+                    none for a season with no stored WPA
+  MVP score       mvp(p) from section 32, for every Player at QB, RB, WR and TE
+  age             age(p, season) = season - birth year, less 1 when his birthday falls after
+                    1 September
+  age curve       a pair is one Player at one position in seasons s and s + 1 with 8 or more
+                    games in both. step(position, a) = mean over the pairs aged a in s + 1 of
+                    ppg(s + 1) - ppg(s). chain(a) = step(a0 + 1) + ... + step(a), chain(a0) = 0,
+                    running while each age in turn has 10 or more pairs. The anchor is the age
+                    on the chain with the most Player seasons of 8 or more games (the younger
+                    on a tie). curve(position, a) = mean ppg of the anchor's Player seasons
+                    + chain(a) - chain(anchor). Seasons: the league's WAR records, and before
+                    them the stat history from 2012 scored with the league's latest scoring
+                    rules (games = weeks with a stat line played, weeks 1 to 14)
+  usual spread    usual(ppg) = a + b x ppg, the least-squares line of spread on points per game
+                    across the Steady or Streaky chart's dots (Players with 8 or more weeks
+                    played): b = sum((ppg - mean ppg)(spread - mean spread)) / sum((ppg - mean
+                    ppg)^2), a = mean spread - b x mean ppg. Worked out by the page
+                    (site/next/players-charts.js, usualSpread)
+  top pickups     the 5 pickups with the highest WAR in a season, and the 5 highest of all stored
+                    seasons; a pickup's WAR is the WAR while on the adding Manager's roster until
+                    he let the Player go (section 21)
+In plain English:
+  The Players page reads one file a season. For every Player it holds his points week by week, how
+  much those weekly scores move around (spread), how much his starts moved his Managers' win
+  probability over the season (WPA), and the MVP score the awards use, worked out for everyone and
+  not only the five leaders. The age curves answer "how does a Player's scoring change as he
+  ages": for every Player with two seasons running of at least 8 games, take how much his points
+  per game moved, average those moves at each age, and add them up. That gives the shape. The
+  height is set at the age with the most Players, where the line equals their average.
+Assumptions and decisions:
+  - Weeks a Player did not play are left out of his spread, so a missed week does not read as a
+    low score. The Steady or Streaky chart draws Players with 8 or more weeks played.
+  - Spread grows with scoring: a Player who scores more also moves more from week to week. The
+    chart therefore draws the usual spread line, and a Player is read as streaky or steady by
+    whether his dot sits above or below it (owner review 2026-12-07).
+  - WPA is stored from 2026. Earlier seasons carry none and the page leaves the column out.
+  - 1 September puts a Player at one age for a whole season.
+  - The first build drew mean WAR by age from the league's own five or six seasons. Its standard
+    error (0.1 to 0.5 WAR) was as large as the whole curve, and old ages read high because only
+    the best Players are still playing. Replaced on the owner's review (2026-12-07).
+  - Points per game, not WAR: WAR needs the league's replacement level, so it exists only for
+    league seasons; points per game can be scored for any season, which gives 15 seasons.
+  - The same Player's change (the delta method), not the mean at each age, so the curve does not
+    depend on who is still playing at that age.
+  - An age needs 10 pairs. A thin age ends the curve, because the sum cannot skip a year.
+  - History seasons hold weeks 1 to 14 and league seasons every scored week; both are per game.
+  - The chart reads in plain points per game (owner decision 2026-12-07). A plain mean at each
+    age would be flat (running backs: 8.1 to 10.0 a game at every age from 21 to 31), because only
+    the best are still playing late; so the mean is used at one age only, the anchor, and the same
+    Players' changes carry the line to every other age. Read it as a typical Player's path, not as
+    the average of the Players of that age.
+  - 2009 to 2011 are stored and left out (owner decision 2026-12-07). Sleeper's history thins
+    before 2014: 111 Player seasons of 8 or more games in 2009, 138 in 2010, 170 in 2011, 210 in
+    2012, 231 in 2013, about 255 from 2014. The Players it kept are those who went on playing:
+    every running back of 28 or older in 2009 to 2011 had 8 or more games the next year, against
+    about half in 2016 to 2018. Their milder changes would lift the older ages (running backs at
+    30: 4.8 a game with those seasons, 3.1 without). More rows from a one-sided group make the
+    line more sure and less right. 2012 and 2013 are close to complete and are kept
+    (CURVE_EARLY_SEASONS).
+  - The pickup lists use WAR for every week on the roster. Manager of the Year counts a pickup's
+    started weeks only (section 32); the two are kept apart on purpose (owner decision 2026-12-02).
+  - The MVP score comes from the same function as the awards file, so the two cannot disagree.

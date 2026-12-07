@@ -8,14 +8,26 @@
   <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="players.css?v=__BUILD__">
 </head>
 <body data-tab="players" data-old="war">
   <header id="site-header" class="site-header"></header>
-  <main id="main" class="main" tabindex="-1">
-    <h1 data-copy="NX-14" class="page-title">Players</h1>
-    <p data-copy="NX-15" class="placeholder">This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.</p>
+  <main id="main" class="main px-main" tabindex="-1">
+    <div class="px-pagehead">
+      <h1 data-copy="NX-14" class="page-title">Players</h1>
+      <div id="px-season" class="px-season" hidden></div>
+    </div>
+    <nav id="px-tabs" class="px-tabs" hidden></nav>
+    <div id="px-empty" hidden></div>
+    <div id="px-hub" class="px-hub">
+      <section id="px-awards" class="px-sec px-awards" data-card="awards"></section>
+      <section id="px-standings" class="px-sec px-standings" data-card="standings"></section>
+      <section id="px-charts" class="px-charts"></section>
+    </div>
+    <div id="px-positions" class="px-positions" hidden></div>
   </main>
   <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
   <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="players.js?v=__BUILD__"></script>
 </body>
 </html>

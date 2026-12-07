@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 13720 25114" width="13720" height="25114">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14340 25114" width="14340" height="25114">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="13720" height="25114"/>
+<rect class="bg" width="14340" height="25114"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 2, Game Forecasts</text>
 <text class="sub" x="40" y="66">183 requirements derived from need 2 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -3079,6 +3079,25 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="13378" y="24948">and Title Forecast columns.</text>
 <text class="spec" x="13378" y="24967">season-page</text>
 <path class="trace" d="M13500.0,24856 V17974 H1080.0 V17956" marker-end="url(#openg)"/>
+<rect class="ext" x="13680" y="24856" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="13680.7" y="24856.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="13810.0" y="24869" text-anchor="middle">«requirement»</text>
+<text x="13810.0" y="24884" text-anchor="middle"><tspan class="rid">3.8.5.5</tspan><tspan class="rname" dx="6">Season without WPA</tspan></text>
+<text class="rtext" x="13688" y="24906">For a season whose hub file holds no WPA, the</text>
+<text class="rtext" x="13688" y="24920">standings SHALL leave out the WPA column and</text>
+<text class="rtext" x="13688" y="24934">the WPA switch.</text>
+<text class="spec" x="13688" y="24967">players-page · proposed</text>
+<path class="trace" d="M13810.0,24856 V12738 H770.0 V12730" marker-end="url(#openg)"/>
+<rect class="ext" x="13990" y="24856" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="13990.7" y="24856.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="14120.0" y="24869" text-anchor="middle">«requirement»</text>
+<text x="14120.0" y="24884" text-anchor="middle"><tspan class="rid">3.8.11.2</tspan><tspan class="rname" dx="6">Season WPA</tspan></text>
+<text class="rtext" x="13998" y="24906">A Player&#x27;s season WPA SHALL be the sum of his</text>
+<text class="rtext" x="13998" y="24920">stored WPA over the season&#x27;s finished weeks,</text>
+<text class="rtext" x="13998" y="24934">to 0.001, and empty for a season with no</text>
+<text class="rtext" x="13998" y="24948">stored WPA.</text>
+<text class="spec" x="13998" y="24967">players-page · proposed</text>
+<path class="trace" d="M14120.0,24856 V12877 H1080.0 V12864" marker-end="url(#openg)"/>
 <path class="derive" d="M40,25074 H86" marker-end="url(#open)"/><text class="lg" x="96" y="25078">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,25074 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="25078">«trace»: extra parent</text>
 <path class="verify" d="M680,25074 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="25078">«verify»: test, inspection or analysis</text>

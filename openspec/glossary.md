@@ -32,6 +32,8 @@ Style is APA, with title case for titles and headings.
 - **Win probability added (WPA):** how far a Player's scoring moved their team's win probability in a game.
 - **Starter pool:** the highest season WARs at a Player's position other than his own, numbering the position's starting slots times the league's teams; the group his MVP score is measured against.
 - **MVP score:** a Player's season WAR in standard deviations above the mean of his starter pool (`Calculations.txt`, section 32).
+- **Spread:** the population standard deviation of a Player's points in the weeks he played in a season; low is steady, high is streaky (`Calculations.txt`, section 33).
+- **Age curve:** points per game by age for a typical Player at one position: the mean change of the same Players from one age to the next, added up, and set to the mean points per game at the age with the most Player seasons (the anchor). Age is taken on 1 September of the season.
 - **Bench week:** a week a Player was on a Manager's matchup roster outside the starting lineup, the injured reserve slot and the taxi squad.
 - **Wins per point:** the wins one fantasy point is worth at an even game, which turns lineup-choice points into WAR for Manager of the Year.
 - **Rookie season:** a Player's first NFL season, set once from Sleeper's years of experience and kept in his bio.

@@ -172,6 +172,36 @@ a { color: inherit; }
   .version-note { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
 
+/* Shared pieces (next-players-a): the picker, the segmented buttons, "show more" and the "?" explanation,
+   used by the History and Players pages (list.js, help.js). */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rb-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--card); }
+.rb-seg button { min-height: 40px; min-width: 48px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
+.rb-seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); font-weight: 700; }
+.rb-seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.rb-select { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 4px 0 12px; border-radius: 12px; background: var(--card); font-size: 14px; }
+.rb-select-k { color: var(--muted); }
+.rb-showall { width: 100%; min-height: 48px; margin-top: var(--space-2); border: 0; background: none; font: inherit; font-weight: 700; color: var(--focus); text-decoration: underline; cursor: pointer; }
+.rb-showall:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.rb-select select { min-height: 44px; border: 0; border-radius: 9px; background: var(--raised); color: var(--ink); font: inherit; padding: 0 10px; }
+.rb-select select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.tx-helpwrap { position: relative; display: inline-flex; }
+.tx-help { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: help; }
+.tx-q { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--neutral); font-size: 11px; font-weight: 700; color: var(--ink-2); }
+.tx-short { display: none; }
+.tx-tip { display: none; position: absolute; top: 100%; right: 0; z-index: 5; width: 250px; padding: 8px 10px; border-radius: 8px; background: var(--raised); box-shadow: 0 4px 16px var(--shadow), inset 0 0 0 1px var(--rule); color: var(--ink); font-size: 13px; line-height: 1.4; text-align: left; white-space: normal; }
+.tx-help.is-open + .tx-tip { display: block; }
+.tx-help:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+@media (max-width: 699.98px) {
+  .rb-seg { display: flex; }
+  .rb-seg button { flex: 1; min-height: var(--target); }
+  .rb-select { justify-content: space-between; padding: 0 0 0 12px; }
+  .rb-select select { min-height: var(--target); }
+  .tx-help { min-height: var(--target); min-width: var(--target); justify-content: flex-end; gap: 4px; }
+  .tx-long { display: none; }
+  .tx-short { display: inline; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }

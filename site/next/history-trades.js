@@ -10,6 +10,8 @@ import { escapeHtml } from "./week-util.js?v=__BUILD__";
 import { nameHtml } from "./names.js?v=__BUILD__";
 import { TR, ordinal } from "./history-trades-text.js?v=__BUILD__";
 import { whoHtml } from "./history-overview.js?v=__BUILD__";
+import { helpHtml } from "./help.js?v=__BUILD__";
+import { selectHtml, segHtml } from "./list.js?v=__BUILD__";
 
 export const SORTS = ["date", "initial", "chain", "tree"];
 export const hasTrees = (T) => !!T.trees;
@@ -73,13 +75,12 @@ function filtersHtml(T, ctx) {
   const sort = sorts.includes(f.sort) ? f.sort : "date";
   const dir = f.dir === "asc" ? "asc" : "desc";
   const users = [...new Set((T.rankings || []).map((r) => r.uid))].sort((a, b) => (ctx.isCurrent(b) - ctx.isCurrent(a)) || ctx.nameOf(a).localeCompare(ctx.nameOf(b)));
-  const opt = (v, text, on) => `<option value="${escapeHtml(v)}"${on ? " selected" : ""}>${escapeHtml(text)}</option>`;
   const other = dir === "asc" ? "desc" : "asc";
   return `<div class="tl-filters">
-    <label class="rb-select"><span class="rb-select-k">${escapeHtml(TR.season)}</span><select data-filter="tseason">${opt("", TR.allSeasons, !f.season)}${(T.seasons || []).map((s) => opt(s, s, String(f.season) === String(s))).join("")}</select></label>
-    <label class="rb-select"><span class="rb-select-k">${escapeHtml(TR.manager)}</span><select data-filter="tmgr">${opt("", TR.everyone, !f.mgr)}${users.map((u) => opt(u, ctx.nameOf(u), f.mgr === u)).join("")}</select></label>
-    <div class="rb-seg tl-sorts" role="group" aria-label="${escapeHtml(TR.sortBy)}">${sorts.map((s) => `<button type="button" data-tsort="${s}" aria-pressed="${s === sort}">${escapeHtml(TR.sorts[s])}</button>`).join("")}</div>
-    <label class="rb-select tl-sortpick"><span class="rb-select-k">${escapeHtml(TR.sortBy)}</span><select data-filter="tsort">${sorts.map((s) => opt(s, TR.sorts[s], s === sort)).join("")}</select></label>
+    ${selectHtml(TR.season, "tseason", [["", TR.allSeasons], ...(T.seasons || []).map((x) => [x, x])], f.season || "")}
+    ${selectHtml(TR.manager, "tmgr", [["", TR.everyone], ...users.map((u) => [u, ctx.nameOf(u)])], f.mgr || "")}
+    ${segHtml(TR.sortBy, sorts.map((x) => ["data-tsort", x, TR.sorts[x], x === sort]), "tl-sorts")}
+    ${selectHtml(TR.sortBy, "tsort", sorts.map((x) => [x, TR.sorts[x]]), sort, "tl-sortpick")}
     <button type="button" class="tl-dir" data-tdir="${other}" aria-label="${escapeHtml(`${TR.dir[sort][dir]}. ${TR.switchTo(TR.dir[sort][other].toLowerCase())}`)}"><span aria-hidden="true">${dir === "asc" ? "↑" : "↓"}</span> ${escapeHtml(TR.dir[sort][dir])}</button>
   </div>`;
 }
@@ -132,10 +133,6 @@ function longestHtml(T, ctx) {
 }
 
 /* -- Who Has Won the Trades (4.14.9.4, 4.14.9.4.1, 4.14.9.7, 4.14.9.8.1) ------------------------------------------ */
-
-export function helpHtml(id, label, short, text) {
-  return `<span class="tx-helpwrap"><button type="button" class="tx-help" data-help aria-describedby="${id}"><span class="tx-long">${escapeHtml(label)}</span><span class="tx-short">${escapeHtml(short)}</span><span class="tx-q" aria-hidden="true">?</span></button><span class="tx-tip" id="${id}" role="tooltip">${escapeHtml(text)}</span></span>`;
-}
 
 function barHtml(v, max) {
   if (v == null) return "";

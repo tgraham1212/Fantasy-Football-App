@@ -37,7 +37,14 @@ FEATURE_DOCS = {
                  "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js",
                  "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js",
                  "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js",
-                 "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js"),
+                 "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js",
+                 "site/next/list.js", "site/next/help.js"),
+    },
+    "players-hub.md": {
+        "diagram": "tools/players_hub_diagram.py",
+        "code": ("src/ffapp/players_hub.py", "site/next/players.html", "site/next/players.js", "site/next/players-awards.js", "site/next/players-standings.js",
+                 "site/next/players-charts.js", "site/next/players-positions.js", "site/next/players-text.js", "site/next/players.css",
+                 "tests/test_players_hub.py", "tests/layout/test_next_players.py", "tests/layout/players_states.py", "tests/layout/textfit.py"),
     },
     "player-awards.md": {
         "diagram": "tools/player_awards_diagram.py",

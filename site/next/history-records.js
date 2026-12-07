@@ -11,6 +11,7 @@ import { escapeHtml } from "./week-util.js?v=__BUILD__";
 import { nameHtml } from "./names.js?v=__BUILD__";
 import { CAT, RB } from "./history-text.js?v=__BUILD__";
 import { whoHtml, posPill } from "./history-overview.js?v=__BUILD__";
+import { segHtml } from "./list.js?v=__BUILD__";
 
 export const TEAM_CATS = ["high_team", "low_team", "blowout", "closest", "high_loss", "low_win", "high_matchup", "low_matchup"];
 export const PLAYER_CATS = ["best_games", "season_war", "bench_games", "career_war", "career", "championships"];
@@ -92,11 +93,6 @@ function cardHtml(cat, ctx) {
   const more = rows.length > 0 ? `<button type="button" class="hx-link rb-top25" data-top25="${cat}">${escapeHtml(RB.top25)}</button>` : "";
   return `<section class="rb-card${ctx.target === cat ? " is-target" : ""}" id="rb-${cat}" data-cat="${cat}">
     <div class="hx-top"><h3 class="rb-h">${escapeHtml(CAT[cat])}</h3>${more}</div>${listHtml(cat, ctx, 5)}</section>`;
-}
-
-function segHtml(label, items) {
-  return `<div class="rb-seg" role="group" aria-label="${escapeHtml(label)}">${items.map(([attr, value, text, on]) =>
-    `<button type="button" ${attr}="${escapeHtml(value)}" aria-pressed="${on}">${escapeHtml(text)}</button>`).join("")}</div>`;
 }
 
 function filtersHtml(ctx) {

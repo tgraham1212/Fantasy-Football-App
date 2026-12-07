@@ -3,7 +3,6 @@
    the board's 12-column grid; from 700 px two columns; below 700 px one column with champion rows that open,
    five-column standings that open, and the Record Book as a category picker (4.14.8). */
 
-.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* -- sub-tabs (4.14.1) ------------------------------------------------------------------------------------ */
 .hx-tabs { display: flex; gap: var(--space-1); margin: 0 0 var(--space-5); border-bottom: 1px solid var(--rule); }
@@ -97,14 +96,8 @@ a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px
 
 /* -- Record Book (4.14.6) ------------------------------------------------------------------------------------- */
 .rb-filters { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-5); }
-.rb-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--card); }
-.rb-seg button { min-height: 40px; min-width: 48px; padding: 0 14px; border: 0; border-radius: 9px; background: none; font: inherit; font-size: 14px; color: var(--muted); cursor: pointer; }
-.rb-seg button[aria-pressed="true"] { background: var(--raised); color: var(--ink); font-weight: 700; }
-.rb-seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
-.rb-select { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 48px; padding: 0 4px 0 12px; border-radius: 12px; background: var(--card); font-size: 14px; }
-.rb-select-k { color: var(--muted); }
-.rb-select select, .rb-picker select { min-height: 44px; border: 0; border-radius: 9px; background: var(--raised); color: var(--ink); font: inherit; padding: 0 10px; }
-.rb-select select:focus-visible, .rb-picker select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.rb-picker select { min-height: 44px; border: 0; border-radius: 9px; background: var(--raised); color: var(--ink); font: inherit; padding: 0 10px; }
+.rb-picker select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
 .rb-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 @media (min-width: 700px) { .rb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) {
@@ -134,8 +127,6 @@ a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px
 .rb-v { min-width: 44px; text-align: right; font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .rb-note, .rb-empty { margin: var(--space-2) 0; font-size: var(--step--1); color: var(--muted); }
 .rb-phone { display: none; }
-.rb-showall { width: 100%; min-height: 48px; margin-top: var(--space-2); border: 0; background: none; font: inherit; font-weight: 700; color: var(--focus); text-decoration: underline; cursor: pointer; }
-.rb-showall:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 
 /* -- the dialog (4.14.5, 4.14.6.3) ------------------------------------------------------------------------------ */
 .hx-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 20px 22px 16px; border: 0; border-radius: var(--radius-card); background: var(--card); color: var(--ink); }
@@ -187,11 +178,7 @@ a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px
   .hs-more td > span { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--space-4); font-size: 13px; color: var(--ink-2); }
   .hs-row.is-open > * { border-bottom: 0; }
   .rb-filters { flex-direction: column; align-items: stretch; }
-  .rb-seg { display: flex; }
-  .rb-seg button { flex: 1; min-height: var(--target); }
   .hs-mgr a.hx-former { display: inline-flex; align-items: center; min-height: var(--target); min-width: var(--target); }
-  .rb-select { justify-content: space-between; padding: 0 0 0 12px; }
-  .rb-select select { min-height: var(--target); }
   .rb-grid { display: none; }
   .rb-phone { display: flex; flex-direction: column; gap: var(--space-3); }
   .rb-picker select { width: 100%; min-height: 52px; font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; }

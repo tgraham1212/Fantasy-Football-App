@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29530 7024" width="29530" height="7024">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31700 7024" width="31700" height="7024">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="29530" height="7024"/>
+<rect class="bg" width="31700" height="7024"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">48 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1648,6 +1648,73 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="29188" y="6858">joined by a line, blue for a rise and red f…</text>
 <text class="spec" x="29188" y="6877">week-page</text>
 <path class="trace" d="M29310.0,6766 V6172 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="29490" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="29490.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="29620.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="29620.0" y="6794" text-anchor="middle"><tspan class="rid">3.8</tspan><tspan class="rname" dx="6">Players page</tspan></text>
+<text class="rtext" x="29498" y="6816">The Players tab at /next/players.html SHALL</text>
+<text class="rtext" x="29498" y="6830">show the shown league&#x27;s Players in four views:</text>
+<text class="rtext" x="29498" y="6844">Awards, Standings, Charts and Positions.</text>
+<text class="spec" x="29498" y="6877">players-page · proposed</text>
+<path class="trace" d="M29620.0,6766 V5373 H770.0 V5360" marker-end="url(#openg)"/>
+<rect class="ext" x="29800" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="29800.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="29930.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="29930.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.3.5</tspan><tspan class="rname" dx="6">One award at a time on a phone</tspan></text>
+<text class="rtext" x="29808" y="6816">Below 700 px, the Awards sub-tab SHALL show</text>
+<text class="rtext" x="29808" y="6830">one award card at a time, chosen from a picker</text>
+<text class="rtext" x="29808" y="6844">that lists every award.</text>
+<text class="spec" x="29808" y="6877">players-page · proposed</text>
+<path class="trace" d="M29930.0,6766 V956 H460.0 V938" marker-end="url(#openg)"/>
+<rect class="ext" x="30110" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="30110.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="30240.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="30240.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.5.6</tspan><tspan class="rname" dx="6">Standings on a phone</tspan></text>
+<text class="rtext" x="30118" y="6816">Below 700 px, each standings row SHALL show</text>
+<text class="rtext" x="30118" y="6830">rank, name, position, Manager, points per game</text>
+<text class="rtext" x="30118" y="6844">and the sorted measure on two lines at least</text>
+<text class="rtext" x="30118" y="6858">48 px tall, with the filters as pickers.</text>
+<text class="spec" x="30118" y="6877">players-page · proposed</text>
+<path class="trace" d="M30240.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
+<rect class="ext" x="30420" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="30420.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="30550.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="30550.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.6</tspan><tspan class="rname" dx="6">Value by position rank</tspan></text>
+<text class="rtext" x="30428" y="6816">The Charts sub-tab SHALL draw, for the picked</text>
+<text class="rtext" x="30428" y="6830">season, WAR against rank at the position for</text>
+<text class="rtext" x="30428" y="6844">the first 36 Players of each position, one</text>
+<text class="rtext" x="30428" y="6858">line a position, with each position&#x27;s leadi…</text>
+<text class="spec" x="30428" y="6877">players-page · proposed</text>
+<path class="trace" d="M30550.0,6766 V6177 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="30730" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="30730.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="30860.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="30860.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.10</tspan><tspan class="rname" dx="6">Positions charts</tspan></text>
+<text class="rtext" x="30738" y="6816">The Positions sub-tab SHALL draw, for the</text>
+<text class="rtext" x="30738" y="6830">picked season, one chart a position with a row</text>
+<text class="rtext" x="30738" y="6844">for each Manager, each of that Manager&#x27;s</text>
+<text class="rtext" x="30738" y="6858">Players as a dot on a points-per-game axis,…</text>
+<text class="spec" x="30738" y="6877">players-page · proposed</text>
+<path class="trace" d="M30860.0,6766 V6182 H770.0 V6164" marker-end="url(#openg)"/>
+<rect class="ext" x="31040" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="31040.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="31170.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="31170.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.13</tspan><tspan class="rname" dx="6">Text inside its card</tspan></text>
+<text class="rtext" x="31048" y="6816">At 360, 390, 414, 440, 768, 1000 and 1280 px,</text>
+<text class="rtext" x="31048" y="6830">the drawn text of every element on the Players</text>
+<text class="rtext" x="31048" y="6844">page SHALL lie inside its card, to within 0.5</text>
+<text class="rtext" x="31048" y="6858">px, with the longest stored Player name,…</text>
+<text class="spec" x="31048" y="6877">players-page · proposed</text>
+<path class="trace" d="M31170.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
+<rect class="ext" x="31350" y="6766" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="31350.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="31480.0" y="6779" text-anchor="middle">«requirement»</text>
+<text x="31480.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.13.2</tspan><tspan class="rname" dx="6">Text shown whole</tspan></text>
+<text class="rtext" x="31358" y="6816">Every element of the Players page SHALL show</text>
+<text class="rtext" x="31358" y="6830">its whole text, with no ellipsis and no</text>
+<text class="rtext" x="31358" y="6844">clipping.</text>
+<text class="spec" x="31358" y="6877">players-page · proposed</text>
+<path class="trace" d="M31480.0,6766 V4167 H460.0 V4154" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6984 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6988">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6984 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6988">«trace»: extra parent</text>
 <path class="verify" d="M680,6984 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6988">«verify»: test, inspection or analysis</text>
