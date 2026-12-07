@@ -1359,362 +1359,362 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="20190" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20190.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20320.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="20320.0" y="6794" text-anchor="middle"><tspan class="rid">3.1</tspan><tspan class="rname" dx="6">Positions sub-tab</tspan></text>
-<text class="rtext" x="20198" y="6816">The Positions sub-tab SHALL show one dot chart</text>
-<text class="rtext" x="20198" y="6830">per position, comparing every Manager&#x27;s</text>
-<text class="rtext" x="20198" y="6844">rostered Players by points per game against</text>
-<text class="rtext" x="20198" y="6858">the replacement level.</text>
-<text class="spec" x="20198" y="6877">positional-rankings-page</text>
-<path class="trace" d="M20320.0,6766 V549 H770.0 V536" marker-end="url(#openg)"/>
+<text x="20320.0" y="6794" text-anchor="middle"><tspan class="rid">3.8</tspan><tspan class="rname" dx="6">Players page</tspan></text>
+<text class="rtext" x="20198" y="6816">The Players tab at /next/players.html SHALL</text>
+<text class="rtext" x="20198" y="6830">show the shown league&#x27;s Players in four views:</text>
+<text class="rtext" x="20198" y="6844">Awards, Standings, Charts and Positions.</text>
+<text class="spec" x="20198" y="6877">players-page</text>
+<path class="trace" d="M20320.0,6766 V5373 H770.0 V5360" marker-end="url(#openg)"/>
 <rect class="ext" x="20500" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20500.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20630.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="20630.0" y="6794" text-anchor="middle"><tspan class="rid">3.1.10</tspan><tspan class="rname" dx="6">Dot popup</tspan></text>
-<text class="rtext" x="20508" y="6816">Hovering over a dot, focusing it with the</text>
-<text class="rtext" x="20508" y="6830">keyboard or tapping it SHALL show a popup with</text>
-<text class="rtext" x="20508" y="6844">the Player&#x27;s name and his points per game to</text>
-<text class="rtext" x="20508" y="6858">one decimal.</text>
-<text class="spec" x="20508" y="6877">positional-rankings-page</text>
-<path class="trace" d="M20630.0,6766 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="20630.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.3.5</tspan><tspan class="rname" dx="6">One award at a time on a phone</tspan></text>
+<text class="rtext" x="20508" y="6816">Below 700 px, the Awards sub-tab SHALL show</text>
+<text class="rtext" x="20508" y="6830">one award card at a time, chosen from a picker</text>
+<text class="rtext" x="20508" y="6844">that lists every award.</text>
+<text class="spec" x="20508" y="6877">players-page</text>
+<path class="trace" d="M20630.0,6766 V956 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="20810" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20810.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20940.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="20940.0" y="6794" text-anchor="middle"><tspan class="rid">3.1.11</tspan><tspan class="rname" dx="6">Positions on a phone</tspan></text>
-<text class="rtext" x="20818" y="6816">At every tested phone width, the charts SHALL</text>
-<text class="rtext" x="20818" y="6830">stack in one column, with every row and the</text>
-<text class="rtext" x="20818" y="6844">top Player&#x27;s name inside its chart and no</text>
-<text class="rtext" x="20818" y="6858">sideways page scrolling.</text>
-<text class="spec" x="20818" y="6877">positional-rankings-page</text>
+<text x="20940.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.5.6</tspan><tspan class="rname" dx="6">Standings on a phone</tspan></text>
+<text class="rtext" x="20818" y="6816">Below 700 px, each standings row SHALL show</text>
+<text class="rtext" x="20818" y="6830">rank, name, position, Manager, points per game</text>
+<text class="rtext" x="20818" y="6844">and the sorted measure on two lines at least</text>
+<text class="rtext" x="20818" y="6858">48 px tall, with the filters as pickers.</text>
+<text class="spec" x="20818" y="6877">players-page</text>
 <path class="trace" d="M20940.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="21120" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21120.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21250.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="21250.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.8.4</tspan><tspan class="rname" dx="6">Grade colours</tspan></text>
-<text class="rtext" x="21128" y="6816">Each of the 13 grades SHALL have its own badge</text>
-<text class="rtext" x="21128" y="6830">colour, the same hue within a letter and</text>
-<text class="rtext" x="21128" y="6844">darker toward A+ and toward D-, with text</text>
-<text class="rtext" x="21128" y="6858">contrast of at least 4.5:1 in light and dar…</text>
-<text class="spec" x="21128" y="6877">preseason-page</text>
-<path class="trace" d="M21250.0,6766 V3765 H460.0 V3752" marker-end="url(#openg)"/>
+<text x="21250.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.6</tspan><tspan class="rname" dx="6">Value by position rank</tspan></text>
+<text class="rtext" x="21128" y="6816">The Charts sub-tab SHALL draw, for the picked</text>
+<text class="rtext" x="21128" y="6830">season, WAR against rank at the position for</text>
+<text class="rtext" x="21128" y="6844">the first 36 Players of each position, one</text>
+<text class="rtext" x="21128" y="6858">line a position, with each position&#x27;s leadi…</text>
+<text class="spec" x="21128" y="6877">players-page</text>
+<path class="trace" d="M21250.0,6766 V6177 H770.0 V6164" marker-end="url(#openg)"/>
 <rect class="ext" x="21430" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21430.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21560.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="21560.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.8.3.3</tspan><tspan class="rname" dx="6">Preseason table on phones</tspan></text>
-<text class="rtext" x="21438" y="6816">On screens narrower than 600 px, the tab SHALL</text>
-<text class="rtext" x="21438" y="6830">show each team as a list row with its grade,</text>
-<text class="rtext" x="21438" y="6844">Manager, final place, the three shares,</text>
-<text class="rtext" x="21438" y="6858">forecast record and Wins Saved.</text>
-<text class="spec" x="21438" y="6877">preseason-page</text>
-<path class="trace" d="M21560.0,6766 V1090 H770.0 V1072" marker-end="url(#openg)"/>
+<text x="21560.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.10</tspan><tspan class="rname" dx="6">Positions charts</tspan></text>
+<text class="rtext" x="21438" y="6816">The Positions sub-tab SHALL draw, for the</text>
+<text class="rtext" x="21438" y="6830">picked season, one chart a position with a row</text>
+<text class="rtext" x="21438" y="6844">for each Manager, each of that Manager&#x27;s</text>
+<text class="rtext" x="21438" y="6858">Players as a dot on a points-per-game axis,…</text>
+<text class="spec" x="21438" y="6877">players-page</text>
+<path class="trace" d="M21560.0,6766 V6182 H770.0 V6164" marker-end="url(#openg)"/>
 <rect class="ext" x="21740" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21740.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21870.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="21870.0" y="6794" text-anchor="middle"><tspan class="rid">1.6</tspan><tspan class="rname" dx="6">Season page</tspan></text>
-<text class="rtext" x="21748" y="6816">The Season tab at /next/season.html SHALL show</text>
-<text class="rtext" x="21748" y="6830">one season of the shown league: its standings,</text>
-<text class="rtext" x="21748" y="6844">Preseason to now, Strength of Schedule, where</text>
-<text class="rtext" x="21748" y="6858">each Manager finishes, week by week, and th…</text>
-<text class="spec" x="21748" y="6877">season-page</text>
-<path class="trace" d="M21870.0,6766 V5368 H770.0 V5360" marker-end="url(#openg)"/>
+<text x="21870.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.13</tspan><tspan class="rname" dx="6">Text inside its card</tspan></text>
+<text class="rtext" x="21748" y="6816">At 360, 390, 414, 440, 768, 1000 and 1280 px,</text>
+<text class="rtext" x="21748" y="6830">the drawn text of every element on the Players</text>
+<text class="rtext" x="21748" y="6844">page SHALL lie inside its card, to within 0.5</text>
+<text class="rtext" x="21748" y="6858">px, with the longest stored Player name,…</text>
+<text class="spec" x="21748" y="6877">players-page</text>
+<path class="trace" d="M21870.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="22050" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="22050.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="22180.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="22180.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.2.2</tspan><tspan class="rname" dx="6">Form</tspan></text>
-<text class="rtext" x="22058" y="6816">Form SHALL show a Manager&#x27;s last five regular-</text>
-<text class="rtext" x="22058" y="6830">season results, newest first, as W, L or T</text>
-<text class="rtext" x="22058" y="6844">squares, blue for a win and red for a loss,</text>
-<text class="rtext" x="22058" y="6858">and as many squares as weeks played when fe…</text>
-<text class="spec" x="22058" y="6877">season-page</text>
-<path class="trace" d="M22180.0,6766 V4971 H770.0 V4958" marker-end="url(#openg)"/>
+<text x="22180.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.13.2</tspan><tspan class="rname" dx="6">Text shown whole</tspan></text>
+<text class="rtext" x="22058" y="6816">Every element of the Players page SHALL show</text>
+<text class="rtext" x="22058" y="6830">its whole text, with no ellipsis and no</text>
+<text class="rtext" x="22058" y="6844">clipping.</text>
+<text class="spec" x="22058" y="6877">players-page</text>
+<path class="trace" d="M22180.0,6766 V4167 H460.0 V4154" marker-end="url(#openg)"/>
 <rect class="ext" x="22360" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="22360.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="22490.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="22490.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.3</tspan><tspan class="rname" dx="6">Preseason to now</tspan></text>
-<text class="rtext" x="22368" y="6816">Season SHALL draw the movement chart from each</text>
-<text class="rtext" x="22368" y="6830">Manager&#x27;s Playoff Forecast in the season&#x27;s</text>
-<text class="rtext" x="22368" y="6844">preseason Forecast to the latest one, with the</text>
-<text class="rtext" x="22368" y="6858">Preseason Grade beside each name, in standi…</text>
-<text class="spec" x="22368" y="6877">season-page</text>
-<path class="trace" d="M22490.0,6766 V6182 H770.0 V6164" marker-end="url(#openg)"/>
+<text x="22490.0" y="6794" text-anchor="middle"><tspan class="rid">3.1</tspan><tspan class="rname" dx="6">Positions sub-tab</tspan></text>
+<text class="rtext" x="22368" y="6816">The Positions sub-tab SHALL show one dot chart</text>
+<text class="rtext" x="22368" y="6830">per position, comparing every Manager&#x27;s</text>
+<text class="rtext" x="22368" y="6844">rostered Players by points per game against</text>
+<text class="rtext" x="22368" y="6858">the replacement level.</text>
+<text class="spec" x="22368" y="6877">positional-rankings-page</text>
+<path class="trace" d="M22490.0,6766 V554 H770.0 V536" marker-end="url(#openg)"/>
 <rect class="ext" x="22670" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="22670.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="22800.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="22800.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.12.1</tspan><tspan class="rname" dx="6">Final places</tspan></text>
-<text class="rtext" x="22678" y="6816">In a completed season, Final Standings SHALL</text>
-<text class="rtext" x="22678" y="6830">mark the champion&#x27;s row in gold, the runner-</text>
-<text class="rtext" x="22678" y="6844">up&#x27;s in silver, the 3rd place winner&#x27;s in</text>
-<text class="rtext" x="22678" y="6858">bronze and, in a toilet-bowl league, the…</text>
-<text class="spec" x="22678" y="6877">season-page</text>
-<path class="trace" d="M22800.0,6766 V4966 H770.0 V4958" marker-end="url(#openg)"/>
+<text x="22800.0" y="6794" text-anchor="middle"><tspan class="rid">3.1.10</tspan><tspan class="rname" dx="6">Dot popup</tspan></text>
+<text class="rtext" x="22678" y="6816">Hovering over a dot, focusing it with the</text>
+<text class="rtext" x="22678" y="6830">keyboard or tapping it SHALL show a popup with</text>
+<text class="rtext" x="22678" y="6844">the Player&#x27;s name and his points per game to</text>
+<text class="rtext" x="22678" y="6858">one decimal.</text>
+<text class="spec" x="22678" y="6877">positional-rankings-page</text>
+<path class="trace" d="M22800.0,6766 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="22980" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="22980.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="23110.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="23110.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.14</tspan><tspan class="rname" dx="6">Former Managers</tspan></text>
-<text class="rtext" x="22988" y="6816">In past seasons, a Manager no longer in the</text>
-<text class="rtext" x="22988" y="6830">league SHALL appear in the grey former colour,</text>
-<text class="rtext" x="22988" y="6844">the name linking to their History card.</text>
-<text class="spec" x="22988" y="6877">season-page</text>
-<path class="trace" d="M23110.0,6766 V5105 H770.0 V5092" marker-end="url(#openg)"/>
+<text x="23110.0" y="6794" text-anchor="middle"><tspan class="rid">3.1.11</tspan><tspan class="rname" dx="6">Positions on a phone</tspan></text>
+<text class="rtext" x="22988" y="6816">At every tested phone width, the charts SHALL</text>
+<text class="rtext" x="22988" y="6830">stack in one column, with every row and the</text>
+<text class="rtext" x="22988" y="6844">top Player&#x27;s name inside its chart and no</text>
+<text class="rtext" x="22988" y="6858">sideways page scrolling.</text>
+<text class="spec" x="22988" y="6877">positional-rankings-page</text>
+<path class="trace" d="M23110.0,6766 V951 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="23290" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="23290.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="23420.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="23420.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.15</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
-<text class="rtext" x="23298" y="6816">Season SHALL place Preseason to now beside</text>
-<text class="rtext" x="23298" y="6830">Strength of Schedule at 1000 px and wider, and</text>
-<text class="rtext" x="23298" y="6844">every section in one column below 700 px in</text>
-<text class="rtext" x="23298" y="6858">board order, with no table scrolling sideways.</text>
-<text class="spec" x="23298" y="6877">season-page</text>
-<path class="trace" d="M23420.0,6766 V4306 H460.0 V4288" marker-end="url(#openg)"/>
+<text x="23420.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.8.4</tspan><tspan class="rname" dx="6">Grade colours</tspan></text>
+<text class="rtext" x="23298" y="6816">Each of the 13 grades SHALL have its own badge</text>
+<text class="rtext" x="23298" y="6830">colour, the same hue within a letter and</text>
+<text class="rtext" x="23298" y="6844">darker toward A+ and toward D-, with text</text>
+<text class="rtext" x="23298" y="6858">contrast of at least 4.5:1 in light and dar…</text>
+<text class="spec" x="23298" y="6877">preseason-page</text>
+<path class="trace" d="M23420.0,6766 V3770 H460.0 V3752" marker-end="url(#openg)"/>
 <rect class="ext" x="23600" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="23600.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="23730.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="23730.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.15.2</tspan><tspan class="rname" dx="6">Phone heat strips</tspan></text>
-<text class="rtext" x="23608" y="6816">Below 700 px, the seed table and week by week</text>
-<text class="rtext" x="23608" y="6830">SHALL draw their cells without printed numbers</text>
-<text class="rtext" x="23608" y="6844">and, when a Manager&#x27;s name is tapped, list</text>
-<text class="rtext" x="23608" y="6858">that Manager&#x27;s numbers for the table under …</text>
-<text class="spec" x="23608" y="6877">season-page</text>
-<path class="trace" d="M23730.0,6766 V3224 H770.0 V3216" marker-end="url(#openg)"/>
+<text x="23730.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.8.3.3</tspan><tspan class="rname" dx="6">Preseason table on phones</tspan></text>
+<text class="rtext" x="23608" y="6816">On screens narrower than 600 px, the tab SHALL</text>
+<text class="rtext" x="23608" y="6830">show each team as a list row with its grade,</text>
+<text class="rtext" x="23608" y="6844">Manager, final place, the three shares,</text>
+<text class="rtext" x="23608" y="6858">forecast record and Wins Saved.</text>
+<text class="spec" x="23608" y="6877">preseason-page</text>
+<path class="trace" d="M23730.0,6766 V1080 H770.0 V1072" marker-end="url(#openg)"/>
 <rect class="ext" x="23910" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="23910.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="24040.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="24040.0" y="6794" text-anchor="middle"><tspan class="rid">5.3.3</tspan><tspan class="rname" dx="6">In-place data swap</tspan></text>
-<text class="rtext" x="23918" y="6816">When newer deployed data arrives under</text>
-<text class="rtext" x="23918" y="6830">unchanged site code, the page SHALL redraw the</text>
-<text class="rtext" x="23918" y="6844">open view in place, keeping the league, sub-</text>
-<text class="rtext" x="23918" y="6858">tab, Games week, each card&#x27;s view, open ful…</text>
-<text class="spec" x="23918" y="6877">site-updates</text>
-<path class="trace" d="M24040.0,6766 V281 H150.0 V268" marker-end="url(#openg)"/>
+<text x="24040.0" y="6794" text-anchor="middle"><tspan class="rid">1.6</tspan><tspan class="rname" dx="6">Season page</tspan></text>
+<text class="rtext" x="23918" y="6816">The Season tab at /next/season.html SHALL show</text>
+<text class="rtext" x="23918" y="6830">one season of the shown league: its standings,</text>
+<text class="rtext" x="23918" y="6844">Preseason to now, Strength of Schedule, where</text>
+<text class="rtext" x="23918" y="6858">each Manager finishes, week by week, and th…</text>
+<text class="spec" x="23918" y="6877">season-page</text>
+<path class="trace" d="M24040.0,6766 V5373 H770.0 V5360" marker-end="url(#openg)"/>
 <rect class="ext" x="24220" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="24220.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="24350.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="24350.0" y="6794" text-anchor="middle"><tspan class="rid">5.3.6</tspan><tspan class="rname" dx="6">Place kept across reloads</tspan></text>
-<text class="rtext" x="24228" y="6816">The page URL SHALL also carry the Games week,</text>
-<text class="rtext" x="24228" y="6830">so that a reload or a shared link opens the</text>
-<text class="rtext" x="24228" y="6844">same week.</text>
-<text class="spec" x="24228" y="6877">site-updates</text>
-<path class="trace" d="M24350.0,6766 V688 H1080.0 V670" marker-end="url(#openg)"/>
+<text x="24350.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.2.2</tspan><tspan class="rname" dx="6">Form</tspan></text>
+<text class="rtext" x="24228" y="6816">Form SHALL show a Manager&#x27;s last five regular-</text>
+<text class="rtext" x="24228" y="6830">season results, newest first, as W, L or T</text>
+<text class="rtext" x="24228" y="6844">squares, blue for a win and red for a loss,</text>
+<text class="rtext" x="24228" y="6858">and as many squares as weeks played when fe…</text>
+<text class="spec" x="24228" y="6877">season-page</text>
+<path class="trace" d="M24350.0,6766 V4976 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="24530" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="24530.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="24660.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="24660.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.6.6</tspan><tspan class="rname" dx="6">Cell text colour</tspan></text>
-<text class="rtext" x="24538" y="6816">Text in a coloured cell SHALL be a tint of the</text>
-<text class="rtext" x="24538" y="6830">cell&#x27;s colour with a contrast ratio of at</text>
-<text class="rtext" x="24538" y="6844">least 4.5:1 against it, in light and dark</text>
-<text class="rtext" x="24538" y="6858">modes.</text>
-<text class="spec" x="24538" y="6877">strength-of-schedule-page</text>
-<path class="trace" d="M24660.0,6766 V3760 H460.0 V3752" marker-end="url(#openg)"/>
+<text x="24660.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.3</tspan><tspan class="rname" dx="6">Preseason to now</tspan></text>
+<text class="rtext" x="24538" y="6816">Season SHALL draw the movement chart from each</text>
+<text class="rtext" x="24538" y="6830">Manager&#x27;s Playoff Forecast in the season&#x27;s</text>
+<text class="rtext" x="24538" y="6844">preseason Forecast to the latest one, with the</text>
+<text class="rtext" x="24538" y="6858">Preseason Grade beside each name, in standi…</text>
+<text class="spec" x="24538" y="6877">season-page</text>
+<path class="trace" d="M24660.0,6766 V6172 H770.0 V6164" marker-end="url(#openg)"/>
 <rect class="ext" x="24840" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="24840.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="24970.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="24970.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.6.9</tspan><tspan class="rname" dx="6">Pinned Manager column on phon…</tspan></text>
-<text class="rtext" x="24848" y="6816">On screens narrower than 600 px, each Strength</text>
-<text class="rtext" x="24848" y="6830">of Schedule table SHALL scroll sideways inside</text>
-<text class="rtext" x="24848" y="6844">its card with the Manager column pinned at its</text>
-<text class="rtext" x="24848" y="6858">left edge and Manager names on one line.</text>
-<text class="spec" x="24848" y="6877">strength-of-schedule-page</text>
-<path class="trace" d="M24970.0,6766 V1085 H770.0 V1072" marker-end="url(#openg)"/>
+<text x="24970.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.12.1</tspan><tspan class="rname" dx="6">Final places</tspan></text>
+<text class="rtext" x="24848" y="6816">In a completed season, Final Standings SHALL</text>
+<text class="rtext" x="24848" y="6830">mark the champion&#x27;s row in gold, the runner-</text>
+<text class="rtext" x="24848" y="6844">up&#x27;s in silver, the 3rd place winner&#x27;s in</text>
+<text class="rtext" x="24848" y="6858">bronze and, in a toilet-bowl league, the…</text>
+<text class="spec" x="24848" y="6877">season-page</text>
+<path class="trace" d="M24970.0,6766 V4971 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="25150" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="25150.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="25280.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="25280.0" y="6794" text-anchor="middle"><tspan class="rid">3.2</tspan><tspan class="rname" dx="6">Player WAR sub-tab</tspan></text>
-<text class="rtext" x="25158" y="6816">The Player WAR sub-tab SHALL show per-position</text>
-<text class="rtext" x="25158" y="6830">leaderboards of Player WAR for a chosen season</text>
-<text class="rtext" x="25158" y="6844">or all time.</text>
-<text class="spec" x="25158" y="6877">war-leaderboard-page</text>
-<path class="trace" d="M25280.0,6766 V554 H770.0 V536" marker-end="url(#openg)"/>
+<text x="25280.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.14</tspan><tspan class="rname" dx="6">Former Managers</tspan></text>
+<text class="rtext" x="25158" y="6816">In past seasons, a Manager no longer in the</text>
+<text class="rtext" x="25158" y="6830">league SHALL appear in the grey former colour,</text>
+<text class="rtext" x="25158" y="6844">the name linking to their History card.</text>
+<text class="spec" x="25158" y="6877">season-page</text>
+<path class="trace" d="M25280.0,6766 V5110 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="25460" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="25460.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="25590.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="25590.0" y="6794" text-anchor="middle"><tspan class="rid">3.2.2.3</tspan><tspan class="rname" dx="6">Leaderboards on a phone</tspan></text>
-<text class="rtext" x="25468" y="6816">At every tested phone width, the leaderboards</text>
-<text class="rtext" x="25468" y="6830">SHALL stack in one column with no sideways</text>
-<text class="rtext" x="25468" y="6844">page scrolling.</text>
-<text class="spec" x="25468" y="6877">war-leaderboard-page</text>
-<path class="trace" d="M25590.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
+<text x="25590.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.15</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
+<text class="rtext" x="25468" y="6816">Season SHALL place Preseason to now beside</text>
+<text class="rtext" x="25468" y="6830">Strength of Schedule at 1000 px and wider, and</text>
+<text class="rtext" x="25468" y="6844">every section in one column below 700 px in</text>
+<text class="rtext" x="25468" y="6858">board order, with no table scrolling sideways.</text>
+<text class="spec" x="25468" y="6877">season-page</text>
+<path class="trace" d="M25590.0,6766 V4296 H460.0 V4288" marker-end="url(#openg)"/>
 <rect class="ext" x="25770" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="25770.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="25900.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="25900.0" y="6794" text-anchor="middle"><tspan class="rid">3.2.5.2</tspan><tspan class="rname" dx="6">Pinned names on a phone</tspan></text>
-<text class="rtext" x="25778" y="6816">Below 600 px wide, the overlay&#x27;s name column</text>
-<text class="rtext" x="25778" y="6830">SHALL stay pinned at the table&#x27;s left edge</text>
-<text class="rtext" x="25778" y="6844">while the table scrolls sideways.</text>
-<text class="spec" x="25778" y="6877">war-leaderboard-page</text>
-<path class="trace" d="M25900.0,6766 V951 H460.0 V938" marker-end="url(#openg)"/>
+<text x="25900.0" y="6794" text-anchor="middle"><tspan class="rid">1.6.15.2</tspan><tspan class="rname" dx="6">Phone heat strips</tspan></text>
+<text class="rtext" x="25778" y="6816">Below 700 px, the seed table and week by week</text>
+<text class="rtext" x="25778" y="6830">SHALL draw their cells without printed numbers</text>
+<text class="rtext" x="25778" y="6844">and, when a Manager&#x27;s name is tapped, list</text>
+<text class="rtext" x="25778" y="6858">that Manager&#x27;s numbers for the table under …</text>
+<text class="spec" x="25778" y="6877">season-page</text>
+<path class="trace" d="M25900.0,6766 V3229 H770.0 V3216" marker-end="url(#openg)"/>
 <rect class="ext" x="26080" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="26080.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="26210.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="26210.0" y="6794" text-anchor="middle"><tspan class="rid">2.12</tspan><tspan class="rname" dx="6">Week page</tspan></text>
-<text class="rtext" x="26088" y="6816">The Week tab at /next/ SHALL show every game</text>
-<text class="rtext" x="26088" y="6830">of the shown week with both Managers, their</text>
-<text class="rtext" x="26088" y="6844">scores and the win probability.</text>
-<text class="spec" x="26088" y="6877">week-page</text>
-<path class="trace" d="M26210.0,6766 V5378 H770.0 V5360" marker-end="url(#openg)"/>
+<text x="26210.0" y="6794" text-anchor="middle"><tspan class="rid">5.3.3</tspan><tspan class="rname" dx="6">In-place data swap</tspan></text>
+<text class="rtext" x="26088" y="6816">When newer deployed data arrives under</text>
+<text class="rtext" x="26088" y="6830">unchanged site code, the page SHALL redraw the</text>
+<text class="rtext" x="26088" y="6844">open view in place, keeping the league, sub-</text>
+<text class="rtext" x="26088" y="6858">tab, Games week, each card&#x27;s view, open ful…</text>
+<text class="spec" x="26088" y="6877">site-updates</text>
+<path class="trace" d="M26210.0,6766 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="26390" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="26390.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="26520.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="26520.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.1.1</tspan><tspan class="rname" dx="6">Game cards</tspan></text>
-<text class="rtext" x="26398" y="6816">Each game card SHALL show both Managers in</text>
-<text class="rtext" x="26398" y="6830">their colours, each with points so far, one</text>
-<text class="rtext" x="26398" y="6844">dot per starter filled once his game has</text>
-<text class="rtext" x="26398" y="6858">started, and the projected final, plus a wi…</text>
-<text class="spec" x="26398" y="6877">week-page</text>
-<path class="trace" d="M26520.0,6766 V5100 H770.0 V5092" marker-end="url(#openg)"/>
+<text x="26520.0" y="6794" text-anchor="middle"><tspan class="rid">5.3.6</tspan><tspan class="rname" dx="6">Place kept across reloads</tspan></text>
+<text class="rtext" x="26398" y="6816">The page URL SHALL also carry the Games week,</text>
+<text class="rtext" x="26398" y="6830">so that a reload or a shared link opens the</text>
+<text class="rtext" x="26398" y="6844">same week.</text>
+<text class="spec" x="26398" y="6877">site-updates</text>
+<path class="trace" d="M26520.0,6766 V678 H1080.0 V670" marker-end="url(#openg)"/>
 <rect class="ext" x="26700" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="26700.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="26830.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="26830.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.2.1.1</tspan><tspan class="rname" dx="6">Win probability added bars</tspan></text>
-<text class="rtext" x="26708" y="6816">Each starter&#x27;s win probability added SHALL</text>
-<text class="rtext" x="26708" y="6830">show as a bar from a centre line, blue to the</text>
-<text class="rtext" x="26708" y="6844">right when he raised his Manager&#x27;s win</text>
-<text class="rtext" x="26708" y="6858">probability and red to the left when he…</text>
-<text class="spec" x="26708" y="6877">week-page</text>
-<path class="trace" d="M26830.0,6766 V4971 H770.0 V4958" marker-end="url(#openg)"/>
+<text x="26830.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.6.6</tspan><tspan class="rname" dx="6">Cell text colour</tspan></text>
+<text class="rtext" x="26708" y="6816">Text in a coloured cell SHALL be a tint of the</text>
+<text class="rtext" x="26708" y="6830">cell&#x27;s colour with a contrast ratio of at</text>
+<text class="rtext" x="26708" y="6844">least 4.5:1 against it, in light and dark</text>
+<text class="rtext" x="26708" y="6858">modes.</text>
+<text class="spec" x="26708" y="6877">strength-of-schedule-page</text>
+<path class="trace" d="M26830.0,6766 V3765 H460.0 V3752" marker-end="url(#openg)"/>
 <rect class="ext" x="27010" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="27010.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="27140.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="27140.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.2.1.2</tspan><tspan class="rname" dx="6">Names in the lineup columns</tspan></text>
-<text class="rtext" x="27018" y="6816">The lineup and bench columns SHALL show each</text>
-<text class="rtext" x="27018" y="6830">Player&#x27;s name by the Player name standard, at</text>
-<text class="rtext" x="27018" y="6844">every tested width from 360 px.</text>
-<text class="spec" x="27018" y="6877">week-page</text>
-<path class="trace" d="M27140.0,6766 V4172 H460.0 V4154" marker-end="url(#openg)"/>
+<text x="27140.0" y="6794" text-anchor="middle"><tspan class="rid">4.9.6.9</tspan><tspan class="rname" dx="6">Pinned Manager column on phon…</tspan></text>
+<text class="rtext" x="27018" y="6816">On screens narrower than 600 px, each Strength</text>
+<text class="rtext" x="27018" y="6830">of Schedule table SHALL scroll sideways inside</text>
+<text class="rtext" x="27018" y="6844">its card with the Manager column pinned at its</text>
+<text class="rtext" x="27018" y="6858">left edge and Manager names on one line.</text>
+<text class="spec" x="27018" y="6877">strength-of-schedule-page</text>
+<path class="trace" d="M27140.0,6766 V1090 H770.0 V1072" marker-end="url(#openg)"/>
 <rect class="ext" x="27320" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="27320.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="27450.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="27450.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.3</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
-<text class="rtext" x="27328" y="6816">The page SHALL show the game list beside the</text>
-<text class="rtext" x="27328" y="6830">open game at 1000 px and wider, with a</text>
-<text class="rtext" x="27328" y="6844">finished week&#x27;s list as one row of result</text>
-<text class="rtext" x="27328" y="6858">cards above the open game, and the list or …</text>
-<text class="spec" x="27328" y="6877">week-page</text>
-<path class="trace" d="M27450.0,6766 V4296 H460.0 V4288" marker-end="url(#openg)"/>
+<text x="27450.0" y="6794" text-anchor="middle"><tspan class="rid">3.2</tspan><tspan class="rname" dx="6">Player WAR sub-tab</tspan></text>
+<text class="rtext" x="27328" y="6816">The Player WAR sub-tab SHALL show per-position</text>
+<text class="rtext" x="27328" y="6830">leaderboards of Player WAR for a chosen season</text>
+<text class="rtext" x="27328" y="6844">or all time.</text>
+<text class="spec" x="27328" y="6877">war-leaderboard-page</text>
+<path class="trace" d="M27450.0,6766 V544 H770.0 V536" marker-end="url(#openg)"/>
 <rect class="ext" x="27630" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="27630.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="27760.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="27760.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.4.1</tspan><tspan class="rname" dx="6">Live badge</tspan></text>
-<text class="rtext" x="27638" y="6816">The page title SHALL carry the Live badge</text>
-<text class="rtext" x="27638" y="6830">while the shown week is the current week and</text>
-<text class="rtext" x="27638" y="6844">the rule of 9.9.9 marks it Live.</text>
-<text class="spec" x="27638" y="6877">week-page</text>
-<path class="trace" d="M27760.0,6766 V6311 H770.0 V6298" marker-end="url(#openg)"/>
+<text x="27760.0" y="6794" text-anchor="middle"><tspan class="rid">3.2.2.3</tspan><tspan class="rname" dx="6">Leaderboards on a phone</tspan></text>
+<text class="rtext" x="27638" y="6816">At every tested phone width, the leaderboards</text>
+<text class="rtext" x="27638" y="6830">SHALL stack in one column with no sideways</text>
+<text class="rtext" x="27638" y="6844">page scrolling.</text>
+<text class="spec" x="27638" y="6877">war-leaderboard-page</text>
+<path class="trace" d="M27760.0,6766 V951 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="27940" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="27940.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="28070.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="28070.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6</tspan><tspan class="rname" dx="6">Playoff weeks</tspan></text>
-<text class="rtext" x="27948" y="6816">In a playoff week the game list SHALL group</text>
-<text class="rtext" x="27948" y="6830">the games under Playoffs, Toilet bowl and</text>
-<text class="rtext" x="27948" y="6844">Consolation, as the league&#x27;s brackets have</text>
-<text class="rtext" x="27948" y="6858">them, with a card for each team on a bye.</text>
-<text class="spec" x="27948" y="6877">week-page</text>
-<path class="trace" d="M28070.0,6766 V5914 H1080.0 V5896" marker-end="url(#openg)"/>
+<text x="28070.0" y="6794" text-anchor="middle"><tspan class="rid">3.2.5.2</tspan><tspan class="rname" dx="6">Pinned names on a phone</tspan></text>
+<text class="rtext" x="27948" y="6816">Below 600 px wide, the overlay&#x27;s name column</text>
+<text class="rtext" x="27948" y="6830">SHALL stay pinned at the table&#x27;s left edge</text>
+<text class="rtext" x="27948" y="6844">while the table scrolls sideways.</text>
+<text class="spec" x="27948" y="6877">war-leaderboard-page</text>
+<path class="trace" d="M28070.0,6766 V956 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="28250" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="28250.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="28380.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="28380.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6.1</tspan><tspan class="rname" dx="6">Playoff bracket</tspan></text>
-<text class="rtext" x="28258" y="6816">In a playoff week the Week page SHALL draw the</text>
-<text class="rtext" x="28258" y="6830">championship bracket by round, each team with</text>
-<text class="rtext" x="28258" y="6844">its seed and either its final score once the</text>
-<text class="rtext" x="28258" y="6858">game is played or its Forecast to reach tha…</text>
+<text x="28380.0" y="6794" text-anchor="middle"><tspan class="rid">2.12</tspan><tspan class="rname" dx="6">Week page</tspan></text>
+<text class="rtext" x="28258" y="6816">The Week tab at /next/ SHALL show every game</text>
+<text class="rtext" x="28258" y="6830">of the shown week with both Managers, their</text>
+<text class="rtext" x="28258" y="6844">scores and the win probability.</text>
 <text class="spec" x="28258" y="6877">week-page</text>
-<path class="trace" d="M28380.0,6766 V5904 H1080.0 V5896" marker-end="url(#openg)"/>
+<path class="trace" d="M28380.0,6766 V5368 H770.0 V5360" marker-end="url(#openg)"/>
 <rect class="ext" x="28560" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="28560.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="28690.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="28690.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6.1.6</tspan><tspan class="rname" dx="6">Third place and toilet bowl m…</tspan></text>
-<text class="rtext" x="28568" y="6816">The bracket SHALL mark the 3rd place game&#x27;s</text>
-<text class="rtext" x="28568" y="6830">winner in bronze and, in a toilet-bowl league,</text>
-<text class="rtext" x="28568" y="6844">the toilet bowl final&#x27;s lower scorer as the</text>
-<text class="rtext" x="28568" y="6858">toilet bowl winner.</text>
+<text x="28690.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.1.1</tspan><tspan class="rname" dx="6">Game cards</tspan></text>
+<text class="rtext" x="28568" y="6816">Each game card SHALL show both Managers in</text>
+<text class="rtext" x="28568" y="6830">their colours, each with points so far, one</text>
+<text class="rtext" x="28568" y="6844">dot per starter filled once his game has</text>
+<text class="rtext" x="28568" y="6858">started, and the projected final, plus a wi…</text>
 <text class="spec" x="28568" y="6877">week-page</text>
-<path class="trace" d="M28690.0,6766 V4971 H770.0 V4958" marker-end="url(#openg)"/>
+<path class="trace" d="M28690.0,6766 V5105 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="28870" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="28870.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="29000.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="29000.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.7.2</tspan><tspan class="rname" dx="6">Award cards</tspan></text>
-<text class="rtext" x="28878" y="6816">Each award SHALL show its name, its value</text>
-<text class="rtext" x="28878" y="6830">(with the Player&#x27;s name for Best Player and</text>
-<text class="rtext" x="28878" y="6844">Costliest Player) and its Manager in the</text>
-<text class="rtext" x="28878" y="6858">Manager&#x27;s colour, with a League record tag …</text>
+<text x="29000.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.2.1.1</tspan><tspan class="rname" dx="6">Win probability added bars</tspan></text>
+<text class="rtext" x="28878" y="6816">Each starter&#x27;s win probability added SHALL</text>
+<text class="rtext" x="28878" y="6830">show as a bar from a centre line, blue to the</text>
+<text class="rtext" x="28878" y="6844">right when he raised his Manager&#x27;s win</text>
+<text class="rtext" x="28878" y="6858">probability and red to the left when he…</text>
 <text class="spec" x="28878" y="6877">week-page</text>
-<path class="trace" d="M29000.0,6766 V5110 H770.0 V5092" marker-end="url(#openg)"/>
+<path class="trace" d="M29000.0,6766 V4976 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="29180" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="29180.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="29310.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="29310.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.7.3</tspan><tspan class="rname" dx="6">Forecast movement chart</tspan></text>
-<text class="rtext" x="29188" y="6816">In a regular-season week the recap SHALL draw</text>
-<text class="rtext" x="29188" y="6830">each Manager&#x27;s Playoff Forecast before and</text>
-<text class="rtext" x="29188" y="6844">after the week as a grey and a white dot</text>
-<text class="rtext" x="29188" y="6858">joined by a line, blue for a rise and red f…</text>
+<text x="29310.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.2.1.2</tspan><tspan class="rname" dx="6">Names in the lineup columns</tspan></text>
+<text class="rtext" x="29188" y="6816">The lineup and bench columns SHALL show each</text>
+<text class="rtext" x="29188" y="6830">Player&#x27;s name by the Player name standard, at</text>
+<text class="rtext" x="29188" y="6844">every tested width from 360 px.</text>
 <text class="spec" x="29188" y="6877">week-page</text>
-<path class="trace" d="M29310.0,6766 V6172 H770.0 V6164" marker-end="url(#openg)"/>
+<path class="trace" d="M29310.0,6766 V4162 H460.0 V4154" marker-end="url(#openg)"/>
 <rect class="ext" x="29490" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="29490.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="29620.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="29620.0" y="6794" text-anchor="middle"><tspan class="rid">3.8</tspan><tspan class="rname" dx="6">Players page</tspan></text>
-<text class="rtext" x="29498" y="6816">The Players tab at /next/players.html SHALL</text>
-<text class="rtext" x="29498" y="6830">show the shown league&#x27;s Players in four views:</text>
-<text class="rtext" x="29498" y="6844">Awards, Standings, Charts and Positions.</text>
-<text class="spec" x="29498" y="6877">players-page · proposed</text>
-<path class="trace" d="M29620.0,6766 V5373 H770.0 V5360" marker-end="url(#openg)"/>
+<text x="29620.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.3</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
+<text class="rtext" x="29498" y="6816">The page SHALL show the game list beside the</text>
+<text class="rtext" x="29498" y="6830">open game at 1000 px and wider, with a</text>
+<text class="rtext" x="29498" y="6844">finished week&#x27;s list as one row of result</text>
+<text class="rtext" x="29498" y="6858">cards above the open game, and the list or …</text>
+<text class="spec" x="29498" y="6877">week-page</text>
+<path class="trace" d="M29620.0,6766 V4301 H460.0 V4288" marker-end="url(#openg)"/>
 <rect class="ext" x="29800" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="29800.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="29930.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="29930.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.3.5</tspan><tspan class="rname" dx="6">One award at a time on a phone</tspan></text>
-<text class="rtext" x="29808" y="6816">Below 700 px, the Awards sub-tab SHALL show</text>
-<text class="rtext" x="29808" y="6830">one award card at a time, chosen from a picker</text>
-<text class="rtext" x="29808" y="6844">that lists every award.</text>
-<text class="spec" x="29808" y="6877">players-page · proposed</text>
-<path class="trace" d="M29930.0,6766 V956 H460.0 V938" marker-end="url(#openg)"/>
+<text x="29930.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.4.1</tspan><tspan class="rname" dx="6">Live badge</tspan></text>
+<text class="rtext" x="29808" y="6816">The page title SHALL carry the Live badge</text>
+<text class="rtext" x="29808" y="6830">while the shown week is the current week and</text>
+<text class="rtext" x="29808" y="6844">the rule of 9.9.9 marks it Live.</text>
+<text class="spec" x="29808" y="6877">week-page</text>
+<path class="trace" d="M29930.0,6766 V6316 H770.0 V6298" marker-end="url(#openg)"/>
 <rect class="ext" x="30110" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="30110.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="30240.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="30240.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.5.6</tspan><tspan class="rname" dx="6">Standings on a phone</tspan></text>
-<text class="rtext" x="30118" y="6816">Below 700 px, each standings row SHALL show</text>
-<text class="rtext" x="30118" y="6830">rank, name, position, Manager, points per game</text>
-<text class="rtext" x="30118" y="6844">and the sorted measure on two lines at least</text>
-<text class="rtext" x="30118" y="6858">48 px tall, with the filters as pickers.</text>
-<text class="spec" x="30118" y="6877">players-page · proposed</text>
-<path class="trace" d="M30240.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
+<text x="30240.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6</tspan><tspan class="rname" dx="6">Playoff weeks</tspan></text>
+<text class="rtext" x="30118" y="6816">In a playoff week the game list SHALL group</text>
+<text class="rtext" x="30118" y="6830">the games under Playoffs, Toilet bowl and</text>
+<text class="rtext" x="30118" y="6844">Consolation, as the league&#x27;s brackets have</text>
+<text class="rtext" x="30118" y="6858">them, with a card for each team on a bye.</text>
+<text class="spec" x="30118" y="6877">week-page</text>
+<path class="trace" d="M30240.0,6766 V5904 H1080.0 V5896" marker-end="url(#openg)"/>
 <rect class="ext" x="30420" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="30420.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="30550.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="30550.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.6</tspan><tspan class="rname" dx="6">Value by position rank</tspan></text>
-<text class="rtext" x="30428" y="6816">The Charts sub-tab SHALL draw, for the picked</text>
-<text class="rtext" x="30428" y="6830">season, WAR against rank at the position for</text>
-<text class="rtext" x="30428" y="6844">the first 36 Players of each position, one</text>
-<text class="rtext" x="30428" y="6858">line a position, with each position&#x27;s leadi…</text>
-<text class="spec" x="30428" y="6877">players-page · proposed</text>
-<path class="trace" d="M30550.0,6766 V6177 H770.0 V6164" marker-end="url(#openg)"/>
+<text x="30550.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6.1</tspan><tspan class="rname" dx="6">Playoff bracket</tspan></text>
+<text class="rtext" x="30428" y="6816">In a playoff week the Week page SHALL draw the</text>
+<text class="rtext" x="30428" y="6830">championship bracket by round, each team with</text>
+<text class="rtext" x="30428" y="6844">its seed and either its final score once the</text>
+<text class="rtext" x="30428" y="6858">game is played or its Forecast to reach tha…</text>
+<text class="spec" x="30428" y="6877">week-page</text>
+<path class="trace" d="M30550.0,6766 V5909 H1080.0 V5896" marker-end="url(#openg)"/>
 <rect class="ext" x="30730" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="30730.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="30860.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="30860.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.10</tspan><tspan class="rname" dx="6">Positions charts</tspan></text>
-<text class="rtext" x="30738" y="6816">The Positions sub-tab SHALL draw, for the</text>
-<text class="rtext" x="30738" y="6830">picked season, one chart a position with a row</text>
-<text class="rtext" x="30738" y="6844">for each Manager, each of that Manager&#x27;s</text>
-<text class="rtext" x="30738" y="6858">Players as a dot on a points-per-game axis,…</text>
-<text class="spec" x="30738" y="6877">players-page · proposed</text>
-<path class="trace" d="M30860.0,6766 V6182 H770.0 V6164" marker-end="url(#openg)"/>
+<text x="30860.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.6.1.6</tspan><tspan class="rname" dx="6">Third place and toilet bowl m…</tspan></text>
+<text class="rtext" x="30738" y="6816">The bracket SHALL mark the 3rd place game&#x27;s</text>
+<text class="rtext" x="30738" y="6830">winner in bronze and, in a toilet-bowl league,</text>
+<text class="rtext" x="30738" y="6844">the toilet bowl final&#x27;s lower scorer as the</text>
+<text class="rtext" x="30738" y="6858">toilet bowl winner.</text>
+<text class="spec" x="30738" y="6877">week-page</text>
+<path class="trace" d="M30860.0,6766 V4976 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="31040" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="31040.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="31170.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="31170.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.13</tspan><tspan class="rname" dx="6">Text inside its card</tspan></text>
-<text class="rtext" x="31048" y="6816">At 360, 390, 414, 440, 768, 1000 and 1280 px,</text>
-<text class="rtext" x="31048" y="6830">the drawn text of every element on the Players</text>
-<text class="rtext" x="31048" y="6844">page SHALL lie inside its card, to within 0.5</text>
-<text class="rtext" x="31048" y="6858">px, with the longest stored Player name,…</text>
-<text class="spec" x="31048" y="6877">players-page · proposed</text>
-<path class="trace" d="M31170.0,6766 V946 H460.0 V938" marker-end="url(#openg)"/>
+<text x="31170.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.7.2</tspan><tspan class="rname" dx="6">Award cards</tspan></text>
+<text class="rtext" x="31048" y="6816">Each award SHALL show its name, its value</text>
+<text class="rtext" x="31048" y="6830">(with the Player&#x27;s name for Best Player and</text>
+<text class="rtext" x="31048" y="6844">Costliest Player) and its Manager in the</text>
+<text class="rtext" x="31048" y="6858">Manager&#x27;s colour, with a League record tag …</text>
+<text class="spec" x="31048" y="6877">week-page</text>
+<path class="trace" d="M31170.0,6766 V5100 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="31350" y="6766" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="31350.7" y="6766.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="31480.0" y="6779" text-anchor="middle">«requirement»</text>
-<text x="31480.0" y="6794" text-anchor="middle"><tspan class="rid">3.8.13.2</tspan><tspan class="rname" dx="6">Text shown whole</tspan></text>
-<text class="rtext" x="31358" y="6816">Every element of the Players page SHALL show</text>
-<text class="rtext" x="31358" y="6830">its whole text, with no ellipsis and no</text>
-<text class="rtext" x="31358" y="6844">clipping.</text>
-<text class="spec" x="31358" y="6877">players-page · proposed</text>
-<path class="trace" d="M31480.0,6766 V4167 H460.0 V4154" marker-end="url(#openg)"/>
+<text x="31480.0" y="6794" text-anchor="middle"><tspan class="rid">2.12.7.3</tspan><tspan class="rname" dx="6">Forecast movement chart</tspan></text>
+<text class="rtext" x="31358" y="6816">In a regular-season week the recap SHALL draw</text>
+<text class="rtext" x="31358" y="6830">each Manager&#x27;s Playoff Forecast before and</text>
+<text class="rtext" x="31358" y="6844">after the week as a grey and a white dot</text>
+<text class="rtext" x="31358" y="6858">joined by a line, blue for a rise and red f…</text>
+<text class="spec" x="31358" y="6877">week-page</text>
+<path class="trace" d="M31480.0,6766 V6177 H770.0 V6164" marker-end="url(#openg)"/>
 <path class="derive" d="M40,6984 H86" marker-end="url(#open)"/><text class="lg" x="96" y="6988">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,6984 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="6988">«trace»: extra parent</text>
 <path class="verify" d="M680,6984 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="6988">«verify»: test, inspection or analysis</text>

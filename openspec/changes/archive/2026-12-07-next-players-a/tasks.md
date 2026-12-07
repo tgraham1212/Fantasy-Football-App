@@ -55,7 +55,7 @@
 ## 9. Docs and Requirements
 
 - [x] 9.1 Write `docs/players-hub.md` and `tools/players_hub_diagram.py`, and register them with the new build and site files in `tests/test_feature_docs.py`. Add the Players section to `docs/next-site.md` and update "where it shows" in `docs/player-awards.md`; redraw with `tools/next_site_diagram.py` and `tools/player_awards_diagram.py`. Verify `python -X utf8 -m pytest tests/test_feature_docs.py` passes.
-- [ ] 9.2 Add the dated standard review of `players-page` to `openspec/inspection-checklist.md`, re-inspect any requirement the new ones trace to that the checks report (3.7, 4.15, 9.8, 9.9.6), and redraw with `python -X utf8 tools/requirements_diagram.py`. Commit, then verify `python -X utf8 -m pytest tests/test_requirements.py` passes.
+- [x] 9.2 Add the dated standard review of `players-page` to `openspec/inspection-checklist.md`, re-inspect any requirement the new ones trace to that the checks report (3.7, 4.15, 9.8, 9.9.6), and redraw with `python -X utf8 tools/requirements_diagram.py`. Commit, then verify `python -X utf8 -m pytest tests/test_requirements.py` passes.
 
 ## 10. Integration
 

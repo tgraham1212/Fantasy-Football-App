@@ -81,3 +81,22 @@ Owner decisions 2026-12-07: draw plain points per game (change from the youngest
 - **2009 to 2012.** Fetched with `python -m ffapp age-history-fetch` (56 weekly files, 2.7 MB) into `data/history/stats/`; pick values still read 2013 to 2021 only. Every Player season had a birth date.
 - **Finding for the owner:** Sleeper's early seasons are thinner (111, 138, 170, 210 Player seasons in 2009 to 2012 against about 255 from 2014), and the Players kept are those who went on playing. That softens the fall at older ages: running backs at 30 read 4.8 a game with the early seasons and 3.1 without; wide receivers at 33, 1.4 and 0.1. The early seasons add the ages 35 and 36 for quarterbacks and 33 and 34 for tight ends.
 - **Owner decision, 2026-12-07:** 2009 to 2011 are left out of the curve and 2012 on is kept; the method (the same Players' changes, pinned at the anchor age) stays. Checked in the files first: of the running backs aged 28 or older, 1 of 1, 3 of 3 and 7 of 7 had 8 or more games the next year in 2009 to 2011, against 7 of 15, 7 of 15 and 5 of 10 in 2016 to 2018. The four downloaded seasons stay in `data/history/stats/`.
+
+## Deploy Run After the Push (Task 10.3)
+
+Site deploy run 47867616933 for commit d97ed98d, 2026-12-07: every job passed and the site deployed.
+
+| Job | Minutes |
+|---|---|
+| unit | 7.8 |
+| layout (1) | 22.1 |
+| layout (2) | 15.7 |
+| layout (3) | 9.0 |
+| layout (4) | 16.9 |
+| layout (5) | 8.9 |
+| layout (6) | 16.4 |
+| layout (7) | 9.2 |
+| layout (8) | 15.0 |
+| deploy | 1.1 |
+
+Finding: layout (1) took 22.1 minutes as a whole job (set-up included), over the 20 minute limit of 9.4.3.2. The other seven are inside it. Open for the owner: rebalance the shards or add a ninth.

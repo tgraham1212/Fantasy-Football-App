@@ -6044,270 +6044,270 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="13688" y="52418">a Player in no such draft having no rookie…</text>
 <text class="spec" x="13688" y="52437">player-bios</text>
 <path class="trace" d="M13810.0,52326 V34858 H460.0 V34840" marker-end="url(#openg)"/>
-<path class="trace" d="M9160.0,52326 V33910 H770.0 V33902" marker-end="url(#openg)"/>
 <rect class="ext" x="13990" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13990.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14120.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="14120.0" y="52354" text-anchor="middle"><tspan class="rid">3.1.5.1</tspan><tspan class="rname" dx="6">Shared Manager colours</tspan></text>
-<text class="rtext" x="13998" y="52376">Dot colours SHALL be each Manager&#x27;s colours</text>
-<text class="rtext" x="13998" y="52390">from the other sub-tabs, with former Managers</text>
-<text class="rtext" x="13998" y="52404">in the greys used elsewhere.</text>
-<text class="spec" x="13998" y="52437">positional-rankings-page</text>
-<path class="trace" d="M14120.0,52326 V1755 H1080.0 V1742" marker-end="url(#openg)"/>
-<path class="trace" d="M5440.0,52326 V11408 H770.0 V11390" marker-end="url(#openg)"/>
+<text x="14120.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.3.4</tspan><tspan class="rname" dx="6">Manager of the Year card</tspan></text>
+<text class="rtext" x="13998" y="52376">The Awards sub-tab SHALL show the picked</text>
+<text class="rtext" x="13998" y="52390">season&#x27;s first five Managers for Manager of</text>
+<text class="rtext" x="13998" y="52404">the Year, each with total WAR and win-loss</text>
+<text class="rtext" x="13998" y="52418">record, and the first Manager&#x27;s lineup…</text>
+<text class="spec" x="13998" y="52437">players-page</text>
+<path class="trace" d="M14120.0,52326 V51598 H460.0 V51590" marker-end="url(#openg)"/>
 <rect class="ext" x="14300" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14300.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14430.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="14430.0" y="52354" text-anchor="middle"><tspan class="rid">3.3.9.4</tspan><tspan class="rname" dx="6">Season-end place</tspan></text>
-<text class="rtext" x="14308" y="52376">A Player&#x27;s credit SHALL carry the Manager&#x27;s</text>
-<text class="rtext" x="14308" y="52390">final place for that season only when he was</text>
-<text class="rtext" x="14308" y="52404">on that Manager&#x27;s roster in the season&#x27;s last</text>
-<text class="rtext" x="14308" y="52418">stored matchup week.</text>
-<text class="spec" x="14308" y="52437">roster-war</text>
-<path class="trace" d="M14430.0,52326 V9924 H770.0 V9916" marker-end="url(#openg)"/>
+<text x="14430.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.3.1</tspan><tspan class="rname" dx="6">Seasons before the league</tspan></text>
+<text class="rtext" x="14308" y="52376">The age curves SHALL count every stored NFL</text>
+<text class="rtext" x="14308" y="52390">season from 2012 on, scoring seasons before</text>
+<text class="rtext" x="14308" y="52404">the league&#x27;s first WAR record from the stored</text>
+<text class="rtext" x="14308" y="52418">stat history with the league&#x27;s latest scori…</text>
+<text class="spec" x="14308" y="52437">players-page</text>
+<path class="trace" d="M14430.0,52326 V38873 H1080.0 V38860" marker-end="url(#openg)"/>
 <rect class="ext" x="14610" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14610.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14740.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="14740.0" y="52354" text-anchor="middle"><tspan class="rid">3.3.9.5</tspan><tspan class="rname" dx="6">Player titles</tspan></text>
-<text class="rtext" x="14618" y="52376">Each Player SHALL list his titles: the seasons</text>
-<text class="rtext" x="14618" y="52390">he ended on the champion&#x27;s roster, with that</text>
-<text class="rtext" x="14618" y="52404">Manager.</text>
-<text class="spec" x="14618" y="52437">roster-war</text>
-<path class="trace" d="M14740.0,52326 V9929 H770.0 V9916" marker-end="url(#openg)"/>
+<text x="14740.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.3.1.1</tspan><tspan class="rname" dx="6">Stat history before 2013</tspan></text>
+<text class="rtext" x="14618" y="52376">The command python -m ffapp age-history-fetch</text>
+<text class="rtext" x="14618" y="52390">SHALL store Sleeper&#x27;s weekly stat lines for</text>
+<text class="rtext" x="14618" y="52404">weeks 1 to 14 of 2009 to 2012 under</text>
+<text class="rtext" x="14618" y="52418">data/history/stats/, in the form of the 201…</text>
+<text class="spec" x="14618" y="52437">players-page</text>
+<path class="trace" d="M14740.0,52326 V38878 H1080.0 V38860" marker-end="url(#openg)"/>
 <rect class="ext" x="14920" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14920.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15050.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="15050.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.2</tspan><tspan class="rname" dx="6">Standings</tspan></text>
-<text class="rtext" x="14928" y="52376">Standings SHALL list the Managers in standings</text>
-<text class="rtext" x="14928" y="52390">order, each row giving rank, Manager, record,</text>
-<text class="rtext" x="14928" y="52404">points for, points against, ELO with its</text>
-<text class="rtext" x="14928" y="52418">weekly change, Form, Preseason Grade, Next …</text>
-<text class="spec" x="14928" y="52437">season-page</text>
-<path class="trace" d="M15050.0,52326 V420 H460.0 V402" marker-end="url(#openg)"/>
+<text x="15050.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.4</tspan><tspan class="rname" dx="6">Pickup lists</tspan></text>
+<text class="rtext" x="14928" y="52376">The build SHALL write each season&#x27;s five</text>
+<text class="rtext" x="14928" y="52390">pickups with the most WAR and the five with</text>
+<text class="rtext" x="14928" y="52404">the most over all stored seasons, each with</text>
+<text class="rtext" x="14928" y="52418">Player, position, Manager, season, week, bi…</text>
+<text class="spec" x="14928" y="52437">players-page</text>
+<path class="trace" d="M15050.0,52326 V12202 H770.0 V12194" marker-end="url(#openg)"/>
+<path class="trace" d="M9160.0,52326 V33915 H770.0 V33902" marker-end="url(#openg)"/>
 <rect class="ext" x="15230" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15230.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15360.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="15360.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.2.3</tspan><tspan class="rname" dx="6">Next 3</tspan></text>
-<text class="rtext" x="15238" y="52376">Next 3 SHALL name a Manager&#x27;s next three</text>
-<text class="rtext" x="15238" y="52390">regular-season opponents, each shaded by the</text>
-<text class="rtext" x="15238" y="52404">opponent&#x27;s projected weekly rank that week:</text>
-<text class="rtext" x="15238" y="52418">red for ranks 1 to 4, grey for 5 to 8, blue…</text>
-<text class="spec" x="15238" y="52437">season-page</text>
-<path class="trace" d="M15360.0,52326 V33910 H770.0 V33902" marker-end="url(#openg)"/>
+<text x="15360.0" y="52354" text-anchor="middle"><tspan class="rid">3.1.5.1</tspan><tspan class="rname" dx="6">Shared Manager colours</tspan></text>
+<text class="rtext" x="15238" y="52376">Dot colours SHALL be each Manager&#x27;s colours</text>
+<text class="rtext" x="15238" y="52390">from the other sub-tabs, with former Managers</text>
+<text class="rtext" x="15238" y="52404">in the greys used elsewhere.</text>
+<text class="spec" x="15238" y="52437">positional-rankings-page</text>
+<path class="trace" d="M15360.0,52326 V1760 H1080.0 V1742" marker-end="url(#openg)"/>
+<path class="trace" d="M5440.0,52326 V11398 H770.0 V11390" marker-end="url(#openg)"/>
 <rect class="ext" x="15540" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15540.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15670.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="15670.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.4</tspan><tspan class="rname" dx="6">Strength of Schedule</tspan></text>
-<text class="rtext" x="15548" y="52376">Season SHALL show, for each Manager, bars for</text>
-<text class="rtext" x="15548" y="52390">the average weekly rank of the opponents</text>
-<text class="rtext" x="15548" y="52404">already played and of those still to play, and</text>
-<text class="rtext" x="15548" y="52418">the season figure, ordered toughest first,…</text>
-<text class="spec" x="15548" y="52437">season-page</text>
-<path class="trace" d="M15670.0,52326 V33647 H1080.0 V33634" marker-end="url(#openg)"/>
+<text x="15670.0" y="52354" text-anchor="middle"><tspan class="rid">3.3.9.4</tspan><tspan class="rname" dx="6">Season-end place</tspan></text>
+<text class="rtext" x="15548" y="52376">A Player&#x27;s credit SHALL carry the Manager&#x27;s</text>
+<text class="rtext" x="15548" y="52390">final place for that season only when he was</text>
+<text class="rtext" x="15548" y="52404">on that Manager&#x27;s roster in the season&#x27;s last</text>
+<text class="rtext" x="15548" y="52418">stored matchup week.</text>
+<text class="spec" x="15548" y="52437">roster-war</text>
+<path class="trace" d="M15670.0,52326 V9929 H770.0 V9916" marker-end="url(#openg)"/>
 <rect class="ext" x="15850" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15850.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15980.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="15980.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.6</tspan><tspan class="rname" dx="6">Week by week</tspan></text>
-<text class="rtext" x="15858" y="52376">Season SHALL show each Manager&#x27;s points in</text>
-<text class="rtext" x="15858" y="52390">every played regular-season week, shaded from</text>
-<text class="rtext" x="15858" y="52404">the week&#x27;s most points in blue to the fewest</text>
-<text class="rtext" x="15858" y="52418">in red, with a filled dot for a win and a r…</text>
-<text class="spec" x="15858" y="52437">season-page</text>
-<path class="trace" d="M15980.0,52326 V33518 H770.0 V33500" marker-end="url(#openg)"/>
+<text x="15980.0" y="52354" text-anchor="middle"><tspan class="rid">3.3.9.5</tspan><tspan class="rname" dx="6">Player titles</tspan></text>
+<text class="rtext" x="15858" y="52376">Each Player SHALL list his titles: the seasons</text>
+<text class="rtext" x="15858" y="52390">he ended on the champion&#x27;s roster, with that</text>
+<text class="rtext" x="15858" y="52404">Manager.</text>
+<text class="spec" x="15858" y="52437">roster-war</text>
+<path class="trace" d="M15980.0,52326 V9934 H770.0 V9916" marker-end="url(#openg)"/>
 <rect class="ext" x="16160" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="16160.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="16290.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="16290.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.7</tspan><tspan class="rname" dx="6">Draft and Preseason cards</tspan></text>
-<text class="rtext" x="16168" y="52376">Season SHALL end with a card for the shown</text>
-<text class="rtext" x="16168" y="52390">season&#x27;s draft, opening that draft on</text>
-<text class="rtext" x="16168" y="52404">History&#x27;s Drafts tab, and a card for its</text>
-<text class="rtext" x="16168" y="52418">preseason grades, opening that season&#x27;s…</text>
+<text x="16290.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.2</tspan><tspan class="rname" dx="6">Standings</tspan></text>
+<text class="rtext" x="16168" y="52376">Standings SHALL list the Managers in standings</text>
+<text class="rtext" x="16168" y="52390">order, each row giving rank, Manager, record,</text>
+<text class="rtext" x="16168" y="52404">points for, points against, ELO with its</text>
+<text class="rtext" x="16168" y="52418">weekly change, Form, Preseason Grade, Next …</text>
 <text class="spec" x="16168" y="52437">season-page</text>
-<path class="trace" d="M16290.0,52326 V34848 H460.0 V34840" marker-end="url(#openg)"/>
+<path class="trace" d="M16290.0,52326 V410 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="16470" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="16470.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="16600.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="16600.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.12</tspan><tspan class="rname" dx="6">Season complete</tspan></text>
-<text class="rtext" x="16478" y="52376">After the championship final, Season SHALL</text>
-<text class="rtext" x="16478" y="52390">keep Standings in final regular-season order</text>
-<text class="rtext" x="16478" y="52404">and, in place of the Forecast sections, show a</text>
-<text class="rtext" x="16478" y="52418">summary with the champion&#x27;s card, the final…</text>
+<text x="16600.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.2.3</tspan><tspan class="rname" dx="6">Next 3</tspan></text>
+<text class="rtext" x="16478" y="52376">Next 3 SHALL name a Manager&#x27;s next three</text>
+<text class="rtext" x="16478" y="52390">regular-season opponents, each shaded by the</text>
+<text class="rtext" x="16478" y="52404">opponent&#x27;s projected weekly rank that week:</text>
+<text class="rtext" x="16478" y="52418">red for ranks 1 to 4, grey for 5 to 8, blue…</text>
 <text class="spec" x="16478" y="52437">season-page</text>
-<path class="trace" d="M16600.0,52326 V19041 H460.0 V19028" marker-end="url(#openg)"/>
-<path class="trace" d="M9470.0,52326 V34724 H770.0 V34706" marker-end="url(#openg)"/>
-<path class="trace" d="M5130.0,52326 V21314 H770.0 V21306" marker-end="url(#openg)"/>
+<path class="trace" d="M16600.0,52326 V33915 H770.0 V33902" marker-end="url(#openg)"/>
 <rect class="ext" x="16780" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="16780.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="16910.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="16910.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.14</tspan><tspan class="rname" dx="6">Former Managers</tspan></text>
-<text class="rtext" x="16788" y="52376">In past seasons, a Manager no longer in the</text>
-<text class="rtext" x="16788" y="52390">league SHALL appear in the grey former colour,</text>
-<text class="rtext" x="16788" y="52404">the name linking to their History card.</text>
+<text x="16910.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.4</tspan><tspan class="rname" dx="6">Strength of Schedule</tspan></text>
+<text class="rtext" x="16788" y="52376">Season SHALL show, for each Manager, bars for</text>
+<text class="rtext" x="16788" y="52390">the average weekly rank of the opponents</text>
+<text class="rtext" x="16788" y="52404">already played and of those still to play, and</text>
+<text class="rtext" x="16788" y="52418">the season figure, ordered toughest first,…</text>
 <text class="spec" x="16788" y="52437">season-page</text>
-<path class="trace" d="M16910.0,52326 V43161 H770.0 V43148" marker-end="url(#openg)"/>
+<path class="trace" d="M16910.0,52326 V33652 H1080.0 V33634" marker-end="url(#openg)"/>
 <rect class="ext" x="17090" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17090.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="17220.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="17220.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.5</tspan><tspan class="rname" dx="6">Managers by user id</tspan></text>
-<text class="rtext" x="17098" y="52376">Each roster in each league-season SHALL be</text>
-<text class="rtext" x="17098" y="52390">linked to its Manager&#x27;s Sleeper user id,</text>
-<text class="rtext" x="17098" y="52404">display name and Team Name.</text>
-<text class="spec" x="17098" y="52437">sleeper-league-sync</text>
-<path class="trace" d="M17220.0,52326 V9666 H460.0 V9648" marker-end="url(#openg)"/>
+<text x="17220.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.6</tspan><tspan class="rname" dx="6">Week by week</tspan></text>
+<text class="rtext" x="17098" y="52376">Season SHALL show each Manager&#x27;s points in</text>
+<text class="rtext" x="17098" y="52390">every played regular-season week, shaded from</text>
+<text class="rtext" x="17098" y="52404">the week&#x27;s most points in blue to the fewest</text>
+<text class="rtext" x="17098" y="52418">in red, with a filled dot for a win and a r…</text>
+<text class="spec" x="17098" y="52437">season-page</text>
+<path class="trace" d="M17220.0,52326 V33508 H770.0 V33500" marker-end="url(#openg)"/>
 <rect class="ext" x="17400" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17400.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="17530.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="17530.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.5.1</tspan><tspan class="rname" dx="6">Vacant rosters inherit</tspan></text>
-<text class="rtext" x="17408" y="52376">Every reader of stored rosters SHALL see a</text>
-<text class="rtext" x="17408" y="52390">roster without a Manager as held by the most</text>
-<text class="rtext" x="17408" y="52404">recent earlier Manager of that slot, else the</text>
-<text class="rtext" x="17408" y="52418">first later one, with that Manager&#x27;s last…</text>
-<text class="spec" x="17408" y="52437">sleeper-league-sync</text>
-<path class="trace" d="M17530.0,52326 V9656 H460.0 V9648" marker-end="url(#openg)"/>
+<text x="17530.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.7</tspan><tspan class="rname" dx="6">Draft and Preseason cards</tspan></text>
+<text class="rtext" x="17408" y="52376">Season SHALL end with a card for the shown</text>
+<text class="rtext" x="17408" y="52390">season&#x27;s draft, opening that draft on</text>
+<text class="rtext" x="17408" y="52404">History&#x27;s Drafts tab, and a card for its</text>
+<text class="rtext" x="17408" y="52418">preseason grades, opening that season&#x27;s…</text>
+<text class="spec" x="17408" y="52437">season-page</text>
+<path class="trace" d="M17530.0,52326 V34853 H460.0 V34840" marker-end="url(#openg)"/>
 <rect class="ext" x="17710" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17710.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="17840.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="17840.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.8</tspan><tspan class="rname" dx="6">Transactions stored</tspan></text>
-<text class="rtext" x="17718" y="52376">For each league-season, the sync SHALL store</text>
-<text class="rtext" x="17718" y="52390">Sleeper&#x27;s transactions, one file per week: won</text>
-<text class="rtext" x="17718" y="52404">and failed waiver claims with their bids,</text>
-<text class="rtext" x="17718" y="52418">free-agent moves, trades with Players, pick…</text>
-<text class="spec" x="17718" y="52437">sleeper-league-sync</text>
-<path class="trace" d="M17840.0,52326 V12207 H770.0 V12194" marker-end="url(#openg)"/>
+<text x="17840.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.12</tspan><tspan class="rname" dx="6">Season complete</tspan></text>
+<text class="rtext" x="17718" y="52376">After the championship final, Season SHALL</text>
+<text class="rtext" x="17718" y="52390">keep Standings in final regular-season order</text>
+<text class="rtext" x="17718" y="52404">and, in place of the Forecast sections, show a</text>
+<text class="rtext" x="17718" y="52418">summary with the champion&#x27;s card, the final…</text>
+<text class="spec" x="17718" y="52437">season-page</text>
+<path class="trace" d="M17840.0,52326 V19046 H460.0 V19028" marker-end="url(#openg)"/>
+<path class="trace" d="M9470.0,52326 V34714 H770.0 V34706" marker-end="url(#openg)"/>
+<path class="trace" d="M5130.0,52326 V21319 H770.0 V21306" marker-end="url(#openg)"/>
 <rect class="ext" x="18020" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18020.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="18150.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="18150.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.9</tspan><tspan class="rname" dx="6">Drafts stored</tspan></text>
-<text class="rtext" x="18028" y="52376">For each league-season, the sync SHALL store</text>
-<text class="rtext" x="18028" y="52390">the draft named in that season&#x27;s league</text>
-<text class="rtext" x="18028" y="52404">settings, with its settings, every pick and</text>
-<text class="rtext" x="18028" y="52418">every traded pick.</text>
-<text class="spec" x="18028" y="52437">sleeper-league-sync</text>
-<path class="trace" d="M18150.0,52326 V34858 H460.0 V34840" marker-end="url(#openg)"/>
+<text x="18150.0" y="52354" text-anchor="middle"><tspan class="rid">1.6.14</tspan><tspan class="rname" dx="6">Former Managers</tspan></text>
+<text class="rtext" x="18028" y="52376">In past seasons, a Manager no longer in the</text>
+<text class="rtext" x="18028" y="52390">league SHALL appear in the grey former colour,</text>
+<text class="rtext" x="18028" y="52404">the name linking to their History card.</text>
+<text class="spec" x="18028" y="52437">season-page</text>
+<path class="trace" d="M18150.0,52326 V43166 H770.0 V43148" marker-end="url(#openg)"/>
 <rect class="ext" x="18330" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18330.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="18460.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="18460.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.10</tspan><tspan class="rname" dx="6">ADP stored</tspan></text>
-<text class="rtext" x="18338" y="52376">For each season whose league drafts are all</text>
-<text class="rtext" x="18338" y="52390">complete, the sync SHALL store Sleeper&#x27;s</text>
-<text class="rtext" x="18338" y="52404">preseason half-PPR and dynasty half-PPR ADP</text>
-<text class="rtext" x="18338" y="52418">for every Player once.</text>
+<text x="18460.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.5</tspan><tspan class="rname" dx="6">Managers by user id</tspan></text>
+<text class="rtext" x="18338" y="52376">Each roster in each league-season SHALL be</text>
+<text class="rtext" x="18338" y="52390">linked to its Manager&#x27;s Sleeper user id,</text>
+<text class="rtext" x="18338" y="52404">display name and Team Name.</text>
 <text class="spec" x="18338" y="52437">sleeper-league-sync</text>
-<path class="trace" d="M18460.0,52326 V34982 H770.0 V34974" marker-end="url(#openg)"/>
+<path class="trace" d="M18460.0,52326 V9656 H460.0 V9648" marker-end="url(#openg)"/>
 <rect class="ext" x="18640" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18640.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="18770.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="18770.0" y="52354" text-anchor="middle"><tspan class="rid">2.12.6.1.4</tspan><tspan class="rname" dx="6">Meaningful bracket games</tspan></text>
-<text class="rtext" x="18648" y="52376">The bracket SHALL leave out the championship</text>
-<text class="rtext" x="18648" y="52390">bracket&#x27;s 5th place game and the toilet bowl&#x27;s</text>
-<text class="rtext" x="18648" y="52404">3rd and 5th place games, keeping every</text>
-<text class="rtext" x="18648" y="52418">consolation game.</text>
-<text class="spec" x="18648" y="52437">week-page</text>
-<path class="trace" d="M18770.0,52326 V19175 H770.0 V19162" marker-end="url(#openg)"/>
+<text x="18770.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.5.1</tspan><tspan class="rname" dx="6">Vacant rosters inherit</tspan></text>
+<text class="rtext" x="18648" y="52376">Every reader of stored rosters SHALL see a</text>
+<text class="rtext" x="18648" y="52390">roster without a Manager as held by the most</text>
+<text class="rtext" x="18648" y="52404">recent earlier Manager of that slot, else the</text>
+<text class="rtext" x="18648" y="52418">first later one, with that Manager&#x27;s last…</text>
+<text class="spec" x="18648" y="52437">sleeper-league-sync</text>
+<path class="trace" d="M18770.0,52326 V9661 H460.0 V9648" marker-end="url(#openg)"/>
 <rect class="ext" x="18950" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="18950.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="19080.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="19080.0" y="52354" text-anchor="middle"><tspan class="rid">2.12.7.4.1</tspan><tspan class="rname" dx="6">Record line links to the Reco…</tspan></text>
-<text class="rtext" x="18958" y="52376">The recap&#x27;s record line SHALL link to the</text>
-<text class="rtext" x="18958" y="52390">History Record Book showing that record&#x27;s</text>
-<text class="rtext" x="18958" y="52404">category.</text>
-<text class="spec" x="18958" y="52437">week-page</text>
-<path class="trace" d="M19080.0,52326 V43300 H770.0 V43282" marker-end="url(#openg)"/>
+<text x="19080.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.8</tspan><tspan class="rname" dx="6">Transactions stored</tspan></text>
+<text class="rtext" x="18958" y="52376">For each league-season, the sync SHALL store</text>
+<text class="rtext" x="18958" y="52390">Sleeper&#x27;s transactions, one file per week: won</text>
+<text class="rtext" x="18958" y="52404">and failed waiver claims with their bids,</text>
+<text class="rtext" x="18958" y="52418">free-agent moves, trades with Players, pick…</text>
+<text class="spec" x="18958" y="52437">sleeper-league-sync</text>
+<path class="trace" d="M19080.0,52326 V12212 H770.0 V12194" marker-end="url(#openg)"/>
 <rect class="ext" x="19260" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="19260.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="19390.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="19390.0" y="52354" text-anchor="middle"><tspan class="rid">2.13</tspan><tspan class="rname" dx="6">Weekly recap</tspan></text>
-<text class="rtext" x="19268" y="52376">The system SHALL write a recap file for every</text>
-<text class="rtext" x="19268" y="52390">finished week of each league&#x27;s current season.</text>
-<text class="spec" x="19268" y="52437">weekly-recap</text>
-<path class="trace" d="M19390.0,52326 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="19390.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.9</tspan><tspan class="rname" dx="6">Drafts stored</tspan></text>
+<text class="rtext" x="19268" y="52376">For each league-season, the sync SHALL store</text>
+<text class="rtext" x="19268" y="52390">the draft named in that season&#x27;s league</text>
+<text class="rtext" x="19268" y="52404">settings, with its settings, every pick and</text>
+<text class="rtext" x="19268" y="52418">every traded pick.</text>
+<text class="spec" x="19268" y="52437">sleeper-league-sync</text>
+<path class="trace" d="M19390.0,52326 V34848 H460.0 V34840" marker-end="url(#openg)"/>
 <rect class="ext" x="19570" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="19570.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="19700.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="19700.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.1.4</tspan><tspan class="rname" dx="6">Streak finding</tspan></text>
-<text class="rtext" x="19578" y="52376">A run of at least 3 wins or 3 losses in a row</text>
-<text class="rtext" x="19578" y="52390">ending in the week SHALL produce a streak</text>
-<text class="rtext" x="19578" y="52404">finding with its length and a score of</text>
-<text class="rtext" x="19578" y="52418">min((length − 2) / 10, 1), to within 0.01.</text>
-<text class="spec" x="19578" y="52437">weekly-recap</text>
-<path class="trace" d="M19700.0,52326 V281 H150.0 V268" marker-end="url(#openg)"/>
+<text x="19700.0" y="52354" text-anchor="middle"><tspan class="rid">6.2.10</tspan><tspan class="rname" dx="6">ADP stored</tspan></text>
+<text class="rtext" x="19578" y="52376">For each season whose league drafts are all</text>
+<text class="rtext" x="19578" y="52390">complete, the sync SHALL store Sleeper&#x27;s</text>
+<text class="rtext" x="19578" y="52404">preseason half-PPR and dynasty half-PPR ADP</text>
+<text class="rtext" x="19578" y="52418">for every Player once.</text>
+<text class="spec" x="19578" y="52437">sleeper-league-sync</text>
+<path class="trace" d="M19700.0,52326 V34987 H770.0 V34974" marker-end="url(#openg)"/>
 <rect class="ext" x="19880" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="19880.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20010.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="20010.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.1.7</tspan><tspan class="rname" dx="6">Champion finding</tspan></text>
-<text class="rtext" x="19888" y="52376">The week of the league final SHALL produce a</text>
-<text class="rtext" x="19888" y="52390">champion finding for its winner with a score</text>
-<text class="rtext" x="19888" y="52404">of 1.</text>
-<text class="spec" x="19888" y="52437">weekly-recap</text>
-<path class="trace" d="M20010.0,52326 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="20010.0" y="52354" text-anchor="middle"><tspan class="rid">2.12.6.1.4</tspan><tspan class="rname" dx="6">Meaningful bracket games</tspan></text>
+<text class="rtext" x="19888" y="52376">The bracket SHALL leave out the championship</text>
+<text class="rtext" x="19888" y="52390">bracket&#x27;s 5th place game and the toilet bowl&#x27;s</text>
+<text class="rtext" x="19888" y="52404">3rd and 5th place games, keeping every</text>
+<text class="rtext" x="19888" y="52418">consolation game.</text>
+<text class="spec" x="19888" y="52437">week-page</text>
+<path class="trace" d="M20010.0,52326 V19180 H770.0 V19162" marker-end="url(#openg)"/>
 <rect class="ext" x="20190" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20190.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20320.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="20320.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.3.2</tspan><tspan class="rname" dx="6">League record tag</tspan></text>
-<text class="rtext" x="20198" y="52376">An award whose value is first in the matching</text>
-<text class="rtext" x="20198" y="52390">league record list, set that week, SHALL carry</text>
-<text class="rtext" x="20198" y="52404">a League record tag.</text>
-<text class="spec" x="20198" y="52437">weekly-recap</text>
-<path class="trace" d="M20320.0,52326 V19036 H460.0 V19028" marker-end="url(#openg)"/>
+<text x="20320.0" y="52354" text-anchor="middle"><tspan class="rid">2.12.7.4.1</tspan><tspan class="rname" dx="6">Record line links to the Reco…</tspan></text>
+<text class="rtext" x="20198" y="52376">The recap&#x27;s record line SHALL link to the</text>
+<text class="rtext" x="20198" y="52390">History Record Book showing that record&#x27;s</text>
+<text class="rtext" x="20198" y="52404">category.</text>
+<text class="spec" x="20198" y="52437">week-page</text>
+<path class="trace" d="M20320.0,52326 V43290 H770.0 V43282" marker-end="url(#openg)"/>
 <rect class="ext" x="20500" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20500.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20630.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="20630.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.4</tspan><tspan class="rname" dx="6">League records held this seas…</tspan></text>
-<text class="rtext" x="20508" y="52376">The recap SHALL list each weekly league record</text>
-<text class="rtext" x="20508" y="52390">whose first entry comes from the current</text>
-<text class="rtext" x="20508" y="52404">season, marking the ones set that week.</text>
+<text x="20630.0" y="52354" text-anchor="middle"><tspan class="rid">2.13</tspan><tspan class="rname" dx="6">Weekly recap</tspan></text>
+<text class="rtext" x="20508" y="52376">The system SHALL write a recap file for every</text>
+<text class="rtext" x="20508" y="52390">finished week of each league&#x27;s current season.</text>
 <text class="spec" x="20508" y="52437">weekly-recap</text>
-<path class="trace" d="M20630.0,52326 V19041 H460.0 V19028" marker-end="url(#openg)"/>
+<path class="trace" d="M20630.0,52326 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="20810" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20810.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20940.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="20940.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.8</tspan><tspan class="rname" dx="6">Season table</tspan></text>
-<text class="rtext" x="20818" y="52376">Each recap SHALL hold, for every Manager, the</text>
-<text class="rtext" x="20818" y="52390">points, the rank by points among all teams and</text>
-<text class="rtext" x="20818" y="52404">the result of each week of the season up to</text>
-<text class="rtext" x="20818" y="52418">the recap&#x27;s week, with the record and point…</text>
+<text x="20940.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.1.4</tspan><tspan class="rname" dx="6">Streak finding</tspan></text>
+<text class="rtext" x="20818" y="52376">A run of at least 3 wins or 3 losses in a row</text>
+<text class="rtext" x="20818" y="52390">ending in the week SHALL produce a streak</text>
+<text class="rtext" x="20818" y="52404">finding with its length and a score of</text>
+<text class="rtext" x="20818" y="52418">min((length − 2) / 10, 1), to within 0.01.</text>
 <text class="spec" x="20818" y="52437">weekly-recap</text>
 <path class="trace" d="M20940.0,52326 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="21120" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21120.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21250.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="21250.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.3.4</tspan><tspan class="rname" dx="6">Manager of the Year card</tspan></text>
-<text class="rtext" x="21128" y="52376">The Awards sub-tab SHALL show the picked</text>
-<text class="rtext" x="21128" y="52390">season&#x27;s first five Managers for Manager of</text>
-<text class="rtext" x="21128" y="52404">the Year, each with total WAR and win-loss</text>
-<text class="rtext" x="21128" y="52418">record, and the first Manager&#x27;s lineup…</text>
-<text class="spec" x="21128" y="52437">players-page · proposed</text>
-<path class="trace" d="M21250.0,52326 V51598 H460.0 V51590" marker-end="url(#openg)"/>
+<text x="21250.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.1.7</tspan><tspan class="rname" dx="6">Champion finding</tspan></text>
+<text class="rtext" x="21128" y="52376">The week of the league final SHALL produce a</text>
+<text class="rtext" x="21128" y="52390">champion finding for its winner with a score</text>
+<text class="rtext" x="21128" y="52404">of 1.</text>
+<text class="spec" x="21128" y="52437">weekly-recap</text>
+<path class="trace" d="M21250.0,52326 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="21430" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21430.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21560.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="21560.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.3.1</tspan><tspan class="rname" dx="6">Seasons before the league</tspan></text>
-<text class="rtext" x="21438" y="52376">The age curves SHALL count every stored NFL</text>
-<text class="rtext" x="21438" y="52390">season from 2012 on, scoring seasons before</text>
-<text class="rtext" x="21438" y="52404">the league&#x27;s first WAR record from the stored</text>
-<text class="rtext" x="21438" y="52418">stat history with the league&#x27;s latest scori…</text>
-<text class="spec" x="21438" y="52437">players-page · proposed</text>
-<path class="trace" d="M21560.0,52326 V38873 H1080.0 V38860" marker-end="url(#openg)"/>
+<text x="21560.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.3.2</tspan><tspan class="rname" dx="6">League record tag</tspan></text>
+<text class="rtext" x="21438" y="52376">An award whose value is first in the matching</text>
+<text class="rtext" x="21438" y="52390">league record list, set that week, SHALL carry</text>
+<text class="rtext" x="21438" y="52404">a League record tag.</text>
+<text class="spec" x="21438" y="52437">weekly-recap</text>
+<path class="trace" d="M21560.0,52326 V19041 H460.0 V19028" marker-end="url(#openg)"/>
 <rect class="ext" x="21740" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21740.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21870.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="21870.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.3.1.1</tspan><tspan class="rname" dx="6">Stat history before 2013</tspan></text>
-<text class="rtext" x="21748" y="52376">The command python -m ffapp age-history-fetch</text>
-<text class="rtext" x="21748" y="52390">SHALL store Sleeper&#x27;s weekly stat lines for</text>
-<text class="rtext" x="21748" y="52404">weeks 1 to 14 of 2009 to 2012 under</text>
-<text class="rtext" x="21748" y="52418">data/history/stats/, in the form of the 201…</text>
-<text class="spec" x="21748" y="52437">players-page · proposed</text>
-<path class="trace" d="M21870.0,52326 V38878 H1080.0 V38860" marker-end="url(#openg)"/>
+<text x="21870.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.4</tspan><tspan class="rname" dx="6">League records held this seas…</tspan></text>
+<text class="rtext" x="21748" y="52376">The recap SHALL list each weekly league record</text>
+<text class="rtext" x="21748" y="52390">whose first entry comes from the current</text>
+<text class="rtext" x="21748" y="52404">season, marking the ones set that week.</text>
+<text class="spec" x="21748" y="52437">weekly-recap</text>
+<path class="trace" d="M21870.0,52326 V19046 H460.0 V19028" marker-end="url(#openg)"/>
 <rect class="ext" x="22050" y="52326" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="22050.7" y="52326.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="22180.0" y="52339" text-anchor="middle">«requirement»</text>
-<text x="22180.0" y="52354" text-anchor="middle"><tspan class="rid">3.8.11.4</tspan><tspan class="rname" dx="6">Pickup lists</tspan></text>
-<text class="rtext" x="22058" y="52376">The build SHALL write each season&#x27;s five</text>
-<text class="rtext" x="22058" y="52390">pickups with the most WAR and the five with</text>
-<text class="rtext" x="22058" y="52404">the most over all stored seasons, each with</text>
-<text class="rtext" x="22058" y="52418">Player, position, Manager, season, week, bi…</text>
-<text class="spec" x="22058" y="52437">players-page · proposed</text>
-<path class="trace" d="M22180.0,52326 V12202 H770.0 V12194" marker-end="url(#openg)"/>
+<text x="22180.0" y="52354" text-anchor="middle"><tspan class="rid">2.13.8</tspan><tspan class="rname" dx="6">Season table</tspan></text>
+<text class="rtext" x="22058" y="52376">Each recap SHALL hold, for every Manager, the</text>
+<text class="rtext" x="22058" y="52390">points, the rank by points among all teams and</text>
+<text class="rtext" x="22058" y="52404">the result of each week of the season up to</text>
+<text class="rtext" x="22058" y="52418">the recap&#x27;s week, with the record and point…</text>
+<text class="spec" x="22058" y="52437">weekly-recap</text>
+<path class="trace" d="M22180.0,52326 V276 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,52544 H86" marker-end="url(#open)"/><text class="lg" x="96" y="52548">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,52544 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="52548">«trace»: extra parent</text>
 <path class="verify" d="M680,52544 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="52548">«verify»: test, inspection or analysis</text>
