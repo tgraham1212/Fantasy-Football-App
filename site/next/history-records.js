@@ -70,7 +70,7 @@ export function rowHtml(e, cat, ctx) {
   const tags = [];
   if (current) tags.push(`<span class="award-tag tag-silver">${escapeHtml(e.season)}</span>`);
   if (current && e.week && e.week === ctx.latestWeek) tags.push(`<span class="award-tag tag-new">${escapeHtml(RB.newWeek)}</span>`);
-  const who = kindOf(cat) === "teams" ? whoHtml(ctx, e.user, "", false) :   /* former names link from Overview, not from 52 px rows */ `<span class="hx-who">${posPill(e.position)}${nameHtml(e.name || e.player_id, e.position, "nm rb-pname")}</span>`;
+  const who = kindOf(cat) === "teams" ? whoHtml(ctx, e.user, "", false) :   /* former names link from Overview, not from 52 px rows */ `<span class="hx-who">${posPill(e.position)}${nameHtml(e.name || e.player_id, e.position, "nm rb-pname", e.player_id)}</span>`;
   return `<li class="rb-row${gold ? " is-gold" : ""}">
     <span class="rb-rank">${e.rank ?? "–"}</span>
     <span class="rb-main">${who}<span class="rb-meta"><span class="rb-sub">${escapeHtml(subLine(e, cat, ctx))}</span>${tags.join("")}</span></span>

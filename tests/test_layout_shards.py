@@ -41,3 +41,21 @@ def test_shards_cover_every_test_once(n):
 def test_malformed_shard_is_refused(bad):
     code, ids = collected(bad)
     assert code != 0 and not ids, f"LAYOUT_SHARD={bad!r} must stop the run, not run nothing"
+
+
+def test_shards_are_dealt_by_measured_time():
+    """layout-checks 9.4.3.2: the deal puts the heaviest tests first and each on the lightest shard, so no shard
+    carries more than the lightest plus one test; a test with no measured time counts as the median."""
+    from tests.conftest import deal_shards
+
+    ids = [f"tests/layout/test_a.py::t{i}" for i in range(40)]
+    weights = {i: (60.0 if n % 8 == 0 else 2.0) for n, i in enumerate(ids)}       # every eighth test is heavy: round robin would stack them
+    deal = deal_shards(ids, 8, weights)
+    loads = [sum(weights[i] for i, s in zip(ids, deal) if s == k) for k in range(8)]
+    assert sorted(set(deal)) == list(range(8)) and max(loads) - min(loads) <= 60.0
+    assert sorted(sum(1 for i, s in zip(ids, deal) if s == k and weights[i] == 60.0) for k in range(8)) == [0, 0, 0, 1, 1, 1, 1, 1]
+    assert deal == deal_shards(ids, 8, weights)                                    # the same deal in every job
+    assert sorted(deal_shards(ids, 4, {})) == sorted([0, 1, 2, 3] * 10)             # nothing measured: equal counts
+    unknown = deal_shards(ids + ["tests/layout/test_b.py::new"], 8, weights)
+    assert len(unknown) == 41 and unknown[:40] != [] and 0 <= unknown[40] < 8
+

@@ -60,7 +60,7 @@ function raceHtml(key, ctx) {
     const detail = DETAIL[key](e, ctx);
     return `<li class="aw-row${i === 0 ? " is-first" : ""}" data-pid="${escapeHtml(e.id)}">
       <span class="aw-n">${i + 1}</span>
-      <span class="aw-who"><span class="aw-line">${nameHtml(e.name, e.position, "nm aw-name")}${pillHtml(e.position)}${i === 0 && ctx.final ? `<span class="px-tag is-gold aw-win">${escapeHtml(P.winner)}</span>` : ""}</span>
+      <span class="aw-who"><span class="aw-line">${nameHtml(e.name, e.position, "nm aw-name", e.id)}${pillHtml(e.position)}${i === 0 && ctx.final ? `<span class="px-tag is-gold aw-win">${escapeHtml(P.winner)}</span>` : ""}</span>
         ${barHtml(e.score / top, i === 0)}
         <span class="aw-note">${mgrHtml(ctx, e.manager)}${detail ? `<span class="aw-detail">${escapeHtml(detail)}</span>` : ""}</span></span>
       <span class="aw-v">${escapeHtml(VALUE[key](e))}</span></li>`;
@@ -75,7 +75,7 @@ function playoffHtml(ctx) {
   const rows = games.map(([label, g]) => {
     const done = g.status === "final" && g.id;
     const body = done
-      ? `<span class="aw-line">${nameHtml(g.name, g.position, "nm aw-name")}${pillHtml(g.position)}</span><span class="aw-note">${mgrHtml(ctx, g.manager)}<span class="aw-detail">${escapeHtml(P.points(f1(g.points)))}</span></span>`
+      ? `<span class="aw-line">${nameHtml(g.name, g.position, "nm aw-name", g.id)}${pillHtml(g.position)}</span><span class="aw-note">${mgrHtml(ctx, g.manager)}<span class="aw-detail">${escapeHtml(P.points(f1(g.points)))}</span></span>`
       : `<span class="aw-note"><span class="aw-detail">${escapeHtml(P.toCome)}</span></span>`;
     return `<li class="po-row${done ? "" : " is-pending"}" data-kind="${escapeHtml(g.kind || "")}"><span class="po-k"><span class="po-label">${escapeHtml(label)}</span><span class="po-week">${escapeHtml(P.week(g.week))}</span></span>${body}</li>`;
   }).join("");
@@ -98,7 +98,7 @@ function moyHtml(ctx) {
 /* The All-Fantasy teams (3.8.4): the file's slots in order; WAR for the two teams, points for the rookies. */
 function teamHtml(key, title, rows, ctx, value) {
   const body = (rows || []).map((e) => `<li class="tm-row" data-pid="${escapeHtml(e.id)}"><span class="tm-slot">${escapeHtml(e.slot || e.position || "")}</span>
-    <span class="tm-who">${nameHtml(e.name, e.position, "nm tm-name")}${mgrHtml(ctx, e.manager, "tm-mgr")}</span><span class="tm-v">${escapeHtml(value(e))}</span></li>`).join("");
+    <span class="tm-who">${nameHtml(e.name, e.position, "nm tm-name", e.id)}${mgrHtml(ctx, e.manager, "tm-mgr")}</span><span class="tm-v">${escapeHtml(value(e))}</span></li>`).join("");
   return `<article class="tm-card is-${key}" data-card="team-${key}"><h3 class="tm-h">${escapeHtml(title)}</h3>${body ? `<ol class="tm-list">${body}</ol>` : `<p class="aw-none">${escapeHtml(P.notGiven)}</p>`}</article>`;
 }
 

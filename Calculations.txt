@@ -1561,3 +1561,105 @@ Assumptions and decisions:
   - The pickup lists use WAR for every week on the roster. Manager of the Year counts a pickup's
     started weeks only (section 32); the two are kept apart on purpose (owner decision 2026-12-02).
   - The MVP score comes from the same function as the awards file, so the two cannot disagree.
+
+================================================================
+34. PLAYER PROFILE MEASURES
+================================================================
+Code:          src/ffapp/player_profile.py (quantile, floor_ceiling_consistency, percentile, tier_of,
+               season_ratings, stat_value, season_stat_ranks, health_state, sentence_facts,
+               honours_of, season_rows, profile_export); written by python -m ffapp build
+               (src/ffapp/export.py)
+Data sources:  The hub files (section 33: each Player's weekly points, points per game, spread, WAR,
+               MVP score and season WPA), the stored WAR records (section 16), the stored weekly
+               stat lines (data/stats), the NFL injury reports (data/injury-reports: IR, PUP, Out,
+               2021 onward), the weekly status files (data/injuries: kept from Week 11 of 2026),
+               the stored matchups (who held and who started each Player each week), the Player
+               bios, and the build's exports of WAR by roster (section 31), the Managers
+               (section 21), the draft (section 25), the awards (section 32) and the week files
+               (section 13: lineup slots and WPA, 2026 onward). Written to
+               site/data/<league>/players/p/<Player id>.json and players/names.json (derived,
+               not committed).
+Depends on:    13, 16, 21, 25, 31, 32, 33
+Formula:
+  quantile        with his n weekly scores sorted from low to high as x(0) to x(n - 1), and
+                    h = q x (n - 1): quantile(q) = x(floor(h)) + (h - floor(h)) x (x(floor(h) + 1)
+                    - x(floor(h)))
+  floor           quantile(0.2) of his points in the weeks he played that season, to 0.1 point
+  ceiling         quantile(0.8) of the same, to 0.1 point
+  consistency     spread / points per game (section 33's spread), to 0.01; none with under two
+                    weeks played or with points per game of zero or less
+  rating pool     the Players at his position with 6 or more weeks played that season
+  percentile      100 x (Players in the pool with a value at or below his) / (Players in the
+                    pool with a value), to 0.1; for consistency, at or above his. None for a
+                    Player with under 6 weeks played
+  tier            Elite at 90 and above, Strong from 70, Average from 40, Weak from 15, Poor below
+  NFL number      a game: season total / games; a count: season total; a rate: one total over
+                    another. A rate needs a base: completion % and yards per attempt 50 pass
+                    attempts, yards per carry 20 carries, yards per reception and per target
+                    15 targets, field goal % 5 tries
+  stat pool       the Players at his position with 6 or more NFL games that season; percentile
+                    as above, with interceptions thrown, sacks taken, fumbles and yards allowed
+                    counted at or above his (fewer is better)
+  health state    for each scored week: played = "play", or "q" when the NFL report or the
+                    status file listed him that week; not played = "ir" when the report says
+                    IR, PUP, NFI or COV, "out" when it says Out, and none otherwise
+  games missed    weeks in state "out" or "ir"
+  season rows     one row for each Manager whose roster held him and one for no roster: games
+                    and starts counted from the stored matchups over the weeks he played, WAR
+                    from WAR by roster (section 31) and its free agent share
+  playoff week    a week at or after the league's stored playoff_week_start
+  season lead     among the Players at his position with 6 or more weeks played that season, a
+                    measure in which his value is the best: the highest points, points per game,
+                    WAR or stat column (and above zero), or the lowest interceptions thrown or
+                    points allowed. A Player with under 6 weeks played leads nothing. A tie
+                    marks each of the tied
+  week rank       1 + the Players at his position with more points than his that week, among
+                    those who played that week (shown as RB1, WR25)
+  game lines      one line a week: the WAR record's weeks (the regular season) with his score
+                    from that record, then each later week from playoff_week_start with a score
+                    in the stored matchups, with his points from the matchup when he was on a
+                    roster and from his stat line in the league's scoring otherwise
+  sentence facts  the first two that apply, in this order:
+                     1 lead_all     most WAR of all Players (above zero)
+                     2 lead_pos     most WAR at his position (above zero; not with 1)
+                     3 award        won an award in a finished season (the first by name)
+                     4 starter      in the first 12 at his position by WAR, 6 or more weeks
+                                    played (not with 1 or 2)
+                     5 rookie       his rookie season
+                     6 missed       missed half or more of the scored weeks
+                     7 every_start  4 or more games on a roster, and started every one
+                     8 war_up/down  WAR 1.0 or more above or below his last season
+                     9 few          under 6 weeks played
+                    10 below        WAR below zero with 6 or more weeks played
+                    11 line         none of the above: games, points per game, position rank
+In plain English:
+  A profile is one small file a Player, with every number already worked out. His ratings answer
+  "how good, how safe, how explosive, how steady and how available" against the others at his
+  position: floor is the score he beats four weeks in five, ceiling the score he reaches one week
+  in five, and consistency is how much his weeks move for the level he scores at. Each rating is
+  placed as a percentile (100 is the best at the position) and given a word. The NFL numbers do
+  the same for how he gets his points: volume, efficiency and role. The health grid is one square
+  a week from the injury reports and the games he played. In a Sentence picks the two most
+  telling facts by a fixed order, so the same numbers always give the same sentence.
+Assumptions and decisions:
+  - One pool for a percentile: his position, 6 or more weeks played. The board's "Relative to"
+    picker was left out so a percentile means one thing across the site (owner, 2026-12-07).
+  - "At or below" puts the best Player in a pool at 100 and the worst at 100 / pool size.
+  - Consistency is spread over points per game, not raw spread: raw spread grows with scoring and
+    would mark every high scorer as unsteady (section 33, usual spread).
+  - A Player with under 6 weeks played keeps his values and gets no percentile or tier.
+  - A rate on a small base (yards per carry on three carries) is left blank, not ranked.
+  - The reports hold IR, PUP and Out from 2021. Questionable is kept from Week 11 of 2026, so
+    "played while listed" starts there; before that it counts a week he played while the report
+    still listed him.
+  - A week with no game and no report reads as a bye or nothing on record; the two cannot be
+    told apart from the stored files.
+  - Manager and started-or-bench by week come from the stored matchups with each roster's
+    season-end Manager; exact lineup slots and WPA exist from 2026.
+  - WAR, the ratings, the season rows and the health counts cover the regular season, as the
+    WAR record does. Playoff weeks appear in the Game Log and the health grid only.
+  - Free agent weeks get their own season row, so the rows add up to his season (owner,
+    2026-12-07).
+  - Honours count finished seasons only; a race in progress is not an honour.
+  - Career WAR is the sum of his season WAR over the league's stored seasons.
+

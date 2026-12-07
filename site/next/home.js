@@ -20,6 +20,7 @@ import { recordWatch } from "./home-watch.js?v=__BUILD__";
 import { storyText, TAG_TEXT } from "./recap-text.js?v=__BUILD__";
 import { T, STORY, RECAP, SEASON, WATCH_TAG, watchText, bubbleTitle, plusLine } from "./home-text.js?v=__BUILD__";
 import { GROUP, groupName, biggestSwing, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour } from "./week-util.js?v=__BUILD__";
+import { nameHtml } from "./names.js?v=__BUILD__";
 
 const BUBBLE = [0.15, 0.85];          // Playoff Forecast range of a bubble team (2.14.5)
 const STORY_ROWS = 4;
@@ -235,7 +236,7 @@ function swingsStory(ctx, week) {
   const top = rows.slice(0, STORY_ROWS);
   if (!top.length) return "";
   const max = Math.abs(top[0].r.wpa) || 1;
-  const html = top.map(({ r, t }) => `<div class="swing-row ${r.wpa >= 0 ? "is-up" : "is-down"}"><span class="swing-who">${escapeHtml(r.name)}<span class="swing-sub">${escapeHtml(STORY.swingSub(t.display_name, r.points))}</span></span>
+  const html = top.map(({ r, t }) => `<div class="swing-row ${r.wpa >= 0 ? "is-up" : "is-down"}"><span class="swing-who">${nameHtml(r.name, r.position, "nm swing-name", r.player_id)}<span class="swing-sub">${escapeHtml(STORY.swingSub(t.display_name, r.points))}</span></span>
       <span class="swing-bar" aria-hidden="true"><i style="width:${((Math.abs(r.wpa) / max) * 100).toFixed(0)}%"></i></span>
       <strong class="swing-val">${r.wpa >= 0 ? "+" : "−"}${Math.round(Math.abs(r.wpa) * 100)}%</strong></div>`).join("");
   return story("swings", STORY.swingsTitle, html);

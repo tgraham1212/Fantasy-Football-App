@@ -255,7 +255,11 @@ def test_export_writes_war_leaderboards_index_and_walkthrough(seeded_store, dyna
         "11604": war_player("Brock Bowers", b, [a, b], 0.9), "2": war_player("Free Agent", None, [], 0.1),
     }, cut="weekly", through_week=2))
     out = tmp_path / "site-data"
-    written = {p.relative_to(out).as_posix() for p in export_site(seeded_store, dynasty_config, out) if "positions" not in p.parts}
+    every = {p.relative_to(out).as_posix() for p in export_site(seeded_store, dynasty_config, out) if "positions" not in p.parts}
+    profiles = {w for w in every if w.startswith("dynasty/players/p/")}                      # one a Player (player-profile 3.9.11)
+    assert profiles == {f"dynasty/players/p/{pid}.json" for pid in ("4217", "11604", "1", "2")}
+    written = every - profiles - {"dynasty/players/names.json"}
+    assert "dynasty/players/names.json" in every
     assert written == {"dynasty.json", "index.json", "dynasty/managers.json", "dynasty/records.json", "dynasty/record-book.json", "dynasty/schedule.json", "dynasty/draft.json", "dynasty/war/2024.json", "dynasty/war/2026.json", "dynasty/war/index.json", "dynasty/roster-war.json", "dynasty/awards.json", "dynasty/players/2024.json", "dynasty/players/2026.json", "dynasty/players/index.json"}
 
     index = json.loads((out / "index.json").read_text(encoding="utf-8"))

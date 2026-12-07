@@ -51,7 +51,7 @@ function cardHtml(pos, file, ctx) {
     const mgr = ctx.nameOf(uid) || row.team.display_name || "";
     const focus = row.players.length ? ` tabindex="0" role="group" aria-label="${escapeHtml(P.posRow(mgr, row.players.length))}"` : "";
     return `<div class="pp-row" data-uid="${escapeHtml(uid)}" style="--mc:${ctx.colourOf(uid)}">
-      <div class="pp-label"><span class="pp-mgr">${escapeHtml(mgr)}</span>${best ? `<span class="pp-best">${nameHtml(best.name, best.position, "nm pp-name")}<span class="pp-ppg">${f1(best.ppg)}</span></span>` : ""}</div>
+      <div class="pp-label"><span class="pp-mgr">${escapeHtml(mgr)}</span>${best ? `<span class="pp-best">${nameHtml(best.name, best.position, "nm pp-name", best.id)}<span class="pp-ppg">${f1(best.ppg)}</span></span>` : ""}</div>
       <div class="pp-track"${focus}><span class="pp-repl" style="left:${pct(info.replacement)}%"></span>${dots}</div></div>`;
   }).join("");
   const items = rows.flatMap((row) => row.players.map((p) => ({ p, uid: String(row.team.owner_id) })));
@@ -101,7 +101,7 @@ export function wirePositions(root, items, ctx) {
     if (chart.dataset.wired) continue;
     chart.dataset.wired = "1";
     const dots = wireDots(chart, items[card.dataset.pos] || [], card.querySelector(".pc-read"), ({ p, uid }) =>
-      [P.posDot(p.name, ctx.nameOf(uid), f1(p.ppg)), p.status, p.taxi ? P.taxi : ""].filter(Boolean).join(", "));
+      [P.posDot(p.name, ctx.nameOf(uid), f1(p.ppg)), p.status, p.taxi ? P.taxi : ""].filter(Boolean).join(", "), ({ p }) => ({ id: p.id, name: p.name }));
     /* A focused row names its best Player; left steps to the next lower scorer, right back up. */
     for (const track of chart.querySelectorAll(".pp-track[tabindex]")) {
       const mine = () => [...track.querySelectorAll(".pp-dot")].map((d) => Number(d.dataset.i)).sort((a, b) => a - b);   /* best first */

@@ -45,7 +45,7 @@ export function tradeList(T, f) {
 
 /* An asset's name in a trade row (4.14.9.3.5): a pick reads as its season and round, then the Player. */
 export function rowAssetHtml(a) {
-  if (a.kind === "player") return nameHtml(a.name, a.pos, "nm tl-asset");
+  if (a.kind === "player") return nameHtml(a.name, a.pos, "nm tl-asset", a.pid);
   const pick = TR.pickOf(a.season, ordinal(a.round));
   const player = a.drafted ? a.name : a.became ? a.became.name : null;
   return `<span class="tl-asset">${escapeHtml(player ? TR.pickUsed(pick, player) : pick)}</span>`;

@@ -17,7 +17,7 @@
    so a dot is read against the line: above it is streakier than usual for that scoring, below steadier. */
 
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
-import { nameHtml } from "./names.js?v=__BUILD__";
+import { nameHtml, profileHref, namesLink } from "./names.js?v=__BUILD__";
 import { helpHtml } from "./help.js?v=__BUILD__";
 import { P } from "./players-text.js?v=__BUILD__";
 import { pillHtml, mgrHtml } from "./players-awards.js?v=__BUILD__";
@@ -46,7 +46,7 @@ function pickupsHtml(rows, ctx) {
   if (!rows || !rows.length) return `<p class="rb-empty">${escapeHtml(P.noPickups)}</p>`;
   const top = Math.max(...rows.map((r) => r.war), 0) || 1;
   return `<ol class="pk-list">${rows.map((r, i) => `<li class="pk-row" data-pid="${escapeHtml(r.id)}"><span class="aw-n">${i + 1}</span>
-    <span class="pk-who"><span class="aw-line">${nameHtml(r.name, r.position, "nm pk-name")}${pillHtml(r.position)}</span>
+    <span class="pk-who"><span class="aw-line">${nameHtml(r.name, r.position, "nm pk-name", r.id)}${pillHtml(r.position)}</span>
       <span class="aw-note">${mgrHtml(ctx, r.manager)}<span class="aw-detail">${escapeHtml(`${P.week(r.week)}, ${r.season}`)}</span><span class="aw-detail">${escapeHtml(r.bid != null && r.via !== "free_agent" ? P.bid(r.bid) : P.freeAgent)}</span></span></span>
     <span class="px-bar pk-bar" aria-hidden="true"><span style="width:${(Math.max(0, r.war / top) * 100).toFixed(1)}%"></span></span><span class="aw-v">${f2(r.war)}</span></li>`).join("")}</ol>`;
 }
@@ -217,14 +217,14 @@ export function drawCharts(root, ctx) {
       holder.innerHTML = svg;
       const el = holder.firstElementChild;
       placeNames(el, F);
-      wireDots(el, dots, root.querySelector('[data-read="steady"]'), (p) => P.dotOf(p.name, p.position, f1(p.ppg), f2(p.spread)));
+      wireDots(el, dots, root.querySelector('[data-read="steady"]'), (p) => P.dotOf(p.name, p.position, f1(p.ppg), f2(p.spread)), (p) => ({ id: p.id, name: p.name }));
     }
   }
 }
 
 /* One focusable chart whose dots are stepped through with the arrow keys, picked by tap and named on
    hover (3.8.7.1); `read` is the line under the chart that names the Player. */
-export function wireDots(svg, items, read, say) {
+export function wireDots(svg, items, read, say, who = null) {
   const circles = [...svg.querySelectorAll("[data-i]")];
   let at = -1;
   const show = (i) => {
@@ -233,7 +233,17 @@ export function wireDots(svg, items, read, say) {
     at = i;
     circles[i].classList.add("is-on");
     if (circles[i] instanceof SVGElement) circles[i].parentNode.appendChild(circles[i]);   /* drawn over its neighbours */
-    if (read) read.textContent = say(items[i]);
+    if (read) {
+      const text = say(items[i]);
+      const named = who ? who(items[i]) : null;                 /* { id, name }: the line's leading name links to his profile (9.9.10) */
+      if (named && named.id && namesLink() && text.startsWith(named.name)) {
+        const a = document.createElement("a");
+        a.className = "nm-link pc-who";
+        a.href = profileHref(named.id);
+        a.textContent = named.name;
+        read.replaceChildren(a, text.slice(named.name.length));
+      } else read.textContent = text;
+    }
     svg.dataset.at = String(i);
   };
   const nearest = (e, reach) => {

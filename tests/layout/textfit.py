@@ -33,6 +33,8 @@ MEASURE_JS = r"""
     for (let e = el; e && e !== document.documentElement; e = e.parentElement) {
       const cs = getComputedStyle(e);
       if (cs.display === "none" || cs.visibility !== "visible" || Number(cs.opacity) === 0) return false;
+      // a closed <details> shows its <summary> alone; browsers keep the rest laid out but not drawn
+      if (e.tagName === "DETAILS" && !e.open) { const sum = el.closest("summary"); if (!(sum && sum.parentElement === e)) return false; }
     }
     return !el.closest(".visually-hidden, [hidden], option, script, style, title, desc");
   };

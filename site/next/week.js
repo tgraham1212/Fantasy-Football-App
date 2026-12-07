@@ -15,7 +15,7 @@ import { liveState } from "./timeline.js?v=__BUILD__";
 import { renderGame } from "./week-game.js?v=__BUILD__";
 import { renderRecap } from "./week-recap.js?v=__BUILD__";
 import { renderBracket } from "./week-bracket.js?v=__BUILD__";
-import { fitNames } from "./names.js?v=__BUILD__";
+import { fitNames, nameHtml } from "./names.js?v=__BUILD__";
 import { GROUP, groupName, biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, wpaText } from "./week-util.js?v=__BUILD__";
 
 const WIDE = window.matchMedia("(min-width: 1000px)");
@@ -63,7 +63,7 @@ function cardHtml(game, ctx) {
     const note = /*copy:NX-200*/`By ${fmt(margin)}, ${Math.round(winner.win_prob * 100)}% at kickoff`;
     return cardShell(game, ctx, rows, `<span class="final-note">${note}</span>`, chipsHtml(game, kind));
   }
-  const swingLine = swing ? `<span class="swing">${escapeHtml(swing.name)} ${wpaText(swing.wpa)}</span>`
+  const swingLine = swing ? `<span class="swing">${nameHtml(swing.name, swing.position, "nm", swing.player_id)} ${wpaText(swing.wpa)}</span>`
     : game.projected ? `<span class="swing">${/*copy:NX-84*/`This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts`}</span>` : "";
   const foot = `<span class="winbar" style="--a:${pa}%"></span><span class="pct">${pct}% ${escapeHtml(lead.display_name)}</span>`;
   return cardShell(game, ctx, rows, foot, `${chipsHtml(game, kind)}${swingLine}`);

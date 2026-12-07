@@ -95,12 +95,12 @@ export function bodyHtml(hub, ctx) {
     const unit = { war: P.col.war, mvp: P.colLong.mvpShort, wpa: P.col.wpa, ppg: P.col.ppg, games: P.col.games }[key];
     const val = (p) => (key === "wpa" ? wpaHtml(p.wpa) : key === "games" ? escapeHtml(String(p.games)) : key === "ppg" ? f1(p.ppg) : f2(p[FIELD[key]]));
     return `${count}<ol class="ps-list">${shown.map((p, i) => `<li class="ps-item" data-pid="${escapeHtml(p.id)}"><span class="ps-n">${i + 1}</span>
-      <span class="ps-who"><span class="ps-line">${nameHtml(p.name, p.position, "nm ps-name")}${pillHtml(p.position)}</span>
+      <span class="ps-who"><span class="ps-line">${nameHtml(p.name, p.position, "nm ps-name", p.id)}${pillHtml(p.position)}</span>
         <span class="ps-under">${mgrHtml(ctx, p.manager)}<span class="ps-ppg">${escapeHtml(P.aGame(f1(p.ppg)))}</span></span></span>
       <span class="ps-val"><strong>${val(p)}</strong><span class="ps-unit">${escapeHtml(unit)}</span></span></li>`).join("")}</ol>${more}`;
   }
   const rows = shown.map((p, i) => `<tr class="ps-row" data-pid="${escapeHtml(p.id)}"><td class="ps-c-n">${i + 1}</td>
-    <th scope="row" class="ps-c-name"><span class="ps-line">${nameHtml(p.name, p.position, "nm ps-name")}${pillHtml(p.position)}<span class="ps-team">${escapeHtml(p.team || "")}</span></span>${mgrHtml(ctx, p.manager, "ps-under-mgr")}</th>
+    <th scope="row" class="ps-c-name"><span class="ps-line">${nameHtml(p.name, p.position, "nm ps-name", p.id)}${pillHtml(p.position)}<span class="ps-team">${escapeHtml(p.team || "")}</span></span>${mgrHtml(ctx, p.manager, "ps-under-mgr")}</th>
     <td class="ps-c-mgr">${mgrHtml(ctx, p.manager)}</td><td class="ps-c-g">${p.games}</td><td class="ps-c-ppg">${f1(p.ppg)}</td>
     <td class="ps-c-war"><span class="ps-warcell">${measure === "war" ? barOf(p) : ""}<strong>${f2(p.war)}</strong></span></td><td class="ps-c-mvp">${f2(p.mvp_score)}</td>
     ${hub.has_wpa ? `<td class="ps-c-wpa"><span class="ps-warcell">${measure === "wpa" ? barOf(p) : ""}${wpaHtml(p.wpa)}</span></td>` : ""}<td class="ps-c-wk">${stripSvg(p, hub.weeks || [], top)}</td></tr>`).join("");

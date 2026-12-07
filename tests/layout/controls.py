@@ -122,6 +122,17 @@ def _home(state):
     return setup
 
 
+PROFILE_PLAYER = "9221"     # Jahmyr Gibbs: on a dynasty roster since 2023, with honours and four seasons
+PROFILE_DEFENCE = "MIN"
+
+
+def _player(state="now", ready=None):
+    def setup(page):
+        from tests.layout.player_states import install_player  # imports this module, so loaded late
+        install_player(page, state, ready=ready)
+    return setup
+
+
 def _players(state="now"):
     """Players in one of its states (players-page 3.8; tests/layout/players_states.py)."""
     def setup(page):
@@ -179,6 +190,11 @@ VIEWS = {
     "next-players-earlier": View("next-players-earlier", f"next/players.html?league={LEAGUE}&season=2022&tab=standings", _players()),
     "next-players-redraft": View("next-players-redraft", "next/players.html?league=redraft&tab=charts", _players()),
     "next-players-nodata": View("next-players-nodata", f"next/players.html?league={LEAGUE}", _players("nodata")),
+    # the Player profile (player-profile 3.9): a running back, his Game Log, a defence, and an address with no Player
+    "next-player": View("next-player", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}", _player()),
+    "next-player-log": View("next-player-log", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}&tab=log", _player()),
+    "next-player-defence": View("next-player-defence", f"next/player.html?league={LEAGUE}&id={PROFILE_DEFENCE}", _player()),
+    "next-player-unknown": View("next-player-unknown", f"next/player.html?league={LEAGUE}&id=nobody", _player(ready="body[data-player-ready='unknown']")),
     "next-history": View("next-history", "next/history.html?league=redraft"),
     "next-week-sheet": View("next-week-sheet", f"next/week.html?league={LEAGUE}", _next_sheet),
     # the Week page with one game open (week-page 2.12.2): the game's own page below 1000 px
@@ -221,7 +237,8 @@ NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-pl
               "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card",
               "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored",
               "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded",
-              "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata")
+              "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata",
+              "next-player", "next-player-log", "next-player-defence", "next-player-unknown")
 
 
 def _bench_group(page, relay, ctx):
@@ -742,6 +759,18 @@ CONTROLS: tuple[Control, ...] = (
     Control("next players steady or streaky dots", "next-players", "svg.pc-steady"),
     Control("next players positions Manager rows", "next-players-positions", ".pp-track[tabindex]"),
     Control("next players current site link", "next-players-nodata", "a.px-link"),
+    Control("next Player name links", "next-players", "a.nm-link"),
+    # the Player profile (player-profile 3.9)
+    Control("next player tabs", "next-player", ".pf-tabs a.px-tab"),
+    Control("next player season picker", "next-player", ".pf-main select[data-filter]"),
+    Control("next player find a Player", "next-player", "#pf-q"),
+    Control("next player explanations", "next-player", ".pf-main button.tx-help"),
+    Control("next player stats view", "next-player", ".pf-view button"),
+    Control("next player health rows", "next-player", ".pf-hrow"),
+    Control("next player Personal Details row", "next-player", "summary.pf-sum"),
+    Control("next player stat rows", "next-player", "summary.pf-lsum"),
+    Control("next player Game Log weeks", "next-player-log", ".pf-weeks button"),
+    Control("next player Players page link", "next-player-unknown", "a.px-link"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

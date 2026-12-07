@@ -3358,17 +3358,17 @@ TEXT:
 ${RECORD_TEXT[kind] || kind}: ${pts(value)}, ${name}, week ${week}
 
 [NX-293] generated text
-WHERE: site/next/home.js line 32 (generated)
+WHERE: site/next/home.js line 33 (generated)
 TEXT:
 Record watch
 
 [NX-294] generated text
-WHERE: site/next/home.js line 30 (generated)
+WHERE: site/next/home.js line 31 (generated)
 TEXT:
 The ${season} preseason
 
 [NX-295] generated text
-WHERE: site/next/home.js line 31 (generated)
+WHERE: site/next/home.js line 32 (generated)
 TEXT:
 The ${season} season
 
@@ -6206,6 +6206,1221 @@ Up: points per game
 WHERE: site/next/players-text.js line 116 (generated)
 TEXT:
 ${pos}, age ${age}: ${ppg} a game
+
+[NX-868] browser tab title
+WHERE: site/next/player.html line 7
+TEXT:
+Player: Taco Tuesdays at Chris Carter's (Redesign)
+
+[NX-869] generated text
+WHERE: site/next/player-text.js line 8 (generated)
+TEXT:
+Profile
+
+[NX-870] generated text
+WHERE: site/next/player-text.js line 8 (generated)
+TEXT:
+Game Log
+
+[NX-871] generated text
+WHERE: site/next/player-text.js line 9 (generated)
+TEXT:
+League Journey
+
+[NX-872] generated text
+WHERE: site/next/player-text.js line 9 (generated)
+TEXT:
+Against Managers
+
+[NX-873] generated text
+WHERE: site/next/player-text.js line 9 (generated)
+TEXT:
+Compare
+
+[NX-874] generated text
+WHERE: site/next/player-text.js line 10 (generated)
+TEXT:
+not built yet
+
+[NX-875] generated text
+WHERE: site/next/player-text.js line 11 (generated)
+TEXT:
+Player sections
+
+[NX-876] generated text
+WHERE: site/next/player-text.js line 12 (generated)
+TEXT:
+Season
+
+[NX-877] generated text
+WHERE: site/next/player-text.js line 13 (generated)
+TEXT:
+No Player with that address has a profile in this league.
+
+[NX-878] generated text
+WHERE: site/next/player-text.js line 14 (generated)
+TEXT:
+Open the Players page
+
+[NX-879] generated text
+WHERE: site/next/player-text.js line 15 (generated)
+TEXT:
+Player Not Found
+
+[NX-880] generated text
+WHERE: site/next/player-text.js line 18 (generated)
+TEXT:
+Quarterback
+
+[NX-881] generated text
+WHERE: site/next/player-text.js line 18 (generated)
+TEXT:
+Running back
+
+[NX-882] generated text
+WHERE: site/next/player-text.js line 18 (generated)
+TEXT:
+Wide receiver
+
+[NX-883] generated text
+WHERE: site/next/player-text.js line 18 (generated)
+TEXT:
+Tight end
+
+[NX-884] generated text
+WHERE: site/next/player-text.js line 18 (generated)
+TEXT:
+Kicker
+
+[NX-885] generated text
+WHERE: site/next/player-text.js line 18 (generated)
+TEXT:
+Defence
+
+[NX-886] generated text
+WHERE: site/next/player-text.js line 19 (generated)
+TEXT:
+Age ${n}
+
+[NX-887] generated text
+WHERE: site/next/player-text.js line 20 (generated)
+TEXT:
+${ft}′${inch}″, ${lb} lb
+
+[NX-888] generated text
+WHERE: site/next/player-text.js line 21 (generated)
+TEXT:
+${ord(n)} season
+
+[NX-889] generated text
+WHERE: site/next/player-text.js line 22 (generated)
+TEXT:
+Free agent
+
+[NX-890] generated text
+WHERE: site/next/player-text.js line 23 (generated)
+TEXT:
+Week ${w}
+
+[NX-891] generated text
+WHERE: site/next/player-text.js line 24 (generated)
+TEXT:
+Healthy
+
+[NX-892] generated text
+WHERE: site/next/player-text.js line 25 (generated)
+TEXT:
+Bench
+
+[NX-893] generated text
+WHERE: site/next/player-text.js line 25 (generated)
+TEXT:
+IR slot
+
+[NX-894] generated text
+WHERE: site/next/player-text.js line 25 (generated)
+TEXT:
+Taxi squad
+
+[NX-895] generated text
+WHERE: site/next/player-text.js line 25 (generated)
+TEXT:
+Started
+
+[NX-896] generated text
+WHERE: site/next/player-text.js line 26 (generated)
+TEXT:
+In the lineup at ${slot}
+
+[NX-897] generated text
+WHERE: site/next/player-text.js line 27 (generated)
+TEXT:
+Find a Player
+
+[NX-898] generated text
+WHERE: site/next/player-text.js line 28 (generated)
+TEXT:
+No Player matches.
+
+[NX-899] generated text
+WHERE: site/next/player-text.js line 30 (generated)
+TEXT:
+Champion
+
+[NX-900] generated text
+WHERE: site/next/player-text.js line 30 (generated)
+TEXT:
+Most Valuable Player
+
+[NX-901] generated text
+WHERE: site/next/player-text.js line 30 (generated)
+TEXT:
+Rookie of the Year
+
+[NX-902] generated text
+WHERE: site/next/player-text.js line 30 (generated)
+TEXT:
+Comeback Player
+
+[NX-903] generated text
+WHERE: site/next/player-text.js line 31 (generated)
+TEXT:
+Most Improved
+
+[NX-904] generated text
+WHERE: site/next/player-text.js line 31 (generated)
+TEXT:
+12th Man
+
+[NX-905] generated text
+WHERE: site/next/player-text.js line 31 (generated)
+TEXT:
+First Team
+
+[NX-906] generated text
+WHERE: site/next/player-text.js line 31 (generated)
+TEXT:
+Second Team
+
+[NX-907] generated text
+WHERE: site/next/player-text.js line 32 (generated)
+TEXT:
+All-Rookie Team
+
+[NX-908] generated text
+WHERE: site/next/player-text.js line 32 (generated)
+TEXT:
+Championship MVP
+
+[NX-909] generated text
+WHERE: site/next/player-text.js line 32 (generated)
+TEXT:
+Semi-Finals MVP
+
+[NX-910] generated text
+WHERE: site/next/player-text.js line 34 (generated)
+TEXT:
+${season} ${name}
+
+[NX-911] generated text
+WHERE: site/next/player-text.js line 35 (generated)
+TEXT:
+Honours
+
+[NX-912] generated text
+WHERE: site/next/player-text.js line 38 (generated)
+TEXT:
+Personal Details
+
+[NX-913] generated text
+WHERE: site/next/player-text.js line 40 (generated)
+TEXT:
+Age
+
+[NX-914] generated text
+WHERE: site/next/player-text.js line 40 (generated)
+TEXT:
+Date of birth
+
+[NX-915] generated text
+WHERE: site/next/player-text.js line 40 (generated)
+TEXT:
+College
+
+[NX-916] generated text
+WHERE: site/next/player-text.js line 40 (generated)
+TEXT:
+Height, weight
+
+[NX-917] generated text
+WHERE: site/next/player-text.js line 40 (generated)
+TEXT:
+NFL team
+
+[NX-918] generated text
+WHERE: site/next/player-text.js line 41 (generated)
+TEXT:
+Position
+
+[NX-919] generated text
+WHERE: site/next/player-text.js line 41 (generated)
+TEXT:
+Experience
+
+[NX-920] generated text
+WHERE: site/next/player-text.js line 41 (generated)
+TEXT:
+Manager
+
+[NX-921] generated text
+WHERE: site/next/player-text.js line 41 (generated)
+TEXT:
+Team Name
+
+[NX-922] generated text
+WHERE: site/next/player-text.js line 41 (generated)
+TEXT:
+Acquired
+
+[NX-923] generated text
+WHERE: site/next/player-text.js line 42 (generated)
+TEXT:
+On this roster
+
+[NX-924] generated text
+WHERE: site/next/player-text.js line 42 (generated)
+TEXT:
+Club standing
+
+[NX-926] generated text
+WHERE: site/next/player-text.js line 45 (generated)
+TEXT:
+${season} draft, pick ${label}
+
+[NX-927] generated text
+WHERE: site/next/player-text.js line 46 (generated)
+TEXT:
+Kept in ${season}
+
+[NX-928] generated text
+WHERE: site/next/player-text.js line 47 (generated)
+TEXT:
+Trade, Week ${week}, ${season}
+
+[NX-929] generated text
+WHERE: site/next/player-text.js line 48 (generated)
+TEXT:
+Pickup, Week ${week}, ${season}
+
+[NX-930] generated text
+WHERE: site/next/player-text.js line 50 (generated)
+TEXT:
+Since ${season}
+
+[NX-931] generated text
+WHERE: site/next/player-text.js line 51 (generated)
+TEXT:
+Legend
+
+[NX-932] generated text
+WHERE: site/next/player-text.js line 51 (generated)
+TEXT:
+Icon
+
+[NX-933] generated text
+WHERE: site/next/player-text.js line 51 (generated)
+TEXT:
+Favourite
+
+[NX-934] generated text
+WHERE: site/next/player-text.js line 54 (generated)
+TEXT:
+${season} Fantasy Ratings
+
+[NX-935] generated text
+WHERE: site/next/player-text.js line 55 (generated)
+TEXT:
+Scoring
+
+[NX-936] generated text
+WHERE: site/next/player-text.js line 55 (generated)
+TEXT:
+Value
+
+[NX-937] generated text
+WHERE: site/next/player-text.js line 55 (generated)
+TEXT:
+Availability
+
+[NX-938] generated text
+WHERE: site/next/player-text.js line 56 (generated)
+TEXT:
+Points per game
+
+[NX-939] generated text
+WHERE: site/next/player-text.js line 56 (generated)
+TEXT:
+Floor
+
+[NX-940] generated text
+WHERE: site/next/player-text.js line 56 (generated)
+TEXT:
+Ceiling
+
+[NX-941] generated text
+WHERE: site/next/player-text.js line 56 (generated)
+TEXT:
+Consistency
+
+[NX-942] generated text
+WHERE: site/next/player-text.js line 56 (generated)
+TEXT:
+WAR
+
+[NX-943] generated text
+WHERE: site/next/player-text.js line 57 (generated)
+TEXT:
+Win probability added
+
+[NX-944] generated text
+WHERE: site/next/player-text.js line 57 (generated)
+TEXT:
+Weeks played
+
+[NX-945] generated text
+WHERE: site/next/player-text.js line 59 (generated)
+TEXT:
+His points in this league's scoring, divided by the games he played.
+
+[NX-946] generated text
+WHERE: site/next/player-text.js line 60 (generated)
+TEXT:
+The score he beats in four weeks out of five.
+
+[NX-947] generated text
+WHERE: site/next/player-text.js line 61 (generated)
+TEXT:
+The score he reaches in one week out of five.
+
+[NX-948] generated text
+WHERE: site/next/player-text.js line 62 (generated)
+TEXT:
+How much his weekly points move for the level he scores at: their spread divided by his points per game. A smaller number is steadier and ranks higher.
+
+[NX-949] generated text
+WHERE: site/next/player-text.js line 63 (generated)
+TEXT:
+Wins above replacement: the wins his scores added over a replacement-level Player at his position.
+
+[NX-950] generated text
+WHERE: site/next/player-text.js line 64 (generated)
+TEXT:
+How much his starts moved his Managers' win probability, summed over the season's finished games.
+
+[NX-951] generated text
+WHERE: site/next/player-text.js line 65 (generated)
+TEXT:
+The weeks he played, out of the weeks scored so far.
+
+[NX-952] generated text
+WHERE: site/next/player-text.js line 67 (generated)
+TEXT:
+The bar is his percentile among the ${n} at ${pos} with 6 or more weeks played; 100 is the best.
+
+[NX-953] generated text
+WHERE: site/next/player-text.js line 68 (generated)
+TEXT:
+${n} of ${of}
+
+[NX-954] generated text
+WHERE: site/next/player-text.js line 69 (generated)
+TEXT:
+Elite
+
+[NX-955] generated text
+WHERE: site/next/player-text.js line 69 (generated)
+TEXT:
+Strong
+
+[NX-956] generated text
+WHERE: site/next/player-text.js line 69 (generated)
+TEXT:
+Average
+
+[NX-957] generated text
+WHERE: site/next/player-text.js line 69 (generated)
+TEXT:
+Weak
+
+[NX-958] generated text
+WHERE: site/next/player-text.js line 69 (generated)
+TEXT:
+Poor
+
+[NX-959] generated text
+WHERE: site/next/player-text.js line 70 (generated)
+TEXT:
+${label}: percentile ${pct}, ${tier}
+
+[NX-960] generated text
+WHERE: site/next/player-text.js line 71 (generated)
+TEXT:
+A percentile needs 6 weeks played in the season.
+
+[NX-961] generated text
+WHERE: site/next/player-text.js line 74 (generated)
+TEXT:
+Summary
+
+[NX-962] generated text
+WHERE: site/next/player-text.js line 75 (generated)
+TEXT:
+${season} WAR
+
+[NX-963] generated text
+WHERE: site/next/player-text.js line 75 (generated)
+TEXT:
+Rank, all Players
+
+[NX-964] generated text
+WHERE: site/next/player-text.js line 75 (generated)
+TEXT:
+Rank at the position
+
+[NX-965] generated text
+WHERE: site/next/player-text.js line 75 (generated)
+TEXT:
+MVP race
+
+[NX-966] generated text
+WHERE: site/next/player-text.js line 76 (generated)
+TEXT:
+Career WAR
+
+[NX-967] generated text
+WHERE: site/next/player-text.js line 76 (generated)
+TEXT:
+Draft grade
+
+[NX-968] generated text
+WHERE: site/next/player-text.js line 77 (generated)
+TEXT:
+${ord(n)} of ${of}
+
+[NX-969] generated text
+WHERE: site/next/player-text.js line 78 (generated)
+TEXT:
+${ord(rank)}, score ${score}
+
+[NX-970] generated text
+WHERE: site/next/player-text.js line 79 (generated)
+TEXT:
+Hit
+
+[NX-971] generated text
+WHERE: site/next/player-text.js line 79 (generated)
+TEXT:
+Bust
+
+[NX-972] generated text
+WHERE: site/next/player-text.js line 79 (generated)
+TEXT:
+Unlucky
+
+[NX-973] generated text
+WHERE: site/next/player-text.js line 80 (generated)
+TEXT:
+Honours
+
+[NX-974] generated text
+WHERE: site/next/player-text.js line 81 (generated)
+TEXT:
+None yet.
+
+[NX-975] generated text
+WHERE: site/next/player-text.js line 82 (generated)
+TEXT:
+In a Sentence
+
+[NX-976] generated text
+WHERE: site/next/player-text.js line 83 (generated)
+TEXT:
+He
+
+[NX-977] generated text
+WHERE: site/next/player-text.js line 84 (generated)
+TEXT:
+The defence
+
+[NX-978] generated text
+WHERE: site/next/player-text.js line 85 (generated)
+TEXT:
+quarterback
+
+[NX-979] generated text
+WHERE: site/next/player-text.js line 85 (generated)
+TEXT:
+running back
+
+[NX-980] generated text
+WHERE: site/next/player-text.js line 85 (generated)
+TEXT:
+wide receiver
+
+[NX-981] generated text
+WHERE: site/next/player-text.js line 85 (generated)
+TEXT:
+tight end
+
+[NX-982] generated text
+WHERE: site/next/player-text.js line 85 (generated)
+TEXT:
+kicker
+
+[NX-983] generated text
+WHERE: site/next/player-text.js line 85 (generated)
+TEXT:
+defence
+
+[NX-984] generated text
+WHERE: site/next/player-text.js line 88 (generated)
+TEXT:
+${who} ${now ? "leads" : "led"} every Player in the league in WAR (${f.war}).
+
+[NX-985] generated text
+WHERE: site/next/player-text.js line 89 (generated)
+TEXT:
+${who} ${now ? "leads" : "led"} every ${f.pos} in WAR (${f.war}).
+
+[NX-986] generated text
+WHERE: site/next/player-text.js line 90 (generated)
+TEXT:
+${who} won ${f.award} that season.
+
+[NX-987] generated text
+WHERE: site/next/player-text.js line 91 (generated)
+TEXT:
+${who} ${now ? "ranks" : "ranked"} ${ord(f.pos_rank)} at the position by WAR, a starter in a twelve-team league.
+
+[NX-988] generated text
+WHERE: site/next/player-text.js line 92 (generated)
+TEXT:
+${who} ${now ? "is" : "was"} in a rookie season.
+
+[NX-989] generated text
+WHERE: site/next/player-text.js line 93 (generated)
+TEXT:
+${who} ${now ? "has missed" : "missed"} ${f.missed} of ${f.of} weeks.
+
+[NX-990] generated text
+WHERE: site/next/player-text.js line 94 (generated)
+TEXT:
+${who} ${now ? "has started" : "started"} all ${f.games} games played on a roster.
+
+[NX-991] generated text
+WHERE: site/next/player-text.js line 95 (generated)
+TEXT:
+${who} ${now ? "is" : "finished"} ${f.change} WAR up on the season before.
+
+[NX-992] generated text
+WHERE: site/next/player-text.js line 96 (generated)
+TEXT:
+${who} ${now ? "is" : "finished"} ${f.change} WAR down on the season before.
+
+[NX-993] generated text
+WHERE: site/next/player-text.js line 97 (generated)
+TEXT:
+${who} ${now ? "has" : "had"} ${f.weeks} ${f.weeks === 1 ? "week" : "weeks"} played, too few to rate.
+
+[NX-994] generated text
+WHERE: site/next/player-text.js line 98 (generated)
+TEXT:
+${who} ${now ? "has scored" : "scored"} below replacement level (${f.war} WAR).
+
+[NX-995] generated text
+WHERE: site/next/player-text.js line 99 (generated)
+TEXT:
+${who} ${now ? "has" : "had"} ${f.games} ${f.games === 1 ? "game" : "games"} at ${f.ppg} points a game, ${f.rank} at the position.
+
+[NX-996] generated text
+WHERE: site/next/player-text.js line 103 (generated)
+TEXT:
+${season} Percentile Rankings
+
+[NX-997] generated text
+WHERE: site/next/player-text.js line 104 (generated)
+TEXT:
+His NFL numbers against the ${n} at ${pos} with 6 or more games. 100 is the best; for fumbles, interceptions, sacks taken and yards allowed, fewer is better. A rate on too few tries is left blank.
+
+[NX-998] generated text
+WHERE: site/next/player-text.js line 105 (generated)
+TEXT:
+No NFL numbers are stored for this season.
+
+[NX-999] generated text
+WHERE: site/next/player-text.js line 107 (generated)
+TEXT:
+Pass attempts a game
+
+[NX-1000] generated text
+WHERE: site/next/player-text.js line 107 (generated)
+TEXT:
+Completion %
+
+[NX-1001] generated text
+WHERE: site/next/player-text.js line 107 (generated)
+TEXT:
+Passing yards a game
+
+[NX-1002] generated text
+WHERE: site/next/player-text.js line 108 (generated)
+TEXT:
+Yards per attempt
+
+[NX-1003] generated text
+WHERE: site/next/player-text.js line 108 (generated)
+TEXT:
+Passing touchdowns
+
+[NX-1004] generated text
+WHERE: site/next/player-text.js line 108 (generated)
+TEXT:
+Interceptions
+
+[NX-1005] generated text
+WHERE: site/next/player-text.js line 109 (generated)
+TEXT:
+Rushing yards a game
+
+[NX-1006] generated text
+WHERE: site/next/player-text.js line 109 (generated)
+TEXT:
+Sacks taken
+
+[NX-1007] generated text
+WHERE: site/next/player-text.js line 109 (generated)
+TEXT:
+Carries a game
+
+[NX-1008] generated text
+WHERE: site/next/player-text.js line 110 (generated)
+TEXT:
+Yards per carry
+
+[NX-1009] generated text
+WHERE: site/next/player-text.js line 110 (generated)
+TEXT:
+Targets a game
+
+[NX-1010] generated text
+WHERE: site/next/player-text.js line 110 (generated)
+TEXT:
+Receiving yards a game
+
+[NX-1011] generated text
+WHERE: site/next/player-text.js line 111 (generated)
+TEXT:
+Red zone carries a game
+
+[NX-1012] generated text
+WHERE: site/next/player-text.js line 111 (generated)
+TEXT:
+Touchdowns
+
+[NX-1013] generated text
+WHERE: site/next/player-text.js line 111 (generated)
+TEXT:
+Fumbles
+
+[NX-1014] generated text
+WHERE: site/next/player-text.js line 111 (generated)
+TEXT:
+Snap share
+
+[NX-1015] generated text
+WHERE: site/next/player-text.js line 112 (generated)
+TEXT:
+Receptions a game
+
+[NX-1016] generated text
+WHERE: site/next/player-text.js line 112 (generated)
+TEXT:
+Yards per reception
+
+[NX-1017] generated text
+WHERE: site/next/player-text.js line 112 (generated)
+TEXT:
+Yards per target
+
+[NX-1018] generated text
+WHERE: site/next/player-text.js line 113 (generated)
+TEXT:
+Air yards a game
+
+[NX-1019] generated text
+WHERE: site/next/player-text.js line 113 (generated)
+TEXT:
+Red zone targets a game
+
+[NX-1020] generated text
+WHERE: site/next/player-text.js line 113 (generated)
+TEXT:
+Field goals a game
+
+[NX-1021] generated text
+WHERE: site/next/player-text.js line 114 (generated)
+TEXT:
+Field goal %
+
+[NX-1022] generated text
+WHERE: site/next/player-text.js line 114 (generated)
+TEXT:
+Made from 40 or more
+
+[NX-1023] generated text
+WHERE: site/next/player-text.js line 114 (generated)
+TEXT:
+Made from 50 or more
+
+[NX-1024] generated text
+WHERE: site/next/player-text.js line 114 (generated)
+TEXT:
+Extra points a game
+
+[NX-1025] generated text
+WHERE: site/next/player-text.js line 115 (generated)
+TEXT:
+Sacks a game
+
+[NX-1026] generated text
+WHERE: site/next/player-text.js line 115 (generated)
+TEXT:
+Interceptions
+
+[NX-1027] generated text
+WHERE: site/next/player-text.js line 115 (generated)
+TEXT:
+Fumbles recovered
+
+[NX-1028] generated text
+WHERE: site/next/player-text.js line 116 (generated)
+TEXT:
+Touchdowns
+
+[NX-1029] generated text
+WHERE: site/next/player-text.js line 116 (generated)
+TEXT:
+Yards allowed a game
+
+[NX-1030] generated text
+WHERE: site/next/player-text.js line 116 (generated)
+TEXT:
+Three-and-outs a game
+
+[NX-1031] generated text
+WHERE: site/next/player-text.js line 118 (generated)
+TEXT:
+${label}: ${value}, percentile ${pct}
+
+[NX-1032] generated text
+WHERE: site/next/player-text.js line 121 (generated)
+TEXT:
+Status and Health
+
+[NX-1033] generated text
+WHERE: site/next/player-text.js line 122 (generated)
+TEXT:
+One square a week, from the NFL injury reports and the games he played. Out and injured reserve weeks are stored from 2021; Questionable is stored from Week 11 of 2026.
+
+[NX-1034] generated text
+WHERE: site/next/player-text.js line 123 (generated)
+TEXT:
+Health status
+
+[NX-1035] generated text
+WHERE: site/next/player-text.js line 123 (generated)
+TEXT:
+Games missed, ${season}
+
+[NX-1036] generated text
+WHERE: site/next/player-text.js line 123 (generated)
+TEXT:
+Games missed, all seasons
+
+[NX-1037] generated text
+WHERE: site/next/player-text.js line 124 (generated)
+TEXT:
+Weeks on injured reserve
+
+[NX-1038] generated text
+WHERE: site/next/player-text.js line 124 (generated)
+TEXT:
+Weeks played while listed
+
+[NX-1039] generated text
+WHERE: site/next/player-text.js line 125 (generated)
+TEXT:
+${n} of ${of}
+
+[NX-1040] generated text
+WHERE: site/next/player-text.js line 126 (generated)
+TEXT:
+Played
+
+[NX-1041] generated text
+WHERE: site/next/player-text.js line 126 (generated)
+TEXT:
+Played while listed
+
+[NX-1042] generated text
+WHERE: site/next/player-text.js line 126 (generated)
+TEXT:
+Out
+
+[NX-1043] generated text
+WHERE: site/next/player-text.js line 126 (generated)
+TEXT:
+Injured reserve
+
+[NX-1044] generated text
+WHERE: site/next/player-text.js line 126 (generated)
+TEXT:
+Bye or no game
+
+[NX-1045] generated text
+WHERE: site/next/player-text.js line 127 (generated)
+TEXT:
+${season}, Week ${week}: ${state}
+
+[NX-1046] generated text
+WHERE: site/next/player-text.js line 128 (generated)
+TEXT:
+${season} weeks. Left and right arrow keys step through them.
+
+[NX-1047] generated text
+WHERE: site/next/player-text.js line 129 (generated)
+TEXT:
+Pick a square to see the week.
+
+[NX-1048] generated text
+WHERE: site/next/player-text.js line 132 (generated)
+TEXT:
+Stats
+
+[NX-1049] generated text
+WHERE: site/next/player-text.js line 133 (generated)
+TEXT:
+Seasons
+
+[NX-1050] generated text
+WHERE: site/next/player-text.js line 133 (generated)
+TEXT:
+Games
+
+[NX-1051] generated text
+WHERE: site/next/player-text.js line 134 (generated)
+TEXT:
+Stats view
+
+[NX-1052] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+Season
+
+[NX-1053] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+Manager
+
+[NX-1054] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+G
+
+[NX-1055] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+GS
+
+[NX-1056] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+PPG
+
+[NX-1057] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+Pts
+
+[NX-1058] generated text
+WHERE: site/next/player-text.js line 135 (generated)
+TEXT:
+WAR
+
+[NX-1059] generated text
+WHERE: site/next/player-text.js line 136 (generated)
+TEXT:
+Rank
+
+[NX-1060] generated text
+WHERE: site/next/player-text.js line 136 (generated)
+TEXT:
+Week
+
+[NX-1061] generated text
+WHERE: site/next/player-text.js line 136 (generated)
+TEXT:
+Opp
+
+[NX-1062] generated text
+WHERE: site/next/player-text.js line 136 (generated)
+TEXT:
+Slot
+
+[NX-1063] generated text
+WHERE: site/next/player-text.js line 136 (generated)
+TEXT:
+WPA
+
+[NX-1064] generated text
+WHERE: site/next/player-text.js line 137 (generated)
+TEXT:
+Games
+
+[NX-1065] generated text
+WHERE: site/next/player-text.js line 137 (generated)
+TEXT:
+Games started
+
+[NX-1066] generated text
+WHERE: site/next/player-text.js line 137 (generated)
+TEXT:
+Points per game
+
+[NX-1067] generated text
+WHERE: site/next/player-text.js line 137 (generated)
+TEXT:
+Points
+
+[NX-1068] generated text
+WHERE: site/next/player-text.js line 137 (generated)
+TEXT:
+Opponent
+
+[NX-1069] generated text
+WHERE: site/next/player-text.js line 139 (generated)
+TEXT:
+Cmp
+
+[NX-1070] generated text
+WHERE: site/next/player-text.js line 139 (generated)
+TEXT:
+Att
+
+[NX-1071] generated text
+WHERE: site/next/player-text.js line 139 (generated)
+TEXT:
+Pass Yd
+
+[NX-1072] generated text
+WHERE: site/next/player-text.js line 139 (generated)
+TEXT:
+Pass TD
+
+[NX-1073] generated text
+WHERE: site/next/player-text.js line 139 (generated)
+TEXT:
+Int
+
+[NX-1074] generated text
+WHERE: site/next/player-text.js line 140 (generated)
+TEXT:
+Car
+
+[NX-1075] generated text
+WHERE: site/next/player-text.js line 140 (generated)
+TEXT:
+Rush Yd
+
+[NX-1076] generated text
+WHERE: site/next/player-text.js line 140 (generated)
+TEXT:
+Rush TD
+
+[NX-1077] generated text
+WHERE: site/next/player-text.js line 140 (generated)
+TEXT:
+Tgt
+
+[NX-1078] generated text
+WHERE: site/next/player-text.js line 140 (generated)
+TEXT:
+Rec
+
+[NX-1079] generated text
+WHERE: site/next/player-text.js line 141 (generated)
+TEXT:
+Rec Yd
+
+[NX-1080] generated text
+WHERE: site/next/player-text.js line 141 (generated)
+TEXT:
+Rec TD
+
+[NX-1081] generated text
+WHERE: site/next/player-text.js line 141 (generated)
+TEXT:
+FGM
+
+[NX-1082] generated text
+WHERE: site/next/player-text.js line 141 (generated)
+TEXT:
+FGA
+
+[NX-1083] generated text
+WHERE: site/next/player-text.js line 141 (generated)
+TEXT:
+Long
+
+[NX-1084] generated text
+WHERE: site/next/player-text.js line 141 (generated)
+TEXT:
+XPM
+
+[NX-1085] generated text
+WHERE: site/next/player-text.js line 142 (generated)
+TEXT:
+Sack
+
+[NX-1086] generated text
+WHERE: site/next/player-text.js line 142 (generated)
+TEXT:
+Int
+
+[NX-1087] generated text
+WHERE: site/next/player-text.js line 142 (generated)
+TEXT:
+Fum Rec
+
+[NX-1088] generated text
+WHERE: site/next/player-text.js line 142 (generated)
+TEXT:
+TD
+
+[NX-1089] generated text
+WHERE: site/next/player-text.js line 142 (generated)
+TEXT:
+Pts Allowed
+
+[NX-1090] generated text
+WHERE: site/next/player-text.js line 144 (generated)
+TEXT:
+No games played yet.
+
+[NX-1091] generated text
+WHERE: site/next/player-text.js line 151 (generated)
+TEXT:
+His last three games
+
+[NX-1092] generated text
+WHERE: site/next/player-text.js line 152 (generated)
+TEXT:
+Week ${week}, ${season}
+
+[NX-1093] generated text
+WHERE: site/next/player-text.js line 153 (generated)
+TEXT:
+Stat line
+
+[NX-1094] generated text
+WHERE: site/next/player-text.js line 154 (generated)
+TEXT:
+${season} Game Log
+
+[NX-1095] generated text
+WHERE: site/next/player-text.js line 155 (generated)
+TEXT:
+All Weeks
+
+[NX-1096] generated text
+WHERE: site/next/player-text.js line 155 (generated)
+TEXT:
+Regular Season
+
+[NX-1097] generated text
+WHERE: site/next/player-text.js line 155 (generated)
+TEXT:
+Playoffs
+
+[NX-1098] generated text
+WHERE: site/next/player-text.js line 156 (generated)
+TEXT:
+Weeks shown
+
+[NX-1099] generated text
+WHERE: site/next/player-text.js line 157 (generated)
+TEXT:
+Playoffs
+
+[NX-1100] generated text
+WHERE: site/next/player-text.js line 158 (generated)
+TEXT:
+The league's playoffs have not started this season.
+
+[NX-1101] generated text
+WHERE: site/next/player-text.js line 159 (generated)
+TEXT:
+No weeks to show.
+
+[NX-1102] generated text
+WHERE: site/next/player-text.js line 160 (generated)
+TEXT:
+Out
+
+[NX-1103] generated text
+WHERE: site/next/player-text.js line 160 (generated)
+TEXT:
+Injured reserve
+
+[NX-1104] generated text
+WHERE: site/next/player-text.js line 160 (generated)
+TEXT:
+Bye or no game on record
+
+[NX-1105] generated text
+WHERE: site/next/player-text.js line 161 (generated)
+TEXT:
+Photo of ${name}
+
+[NX-1106] generated text
+WHERE: site/next/player-text.js line 145 (generated)
+TEXT:
+Season total
+
+[NX-1107] generated text
+WHERE: site/next/player-text.js line 149 (generated)
+TEXT:
+${pos}${n}
+
+[NX-1108] generated text
+WHERE: site/next/player-text.js line 150 (generated)
+TEXT:
+Rank at his position that week, by points
+
+[NX-1109] generated text
+WHERE: site/next/player-text.js line 146 (generated)
+TEXT:
+Blue and bold:
+
+[NX-1110] generated text
+WHERE: site/next/player-text.js line 147 (generated)
+TEXT:
+he led every ${pos} that season.
+
+[NX-1111] generated text
+WHERE: site/next/player-text.js line 148 (generated)
+TEXT:
+Led every ${pos} that season
 
 
 ##############################################################################

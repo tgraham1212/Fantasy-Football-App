@@ -165,7 +165,7 @@ function phoneHtml(v, ctx) {
   const row = (p) => {
     const graph = state === "earlier" && p.track && p.track.length && p.track[p.track.length - 1].gap != null ? cellGraphSvg(p, rules, fullName(p)) : "";
     return `<li class="dl-row" data-label="${escapeHtml(p.label)}"><span class="dl-shade ${shadeClass(shadeOf(p, state, rules))}">${escapeHtml(p.label)}</span>
-      <span class="dl-main">${nameHtml(fullName(p), p.player.pos, "nm dl-name")}
+      <span class="dl-main">${nameHtml(fullName(p), p.player.pos, "nm dl-name", p.player.id)}
         <span class="dl-meta">${posPill(p.player.pos)}<span>${escapeHtml(p.player.team || "FA")}</span>${whoHtml(ctx, p.user, "dl-who", false)}</span>
         <span class="dl-figs">${escapeHtml(DR.adp(p.adp_rank ?? "–"))}${state === "before" ? "" : ` · ${escapeHtml(figuresText(p, rookie))}`}</span>${fromHtml(p, ctx)}</span>
       <span class="dl-side"><span class="dc-pills">${pillsHtml(p, state)}</span>${graph}</span></li>`;
@@ -220,7 +220,7 @@ function scatterHtml(v, ctx) {
 
 /* -- Managers in the draft (4.14.10.8) --------------------------------------------------------------------------- */
 
-const bestHtml = (b) => (b ? `<span class="dmg-best">${escapeHtml(b.label)} ${nameHtml(`${b.player.first} ${b.player.last}`, b.player.pos, "nm")} <strong>${signed(b.war_gap, 1)}</strong></span>` : "–");
+const bestHtml = (b) => (b ? `<span class="dmg-best">${escapeHtml(b.label)} ${nameHtml(`${b.player.first} ${b.player.last}`, b.player.pos, "nm", b.player.id)} <strong>${signed(b.war_gap, 1)}</strong></span>` : "–");
 const count = (n) => `<td class="is-num${n ? "" : " is-none"}">${n || "–"}</td>`;
 
 function managersHtml(v, ctx, summary) {

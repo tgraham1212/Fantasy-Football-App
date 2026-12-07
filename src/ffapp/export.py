@@ -451,6 +451,19 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(hub_index, hub["index"])
                 written.append(hub_index)
                 players_entry = {"file": f"{key}/players/index.json", "current": hub["index"]["current"]}
+                from ffapp.player_profile import profile_export
+
+                profiles = profile_export(store, config, key, hub, roster_war, managers, draft if store.seasons(key) else None,
+                                          awards if roster_war else None, games)   # the Player profiles (player-profile 3.9.11)
+                if profiles:
+                    for pid, body in profiles["files"].items():
+                        profile_path = out_dir / key / "players" / "p" / f"{pid}.json"
+                        write_json(profile_path, body, compact=True)
+                        written.append(profile_path)
+                    names_path = out_dir / key / "players" / "names.json"
+                    write_json(names_path, profiles["names"], compact=True)
+                    written.append(names_path)
+                    players_entry["profiles"] = {"names": f"{key}/players/names.json", "count": len(profiles["names"])}
         preseason_entry = None
         if store.seasons(key):
             from ffapp.preseason import preseason_export

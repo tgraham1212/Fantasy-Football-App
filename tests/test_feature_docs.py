@@ -46,6 +46,12 @@ FEATURE_DOCS = {
                  "site/next/players-charts.js", "site/next/players-positions.js", "site/next/players-text.js", "site/next/players.css",
                  "tests/test_players_hub.py", "tests/layout/test_next_players.py", "tests/layout/players_states.py", "tests/layout/textfit.py"),
     },
+    "player-profile.md": {
+        "diagram": "tools/player_profile_diagram.py",
+        "code": ("src/ffapp/player_profile.py", "site/next/player.html", "site/next/player.js", "site/next/player-cards.js", "site/next/player-log.js",
+                 "site/next/player-text.js", "site/next/player.css", "site/next/medals.js", "tests/test_player_profile.py", "tests/layout/test_next_player.py",
+                 "tests/layout/player_states.py", "tests/layout/test_next_player_links.py"),
+    },
     "player-awards.md": {
         "diagram": "tools/player_awards_diagram.py",
         "code": ("src/ffapp/awards.py", "src/ffapp/bios.py", "tools/awards_analysis.py", "tests/test_awards.py", "tests/test_bios.py"),

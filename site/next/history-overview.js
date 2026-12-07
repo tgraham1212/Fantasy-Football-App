@@ -140,7 +140,7 @@ export function leagueRecordsHtml(ctx) {
 export function titlesHtml(ctx) {
   const rows = ((((ctx.R.players || {}).championships || {}).ALL) || []).slice(0, 5);
   if (!rows.length) return "";
-  return `<h2 class="hx-h">${escapeHtml(H.titles)}</h2><ol class="ht-list">${rows.map((t) => `<li class="ht-row">${posPill(t.position)}${nameHtml(t.name, t.position, "nm ht-name")}
+  return `<h2 class="hx-h">${escapeHtml(H.titles)}</h2><ol class="ht-list">${rows.map((t) => `<li class="ht-row">${posPill(t.position)}${nameHtml(t.name, t.position, "nm ht-name", t.player_id)}
       <span class="ht-dots" title="${escapeHtml(H.titleCount(t.value))}">${"<span class=\"ht-dot\"></span>".repeat(t.value)}<span class="visually-hidden">${escapeHtml(H.titleCount(t.value))}</span></span></li>`).join("")}</ol>`;
 }
 

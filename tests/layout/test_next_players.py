@@ -621,5 +621,12 @@ def test_textfit_catches_faults(browser):
         page.set_content('<main id="main" style="font: 16px sans-serif"><div data-card="a" style="width:300px"><span>Fits</span> <span>its card</span></div></main>')
         found = measure(page)
         assert found["count"] == 2 and not (found["inside"] or found["overlap"] or found["cut"]), found
+        # a closed <details> is measured by its summary alone; opened, its content is measured (and its fault caught)
+        closed = '<div data-card="a" style="width:120px"><details{}><summary>Row</summary><span style="white-space:nowrap">Text far too wide for a card this narrow</span></details></div>'
+        page.set_content(f'<main id="main" style="font: 16px sans-serif">{closed.format("")}</main>')
+        found = measure(page)
+        assert found["count"] == 1 and not found["inside"], found
+        page.set_content(f'<main id="main" style="font: 16px sans-serif">{closed.format(" open")}</main>')
+        assert measure(page)["inside"]
     finally:
         page.close()

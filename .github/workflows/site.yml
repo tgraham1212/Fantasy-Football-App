@@ -36,7 +36,7 @@ jobs:
       - name: Test (without the layout check)
         run: pytest --ignore=tests/layout
 
-  # The browser layout check, split round robin into shards that run at the same time; together
+  # The browser layout check, dealt by measured time (tests/layout/weights.json) into shards that run at the same time; together
   # they run every layout test exactly once (LAYOUT_SHARD=k/N, tests/conftest.py). To add a shard,
   # extend the list and change N in LAYOUT_SHARD to match.
   layout:

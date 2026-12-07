@@ -37,7 +37,7 @@ export function assetParts(a, short = false) {
 
 function assetRowHtml(a, short = false) {
   const p = assetParts(a, short);
-  const name = p.pos ? nameHtml(p.name, p.pos, "nm ta-name") : `<span class="ta-name">${escapeHtml(p.name)}</span>`;
+  const name = p.pos ? nameHtml(p.name, p.pos, "nm ta-name", a.pid) : `<span class="ta-name">${escapeHtml(p.name)}</span>`;
   return `<span class="pill ${p.pill === TR.pick ? "pos-pick" : posClass(p.pill)}">${escapeHtml(p.pill || "")}</span>
     <span class="ta-txt">${name}<span class="ta-sub">${escapeHtml(p.sub)}${p.unit && !short ? ` · ${escapeHtml(p.unit)}` : ""}</span></span>
     <span class="ta-exit is-${p.exit}">${escapeHtml(TR.exit[p.exit] || TR.exit.gone)}</span><strong class="ta-war ${tone(p.war)}">${signed(p.war)}</strong>`;

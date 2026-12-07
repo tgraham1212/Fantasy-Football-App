@@ -205,3 +205,11 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Player names that open the profile at 700 px and wider (next-site 9.9.10): a link outside a card, a
+   click target inside a card that is itself a link. On a phone names are plain text. The name keeps its own colour and weight; the underline shows on hover. */
+a.nm-link { color: inherit; text-decoration: none; }
+a.nm-link:hover, .nm-go:hover { text-decoration: underline; text-underline-offset: 2px; }
+a.nm-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.nm-go { cursor: pointer; }
+

@@ -1,0 +1,170 @@
+/* The Player profile at /next/ (player-profile 3.9; boards R11-PlayerProfile and PH-Players). Loaded after
+   players.css, whose pills, Manager ticks, bars and name rules it reuses. Colours only from tokens.css.
+
+   Fit rules (3.9.12, as players.css): rows are grids; text tracks are minmax(0, 1fr) and wrap; number
+   tracks never wrap; nothing uses an ellipsis and no text box clips. */
+
+.pf-page { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.pf-card { min-width: 0; padding: 18px 20px; border-radius: var(--radius-card); background: var(--card); }
+.pf-h { margin: 0; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; line-height: 1.2; min-width: 0; overflow-wrap: anywhere; }
+.pf-h .tx-help { font: inherit; color: inherit; text-align: left; gap: 8px; }
+.pf-h .tx-helpwrap { max-width: 100%; }
+.pf-h .tx-long { overflow-wrap: anywhere; }
+.pf-group { margin: var(--space-3) 0 2px; font-family: var(--font-text); font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.pf-note { margin: var(--space-2) 0 0; font-size: var(--step--1); line-height: 1.4; color: var(--muted); overflow-wrap: anywhere; }
+
+/* -- top bar (3.9.2) ------------------------------------------------------------------------------------------ */
+/* Not clipped: the Find a Player list drops below the bar, over the tabs and cards (3.9.2.3). */
+.pf-top { position: relative; z-index: 4; min-width: 0; border-radius: 16px; background: var(--card); }
+.pf-band { height: 8px; border-radius: 16px 16px 0 0; }
+.pf-head { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, auto); gap: var(--space-4) var(--space-5); align-items: center; padding: 18px 24px; }
+.pf-photo { position: relative; display: block; width: 96px; height: 96px; border-radius: 14px; overflow: hidden; background: var(--raised); }
+.pf-img { display: block; width: 96px; height: 96px; object-fit: cover; }
+.pf-photo.is-logo .pf-img { object-fit: contain; padding: 8px; box-sizing: border-box; }
+.pf-ph { display: none; width: 96px; height: 96px; fill: var(--neutral); }
+.pf-photo.is-none .pf-ph { display: block; }
+.pf-id { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pf-medals { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+/* The medal drawings are in medals.js: 32 px, a crest for a Major award and a coin for the rest. */
+.pf-medal { display: block; width: 32px; height: 32px; line-height: 0; }
+.pf-medal .medal { display: block; }
+.pf-name { margin: 0; font-family: var(--font-display); font-size: var(--step-3); line-height: 1.05; overflow-wrap: anywhere; }
+.pf-facts, .pf-own { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0; font-size: 15px; color: var(--ink-2); min-width: 0; }
+.pf-own { font-size: 14px; }
+.pf-teamname { color: var(--muted); overflow-wrap: anywhere; min-width: 0; }
+.pf-side { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-end; min-width: 0; max-width: 300px; }
+.pf-now { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; margin: 0; text-align: right; min-width: 0; }
+.pf-now-k { font-size: 12px; color: var(--muted); }
+.pf-now strong { font-size: 15px; overflow-wrap: anywhere; }
+.pf-find { position: relative; width: 100%; min-width: 200px; }
+.pf-find input { width: 100%; box-sizing: border-box; min-height: 48px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--page); color: var(--ink); font: inherit; font-size: 14px; }
+.pf-find input::placeholder { color: var(--muted); opacity: 1; }
+.pf-find input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.pf-found { position: absolute; z-index: 5; top: calc(100% + 4px); right: 0; left: 0; padding: 4px; border-radius: 12px; background: var(--raised); box-shadow: 0 8px 24px oklch(0 0 0 / .45); }
+.pf-found-list { list-style: none; margin: 0; padding: 0; }
+.pf-found-a { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; min-height: 48px; padding: 0 10px; border-radius: 9px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.pf-found-a:hover { background: var(--card); }
+.pf-found-a:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.pf-found-n { min-width: 0; overflow-wrap: anywhere; }
+.pf-found-t { font-size: 12px; color: var(--muted); }
+.pf-found-none { margin: 0; padding: 12px 10px; font-size: 14px; color: var(--muted); }
+
+/* -- tab row (3.9, 3.9.13) --------------------------------------------------------------------------------------- */
+.pf-tabrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-4); border-bottom: 1px solid var(--rule); }
+.pf-tabs { flex-wrap: wrap; margin: 0; border-bottom: 0; min-width: 0; }
+.px-tab.is-soon { color: var(--neutral); cursor: default; }
+.pf-season .rb-select { background: var(--card); }
+
+/* -- cards and their rows ------------------------------------------------------------------------------------------ */
+.pf-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; }
+.pf-grid[hidden], .pf-logwrap[hidden] { display: none; }
+.pf-dl { display: flex; flex-direction: column; margin: 0; }
+.pf-kv { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 12px; align-items: baseline; min-height: 32px; padding: 4px 0; border-top: 1px solid var(--rule); font-size: 13.5px; }
+.pf-kv:first-child { border-top: 0; }
+.pf-kv dt { color: var(--muted); overflow-wrap: anywhere; }
+.pf-kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 0; }
+.pf-kv dd .px-mgr { justify-content: flex-end; }
+.pf-dl.is-big dd { font-size: 15px; font-weight: 700; }
+.pf-details { padding: 0 20px; }
+.pf-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; cursor: pointer; list-style: none; }
+.pf-sum::-webkit-details-marker { display: none; }
+.pf-sum:focus-visible, .pf-lsum:focus-visible, .pf-hrow:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.pf-chev { color: var(--muted); }
+.pf-details[open] .pf-chev { transform: rotate(180deg); }
+.pf-details[open] { padding-bottom: 12px; }
+
+.pf-rrow, .pf-nrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k v" "bar tier"; gap: 2px 10px; align-items: center; min-height: 48px; padding: 4px 0; border-top: 1px solid var(--rule); }
+.pf-rrow.is-bare, .pf-nrow.is-bare { grid-template-areas: "k v"; }
+.pf-rk, .pf-nk { grid-area: k; min-width: 0; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.pf-rk .tx-help { font-size: 13.5px; color: var(--ink-2); text-align: left; justify-content: flex-start; }
+@media (min-width: 700px) { .pf-rk .tx-help { min-height: 0; min-width: 0; } }
+.pf-rk .tx-long, .pf-rk .tx-short { overflow-wrap: anywhere; }
+.pf-rv { grid-area: v; text-align: right; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-bar { grid-area: bar; height: 8px; background: var(--raised); }
+.pf-bar > span { border-radius: 4px; }
+.pf-tier, .pf-pct { grid-area: tier; min-width: 7ch; text-align: right; font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.pf-pct { min-width: 3ch; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tier-elite { color: var(--better-1); } .tier-strong { color: var(--better-2); } .tier-average { color: var(--ink-2); } .tier-weak { color: var(--worse-1); } .tier-poor { color: var(--worse-2); }
+.pf-bar.tier-elite > span { background: var(--better-1); } .pf-bar.tier-strong > span { background: var(--better-2); } .pf-bar.tier-average > span { background: var(--neutral); }
+.pf-bar.tier-weak > span { background: var(--worse-2); } .pf-bar.tier-poor > span { background: var(--worse-3); }
+.pf-main .tx-tip { left: 0; right: auto; }
+
+.pf-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 4px 0 0; padding: 0; }
+.pf-chip { padding: 4px 10px; border-radius: 14px; background: var(--raised); color: var(--gold); font-size: 12.5px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.pf-sentence { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* -- health (3.9.7) -------------------------------------------------------------------------------------------------- */
+.pf-hgrid { display: flex; flex-direction: column; gap: 2px; margin-top: var(--space-3); }
+.pf-hrow { display: grid; grid-template-columns: 5ch minmax(0, 1fr); gap: 8px; align-items: center; min-height: 28px; }
+.pf-hy { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pf-sqs { display: grid; grid-template-columns: repeat(var(--weeks, 17), minmax(0, 1fr)); gap: 2px; }
+.pf-sq { display: block; height: 16px; border-radius: 3px; box-sizing: border-box; }
+.pf-sq.is-play { background: var(--better-3); } .pf-sq.is-q { background: var(--gold); } .pf-sq.is-out { background: var(--worse-1); }
+.pf-sq.is-ir { background: var(--worse-3); } .pf-sq.is-none { background: none; border: 1px dashed var(--neutral); }
+.pf-sq.is-on { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pf-hkey { display: flex; flex-wrap: wrap; gap: 4px 12px; list-style: none; margin: var(--space-2) 0 0; padding: 0; font-size: 11.5px; color: var(--muted); }
+.pf-hkey li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.pf-hkey .pf-sq { width: 12px; height: 12px; }
+.pf-hread { min-height: 1.4em; }
+
+/* -- tables and phone rows (3.9.8, 3.9.9) ----------------------------------------------------------------------------- */
+.pf-view, .pf-weeks { background: var(--page); }
+.pf-table { width: 100%; border-collapse: collapse; }
+.pf-table th, .pf-table td { padding: 6px 6px; border-top: 1px solid var(--rule); font-size: 13px; font-weight: 400; text-align: right; vertical-align: middle; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-table thead th { border-top: 0; font-size: 11.5px; font-weight: 700; color: var(--muted); vertical-align: bottom; white-space: normal; }
+.pf-table abbr { text-decoration: none; }
+.pf-table tbody tr { height: 40px; }
+.pf-t-l { text-align: left !important; }
+.pf-table td.pf-t-mgr, .pf-table td.pf-why { white-space: normal; overflow-wrap: anywhere; }
+.pf-why, .pf-lwhy { color: var(--muted); }
+.pf-table tr.is-total td { border-top-style: dashed; color: var(--ink-2); }
+.pf-table tr.is-total td:nth-child(2), .pf-lrow.is-total .pf-l2 { font-weight: 700; color: var(--muted); }
+/* A value he led his position in (3.9.8.4): the better colour and bold; the line under the table says so. */
+.pf-lead { color: var(--better-1); font-weight: 700; }
+.pf-leadnote { font-size: 12px; }
+.pf-po { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 6px; background: var(--raised); color: var(--gold); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.pf-list { display: flex; flex-direction: column; }
+.pf-lrow { border-top: 1px solid var(--rule); }
+.pf-lsum { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, .9fr) 5ch 6ch; gap: 8px; align-items: center; min-height: 48px; padding: 4px 0; font-size: 13px; cursor: pointer; list-style: none; }
+.pf-lsum::-webkit-details-marker { display: none; }
+.pf-lhead { min-height: 28px; cursor: default; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.pf-lhead .pf-l1, .pf-lhead .pf-l3 { font-size: 11.5px; color: var(--muted); }
+.pf-lrow.is-out .pf-lsum { grid-template-columns: minmax(0, 1.1fr) minmax(0, 3fr); cursor: default; }
+.pf-l1, .pf-l2, .pf-l3, .pf-lwhy { min-width: 0; overflow-wrap: anywhere; }
+.pf-l1 { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pf-l3 { color: var(--muted); font-size: 12px; }
+.pf-l4, .pf-l5 { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pf-line { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px 10px; margin: 0; padding: 4px 0 12px; }
+.pf-line div { display: flex; flex-direction: column; min-width: 0; }
+.pf-line dt { font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
+.pf-line dd { margin: 0; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* -- wide layouts ----------------------------------------------------------------------------------------------------- */
+@media (min-width: 700px) {
+  .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "details ratings" "summary nfl" "health health" "stats stats"; align-items: stretch; }   /* cards in a row share its height */
+  .pf-c-details { grid-area: details; } .pf-c-ratings { grid-area: ratings; } .pf-c-summary { grid-area: summary; } .pf-c-nfl { grid-area: nfl; }
+  .pf-c-health { grid-area: health; } .pf-c-stats { grid-area: stats; }
+  .pf-rrow { grid-template-columns: minmax(0, 1.1fr) auto minmax(60px, 1fr) auto; grid-template-areas: "k v bar tier"; min-height: 36px; }
+  .pf-nrow { grid-template-columns: minmax(0, 1.3fr) auto minmax(50px, 1fr) auto; grid-template-areas: "k v bar tier"; min-height: 36px; }
+}
+@media (min-width: 1160px) {
+  .pf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1.25fr); grid-template-areas: "details ratings summary nfl" "health stats stats stats"; }
+  .pf-rrow, .pf-nrow { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k v" "bar tier"; min-height: 44px; }
+}
+@media (min-width: 1160px) and (max-width: 1399.98px) { .pf-table th, .pf-table td { padding: 6px 4px; font-size: 12.5px; } }
+
+/* -- phones (PH-Players) ------------------------------------------------------------------------------------------------ */
+@media (max-width: 699.98px) {
+  .pf-card { padding: 14px 14px; }
+  .pf-details { padding: 0 14px; }
+  .pf-head { grid-template-columns: auto minmax(0, 1fr); padding: 14px; gap: var(--space-3); }
+  .pf-photo, .pf-img, .pf-ph { width: 72px; height: 72px; }
+  .pf-name { font-size: var(--step-2); }
+  .pf-side { grid-column: 1 / -1; align-items: stretch; max-width: none; }
+  .pf-now { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; text-align: left; }
+  .pf-tabs .px-tab { flex: 0 1 auto; padding: 0 8px; font-size: 13.5px; }
+  .pf-season, .pf-season .rb-select { flex: 1 1 100%; }
+  .pf-hrow { min-height: var(--target); }
+  .pf-view, .pf-weeks { flex: 1 1 100%; }
+}
+@media (min-width: 700px) and (max-width: 999.98px) { .pf-lsum { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr) 8ch 8ch; } }

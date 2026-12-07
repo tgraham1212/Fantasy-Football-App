@@ -65,7 +65,7 @@ function starterCell(r, align, ctx) {
   const playing = !final && r.status === "in_progress";
   const meta = [`Proj ${fmt(r.projected)}`];
   if (!r.status && r.kickoff) meta.push(escapeHtml(kickoffText(r.kickoff)));
-  const name = r.player_id ? nameHtml(r.name, r.position) : `<span class="nm is-empty">${escapeHtml(r.name)}</span>`;
+  const name = r.player_id ? nameHtml(r.name, r.position, "nm", r.player_id) : `<span class="nm is-empty">${escapeHtml(r.name)}</span>`;
   const dot = playing ? `<span class="playing" role="img" aria-label="${/*copy:NX-68*/"Playing now"}"></span>` : "";
   return `<span class="cell is-${align}">
     <span class="cell-name">${name}${dot}</span>
@@ -111,7 +111,7 @@ function benchCell(r, align, ctx) {
   let value = "";
   if (r.points != null) value = fmt(r.points);
   else if (r.projected != null) value = fmt(r.projected);
-  const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span>${nameHtml(r.name, r.position)}</span>`;
+  const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span>${nameHtml(r.name, r.position, "nm", r.player_id)}</span>`;
   const val = `<span class="b-val is-${align}${r.points == null ? " is-proj" : ""}">${value}</span>`;
   return align === "left" ? nm + val : val + nm;
 }

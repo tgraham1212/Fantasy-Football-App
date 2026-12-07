@@ -77,6 +77,7 @@ Each league's entry in `site/data/index.json` gains `players`, which is empty wh
 - **Dots** on Steady or Streaky and on Positions name their Player in a line under the chart, on hover and on tap. From the keyboard, Steady or Streaky takes focus and the arrow keys step through its dots; on Positions each Manager's row takes focus and the left and right arrow keys step through his Players (a whole chart is taller than a phone's screen, so it cannot be one focus target).
 - **Steady or Streaky** draws the usual spread line (Calc 33): spread grows with scoring, so a dot above the line is streakier than usual for that scoring and a dot below it steadier. At most five names are written, each at the spot around its dot that covers the fewest other dots; a name that would cover more than one is left out.
 - **Injured Players** on Positions are drawn as the red cross used on the Drafts tab; a hollow dot is a taxi squad Player.
+- **Player names** on every sub-tab open the Player's profile (`docs/player-profile.md`).
 - **Top Pickups:** side by side, the two lists share one set of rows, so each row is as tall as the row beside it.
 
 ## 6. Text Fit
