@@ -61,8 +61,8 @@
 - [x] 8.4 Run the full unit suite, `python -X utf8 -m pytest tests --ignore=tests/layout`, and every layout test for the `/next/` pages in Chromium, WebKit and Firefox. Verify all pass by exit code.
 - [x] 8.5 Update the redesign roadmap page (next-players-b built; next-players-c added for League Journey, Against Managers and Compare) and republish it.
 - [x] 8.6 Read how the Site deploy workflow splits the layout tests into shards and the test times of run 47867616933; rebalance by measured time, or add a ninth shard if balance alone leaves a shard over 20 minutes (9.4.3.2; design decision 12). Record the plan in `notes.md`.
-- [ ] 8.7 After the owner asks for the commit: commit, then verify `python -X utf8 -m pytest tests/test_requirements.py` passes and re-date any review it reports.
-- [ ] 8.8 After the push, read the Site deploy run: every job passed and every layout shard finished inside 20 minutes. Record the times in `notes.md`.
+- [x] 8.7 After the owner asks for the commit: commit, then verify `python -X utf8 -m pytest tests/test_requirements.py` passes and re-date any review it reports.
+- [x] 8.8 After the push, read the Site deploy run: every job passed and every layout shard finished inside 20 minutes. Record the times in `notes.md`.
 
 ## 9. Owner Review, 2026-12-07
 

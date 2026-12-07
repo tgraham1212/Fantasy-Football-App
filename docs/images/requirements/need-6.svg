@@ -1408,149 +1408,149 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="9030" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9030.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="9160.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="9160.0" y="10278" text-anchor="middle"><tspan class="rid">3.3.8</tspan><tspan class="rname" dx="6">WAR stored</tspan></text>
-<text class="rtext" x="9038" y="10300">The system SHALL write, per league and season,</text>
-<text class="rtext" x="9038" y="10314">a file holding the cut, the week it runs</text>
-<text class="rtext" x="9038" y="10328">through, the season constants and replacement</text>
-<text class="rtext" x="9038" y="10342">levels, and per qualifying Player his Sleep…</text>
-<text class="spec" x="9038" y="10361">player-war</text>
-<path class="trace" d="M9160.0,10250 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="9160.0" y="10278" text-anchor="middle"><tspan class="rid">3.9.2</tspan><tspan class="rname" dx="6">Top bar</tspan></text>
+<text class="rtext" x="9038" y="10300">The top bar SHALL show the Player&#x27;s full name,</text>
+<text class="rtext" x="9038" y="10314">position, NFL team, age, height, weight,</text>
+<text class="rtext" x="9038" y="10328">season of experience, his Manager and Team</text>
+<text class="rtext" x="9038" y="10342">Name or &quot;Free agent&quot;, and this week&#x27;s healt…</text>
+<text class="spec" x="9038" y="10361">player-profile</text>
+<path class="trace" d="M9160.0,10250 V9522 H460.0 V9514" marker-end="url(#openg)"/>
 <rect class="ext" x="9340" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9340.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="9470.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="9470.0" y="10278" text-anchor="middle"><tspan class="rid">3.8.11.3</tspan><tspan class="rname" dx="6">Age curves</tspan></text>
-<text class="rtext" x="9348" y="10300">The build SHALL write, for each of QB, RB, WR</text>
-<text class="rtext" x="9348" y="10314">and TE, points per game at each age: the mean</text>
-<text class="rtext" x="9348" y="10328">change from each age to the next among Players</text>
-<text class="rtext" x="9348" y="10342">with 8 or more games in both seasons, added…</text>
-<text class="spec" x="9348" y="10361">players-page</text>
+<text x="9470.0" y="10278" text-anchor="middle"><tspan class="rid">3.9.3</tspan><tspan class="rname" dx="6">Personal Details card</tspan></text>
+<text class="rtext" x="9348" y="10300">The Profile tab SHALL show a Personal Details</text>
+<text class="rtext" x="9348" y="10314">card with the Player&#x27;s age, date of birth,</text>
+<text class="rtext" x="9348" y="10328">college, height and weight, NFL team,</text>
+<text class="rtext" x="9348" y="10342">position, experience, Manager, Team Name, h…</text>
+<text class="spec" x="9348" y="10361">player-profile</text>
 <path class="trace" d="M9470.0,10250 V9527 H460.0 V9514" marker-end="url(#openg)"/>
 <rect class="ext" x="9650" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9650.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="9780.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="9780.0" y="10278" text-anchor="middle"><tspan class="rid">1.1.10</tspan><tspan class="rname" dx="6">Repeatability</tspan></text>
-<text class="rtext" x="9658" y="10300">Given the same stored data and random seed,</text>
-<text class="rtext" x="9658" y="10314">the simulation SHALL produce identical</text>
-<text class="rtext" x="9658" y="10328">results.</text>
-<text class="spec" x="9658" y="10361">playoff-odds-simulation</text>
+<text x="9780.0" y="10278" text-anchor="middle"><tspan class="rid">3.3.8</tspan><tspan class="rname" dx="6">WAR stored</tspan></text>
+<text class="rtext" x="9658" y="10300">The system SHALL write, per league and season,</text>
+<text class="rtext" x="9658" y="10314">a file holding the cut, the week it runs</text>
+<text class="rtext" x="9658" y="10328">through, the season constants and replacement</text>
+<text class="rtext" x="9658" y="10342">levels, and per qualifying Player his Sleep…</text>
+<text class="spec" x="9658" y="10361">player-war</text>
 <path class="trace" d="M9780.0,10250 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="9960" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9960.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10090.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="10090.0" y="10278" text-anchor="middle"><tspan class="rid">1.2</tspan><tspan class="rname" dx="6">Forecast history</tspan></text>
-<text class="rtext" x="9968" y="10300">Each as-of Forecast SHALL be stored by league,</text>
-<text class="rtext" x="9968" y="10314">season and as-of week, for current and</text>
-<text class="rtext" x="9968" y="10328">replayed seasons alike, keeping every other</text>
-<text class="rtext" x="9968" y="10342">week&#x27;s and season&#x27;s Forecast.</text>
-<text class="spec" x="9968" y="10361">playoff-odds-simulation</text>
-<path class="trace" d="M10090.0,10250 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="10090.0" y="10278" text-anchor="middle"><tspan class="rid">3.8.11.3</tspan><tspan class="rname" dx="6">Age curves</tspan></text>
+<text class="rtext" x="9968" y="10300">The build SHALL write, for each of QB, RB, WR</text>
+<text class="rtext" x="9968" y="10314">and TE, points per game at each age: the mean</text>
+<text class="rtext" x="9968" y="10328">change from each age to the next among Players</text>
+<text class="rtext" x="9968" y="10342">with 8 or more games in both seasons, added…</text>
+<text class="spec" x="9968" y="10361">players-page</text>
+<path class="trace" d="M10090.0,10250 V9522 H460.0 V9514" marker-end="url(#openg)"/>
 <rect class="ext" x="10270" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10270.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10400.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="10400.0" y="10278" text-anchor="middle"><tspan class="rid">5.5</tspan><tspan class="rname" dx="6">Cold run</tspan></text>
-<text class="rtext" x="10278" y="10300">Each cold run SHALL update the league data,</text>
-<text class="rtext" x="10278" y="10314">Projections, stats, NFL schedule, injury</text>
-<text class="rtext" x="10278" y="10328">statuses and start-percentage snapshot, then</text>
-<text class="rtext" x="10278" y="10342">rebuild the ratings, replacement levels, WA…</text>
-<text class="spec" x="10278" y="10361">refresh-scheduling</text>
+<text x="10400.0" y="10278" text-anchor="middle"><tspan class="rid">1.1.10</tspan><tspan class="rname" dx="6">Repeatability</tspan></text>
+<text class="rtext" x="10278" y="10300">Given the same stored data and random seed,</text>
+<text class="rtext" x="10278" y="10314">the simulation SHALL produce identical</text>
+<text class="rtext" x="10278" y="10328">results.</text>
+<text class="spec" x="10278" y="10361">playoff-odds-simulation</text>
 <path class="trace" d="M10400.0,10250 V281 H150.0 V268" marker-end="url(#openg)"/>
-<path class="trace" d="M3580.0,10250 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="10580" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10580.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10710.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="10710.0" y="10278" text-anchor="middle"><tspan class="rid">3.5.5</tspan><tspan class="rname" dx="6">Replacement levels stored</tspan></text>
-<text class="rtext" x="10588" y="10300">The system SHALL write, per league and season,</text>
-<text class="rtext" x="10588" y="10314">data/replacement/&lt;league&gt;/&lt;season&gt;.json</text>
-<text class="rtext" x="10588" y="10328">holding the weekly projected and realised</text>
-<text class="rtext" x="10588" y="10342">levels by position, the season values, the …</text>
-<text class="spec" x="10588" y="10361">replacement-level</text>
-<path class="trace" d="M10710.0,10250 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="10710.0" y="10278" text-anchor="middle"><tspan class="rid">1.2</tspan><tspan class="rname" dx="6">Forecast history</tspan></text>
+<text class="rtext" x="10588" y="10300">Each as-of Forecast SHALL be stored by league,</text>
+<text class="rtext" x="10588" y="10314">season and as-of week, for current and</text>
+<text class="rtext" x="10588" y="10328">replayed seasons alike, keeping every other</text>
+<text class="rtext" x="10588" y="10342">week&#x27;s and season&#x27;s Forecast.</text>
+<text class="spec" x="10588" y="10361">playoff-odds-simulation</text>
+<path class="trace" d="M10710.0,10250 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="10890" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10890.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11020.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="11020.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.1.2</tspan><tspan class="rname" dx="6">Third-party pages kept local</tspan></text>
-<text class="rtext" x="10898" y="10300">Pages from third-party sites SHALL be fetched</text>
-<text class="rtext" x="10898" y="10314">only by a command run by hand into a cache</text>
-<text class="rtext" x="10898" y="10328">kept out of git.</text>
-<text class="spec" x="10898" y="10361">rookie-pick-values</text>
-<path class="trace" d="M11020.0,10250 V415 H460.0 V402" marker-end="url(#openg)"/>
+<text x="11020.0" y="10278" text-anchor="middle"><tspan class="rid">5.5</tspan><tspan class="rname" dx="6">Cold run</tspan></text>
+<text class="rtext" x="10898" y="10300">Each cold run SHALL update the league data,</text>
+<text class="rtext" x="10898" y="10314">Projections, stats, NFL schedule, injury</text>
+<text class="rtext" x="10898" y="10328">statuses and start-percentage snapshot, then</text>
+<text class="rtext" x="10898" y="10342">rebuild the ratings, replacement levels, WA…</text>
+<text class="spec" x="10898" y="10361">refresh-scheduling</text>
+<path class="trace" d="M11020.0,10250 V276 H150.0 V268" marker-end="url(#openg)"/>
+<path class="trace" d="M3580.0,10250 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="11200" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11200.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11330.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="11330.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.1.3</tspan><tspan class="rname" dx="6">Rookie order record</tspan></text>
-<text class="rtext" x="11208" y="10300">The 2013–2021 rookie order SHALL be kept as a</text>
-<text class="rtext" x="11208" y="10314">record listing each class&#x27;s slots with each</text>
-<text class="rtext" x="11208" y="10328">rookie&#x27;s Sleeper id, rookies without one</text>
-<text class="rtext" x="11208" y="10342">flagged.</text>
-<text class="spec" x="11208" y="10361">rookie-pick-values</text>
-<path class="trace" d="M11330.0,10250 V420 H460.0 V402" marker-end="url(#openg)"/>
+<text x="11330.0" y="10278" text-anchor="middle"><tspan class="rid">3.5.5</tspan><tspan class="rname" dx="6">Replacement levels stored</tspan></text>
+<text class="rtext" x="11208" y="10300">The system SHALL write, per league and season,</text>
+<text class="rtext" x="11208" y="10314">data/replacement/&lt;league&gt;/&lt;season&gt;.json</text>
+<text class="rtext" x="11208" y="10328">holding the weekly projected and realised</text>
+<text class="rtext" x="11208" y="10342">levels by position, the season values, the …</text>
+<text class="spec" x="11208" y="10361">replacement-level</text>
+<path class="trace" d="M11330.0,10250 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="11510" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11510.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11640.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="11640.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.2.1</tspan><tspan class="rname" dx="6">History records</tspan></text>
-<text class="rtext" x="11518" y="10300">The 2013–2021 Sleeper weekly stats, slimmed to</text>
-<text class="rtext" x="11518" y="10314">the fields scoring and WAR read, and the ESPN</text>
-<text class="rtext" x="11518" y="10328">season start percentages SHALL be kept as</text>
-<text class="rtext" x="11518" y="10342">records apart from the league seasons.</text>
+<text x="11640.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.1.2</tspan><tspan class="rname" dx="6">Third-party pages kept local</tspan></text>
+<text class="rtext" x="11518" y="10300">Pages from third-party sites SHALL be fetched</text>
+<text class="rtext" x="11518" y="10314">only by a command run by hand into a cache</text>
+<text class="rtext" x="11518" y="10328">kept out of git.</text>
 <text class="spec" x="11518" y="10361">rookie-pick-values</text>
 <path class="trace" d="M11640.0,10250 V410 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="11820" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11820.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11950.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="11950.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.5</tspan><tspan class="rname" dx="6">Model record</tspan></text>
-<text class="rtext" x="11828" y="10300">The pick value model SHALL be written from</text>
-<text class="rtext" x="11828" y="10314">committed records alone by a command and kept</text>
-<text class="rtext" x="11828" y="10328">as a record that cold runs only read.</text>
+<text x="11950.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.1.3</tspan><tspan class="rname" dx="6">Rookie order record</tspan></text>
+<text class="rtext" x="11828" y="10300">The 2013–2021 rookie order SHALL be kept as a</text>
+<text class="rtext" x="11828" y="10314">record listing each class&#x27;s slots with each</text>
+<text class="rtext" x="11828" y="10328">rookie&#x27;s Sleeper id, rookies without one</text>
+<text class="rtext" x="11828" y="10342">flagged.</text>
 <text class="spec" x="11828" y="10361">rookie-pick-values</text>
 <path class="trace" d="M11950.0,10250 V415 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="12130" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12130.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12260.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="12260.0" y="10278" text-anchor="middle"><tspan class="rid">3.3.9.7</tspan><tspan class="rname" dx="6">Roster WAR file exported</tspan></text>
-<text class="rtext" x="12138" y="10300">The build SHALL write, per league, a roster</text>
-<text class="rtext" x="12138" y="10314">WAR file holding the credits, Manager totals,</text>
-<text class="rtext" x="12138" y="10328">free-agent shares, titles, club scores and</text>
-<text class="rtext" x="12138" y="10342">tiers for every season with a WAR file, the…</text>
-<text class="spec" x="12138" y="10361">roster-war</text>
-<path class="trace" d="M12260.0,10250 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="12260.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.2.1</tspan><tspan class="rname" dx="6">History records</tspan></text>
+<text class="rtext" x="12138" y="10300">The 2013–2021 Sleeper weekly stats, slimmed to</text>
+<text class="rtext" x="12138" y="10314">the fields scoring and WAR read, and the ESPN</text>
+<text class="rtext" x="12138" y="10328">season start percentages SHALL be kept as</text>
+<text class="rtext" x="12138" y="10342">records apart from the league seasons.</text>
+<text class="spec" x="12138" y="10361">rookie-pick-values</text>
+<path class="trace" d="M12260.0,10250 V420 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="12440" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12440.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12570.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="12570.0" y="10278" text-anchor="middle"><tspan class="rid">4.7.19</tspan><tspan class="rname" dx="6">Trending adds saved</tspan></text>
-<text class="rtext" x="12448" y="10300">Each cold run SHALL save Sleeper&#x27;s trending</text>
-<text class="rtext" x="12448" y="10314">adds, the most-added Players over the last 24</text>
-<text class="rtext" x="12448" y="10328">hours, with the time saved.</text>
-<text class="spec" x="12448" y="10361">team-news</text>
-<path class="trace" d="M12570.0,10250 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="12570.0" y="10278" text-anchor="middle"><tspan class="rid">4.12.5</tspan><tspan class="rname" dx="6">Model record</tspan></text>
+<text class="rtext" x="12448" y="10300">The pick value model SHALL be written from</text>
+<text class="rtext" x="12448" y="10314">committed records alone by a command and kept</text>
+<text class="rtext" x="12448" y="10328">as a record that cold runs only read.</text>
+<text class="spec" x="12448" y="10361">rookie-pick-values</text>
+<path class="trace" d="M12570.0,10250 V410 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="12750" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12750.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12880.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="12880.0" y="10278" text-anchor="middle"><tspan class="rid">2.13.7</tspan><tspan class="rname" dx="6">Same recap on rebuild</tspan></text>
-<text class="rtext" x="12758" y="10300">Rebuilding a week&#x27;s recap from the same</text>
-<text class="rtext" x="12758" y="10314">committed records SHALL give the same file,</text>
-<text class="rtext" x="12758" y="10328">apart from its generation time.</text>
-<text class="spec" x="12758" y="10361">weekly-recap</text>
+<text x="12880.0" y="10278" text-anchor="middle"><tspan class="rid">3.3.9.7</tspan><tspan class="rname" dx="6">Roster WAR file exported</tspan></text>
+<text class="rtext" x="12758" y="10300">The build SHALL write, per league, a roster</text>
+<text class="rtext" x="12758" y="10314">WAR file holding the credits, Manager totals,</text>
+<text class="rtext" x="12758" y="10328">free-agent shares, titles, club scores and</text>
+<text class="rtext" x="12758" y="10342">tiers for every season with a WAR file, the…</text>
+<text class="spec" x="12758" y="10361">roster-war</text>
 <path class="trace" d="M12880.0,10250 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="13060" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13060.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="13190.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="13190.0" y="10278" text-anchor="middle"><tspan class="rid">3.9.2</tspan><tspan class="rname" dx="6">Top bar</tspan></text>
-<text class="rtext" x="13068" y="10300">The top bar SHALL show the Player&#x27;s full name,</text>
-<text class="rtext" x="13068" y="10314">position, NFL team, age, height, weight,</text>
-<text class="rtext" x="13068" y="10328">season of experience, his Manager and Team</text>
-<text class="rtext" x="13068" y="10342">Name or &quot;Free agent&quot;, and this week&#x27;s healt…</text>
-<text class="spec" x="13068" y="10361">player-profile · proposed</text>
-<path class="trace" d="M13190.0,10250 V9532 H460.0 V9514" marker-end="url(#openg)"/>
+<text x="13190.0" y="10278" text-anchor="middle"><tspan class="rid">4.7.19</tspan><tspan class="rname" dx="6">Trending adds saved</tspan></text>
+<text class="rtext" x="13068" y="10300">Each cold run SHALL save Sleeper&#x27;s trending</text>
+<text class="rtext" x="13068" y="10314">adds, the most-added Players over the last 24</text>
+<text class="rtext" x="13068" y="10328">hours, with the time saved.</text>
+<text class="spec" x="13068" y="10361">team-news</text>
+<path class="trace" d="M13190.0,10250 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="13370" y="10250" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13370.7" y="10250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="13500.0" y="10263" text-anchor="middle">«requirement»</text>
-<text x="13500.0" y="10278" text-anchor="middle"><tspan class="rid">3.9.3</tspan><tspan class="rname" dx="6">Personal Details card</tspan></text>
-<text class="rtext" x="13378" y="10300">The Profile tab SHALL show a Personal Details</text>
-<text class="rtext" x="13378" y="10314">card with the Player&#x27;s age, date of birth,</text>
-<text class="rtext" x="13378" y="10328">college, height and weight, NFL team,</text>
-<text class="rtext" x="13378" y="10342">position, experience, Manager, Team Name, h…</text>
-<text class="spec" x="13378" y="10361">player-profile · proposed</text>
-<path class="trace" d="M13500.0,10250 V9522 H460.0 V9514" marker-end="url(#openg)"/>
+<text x="13500.0" y="10278" text-anchor="middle"><tspan class="rid">2.13.7</tspan><tspan class="rname" dx="6">Same recap on rebuild</tspan></text>
+<text class="rtext" x="13378" y="10300">Rebuilding a week&#x27;s recap from the same</text>
+<text class="rtext" x="13378" y="10314">committed records SHALL give the same file,</text>
+<text class="rtext" x="13378" y="10328">apart from its generation time.</text>
+<text class="spec" x="13378" y="10361">weekly-recap</text>
+<path class="trace" d="M13500.0,10250 V276 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,10468 H86" marker-end="url(#open)"/><text class="lg" x="96" y="10472">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,10468 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="10472">«trace»: extra parent</text>
 <path class="verify" d="M680,10468 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="10472">«verify»: test, inspection or analysis</text>

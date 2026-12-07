@@ -91,3 +91,22 @@ The first whole-site run failed on two points, both fixed:
 
 **Season leads, revised by the owner the same day:** interceptions thrown and points allowed are ranked low to high, so the fewest leads; and every lead needs 6 or more weeks played, for the leader and for the Players he is measured against, so a backup with a few games leads nothing.
 
+## Deploy Run After the Push (Task 8.8)
+
+Site deploy run 47923657170 for commit 9ba714e0, 2026-12-07: every job passed and the site deployed.
+
+| Job | Minutes | After next-players-a |
+|---|---|---|
+| unit | 4.1 | 7.8 |
+| layout (1) | 13.8 | 22.1 |
+| layout (2) | 11.3 | 15.7 |
+| layout (3) | 11.5 | 9.0 |
+| layout (4) | 12.7 | 16.9 |
+| layout (5) | 15.4 | 8.9 |
+| layout (6) | 12.9 | 16.4 |
+| layout (7) | 12.3 | 9.2 |
+| layout (8) | 12.7 | 15.0 |
+| deploy | 0.7 | 1.1 |
+
+Every layout shard finished inside 20 minutes (9.4.3.2): the longest is 15.4, against 22.1 before, with about 60 more tests in the check. The spread is 11.3 to 15.4 minutes, against 8.9 to 22.1 under round robin. The weights were measured before the last tests were added; rerun `tools/layout_weights.py` after the next batch of layout tests.
+
