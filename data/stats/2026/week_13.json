@@ -6,7 +6,7 @@
    "WR"
   ],
   "first_name": "Xavier",
-  "last_modified": 1796620141689,
+  "last_modified": 1796656141040,
   "last_name": "Hutchinson",
   "opponent": "PIT",
   "player_id": "10218",
@@ -18,6 +18,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 54.0,
+   "off_snp": 51.0,
    "pos_rank_half_ppr": 23.0,
    "pos_rank_ppr": 21.0,
    "pos_rank_std": 26.0,
@@ -37,7 +38,10 @@
    "rec_yd": 83.0,
    "rec_ypr": 20.75,
    "rec_ypt": 11.86,
-   "rush_rec_yd": 83.0
+   "rush_rec_yd": 83.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -186,7 +190,7 @@
    "TE"
   ],
   "first_name": "Dalton",
-  "last_modified": 1796605736205,
+  "last_modified": 1796656138030,
   "last_name": "Kincaid",
   "opponent": "NE",
   "player_id": "10236",
@@ -199,11 +203,12 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 26.0,
+   "off_snp": 37.0,
    "penalty": 1.0,
    "penalty_yd": 5.0,
-   "pos_rank_half_ppr": 5.0,
-   "pos_rank_ppr": 5.0,
-   "pos_rank_std": 6.0,
+   "pos_rank_half_ppr": 4.0,
+   "pos_rank_ppr": 4.0,
+   "pos_rank_std": 5.0,
    "pts_half_ppr": 12.1,
    "pts_ppr": 14.1,
    "pts_std": 10.1,
@@ -222,7 +227,10 @@
    "rec_yd": 41.0,
    "rec_ypr": 10.25,
    "rec_ypt": 5.86,
-   "rush_rec_yd": 41.0
+   "rush_rec_yd": 41.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -278,7 +286,7 @@
    "K"
   ],
   "first_name": "Jake",
-  "last_modified": 1796652532614,
+  "last_modified": 1796656132302,
   "last_name": "Moody",
   "opponent": "DET",
   "player_id": "10937",
@@ -303,7 +311,7 @@
    "st_snp": 5.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0,
+   "tm_st_snp": 31.0,
    "xpa": 1.0,
    "xpm": 1.0
   },
@@ -316,7 +324,7 @@
    "K"
   ],
   "first_name": "Chad",
-  "last_modified": 1796601859744,
+  "last_modified": 1796656132221,
   "last_name": "Ryland",
   "opponent": "PHI",
   "player_id": "10955",
@@ -339,6 +347,10 @@
    "pts_half_ppr": 16.0,
    "pts_ppr": 16.0,
    "pts_std": 16.0,
+   "st_snp": 16.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0,
    "xpa": 3.0,
    "xpm": 3.0
   },
@@ -429,7 +441,7 @@
    "QB"
   ],
   "first_name": "Tommy",
-  "last_modified": 1796605736002,
+  "last_modified": 1796656137902,
   "last_name": "DeVito",
   "opponent": "BUF",
   "player_id": "11292",
@@ -443,6 +455,7 @@
    "gs": 1.0,
    "h1_pass_yd": 195.0,
    "h1_rush_yd": 17.0,
+   "off_snp": 64.0,
    "pass_air_yd": 109.0,
    "pass_att": 25.0,
    "pass_cmp": 19.0,
@@ -460,9 +473,9 @@
    "pass_yd": 265.0,
    "pass_ypa": 10.6,
    "pass_ypc": 13.95,
-   "pos_rank_half_ppr": 8.0,
-   "pos_rank_ppr": 8.0,
-   "pos_rank_std": 8.0,
+   "pos_rank_half_ppr": 9.0,
+   "pos_rank_ppr": 9.0,
+   "pos_rank_std": 9.0,
    "pts_half_ppr": 21.7,
    "pts_ppr": 21.7,
    "pts_std": 21.7,
@@ -473,7 +486,10 @@
    "rush_lng": 16.0,
    "rush_rec_yd": 31.0,
    "rush_yd": 31.0,
-   "rush_ypa": 5.17
+   "rush_ypa": 5.17,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -484,7 +500,7 @@
    "WR"
   ],
   "first_name": "Xavier",
-  "last_modified": 1796590505513,
+  "last_modified": 1796656138513,
   "last_name": "Gipson",
   "opponent": "SF",
   "player_id": "11306",
@@ -498,10 +514,11 @@
    "kr_lng": 31.0,
    "kr_yd": 105.0,
    "kr_ypa": 26.25,
+   "off_snp": 8.0,
    "pass_rush_yd": 7.0,
-   "pos_rank_half_ppr": 44.0,
-   "pos_rank_ppr": 44.0,
-   "pos_rank_std": 44.0,
+   "pos_rank_half_ppr": 82.0,
+   "pos_rank_ppr": 82.0,
+   "pos_rank_std": 79.0,
    "pr": 2.0,
    "pr_lng": 9.0,
    "pr_yd": 18.0,
@@ -522,7 +539,11 @@
    "rush_lng": 7.0,
    "rush_rec_yd": 12.0,
    "rush_yd": 7.0,
-   "rush_ypa": 7.0
+   "rush_ypa": 7.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -533,7 +554,7 @@
    "RB"
   ],
   "first_name": "Chris",
-  "last_modified": 1796589037799,
+  "last_modified": 1796656138105,
   "last_name": "Brooks",
   "opponent": "NO",
   "player_id": "11370",
@@ -545,10 +566,11 @@
    "gp": 1.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 15.0,
    "pass_rush_yd": 7.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 36.0,
+   "pos_rank_ppr": 36.0,
+   "pos_rank_std": 33.0,
    "pts_half_ppr": 4.1,
    "pts_idp": 2.0,
    "pts_ppr": 4.6,
@@ -566,7 +588,11 @@
    "rush_lng": 5.0,
    "rush_rec_yd": 36.0,
    "rush_yd": 7.0,
-   "rush_ypa": 3.5
+   "rush_ypa": 3.5,
+   "st_snp": 14.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -577,7 +603,7 @@
    "WR"
   ],
   "first_name": "Tyrell",
-  "last_modified": 1796597422392,
+  "last_modified": 1796656138074,
   "last_name": "Shavers",
   "opponent": "NE",
   "player_id": "11377",
@@ -588,9 +614,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 10.0,
-   "pos_rank_half_ppr": 69.0,
-   "pos_rank_ppr": 69.0,
-   "pos_rank_std": 67.0,
+   "off_snp": 38.0,
+   "pos_rank_half_ppr": 84.0,
+   "pos_rank_ppr": 84.0,
+   "pos_rank_std": 81.0,
    "pts_half_ppr": 1.5,
    "pts_ppr": 2.0,
    "pts_std": 1.0,
@@ -604,7 +631,11 @@
    "rec_yd": 10.0,
    "rec_ypr": 10.0,
    "rec_ypt": 3.33,
-   "rush_rec_yd": 10.0
+   "rush_rec_yd": 10.0,
+   "st_snp": 1.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -615,7 +646,7 @@
    "TE"
   ],
   "first_name": "Nate",
-  "last_modified": 1796605731864,
+  "last_modified": 1796656135078,
   "last_name": "Adkins",
   "opponent": "MIA",
   "player_id": "11433",
@@ -627,11 +658,12 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 6.0,
+   "off_snp": 34.0,
    "penalty": 1.0,
    "penalty_yd": 5.0,
-   "pos_rank_half_ppr": 40.0,
-   "pos_rank_ppr": 40.0,
-   "pos_rank_std": 40.0,
+   "pos_rank_half_ppr": 43.0,
+   "pos_rank_ppr": 43.0,
+   "pos_rank_std": 43.0,
    "pts_half_ppr": 1.1,
    "pts_ppr": 1.6,
    "pts_std": 0.6,
@@ -646,7 +678,11 @@
    "rec_yd": 6.0,
    "rec_ypr": 6.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 6.0
+   "rush_rec_yd": 6.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -699,7 +735,7 @@
    "QB"
   ],
   "first_name": "Joe",
-  "last_modified": 1796602200595,
+  "last_modified": 1796656132295,
   "last_name": "Milton",
   "opponent": "ARI",
   "player_id": "11557",
@@ -712,6 +748,7 @@
    "gs": 1.0,
    "h1_pass_yd": 58.0,
    "h1_rush_yd": 1.0,
+   "off_snp": 53.0,
    "pass_air_yd": 97.0,
    "pass_att": 28.0,
    "pass_cmp": 15.0,
@@ -729,9 +766,9 @@
    "pass_yd": 155.0,
    "pass_ypa": 5.54,
    "pass_ypc": 10.33,
-   "pos_rank_half_ppr": 20.0,
-   "pos_rank_ppr": 20.0,
-   "pos_rank_std": 20.0,
+   "pos_rank_half_ppr": 22.0,
+   "pos_rank_ppr": 22.0,
+   "pos_rank_std": 22.0,
    "pts_half_ppr": 11.8,
    "pts_ppr": 11.8,
    "pts_std": 11.8,
@@ -743,7 +780,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -5.0,
    "rush_yd": -4.0,
-   "rush_ypa": -0.8
+   "rush_ypa": -0.8,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -810,7 +850,7 @@
    "QB"
   ],
   "first_name": "Spencer",
-  "last_modified": 1796591969597,
+  "last_modified": 1796656138032,
   "last_name": "Rattler",
   "opponent": "GB",
   "player_id": "11562",
@@ -823,6 +863,7 @@
    "gs": 1.0,
    "h1_pass_yd": 82.0,
    "h1_rush_yd": 3.0,
+   "off_snp": 72.0,
    "pass_air_yd": 63.0,
    "pass_att": 24.0,
    "pass_cmp": 12.0,
@@ -840,9 +881,9 @@
    "pass_yd": 114.0,
    "pass_ypa": 4.75,
    "pass_ypc": 9.5,
-   "pos_rank_half_ppr": 12.0,
-   "pos_rank_ppr": 12.0,
-   "pos_rank_std": 12.0,
+   "pos_rank_half_ppr": 18.0,
+   "pos_rank_ppr": 18.0,
+   "pos_rank_std": 18.0,
    "pts_half_ppr": 14.06,
    "pts_ppr": 14.06,
    "pts_std": 14.06,
@@ -854,7 +895,10 @@
    "rush_rec_yd": 25.0,
    "rush_rz_att": 1.0,
    "rush_yd": 25.0,
-   "rush_ypa": 6.25
+   "rush_ypa": 6.25,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -865,7 +909,7 @@
    "QB"
   ],
   "first_name": "Bo",
-  "last_modified": 1796599624659,
+  "last_modified": 1796656135084,
   "last_name": "Nix",
   "opponent": "MIA",
   "player_id": "11563",
@@ -878,6 +922,7 @@
    "gs": 1.0,
    "h1_pass_yd": 170.0,
    "h1_rush_yd": 1.0,
+   "off_snp": 63.0,
    "pass_air_yd": 101.0,
    "pass_att": 27.0,
    "pass_cmp": 23.0,
@@ -894,9 +939,9 @@
    "pass_yd": 258.0,
    "pass_ypa": 9.56,
    "pass_ypc": 11.22,
-   "pos_rank_half_ppr": 5.0,
-   "pos_rank_ppr": 5.0,
-   "pos_rank_std": 5.0,
+   "pos_rank_half_ppr": 6.0,
+   "pos_rank_ppr": 6.0,
+   "pos_rank_std": 6.0,
    "pts_half_ppr": 22.42,
    "pts_ppr": 22.42,
    "pts_std": 22.42,
@@ -907,7 +952,10 @@
    "rush_rec_yd": 1.0,
    "rush_rz_att": 1.0,
    "rush_yd": 1.0,
-   "rush_ypa": 0.5
+   "rush_ypa": 0.5,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -918,7 +966,7 @@
    "QB"
   ],
   "first_name": "J.J.",
-  "last_modified": 1796590715110,
+  "last_modified": 1796656138478,
   "last_name": "McCarthy",
   "opponent": "SF",
   "player_id": "11565",
@@ -931,6 +979,7 @@
    "gs": 1.0,
    "h1_pass_yd": 148.0,
    "h1_rush_yd": -1.0,
+   "off_snp": 60.0,
    "pass_air_yd": 151.0,
    "pass_att": 34.0,
    "pass_cmp": 19.0,
@@ -949,9 +998,9 @@
    "pass_yd": 238.0,
    "pass_ypa": 7.0,
    "pass_ypc": 12.53,
-   "pos_rank_half_ppr": 11.0,
-   "pos_rank_ppr": 11.0,
-   "pos_rank_std": 11.0,
+   "pos_rank_half_ppr": 14.0,
+   "pos_rank_ppr": 14.0,
+   "pos_rank_std": 14.0,
    "pts_half_ppr": 16.02,
    "pts_ppr": 16.02,
    "pts_std": 16.02,
@@ -960,7 +1009,10 @@
    "rush_lng": 6.0,
    "rush_rec_yd": 5.0,
    "rush_yd": 5.0,
-   "rush_ypa": 2.5
+   "rush_ypa": 2.5,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -971,7 +1023,7 @@
    "QB"
   ],
   "first_name": "Jayden",
-  "last_modified": 1796582726161,
+  "last_modified": 1796656144060,
   "last_name": "Daniels",
   "opponent": "TEN",
   "player_id": "11566",
@@ -981,15 +1033,16 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 4.0,
+   "off_snp": 9.0,
    "pass_att": 4.0,
    "pass_inc": 4.0,
    "pass_rtg": 39.6,
    "pass_rush_yd": 4.0,
    "pass_sack": 1.0,
    "pass_sack_yds": 8.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 29.0,
+   "pos_rank_ppr": 29.0,
+   "pos_rank_std": 29.0,
    "pts_half_ppr": 0.4,
    "pts_ppr": 0.4,
    "pts_std": 0.4,
@@ -998,7 +1051,10 @@
    "rush_lng": 4.0,
    "rush_rec_yd": 4.0,
    "rush_yd": 4.0,
-   "rush_ypa": 4.0
+   "rush_ypa": 4.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -1009,7 +1065,7 @@
    "RB"
   ],
   "first_name": "Will",
-  "last_modified": 1796601295267,
+  "last_modified": 1796656132324,
   "last_name": "Shipley",
   "opponent": "ARI",
   "player_id": "11577",
@@ -1022,10 +1078,11 @@
    "kr_lng": 30.0,
    "kr_yd": 74.0,
    "kr_ypa": 24.67,
+   "off_snp": 26.0,
    "pass_rush_yd": 31.0,
-   "pos_rank_half_ppr": 40.0,
-   "pos_rank_ppr": 44.0,
-   "pos_rank_std": 39.0,
+   "pos_rank_half_ppr": 39.0,
+   "pos_rank_ppr": 41.0,
+   "pos_rank_std": 38.0,
    "pts_half_ppr": 3.1,
    "pts_ppr": 3.1,
    "pts_std": 3.1,
@@ -1036,7 +1093,11 @@
    "rush_rec_yd": 31.0,
    "rush_rz_att": 3.0,
    "rush_yd": 31.0,
-   "rush_ypa": 5.17
+   "rush_ypa": 5.17,
+   "st_snp": 12.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -1047,7 +1108,7 @@
    "RB"
   ],
   "first_name": "Audric",
-  "last_modified": 1796591969520,
+  "last_modified": 1796656137963,
   "last_name": "Estime",
   "opponent": "GB",
   "player_id": "11579",
@@ -1059,10 +1120,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": 44.0,
+   "off_snp": 35.0,
    "pass_rush_yd": 106.0,
-   "pos_rank_half_ppr": 10.0,
-   "pos_rank_ppr": 12.0,
-   "pos_rank_std": 9.0,
+   "pos_rank_half_ppr": 19.0,
+   "pos_rank_ppr": 22.0,
+   "pos_rank_std": 17.0,
    "pts_half_ppr": 10.6,
    "pts_ppr": 10.6,
    "pts_std": 10.6,
@@ -1075,7 +1137,11 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -3.0,
    "rush_yd": 106.0,
-   "rush_ypa": 5.58
+   "rush_ypa": 5.58,
+   "st_snp": 8.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -1086,7 +1152,7 @@
    "RB"
   ],
   "first_name": "Jonathon",
-  "last_modified": 1796600594113,
+  "last_modified": 1796656135717,
   "last_name": "Brooks",
   "opponent": "MIN",
   "player_id": "11583",
@@ -1097,10 +1163,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": -4.0,
+   "off_snp": 9.0,
    "pass_rush_yd": 4.0,
-   "pos_rank_half_ppr": 55.0,
-   "pos_rank_ppr": 52.0,
-   "pos_rank_std": 55.0,
+   "pos_rank_half_ppr": 47.0,
+   "pos_rank_ppr": 42.0,
+   "pos_rank_std": 54.0,
    "pts_half_ppr": 1.8,
    "pts_ppr": 2.8,
    "pts_std": 0.8,
@@ -1119,7 +1186,11 @@
    "rush_lng": 3.0,
    "rush_rec_yd": 8.0,
    "rush_yd": 4.0,
-   "rush_ypa": 2.0
+   "rush_ypa": 2.0,
+   "st_snp": 1.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -1130,7 +1201,7 @@
    "RB"
   ],
   "first_name": "Bucky",
-  "last_modified": 1796594935946,
+  "last_modified": 1796656141602,
   "last_name": "Irving",
   "opponent": "LAC",
   "player_id": "11584",
@@ -1147,10 +1218,11 @@
    "gs": 1.0,
    "h1_rec_yd": 33.0,
    "h1_rush_yd": 26.0,
+   "off_snp": 55.0,
    "pass_rush_yd": 85.0,
-   "pos_rank_half_ppr": 4.0,
-   "pos_rank_ppr": 4.0,
-   "pos_rank_std": 4.0,
+   "pos_rank_half_ppr": 5.0,
+   "pos_rank_ppr": 5.0,
+   "pos_rank_std": 5.0,
    "pts_half_ppr": 19.3,
    "pts_ppr": 20.8,
    "pts_std": 17.8,
@@ -1177,7 +1249,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": 85.0,
-   "rush_ypa": 2.83
+   "rush_ypa": 2.83,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -1245,7 +1320,7 @@
    "TE"
   ],
   "first_name": "Ben",
-  "last_modified": 1796591337424,
+  "last_modified": 1796656144021,
   "last_name": "Sinnott",
   "opponent": "TEN",
   "player_id": "11596",
@@ -1257,9 +1332,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 11.0,
-   "pos_rank_half_ppr": 13.0,
-   "pos_rank_ppr": 15.0,
-   "pos_rank_std": 13.0,
+   "off_snp": 19.0,
+   "pos_rank_half_ppr": 24.0,
+   "pos_rank_ppr": 26.0,
+   "pos_rank_std": 24.0,
    "pts_half_ppr": 3.9,
    "pts_ppr": 4.9,
    "pts_std": 2.9,
@@ -1273,7 +1349,11 @@
    "rec_yd": 29.0,
    "rec_ypr": 14.5,
    "rec_ypt": 14.5,
-   "rush_rec_yd": 29.0
+   "rush_rec_yd": 29.0,
+   "st_snp": 12.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -1382,7 +1462,7 @@
    "WR"
   ],
   "first_name": "Troy",
-  "last_modified": 1796600858931,
+  "last_modified": 1796656135086,
   "last_name": "Franklin",
   "opponent": "MIA",
   "player_id": "11627",
@@ -1392,9 +1472,10 @@
    "bonus_rec_wr": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 30.0,
+   "pos_rank_half_ppr": 78.0,
+   "pos_rank_ppr": 80.0,
+   "pos_rank_std": 76.0,
    "pts_half_ppr": 1.9,
    "pts_ppr": 2.4,
    "pts_std": 1.4,
@@ -1407,7 +1488,10 @@
    "rec_yd": 14.0,
    "rec_ypr": 14.0,
    "rec_ypt": 4.67,
-   "rush_rec_yd": 14.0
+   "rush_rec_yd": 14.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -1418,7 +1502,7 @@
    "WR"
   ],
   "first_name": "Marvin",
-  "last_modified": 1796620141698,
+  "last_modified": 1796656141048,
   "last_name": "Harrison Jr.",
   "opponent": "PIT",
   "player_id": "11628",
@@ -1430,6 +1514,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 48.0,
+   "off_snp": 33.0,
    "pos_rank_half_ppr": 41.0,
    "pos_rank_ppr": 39.0,
    "pos_rank_std": 42.0,
@@ -1450,7 +1535,10 @@
    "rec_yd": 48.0,
    "rec_ypr": 12.0,
    "rec_ypt": 8.0,
-   "rush_rec_yd": 48.0
+   "rush_rec_yd": 48.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -1461,7 +1549,7 @@
    "WR"
   ],
   "first_name": "Roman",
-  "last_modified": 1796613588250,
+  "last_modified": 1796656140873,
   "last_name": "Wilson",
   "opponent": "HOU",
   "player_id": "11630",
@@ -1471,9 +1559,10 @@
    "bonus_rec_wr": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 4.0,
+   "pos_rank_half_ppr": 58.0,
+   "pos_rank_ppr": 63.0,
+   "pos_rank_std": 52.0,
    "pts_half_ppr": 3.6,
    "pts_ppr": 4.1,
    "pts_std": 3.1,
@@ -1486,7 +1575,10 @@
    "rec_yd": 31.0,
    "rec_ypr": 31.0,
    "rec_ypt": 31.0,
-   "rush_rec_yd": 31.0
+   "rush_rec_yd": 31.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -1497,7 +1589,7 @@
    "WR"
   ],
   "first_name": "Malik",
-  "last_modified": 1796594932128,
+  "last_modified": 1796656138480,
   "last_name": "Nabers",
   "opponent": "SF",
   "player_id": "11632",
@@ -1511,9 +1603,10 @@
    "h1_rec_yd": 27.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
-   "pos_rank_half_ppr": 42.0,
-   "pos_rank_ppr": 41.0,
-   "pos_rank_std": 44.0,
+   "off_snp": 42.0,
+   "pos_rank_half_ppr": 57.0,
+   "pos_rank_ppr": 58.0,
+   "pos_rank_std": 58.0,
    "pts_half_ppr": 3.7,
    "pts_idp": 2.0,
    "pts_ppr": 4.7,
@@ -1530,7 +1623,10 @@
    "rec_yd": 27.0,
    "rec_ypr": 13.5,
    "rec_ypt": 4.5,
-   "rush_rec_yd": 27.0
+   "rush_rec_yd": 27.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -1541,7 +1637,7 @@
    "WR"
   ],
   "first_name": "Ladd",
-  "last_modified": 1796594936133,
+  "last_modified": 1796656141744,
   "last_name": "McConkey",
   "opponent": "TB",
   "player_id": "11635",
@@ -1557,9 +1653,10 @@
    "h1_rec_yd": 65.0,
    "idp_tkl": 1.0,
    "idp_tkl_ast": 1.0,
-   "pos_rank_half_ppr": 10.0,
-   "pos_rank_ppr": 11.0,
-   "pos_rank_std": 11.0,
+   "off_snp": 42.0,
+   "pos_rank_half_ppr": 15.0,
+   "pos_rank_ppr": 16.0,
+   "pos_rank_std": 16.0,
    "pts_half_ppr": 14.2,
    "pts_idp": 1.0,
    "pts_ppr": 17.2,
@@ -1578,7 +1675,10 @@
    "rec_yd": 112.0,
    "rec_ypr": 18.67,
    "rec_ypt": 12.44,
-   "rush_rec_yd": 112.0
+   "rush_rec_yd": 112.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -1589,7 +1689,7 @@
    "RB"
   ],
   "first_name": "Jaylen",
-  "last_modified": 1796601489375,
+  "last_modified": 1796656135284,
   "last_name": "Wright",
   "opponent": "DEN",
   "player_id": "11643",
@@ -1603,10 +1703,11 @@
    "kr_lng": 25.0,
    "kr_yd": 89.0,
    "kr_ypa": 22.25,
+   "off_snp": 17.0,
    "pass_rush_yd": 1.0,
-   "pos_rank_half_ppr": 51.0,
-   "pos_rank_ppr": 49.0,
-   "pos_rank_std": 54.0,
+   "pos_rank_half_ppr": 52.0,
+   "pos_rank_ppr": 47.0,
+   "pos_rank_std": 61.0,
    "pts_half_ppr": 1.4,
    "pts_ppr": 2.4,
    "pts_std": 0.4,
@@ -1626,7 +1727,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
    "rush_yd": 1.0,
-   "rush_ypa": 0.25
+   "rush_ypa": 0.25,
+   "st_snp": 4.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -1637,7 +1742,7 @@
    "WR"
   ],
   "first_name": "Jalen",
-  "last_modified": 1796605732558,
+  "last_modified": 1796656135736,
   "last_name": "Coker",
   "opponent": "MIN",
   "player_id": "11646",
@@ -1648,9 +1753,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 77.0,
-   "pos_rank_ppr": 77.0,
-   "pos_rank_std": 73.0,
+   "off_snp": 55.0,
+   "pos_rank_half_ppr": 85.0,
+   "pos_rank_ppr": 85.0,
+   "pos_rank_std": 82.0,
    "pts_half_ppr": 1.5,
    "pts_ppr": 2.0,
    "pts_std": 1.0,
@@ -1665,7 +1771,10 @@
    "rec_yd": 10.0,
    "rec_ypr": 10.0,
    "rec_ypt": 2.0,
-   "rush_rec_yd": 10.0
+   "rush_rec_yd": 10.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -1676,7 +1785,7 @@
    "QB"
   ],
   "first_name": "Kedon",
-  "last_modified": 1796605727827,
+  "last_modified": 1796656132173,
   "last_name": "Slovis",
   "opponent": "PHI",
   "player_id": "11648",
@@ -1693,6 +1802,7 @@
    "h1_pass_yd": 99.0,
    "h1_rush_yd": 6.0,
    "idp_fum_rec": 1.0,
+   "off_snp": 66.0,
    "pass_air_yd": 129.0,
    "pass_att": 23.0,
    "pass_cmp": 17.0,
@@ -1714,9 +1824,9 @@
    "pass_yd": 309.0,
    "pass_ypa": 13.43,
    "pass_ypc": 18.18,
-   "pos_rank_half_ppr": 5.0,
-   "pos_rank_ppr": 5.0,
-   "pos_rank_std": 5.0,
+   "pos_rank_half_ppr": 7.0,
+   "pos_rank_ppr": 7.0,
+   "pos_rank_std": 7.0,
    "pts_half_ppr": 22.36,
    "pts_idp": 3.0,
    "pts_ppr": 22.36,
@@ -1729,7 +1839,10 @@
    "rush_rec_yd": 10.0,
    "rush_rz_att": 1.0,
    "rush_yd": 10.0,
-   "rush_ypa": 3.33
+   "rush_ypa": 3.33,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -1740,7 +1853,7 @@
    "K"
   ],
   "first_name": "Charlie",
-  "last_modified": 1796588839276,
+  "last_modified": 1796656138026,
   "last_name": "Smyth",
   "opponent": "GB",
   "player_id": "11653",
@@ -1761,6 +1874,10 @@
    "pts_half_ppr": 8.0,
    "pts_ppr": 8.0,
    "pts_std": 8.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0,
    "xpa": 2.0,
    "xpm": 2.0
   },
@@ -1773,7 +1890,7 @@
    "QB"
   ],
   "first_name": "Kirk",
-  "last_modified": 1796603489850,
+  "last_modified": 1796656135619,
   "last_name": "Cousins",
   "opponent": "CAR",
   "player_id": "1166",
@@ -1788,6 +1905,7 @@
    "gs": 1.0,
    "h1_pass_yd": 271.0,
    "h1_rush_yd": 6.0,
+   "off_snp": 76.0,
    "pass_air_yd": 178.0,
    "pass_att": 42.0,
    "pass_cmp": 28.0,
@@ -1808,9 +1926,9 @@
    "pass_yd": 382.0,
    "pass_ypa": 9.1,
    "pass_ypc": 13.64,
-   "pos_rank_half_ppr": 6.0,
-   "pos_rank_ppr": 6.0,
-   "pos_rank_std": 6.0,
+   "pos_rank_half_ppr": 4.0,
+   "pos_rank_ppr": 4.0,
+   "pos_rank_std": 4.0,
    "pts_half_ppr": 22.68,
    "pts_ppr": 22.68,
    "pts_std": 22.68,
@@ -1821,7 +1939,10 @@
    "rush_lng": 4.0,
    "rush_rec_yd": 4.0,
    "rush_yd": 4.0,
-   "rush_ypa": 0.67
+   "rush_ypa": 0.67,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -1922,7 +2043,7 @@
    "K"
   ],
   "first_name": "Will",
-  "last_modified": 1796603019487,
+  "last_modified": 1796656135628,
   "last_name": "Reichard",
   "opponent": "CAR",
   "player_id": "11792",
@@ -1947,6 +2068,10 @@
    "pts_half_ppr": 13.0,
    "pts_ppr": 13.0,
    "pts_std": 13.0,
+   "st_snp": 13.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0,
    "xpa": 3.0,
    "xpm": 3.0
   },
@@ -1959,7 +2084,7 @@
    "WR"
   ],
   "first_name": "Devaughn",
-  "last_modified": 1796594932122,
+  "last_modified": 1796656138008,
   "last_name": "Vele",
   "opponent": "GB",
   "player_id": "11834",
@@ -1972,9 +2097,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 22.0,
-   "pos_rank_half_ppr": 16.0,
-   "pos_rank_ppr": 16.0,
-   "pos_rank_std": 15.0,
+   "off_snp": 67.0,
+   "pos_rank_half_ppr": 21.0,
+   "pos_rank_ppr": 23.0,
+   "pos_rank_std": 21.0,
    "pts_half_ppr": 10.5,
    "pts_ppr": 12.0,
    "pts_std": 9.0,
@@ -1992,7 +2118,10 @@
    "rec_yd": 30.0,
    "rec_ypr": 10.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 30.0
+   "rush_rec_yd": 30.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -2105,7 +2234,7 @@
    "TE"
   ],
   "first_name": "Mitchell",
-  "last_modified": 1796605732580,
+  "last_modified": 1796656135760,
   "last_name": "Evans",
   "opponent": "MIN",
   "player_id": "12473",
@@ -2116,9 +2245,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 24.0,
-   "pos_rank_ppr": 25.0,
-   "pos_rank_std": 22.0,
+   "off_snp": 22.0,
+   "pos_rank_half_ppr": 27.0,
+   "pos_rank_ppr": 28.0,
+   "pos_rank_std": 25.0,
    "pts_half_ppr": 3.7,
    "pts_ppr": 4.7,
    "pts_std": 2.7,
@@ -2133,7 +2263,11 @@
    "rec_yd": 27.0,
    "rec_ypr": 13.5,
    "rec_ypt": 13.5,
-   "rush_rec_yd": 27.0
+   "rush_rec_yd": 27.0,
+   "st_snp": 7.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -2144,7 +2278,7 @@
    "RB"
   ],
   "first_name": "Woody",
-  "last_modified": 1796615493573,
+  "last_modified": 1796656141051,
   "last_name": "Marks",
   "opponent": "PIT",
   "player_id": "12474",
@@ -2156,10 +2290,11 @@
    "gp": 1.0,
    "h1_rec_yd": 8.0,
    "h1_rush_yd": 28.0,
+   "off_snp": 34.0,
    "pass_rush_yd": 45.0,
-   "pos_rank_half_ppr": 35.0,
-   "pos_rank_ppr": 36.0,
-   "pos_rank_std": 31.0,
+   "pos_rank_half_ppr": 28.0,
+   "pos_rank_ppr": 28.0,
+   "pos_rank_std": 28.0,
    "pts_half_ppr": 6.9,
    "pts_ppr": 7.9,
    "pts_std": 5.9,
@@ -2178,7 +2313,10 @@
    "rush_lng": 14.0,
    "rush_rec_yd": 59.0,
    "rush_yd": 45.0,
-   "rush_ypa": 4.5
+   "rush_ypa": 4.5,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -2189,7 +2327,7 @@
    "WR"
   ],
   "first_name": "Savion",
-  "last_modified": 1796591610839,
+  "last_modified": 1796656138160,
   "last_name": "Williams",
   "opponent": "NO",
   "player_id": "12482",
@@ -2200,10 +2338,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 19.0,
+   "off_snp": 35.0,
    "pass_rush_yd": 2.0,
-   "pos_rank_half_ppr": 43.0,
-   "pos_rank_ppr": 44.0,
-   "pos_rank_std": 39.0,
+   "pos_rank_half_ppr": 71.0,
+   "pos_rank_ppr": 73.0,
+   "pos_rank_std": 64.0,
    "pts_half_ppr": 2.6,
    "pts_ppr": 3.1,
    "pts_std": 2.1,
@@ -2221,7 +2360,10 @@
    "rush_lng": 2.0,
    "rush_rec_yd": 21.0,
    "rush_yd": 2.0,
-   "rush_ypa": 2.0
+   "rush_ypa": 2.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -2232,7 +2374,7 @@
    "WR"
   ],
   "first_name": "Tez",
-  "last_modified": 1796582895243,
+  "last_modified": 1796656141581,
   "last_name": "Johnson",
   "opponent": "LAC",
   "player_id": "12485",
@@ -2241,10 +2383,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": -9.0,
+   "off_snp": 17.0,
    "pass_rush_yd": -9.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 93.0,
+   "pos_rank_ppr": 93.0,
+   "pos_rank_std": 93.0,
    "pts_half_ppr": -0.9,
    "pts_ppr": -0.9,
    "pts_std": -0.9,
@@ -2255,7 +2398,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -10.0,
    "rush_yd": -9.0,
-   "rush_ypa": -4.5
+   "rush_ypa": -4.5,
+   "st_snp": 1.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -2266,7 +2413,7 @@
    "RB"
   ],
   "first_name": "RJ",
-  "last_modified": 1796599659744,
+  "last_modified": 1796656135132,
   "last_name": "Harvey",
   "opponent": "MIA",
   "player_id": "12489",
@@ -2279,10 +2426,11 @@
    "gp": 1.0,
    "h1_rec_yd": 16.0,
    "h1_rush_yd": 16.0,
+   "off_snp": 19.0,
    "pass_rush_yd": 17.0,
-   "pos_rank_half_ppr": 7.0,
+   "pos_rank_half_ppr": 9.0,
    "pos_rank_ppr": 7.0,
-   "pos_rank_std": 8.0,
+   "pos_rank_std": 9.0,
    "pts_half_ppr": 15.1,
    "pts_ppr": 17.6,
    "pts_std": 12.6,
@@ -2308,7 +2456,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": 17.0,
-   "rush_ypa": 4.25
+   "rush_ypa": 4.25,
+   "st_snp": 1.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -2319,7 +2471,7 @@
    "RB"
   ],
   "first_name": "Corey",
-  "last_modified": 1796600656372,
+  "last_modified": 1796656137969,
   "last_name": "Kiner",
   "opponent": "BUF",
   "player_id": "12491",
@@ -2332,12 +2484,13 @@
    "kr_lng": 25.0,
    "kr_yd": 25.0,
    "kr_ypa": 25.0,
+   "off_snp": 11.0,
    "pass_rush_yd": 16.0,
    "penalty": 1.0,
    "penalty_yd": 15.0,
-   "pos_rank_half_ppr": 50.0,
-   "pos_rank_ppr": 51.0,
-   "pos_rank_std": 47.0,
+   "pos_rank_half_ppr": 49.0,
+   "pos_rank_ppr": 54.0,
+   "pos_rank_std": 46.0,
    "pts_half_ppr": 1.6,
    "pts_ppr": 1.6,
    "pts_std": 1.6,
@@ -2348,7 +2501,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
    "rush_yd": 16.0,
-   "rush_ypa": 2.67
+   "rush_ypa": 2.67,
+   "st_snp": 5.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -2359,7 +2516,7 @@
    "WR"
   ],
   "first_name": "Pat",
-  "last_modified": 1796605731978,
+  "last_modified": 1796656135136,
   "last_name": "Bryant",
   "opponent": "MIA",
   "player_id": "12492",
@@ -2374,6 +2531,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 100.0,
+   "off_snp": 46.0,
    "pos_rank_half_ppr": 3.0,
    "pos_rank_ppr": 2.0,
    "pos_rank_std": 4.0,
@@ -2397,7 +2555,10 @@
    "rec_yd": 115.0,
    "rec_ypr": 14.38,
    "rec_ypt": 14.38,
-   "rush_rec_yd": 115.0
+   "rush_rec_yd": 115.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -2408,7 +2569,7 @@
    "QB"
   ],
   "first_name": "Kyle",
-  "last_modified": 1796601664292,
+  "last_modified": 1796656135292,
   "last_name": "McCord",
   "opponent": "DEN",
   "player_id": "12494",
@@ -2420,6 +2581,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_pass_yd": 64.0,
+   "off_snp": 50.0,
    "pass_air_yd": 86.0,
    "pass_att": 25.0,
    "pass_cmp": 15.0,
@@ -2435,9 +2597,9 @@
    "pass_yd": 162.0,
    "pass_ypa": 6.48,
    "pass_ypc": 10.8,
-   "pos_rank_half_ppr": 22.0,
-   "pos_rank_ppr": 22.0,
-   "pos_rank_std": 22.0,
+   "pos_rank_half_ppr": 24.0,
+   "pos_rank_ppr": 24.0,
+   "pos_rank_std": 24.0,
    "pts_half_ppr": 10.78,
    "pts_ppr": 10.78,
    "pts_std": 10.78,
@@ -2447,7 +2609,10 @@
    "rush_lng": 3.0,
    "rush_rec_yd": 3.0,
    "rush_yd": 3.0,
-   "rush_ypa": 3.0
+   "rush_ypa": 3.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -2458,7 +2623,7 @@
    "RB"
   ],
   "first_name": "Ollie",
-  "last_modified": 1796605732183,
+  "last_modified": 1796656135289,
   "last_name": "Gordon II",
   "opponent": "DEN",
   "player_id": "12495",
@@ -2471,10 +2636,11 @@
    "gs": 1.0,
    "h1_rec_yd": 4.0,
    "h1_rush_yd": 32.0,
+   "off_snp": 17.0,
    "pass_rush_yd": 32.0,
-   "pos_rank_half_ppr": 30.0,
-   "pos_rank_ppr": 30.0,
-   "pos_rank_std": 31.0,
+   "pos_rank_half_ppr": 33.0,
+   "pos_rank_ppr": 33.0,
+   "pos_rank_std": 34.0,
    "pts_half_ppr": 4.6,
    "pts_ppr": 5.6,
    "pts_std": 3.6,
@@ -2496,7 +2662,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -5.0,
    "rush_yd": 32.0,
-   "rush_ypa": 4.57
+   "rush_ypa": 4.57,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -2507,7 +2676,7 @@
    "WR"
   ],
   "first_name": "Tai",
-  "last_modified": 1796605732359,
+  "last_modified": 1796656135572,
   "last_name": "Felton",
   "opponent": "CAR",
   "player_id": "12496",
@@ -2524,10 +2693,11 @@
    "kr_lng": 24.0,
    "kr_yd": 24.0,
    "kr_ypa": 24.0,
+   "off_snp": 37.0,
    "pass_rush_yd": 22.0,
-   "pos_rank_half_ppr": 38.0,
-   "pos_rank_ppr": 39.0,
-   "pos_rank_std": 35.0,
+   "pos_rank_half_ppr": 40.0,
+   "pos_rank_ppr": 43.0,
+   "pos_rank_std": 38.0,
    "pr": 1.0,
    "pts_half_ppr": 7.0,
    "pts_ppr": 8.5,
@@ -2551,7 +2721,11 @@
    "rush_lng": 22.0,
    "rush_rec_yd": 55.0,
    "rush_yd": 22.0,
-   "rush_ypa": 22.0
+   "rush_ypa": 22.0,
+   "st_snp": 10.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -2562,7 +2736,7 @@
    "WR"
   ],
   "first_name": "Elic",
-  "last_modified": 1796589607724,
+  "last_modified": 1796656143928,
   "last_name": "Ayomanor",
   "opponent": "WAS",
   "player_id": "12499",
@@ -2573,9 +2747,10 @@
    "bonus_rec_wr": 2.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 44.0,
+   "pos_rank_half_ppr": 26.0,
+   "pos_rank_ppr": 31.0,
+   "pos_rank_std": 24.0,
    "pts_half_ppr": 9.4,
    "pts_ppr": 10.4,
    "pts_std": 8.4,
@@ -2593,7 +2768,10 @@
    "rec_yd": 24.0,
    "rec_ypr": 12.0,
    "rec_ypt": 12.0,
-   "rush_rec_yd": 24.0
+   "rush_rec_yd": 24.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -2604,7 +2782,7 @@
    "WR"
   ],
   "first_name": "Matthew",
-  "last_modified": 1796594932263,
+  "last_modified": 1796656138120,
   "last_name": "Golden",
   "opponent": "NO",
   "player_id": "12501",
@@ -2620,9 +2798,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 16.0,
-   "pos_rank_half_ppr": 5.0,
-   "pos_rank_ppr": 5.0,
-   "pos_rank_std": 4.0,
+   "off_snp": 44.0,
+   "pos_rank_half_ppr": 7.0,
+   "pos_rank_ppr": 6.0,
+   "pos_rank_std": 6.0,
    "pts_half_ppr": 22.6,
    "pts_ppr": 25.6,
    "pts_std": 19.6,
@@ -2643,7 +2822,10 @@
    "rec_yd": 136.0,
    "rec_ypr": 22.67,
    "rec_ypt": 15.11,
-   "rush_rec_yd": 136.0
+   "rush_rec_yd": 136.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -2654,7 +2836,7 @@
    "RB"
   ],
   "first_name": "Kaleb",
-  "last_modified": 1796591349374,
+  "last_modified": 1796656138118,
   "last_name": "Johnson",
   "opponent": "NO",
   "player_id": "12504",
@@ -2663,10 +2845,11 @@
    "bonus_fd_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 6.0,
    "pass_rush_yd": 12.0,
-   "pos_rank_half_ppr": 31.0,
-   "pos_rank_ppr": 37.0,
-   "pos_rank_std": 31.0,
+   "pos_rank_half_ppr": 56.0,
+   "pos_rank_ppr": 59.0,
+   "pos_rank_std": 51.0,
    "pts_half_ppr": 1.2,
    "pts_ppr": 1.2,
    "pts_std": 1.2,
@@ -2678,7 +2861,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
    "rush_yd": 12.0,
-   "rush_ypa": 2.4
+   "rush_ypa": 2.4,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -2738,7 +2924,7 @@
    "RB"
   ],
   "first_name": "Omarion",
-  "last_modified": 1796594936130,
+  "last_modified": 1796656141745,
   "last_name": "Hampton",
   "opponent": "TB",
   "player_id": "12507",
@@ -2749,10 +2935,11 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 38.0,
+   "off_snp": 29.0,
    "pass_rush_yd": 49.0,
-   "pos_rank_half_ppr": 23.0,
-   "pos_rank_ppr": 26.0,
-   "pos_rank_std": 22.0,
+   "pos_rank_half_ppr": 32.0,
+   "pos_rank_ppr": 35.0,
+   "pos_rank_std": 31.0,
    "pts_half_ppr": 4.9,
    "pts_ppr": 4.9,
    "pts_std": 4.9,
@@ -2765,7 +2952,10 @@
    "rush_tkl_loss": 3.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": 49.0,
-   "rush_ypa": 3.06
+   "rush_ypa": 3.06,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -2776,7 +2966,7 @@
    "WR"
   ],
   "first_name": "Tre'",
-  "last_modified": 1796623741112,
+  "last_modified": 1796656141774,
   "last_name": "Harris",
   "opponent": "TB",
   "player_id": "12509",
@@ -2786,6 +2976,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
+   "off_snp": 32.0,
    "pos_rank_half_ppr": 76.0,
    "pos_rank_ppr": 74.0,
    "pos_rank_std": 83.0,
@@ -2802,7 +2993,10 @@
    "rec_yd": 9.0,
    "rec_ypr": 4.5,
    "rec_ypt": 3.0,
-   "rush_rec_yd": 9.0
+   "rush_rec_yd": 9.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -2867,7 +3061,7 @@
    "WR"
   ],
   "first_name": "Emeka",
-  "last_modified": 1796594935878,
+  "last_modified": 1796656141576,
   "last_name": "Egbuka",
   "opponent": "LAC",
   "player_id": "12514",
@@ -2880,14 +3074,15 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 25.0,
+   "off_snp": 46.0,
    "pass_att": 1.0,
    "pass_inc": 1.0,
    "pass_rtg": 39.6,
    "penalty": 1.0,
    "penalty_yd": 5.0,
-   "pos_rank_half_ppr": 23.0,
-   "pos_rank_ppr": 21.0,
-   "pos_rank_std": 24.0,
+   "pos_rank_half_ppr": 32.0,
+   "pos_rank_ppr": 29.0,
+   "pos_rank_std": 34.0,
    "pts_half_ppr": 8.2,
    "pts_ppr": 10.7,
    "pts_std": 5.7,
@@ -2905,7 +3100,10 @@
    "rec_yd": 57.0,
    "rec_ypr": 11.4,
    "rec_ypt": 8.14,
-   "rush_rec_yd": 57.0
+   "rush_rec_yd": 57.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -2962,7 +3160,7 @@
    "WR"
   ],
   "first_name": "Xavier",
-  "last_modified": 1796589488247,
+  "last_modified": 1796656143940,
   "last_name": "Restrepo",
   "opponent": "WAS",
   "player_id": "12520",
@@ -2973,9 +3171,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 11.0,
-   "pos_rank_half_ppr": 17.0,
-   "pos_rank_ppr": 15.0,
-   "pos_rank_std": 21.0,
+   "off_snp": 37.0,
+   "pos_rank_half_ppr": 31.0,
+   "pos_rank_ppr": 24.0,
+   "pos_rank_std": 41.0,
    "pts_half_ppr": 8.4,
    "pts_ppr": 11.9,
    "pts_std": 4.9,
@@ -2992,7 +3191,11 @@
    "rec_yd": 49.0,
    "rec_ypr": 7.0,
    "rec_ypt": 7.0,
-   "rush_rec_yd": 49.0
+   "rush_rec_yd": 49.0,
+   "st_snp": 11.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -3003,7 +3206,7 @@
    "QB"
   ],
   "first_name": "Cam",
-  "last_modified": 1796590917333,
+  "last_modified": 1796656143946,
   "last_name": "Ward",
   "opponent": "WAS",
   "player_id": "12522",
@@ -3018,6 +3221,7 @@
    "gs": 1.0,
    "h1_pass_yd": 208.0,
    "h1_rush_yd": 7.0,
+   "off_snp": 71.0,
    "pass_air_yd": 134.0,
    "pass_att": 25.0,
    "pass_cmp": 19.0,
@@ -3037,9 +3241,9 @@
    "pass_yd": 285.0,
    "pass_ypa": 11.4,
    "pass_ypc": 15.0,
-   "pos_rank_half_ppr": 1.0,
-   "pos_rank_ppr": 1.0,
-   "pos_rank_std": 1.0,
+   "pos_rank_half_ppr": 2.0,
+   "pos_rank_ppr": 2.0,
+   "pos_rank_std": 2.0,
    "pts_half_ppr": 26.1,
    "pts_ppr": 26.1,
    "pts_std": 26.1,
@@ -3051,7 +3255,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 3.0,
    "rush_yd": 7.0,
-   "rush_ypa": 1.17
+   "rush_ypa": 1.17,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -3126,7 +3333,7 @@
    "WR"
   ],
   "first_name": "Tetairoa",
-  "last_modified": 1796603174714,
+  "last_modified": 1796656135765,
   "last_name": "McMillan",
   "opponent": "MIN",
   "player_id": "12526",
@@ -3138,6 +3345,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 17.0,
+   "off_snp": 51.0,
    "pos_rank_half_ppr": 8.0,
    "pos_rank_ppr": 10.0,
    "pos_rank_std": 7.0,
@@ -3160,7 +3368,10 @@
    "rec_yd": 94.0,
    "rec_ypr": 18.8,
    "rec_ypt": 9.4,
-   "rush_rec_yd": 94.0
+   "rush_rec_yd": 94.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -3171,7 +3382,7 @@
    "RB"
   ],
   "first_name": "Jacory",
-  "last_modified": 1796591337466,
+  "last_modified": 1796656144038,
   "last_name": "Croskey-Merritt",
   "opponent": "TEN",
   "player_id": "12533",
@@ -3185,10 +3396,11 @@
    "gs": 1.0,
    "h1_rec_yd": 4.0,
    "h1_rush_yd": 13.0,
+   "off_snp": 30.0,
    "pass_rush_yd": 45.0,
-   "pos_rank_half_ppr": 8.0,
-   "pos_rank_ppr": 8.0,
-   "pos_rank_std": 7.0,
+   "pos_rank_half_ppr": 16.0,
+   "pos_rank_ppr": 16.0,
+   "pos_rank_std": 15.0,
    "pts_half_ppr": 11.4,
    "pts_ppr": 11.9,
    "pts_std": 10.9,
@@ -3210,7 +3422,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 3.0,
    "rush_yd": 45.0,
-   "rush_ypa": 3.21
+   "rush_ypa": 3.21,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -3356,7 +3571,7 @@
    "WR"
   ],
   "first_name": "Jordan",
-  "last_modified": 1796589977374,
+  "last_modified": 1796656138600,
   "last_name": "Watkins",
   "opponent": "NYG",
   "player_id": "12634",
@@ -3372,10 +3587,11 @@
    "kr_lng": 32.0,
    "kr_yd": 49.0,
    "kr_ypa": 24.5,
+   "off_snp": 40.0,
    "pass_rush_yd": 9.0,
-   "pos_rank_half_ppr": 34.0,
-   "pos_rank_ppr": 35.0,
-   "pos_rank_std": 32.0,
+   "pos_rank_half_ppr": 47.0,
+   "pos_rank_ppr": 47.0,
+   "pos_rank_std": 45.0,
    "pts_half_ppr": 5.4,
    "pts_ppr": 6.9,
    "pts_std": 3.9,
@@ -3397,7 +3613,11 @@
    "rush_rec_yd": 39.0,
    "rush_rz_att": 1.0,
    "rush_yd": 9.0,
-   "rush_ypa": 9.0
+   "rush_ypa": 9.0,
+   "st_snp": 5.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -3447,7 +3667,7 @@
    "TE"
   ],
   "first_name": "Gavin",
-  "last_modified": 1796601344175,
+  "last_modified": 1796656135617,
   "last_name": "Bartholomew",
   "opponent": "CAR",
   "player_id": "12700",
@@ -3456,8 +3676,9 @@
    "bonus_rec_te": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 44.0,
-   "pos_rank_ppr": 44.0,
+   "off_snp": 15.0,
+   "pos_rank_half_ppr": 50.0,
+   "pos_rank_ppr": 50.0,
    "pos_rank_std": 999.0,
    "pts_half_ppr": 0.5,
    "pts_ppr": 1.0,
@@ -3465,7 +3686,11 @@
    "rec_0_4": 1.0,
    "rec_air_yd": -2.0,
    "rec_tgt": 2.0,
-   "rec_yar": 2.0
+   "rec_yar": 2.0,
+   "st_snp": 12.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -3476,7 +3701,7 @@
    "K"
   ],
   "first_name": "Andy",
-  "last_modified": 1796601943190,
+  "last_modified": 1796656137897,
   "last_name": "Borregales",
   "opponent": "BUF",
   "player_id": "12713",
@@ -3501,6 +3726,10 @@
    "pts_half_ppr": 17.0,
    "pts_ppr": 17.0,
    "pts_std": 17.0,
+   "st_snp": 13.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0,
    "xpa": 2.0,
    "xpm": 2.0
   },
@@ -3557,7 +3786,7 @@
    "RB"
   ],
   "first_name": "Phil",
-  "last_modified": 1796589644751,
+  "last_modified": 1796656138461,
   "last_name": "Mafah",
   "opponent": "SF",
   "player_id": "12738",
@@ -3567,10 +3796,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": 13.0,
+   "off_snp": 8.0,
    "pass_rush_yd": 21.0,
-   "pos_rank_half_ppr": 25.0,
-   "pos_rank_ppr": 25.0,
-   "pos_rank_std": 24.0,
+   "pos_rank_half_ppr": 44.0,
+   "pos_rank_ppr": 48.0,
+   "pos_rank_std": 43.0,
    "pts_half_ppr": 2.1,
    "pts_ppr": 2.1,
    "pts_std": 2.1,
@@ -3580,7 +3810,11 @@
    "rush_rec_yd": 21.0,
    "rush_rz_att": 3.0,
    "rush_yd": 21.0,
-   "rush_ypa": 3.5
+   "rush_ypa": 3.5,
+   "st_snp": 2.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -3591,7 +3825,7 @@
    "WR"
   ],
   "first_name": "Josh",
-  "last_modified": 1796612943868,
+  "last_modified": 1796656141022,
   "last_name": "Kelly",
   "opponent": "PIT",
   "player_id": "12848",
@@ -3600,9 +3834,10 @@
    "bonus_rec_wr": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 86.0,
-   "pos_rank_ppr": 86.0,
-   "pos_rank_std": 86.0,
+   "off_snp": 5.0,
+   "pos_rank_half_ppr": 87.0,
+   "pos_rank_ppr": 87.0,
+   "pos_rank_std": 87.0,
    "pts_half_ppr": 1.2,
    "pts_ppr": 1.7,
    "pts_std": 0.7,
@@ -3615,7 +3850,11 @@
    "rec_yd": 7.0,
    "rec_ypr": 7.0,
    "rec_ypt": 7.0,
-   "rush_rec_yd": 7.0
+   "rush_rec_yd": 7.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -3626,7 +3865,7 @@
    "K"
   ],
   "first_name": "Ryan",
-  "last_modified": 1796598633410,
+  "last_modified": 1796656135708,
   "last_name": "Fitzgerald",
   "opponent": "MIN",
   "player_id": "12961",
@@ -3646,7 +3885,11 @@
    "pos_rank_std": 999.0,
    "pts_half_ppr": 3.0,
    "pts_ppr": 3.0,
-   "pts_std": 3.0
+   "pts_std": 3.0,
+   "st_snp": 4.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -3685,7 +3928,7 @@
    "WR"
   ],
   "first_name": "Darius",
-  "last_modified": 1796605728055,
+  "last_modified": 1796656132354,
   "last_name": "Cooper",
   "opponent": "ARI",
   "player_id": "13150",
@@ -3697,8 +3940,9 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 9.0,
-   "pos_rank_half_ppr": 24.0,
-   "pos_rank_ppr": 25.0,
+   "off_snp": 38.0,
+   "pos_rank_half_ppr": 25.0,
+   "pos_rank_ppr": 26.0,
    "pos_rank_std": 20.0,
    "pts_half_ppr": 10.0,
    "pts_ppr": 11.0,
@@ -3716,7 +3960,11 @@
    "rec_ypr": 15.0,
    "rec_ypt": 6.0,
    "rush_rec_yd": 30.0,
-   "st_tkl_solo": 1.0
+   "st_snp": 18.0,
+   "st_tkl_solo": 1.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -3727,7 +3975,7 @@
    "WR"
   ],
   "first_name": "Max",
-  "last_modified": 1796615684337,
+  "last_modified": 1796656140908,
   "last_name": "Hurleman",
   "opponent": "HOU",
   "player_id": "13200",
@@ -3742,6 +3990,7 @@
    "kr_lng": 27.0,
    "kr_yd": 48.0,
    "kr_ypa": 24.0,
+   "off_snp": 11.0,
    "pos_rank_half_ppr": 43.0,
    "pos_rank_ppr": 44.0,
    "pos_rank_std": 35.0,
@@ -3763,7 +4012,11 @@
    "rec_yd": 56.0,
    "rec_ypr": 28.0,
    "rec_ypt": 18.67,
-   "rush_rec_yd": 56.0
+   "rush_rec_yd": 56.0,
+   "st_snp": 6.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -3828,7 +4081,7 @@
    "WR"
   ],
   "first_name": "Germie",
-  "last_modified": 1796620141492,
+  "last_modified": 1796656140880,
   "last_name": "Bernard",
   "opponent": "HOU",
   "player_id": "13274",
@@ -3839,6 +4092,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": -4.0,
+   "off_snp": 44.0,
    "pass_rush_yd": -4.0,
    "pos_rank_half_ppr": 90.0,
    "pos_rank_ppr": 90.0,
@@ -3863,7 +4117,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": -4.0,
-   "rush_ypa": -4.0
+   "rush_ypa": -4.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -3923,7 +4180,7 @@
    "WR"
   ],
   "first_name": "Carnell",
-  "last_modified": 1796591337253,
+  "last_modified": 1796656143892,
   "last_name": "Tate",
   "opponent": "WAS",
   "player_id": "13279",
@@ -3939,9 +4196,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 174.0,
-   "pos_rank_half_ppr": 1.0,
-   "pos_rank_ppr": 1.0,
-   "pos_rank_std": 2.0,
+   "off_snp": 64.0,
+   "pos_rank_half_ppr": 2.0,
+   "pos_rank_ppr": 3.0,
+   "pos_rank_std": 3.0,
    "pts_half_ppr": 27.7,
    "pts_ppr": 30.7,
    "pts_std": 24.7,
@@ -3963,7 +4221,10 @@
    "rec_yd": 187.0,
    "rec_ypr": 31.17,
    "rec_ypt": 20.78,
-   "rush_rec_yd": 187.0
+   "rush_rec_yd": 187.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -3974,7 +4235,7 @@
    "WR"
   ],
   "first_name": "Jordyn",
-  "last_modified": 1796583952132,
+  "last_modified": 1796656137963,
   "last_name": "Tyson",
   "opponent": "GB",
   "player_id": "13281",
@@ -3985,9 +4246,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 38.0,
-   "pos_rank_half_ppr": 14.0,
-   "pos_rank_ppr": 13.0,
-   "pos_rank_std": 12.0,
+   "off_snp": 42.0,
+   "pos_rank_half_ppr": 49.0,
+   "pos_rank_ppr": 53.0,
+   "pos_rank_std": 46.0,
    "pts_half_ppr": 4.8,
    "pts_ppr": 5.8,
    "pts_std": 3.8,
@@ -4003,7 +4265,10 @@
    "rec_yd": 38.0,
    "rec_ypr": 19.0,
    "rec_ypt": 19.0,
-   "rush_rec_yd": 38.0
+   "rush_rec_yd": 38.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -4057,7 +4322,7 @@
    "WR"
   ],
   "first_name": "Malachi",
-  "last_modified": 1796590539241,
+  "last_modified": 1796656138527,
   "last_name": "Fields",
   "opponent": "SF",
   "player_id": "13285",
@@ -4068,9 +4333,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 6.0,
-   "pos_rank_half_ppr": 28.0,
-   "pos_rank_ppr": 29.0,
-   "pos_rank_std": 30.0,
+   "off_snp": 52.0,
+   "pos_rank_half_ppr": 60.0,
+   "pos_rank_ppr": 61.0,
+   "pos_rank_std": 60.0,
    "pts_half_ppr": 3.4,
    "pts_ppr": 4.4,
    "pts_std": 2.4,
@@ -4087,7 +4353,10 @@
    "rec_yd": 24.0,
    "rec_ypr": 12.0,
    "rec_ypt": 3.43,
-   "rush_rec_yd": 24.0
+   "rush_rec_yd": 24.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -4098,7 +4367,7 @@
    "RB"
   ],
   "first_name": "Nicholas",
-  "last_modified": 1796587385477,
+  "last_modified": 1796656143894,
   "last_name": "Singleton",
   "opponent": "WAS",
   "player_id": "13288",
@@ -4107,10 +4376,11 @@
    "bonus_fd_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 4.0,
    "pass_rush_yd": 4.0,
-   "pos_rank_half_ppr": 33.0,
-   "pos_rank_ppr": 33.0,
-   "pos_rank_std": 33.0,
+   "pos_rank_half_ppr": 61.0,
+   "pos_rank_ppr": 61.0,
+   "pos_rank_std": 60.0,
    "pts_half_ppr": 0.4,
    "pts_ppr": 0.4,
    "pts_std": 0.4,
@@ -4120,7 +4390,10 @@
    "rush_rec_yd": 4.0,
    "rush_rz_att": 1.0,
    "rush_yd": 4.0,
-   "rush_ypa": 4.0
+   "rush_ypa": 4.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -4131,7 +4404,7 @@
    "WR"
   ],
   "first_name": "Makai",
-  "last_modified": 1796605728086,
+  "last_modified": 1796656132375,
   "last_name": "Lemon",
   "opponent": "ARI",
   "player_id": "13294",
@@ -4143,9 +4416,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 3.0,
-   "pos_rank_half_ppr": 51.0,
-   "pos_rank_ppr": 50.0,
-   "pos_rank_std": 58.0,
+   "off_snp": 50.0,
+   "pos_rank_half_ppr": 59.0,
+   "pos_rank_ppr": 56.0,
+   "pos_rank_std": 66.0,
    "pts_half_ppr": 3.6,
    "pts_ppr": 5.1,
    "pts_std": 2.1,
@@ -4162,7 +4436,10 @@
    "rec_yd": 21.0,
    "rec_ypr": 7.0,
    "rec_ypt": 5.25,
-   "rush_rec_yd": 21.0
+   "rush_rec_yd": 21.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -4173,7 +4450,7 @@
    "WR"
   ],
   "first_name": "Caleb",
-  "last_modified": 1796605732148,
+  "last_modified": 1796656135262,
   "last_name": "Douglas",
   "opponent": "DEN",
   "player_id": "13296",
@@ -4185,9 +4462,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 54.0,
-   "pos_rank_half_ppr": 28.0,
-   "pos_rank_ppr": 26.0,
-   "pos_rank_std": 30.0,
+   "off_snp": 35.0,
+   "pos_rank_half_ppr": 29.0,
+   "pos_rank_ppr": 27.0,
+   "pos_rank_std": 31.0,
    "pts_half_ppr": 9.0,
    "pts_ppr": 11.0,
    "pts_std": 7.0,
@@ -4203,7 +4481,10 @@
    "rec_yd": 70.0,
    "rec_ypr": 17.5,
    "rec_ypt": 11.67,
-   "rush_rec_yd": 70.0
+   "rush_rec_yd": 70.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -4214,7 +4495,7 @@
    "WR"
   ],
   "first_name": "Reggie",
-  "last_modified": 1796605727790,
+  "last_modified": 1796656132163,
   "last_name": "Virgil",
   "opponent": "PHI",
   "player_id": "13297",
@@ -4227,6 +4508,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
+   "off_snp": 46.0,
    "pos_rank_half_ppr": 5.0,
    "pos_rank_ppr": 7.0,
    "pos_rank_std": 5.0,
@@ -4248,7 +4530,10 @@
    "rec_yd": 114.0,
    "rec_ypr": 57.0,
    "rec_ypt": 22.8,
-   "rush_rec_yd": 114.0
+   "rush_rec_yd": 114.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -4351,7 +4636,7 @@
    "TE"
   ],
   "first_name": "Marlin",
-  "last_modified": 1796612984114,
+  "last_modified": 1796656141020,
   "last_name": "Klein",
   "opponent": "PIT",
   "player_id": "13307",
@@ -4362,9 +4647,10 @@
    "bonus_rec_te": 2.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 12.0,
-   "pos_rank_ppr": 13.0,
-   "pos_rank_std": 11.0,
+   "off_snp": 32.0,
+   "pos_rank_half_ppr": 13.0,
+   "pos_rank_ppr": 14.0,
+   "pos_rank_std": 12.0,
    "pts_half_ppr": 8.2,
    "pts_ppr": 9.2,
    "pts_std": 7.2,
@@ -4382,7 +4668,11 @@
    "rec_yd": 12.0,
    "rec_ypr": 6.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 12.0
+   "rush_rec_yd": 12.0,
+   "st_snp": 4.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -4393,7 +4683,7 @@
    "TE"
   ],
   "first_name": "Bauer",
-  "last_modified": 1796581942322,
+  "last_modified": 1796656141605,
   "last_name": "Sharp",
   "opponent": "LAC",
   "player_id": "13308",
@@ -4404,9 +4694,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 15.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 21.0,
+   "pos_rank_half_ppr": 38.0,
+   "pos_rank_ppr": 38.0,
+   "pos_rank_std": 35.0,
    "pts_half_ppr": 2.0,
    "pts_ppr": 2.5,
    "pts_std": 1.5,
@@ -4420,7 +4711,11 @@
    "rec_yd": 15.0,
    "rec_ypr": 15.0,
    "rec_ypt": 15.0,
-   "rush_rec_yd": 15.0
+   "rush_rec_yd": 15.0,
+   "st_snp": 11.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -4431,7 +4726,7 @@
    "WR"
   ],
   "first_name": "Chris",
-  "last_modified": 1796605732174,
+  "last_modified": 1796656135283,
   "last_name": "Bell",
   "opponent": "DEN",
   "player_id": "13311",
@@ -4443,9 +4738,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": -11.0,
+   "off_snp": 37.0,
    "pass_rush_yd": -4.0,
-   "pos_rank_half_ppr": 26.0,
-   "pos_rank_ppr": 31.0,
+   "pos_rank_half_ppr": 27.0,
+   "pos_rank_ppr": 33.0,
    "pos_rank_std": 22.0,
    "pts_half_ppr": 9.4,
    "pts_ppr": 9.9,
@@ -4466,7 +4762,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -11.0,
    "rush_yd": -4.0,
-   "rush_ypa": -2.0
+   "rush_ypa": -2.0,
+   "st_snp": 8.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -4477,7 +4777,7 @@
    "WR"
   ],
   "first_name": "Ted",
-  "last_modified": 1796594935969,
+  "last_modified": 1796656141645,
   "last_name": "Hurst III",
   "opponent": "LAC",
   "player_id": "13317",
@@ -4489,9 +4789,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 20.0,
-   "pos_rank_half_ppr": 37.0,
-   "pos_rank_ppr": 39.0,
-   "pos_rank_std": 35.0,
+   "off_snp": 39.0,
+   "pos_rank_half_ppr": 50.0,
+   "pos_rank_ppr": 54.0,
+   "pos_rank_std": 47.0,
    "pts_half_ppr": 4.7,
    "pts_ppr": 5.7,
    "pts_std": 3.7,
@@ -4505,7 +4806,10 @@
    "rec_yd": 37.0,
    "rec_ypr": 18.5,
    "rec_ypt": 12.33,
-   "rush_rec_yd": 37.0
+   "rush_rec_yd": 37.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -4516,7 +4820,7 @@
    "WR"
   ],
   "first_name": "Zachariah",
-  "last_modified": 1796652532676,
+  "last_modified": 1796656132353,
   "last_name": "Branch",
   "opponent": "DET",
   "player_id": "13320",
@@ -4559,7 +4863,7 @@
    "st_snp": 3.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -4629,7 +4933,7 @@
    "WR"
   ],
   "first_name": "Kevin",
-  "last_modified": 1796601583972,
+  "last_modified": 1796656135230,
   "last_name": "Coleman Jr.",
   "opponent": "DEN",
   "player_id": "13338",
@@ -4639,9 +4943,10 @@
    "bonus_rec_wr": 2.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 23.0,
+   "pos_rank_half_ppr": 66.0,
+   "pos_rank_ppr": 64.0,
+   "pos_rank_std": 67.0,
    "pts_half_ppr": 2.9,
    "pts_ppr": 3.9,
    "pts_std": 1.9,
@@ -4656,7 +4961,10 @@
    "rec_yd": 19.0,
    "rec_ypr": 9.5,
    "rec_ypt": 6.33,
-   "rush_rec_yd": 19.0
+   "rush_rec_yd": 19.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -4667,7 +4975,7 @@
    "RB"
   ],
   "first_name": "Jonah",
-  "last_modified": 1796605731959,
+  "last_modified": 1796656135128,
   "last_name": "Coleman",
   "opponent": "MIA",
   "player_id": "13345",
@@ -4681,9 +4989,10 @@
    "gs": 1.0,
    "h1_rec_yd": 3.0,
    "h1_rush_yd": 40.0,
+   "off_snp": 41.0,
    "pass_rush_yd": 90.0,
    "pos_rank_half_ppr": 7.0,
-   "pos_rank_ppr": 8.0,
+   "pos_rank_ppr": 9.0,
    "pos_rank_std": 7.0,
    "pts_half_ppr": 15.8,
    "pts_ppr": 16.3,
@@ -4708,7 +5017,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 3.0,
    "rush_yd": 90.0,
-   "rush_ypa": 5.0
+   "rush_ypa": 5.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -4763,7 +5075,7 @@
    "TE"
   ],
   "first_name": "Eli",
-  "last_modified": 1796602200597,
+  "last_modified": 1796656132302,
   "last_name": "Stowers",
   "opponent": "ARI",
   "player_id": "13349",
@@ -4776,9 +5088,10 @@
    "h1_rec_yd": 6.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
-   "pos_rank_half_ppr": 26.0,
-   "pos_rank_ppr": 24.0,
-   "pos_rank_std": 31.0,
+   "off_snp": 12.0,
+   "pos_rank_half_ppr": 29.0,
+   "pos_rank_ppr": 27.0,
+   "pos_rank_std": 34.0,
    "pts_half_ppr": 3.2,
    "pts_idp": 2.0,
    "pts_ppr": 4.7,
@@ -4794,7 +5107,11 @@
    "rec_yd": 17.0,
    "rec_ypr": 5.67,
    "rec_ypt": 4.25,
-   "rush_rec_yd": 17.0
+   "rush_rec_yd": 17.0,
+   "st_snp": 10.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -4852,7 +5169,7 @@
    "RB"
   ],
   "first_name": "Jam",
-  "last_modified": 1796652532676,
+  "last_modified": 1796656132353,
   "last_name": "Miller",
   "opponent": "DET",
   "player_id": "13403",
@@ -4881,7 +5198,7 @@
    "st_snp": 6.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -4892,7 +5209,7 @@
    "RB"
   ],
   "first_name": "Kaytron",
-  "last_modified": 1796601453926,
+  "last_modified": 1796656135226,
   "last_name": "Allen",
   "opponent": "DEN",
   "player_id": "13405",
@@ -4902,10 +5219,11 @@
    "bonus_rec_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 14.0,
    "pass_rush_yd": 20.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 41.0,
+   "pos_rank_ppr": 40.0,
+   "pos_rank_std": 42.0,
    "pts_half_ppr": 2.6,
    "pts_ppr": 3.1,
    "pts_std": 2.1,
@@ -4923,7 +5241,11 @@
    "rush_lng": 12.0,
    "rush_rec_yd": 21.0,
    "rush_yd": 20.0,
-   "rush_ypa": 5.0
+   "rush_ypa": 5.0,
+   "st_snp": 17.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -5070,7 +5392,7 @@
    "RB"
   ],
   "first_name": "Kaelon",
-  "last_modified": 1796590983182,
+  "last_modified": 1796656138617,
   "last_name": "Black",
   "opponent": "NYG",
   "player_id": "13414",
@@ -5080,10 +5402,11 @@
    "bonus_rec_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 13.0,
    "pass_rush_yd": 25.0,
-   "pos_rank_half_ppr": 21.0,
-   "pos_rank_ppr": 21.0,
-   "pos_rank_std": 22.0,
+   "pos_rank_half_ppr": 37.0,
+   "pos_rank_ppr": 37.0,
+   "pos_rank_std": 37.0,
    "pts_half_ppr": 3.6,
    "pts_ppr": 4.1,
    "pts_std": 3.1,
@@ -5103,7 +5426,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -2.0,
    "rush_yd": 25.0,
-   "rush_ypa": 4.17
+   "rush_ypa": 4.17,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -5114,7 +5440,7 @@
    "WR"
   ],
   "first_name": "Bryce",
-  "last_modified": 1796591332091,
+  "last_modified": 1796656138013,
   "last_name": "Lance",
   "opponent": "GB",
   "player_id": "13420",
@@ -5128,12 +5454,17 @@
    "kr_lng": 32.0,
    "kr_yd": 167.0,
    "kr_ypa": 23.86,
-   "pos_rank_half_ppr": 56.0,
-   "pos_rank_ppr": 56.0,
-   "pos_rank_std": 56.0,
+   "off_snp": 3.0,
+   "pos_rank_half_ppr": 94.0,
+   "pos_rank_ppr": 94.0,
+   "pos_rank_std": 94.0,
    "pts_half_ppr": -2.0,
    "pts_ppr": -2.0,
-   "pts_std": -2.0
+   "pts_std": -2.0,
+   "st_snp": 10.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -5144,7 +5475,7 @@
    "TE"
   ],
   "first_name": "Eli",
-  "last_modified": 1796605736038,
+  "last_modified": 1796656137912,
   "last_name": "Raridon",
   "opponent": "BUF",
   "player_id": "13421",
@@ -5158,9 +5489,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 61.0,
-   "pos_rank_half_ppr": 4.0,
-   "pos_rank_ppr": 4.0,
-   "pos_rank_std": 2.0,
+   "off_snp": 39.0,
+   "pos_rank_half_ppr": 3.0,
+   "pos_rank_ppr": 3.0,
+   "pos_rank_std": 1.0,
    "pts_half_ppr": 13.1,
    "pts_ppr": 14.1,
    "pts_std": 12.1,
@@ -5179,7 +5511,11 @@
    "rec_yd": 61.0,
    "rec_ypr": 30.5,
    "rec_ypt": 20.33,
-   "rush_rec_yd": 61.0
+   "rush_rec_yd": 61.0,
+   "st_snp": 1.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -5232,7 +5568,7 @@
    "K"
   ],
   "first_name": "Trey",
-  "last_modified": 1796590875380,
+  "last_modified": 1796656138175,
   "last_name": "Smack",
   "opponent": "NO",
   "player_id": "13545",
@@ -5257,6 +5593,10 @@
    "pts_half_ppr": 18.0,
    "pts_ppr": 18.0,
    "pts_std": 18.0,
+   "st_snp": 15.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0,
    "xpa": 3.0,
    "xpm": 3.0
   },
@@ -5269,7 +5609,7 @@
    "RB"
   ],
   "first_name": "Gregory",
-  "last_modified": 1796589452673,
+  "last_modified": 1796656138484,
   "last_name": "Desrosiers Jr.",
   "opponent": "SF",
   "player_id": "13603",
@@ -5284,10 +5624,11 @@
    "kr_lng": 22.0,
    "kr_yd": 22.0,
    "kr_ypa": 22.0,
+   "off_snp": 5.0,
    "pass_rush_yd": 4.0,
-   "pos_rank_half_ppr": 30.0,
-   "pos_rank_ppr": 28.0,
-   "pos_rank_std": 30.0,
+   "pos_rank_half_ppr": 57.0,
+   "pos_rank_ppr": 53.0,
+   "pos_rank_std": 57.0,
    "pts_half_ppr": 1.2,
    "pts_ppr": 1.7,
    "pts_std": 0.7,
@@ -5305,7 +5646,11 @@
    "rush_lng": 3.0,
    "rush_rec_yd": 7.0,
    "rush_yd": 4.0,
-   "rush_ypa": 2.0
+   "rush_ypa": 2.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -5316,7 +5661,7 @@
    "WR"
   ],
   "first_name": "Harrison",
-  "last_modified": 1796605727747,
+  "last_modified": 1796656132145,
   "last_name": "Wallace III",
   "opponent": "PHI",
   "player_id": "13670",
@@ -5330,6 +5675,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 46.0,
+   "off_snp": 51.0,
    "pos_rank_half_ppr": 13.0,
    "pos_rank_ppr": 11.0,
    "pos_rank_std": 15.0,
@@ -5350,7 +5696,10 @@
    "rec_yd": 114.0,
    "rec_ypr": 11.4,
    "rec_ypt": 11.4,
-   "rush_rec_yd": 114.0
+   "rush_rec_yd": 114.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -5361,7 +5710,7 @@
    "K"
   ],
   "first_name": "Dominic",
-  "last_modified": 1796589829590,
+  "last_modified": 1796656138464,
   "last_name": "Zvada",
   "opponent": "SF",
   "player_id": "13833",
@@ -5383,6 +5732,10 @@
    "pts_half_ppr": 4.0,
    "pts_ppr": 4.0,
    "pts_std": 4.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0,
    "xpa": 3.0,
    "xpm": 2.0,
    "xpmiss": 1.0
@@ -5396,7 +5749,7 @@
    "K"
   ],
   "first_name": "Drew",
-  "last_modified": 1796589989724,
+  "last_modified": 1796656144072,
   "last_name": "Stevens",
   "opponent": "TEN",
   "player_id": "13968",
@@ -5418,6 +5771,10 @@
    "pts_half_ppr": 10.0,
    "pts_ppr": 10.0,
    "pts_std": 10.0,
+   "st_snp": 8.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0,
    "xpa": 2.0,
    "xpm": 2.0
   },
@@ -5520,7 +5877,7 @@
    "WR"
   ],
   "first_name": "Keenan",
-  "last_modified": 1796594932357,
+  "last_modified": 1796656138661,
   "last_name": "Allen",
   "opponent": "NYG",
   "player_id": "1479",
@@ -5533,9 +5890,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 81.0,
-   "pos_rank_half_ppr": 6.0,
-   "pos_rank_ppr": 6.0,
-   "pos_rank_std": 7.0,
+   "off_snp": 43.0,
+   "pos_rank_half_ppr": 9.0,
+   "pos_rank_ppr": 8.0,
+   "pos_rank_std": 10.0,
    "pts_half_ppr": 19.4,
    "pts_ppr": 22.9,
    "pts_std": 15.9,
@@ -5555,7 +5913,10 @@
    "rec_yd": 99.0,
    "rec_ypr": 14.14,
    "rec_ypt": 14.14,
-   "rush_rec_yd": 99.0
+   "rush_rec_yd": 99.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -5606,7 +5967,7 @@
    "K"
   ],
   "first_name": "Chris",
-  "last_modified": 1796616563700,
+  "last_modified": 1796656140910,
   "last_name": "Boswell",
   "opponent": "HOU",
   "player_id": "1945",
@@ -5630,6 +5991,10 @@
    "pts_half_ppr": 7.0,
    "pts_ppr": 7.0,
    "pts_std": 7.0,
+   "st_snp": 6.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0,
    "xpa": 1.0,
    "xpm": 1.0
   },
@@ -5685,7 +6050,7 @@
    "WR"
   ],
   "first_name": "Mike",
-  "last_modified": 1796594932260,
+  "last_modified": 1796656138602,
   "last_name": "Evans",
   "opponent": "NYG",
   "player_id": "2216",
@@ -5697,11 +6062,12 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 28.0,
+   "off_snp": 45.0,
    "penalty": 1.0,
    "penalty_yd": 10.0,
-   "pos_rank_half_ppr": 26.0,
-   "pos_rank_ppr": 24.0,
-   "pos_rank_std": 26.0,
+   "pos_rank_half_ppr": 37.0,
+   "pos_rank_ppr": 35.0,
+   "pos_rank_std": 39.0,
    "pts_half_ppr": 7.4,
    "pts_ppr": 9.4,
    "pts_std": 5.4,
@@ -5717,7 +6083,10 @@
    "rec_yd": 54.0,
    "rec_ypr": 13.5,
    "rec_ypt": 9.0,
-   "rush_rec_yd": 54.0
+   "rush_rec_yd": 54.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -5728,7 +6097,7 @@
    "QB"
   ],
   "first_name": "Jameis",
-  "last_modified": 1796589765804,
+  "last_modified": 1796656138502,
   "last_name": "Winston",
   "opponent": "SF",
   "player_id": "2306",
@@ -5740,10 +6109,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": 1.0,
+   "off_snp": 3.0,
    "pass_rush_yd": 3.0,
-   "pos_rank_half_ppr": 15.0,
-   "pos_rank_ppr": 15.0,
-   "pos_rank_std": 15.0,
+   "pos_rank_half_ppr": 27.0,
+   "pos_rank_ppr": 27.0,
+   "pos_rank_std": 27.0,
    "pts_half_ppr": 6.3,
    "pts_ppr": 6.3,
    "pts_std": 6.3,
@@ -5756,7 +6126,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 1.0,
    "rush_yd": 3.0,
-   "rush_ypa": 1.5
+   "rush_ypa": 1.5,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -5767,7 +6140,7 @@
    "QB"
   ],
   "first_name": "Marcus",
-  "last_modified": 1796594936272,
+  "last_modified": 1796656144014,
   "last_name": "Mariota",
   "opponent": "TEN",
   "player_id": "2307",
@@ -5783,6 +6156,7 @@
    "gp": 1.0,
    "h1_pass_yd": 93.0,
    "h1_rush_yd": 31.0,
+   "off_snp": 44.0,
    "pass_air_yd": 146.0,
    "pass_att": 24.0,
    "pass_cmp": 14.0,
@@ -5797,9 +6171,9 @@
    "pass_yd": 240.0,
    "pass_ypa": 10.0,
    "pass_ypc": 17.14,
-   "pos_rank_half_ppr": 7.0,
-   "pos_rank_ppr": 7.0,
-   "pos_rank_std": 7.0,
+   "pos_rank_half_ppr": 13.0,
+   "pos_rank_ppr": 13.0,
+   "pos_rank_std": 13.0,
    "pts_half_ppr": 19.5,
    "pts_ppr": 19.5,
    "pts_std": 19.5,
@@ -5812,7 +6186,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 20.0,
    "rush_yd": 59.0,
-   "rush_ypa": 11.8
+   "rush_ypa": 11.8,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -5880,7 +6257,7 @@
    "WR"
   ],
   "first_name": "Stefon",
-  "last_modified": 1796586640003,
+  "last_modified": 1796656144026,
   "last_name": "Diggs",
   "opponent": "TEN",
   "player_id": "2449",
@@ -5891,9 +6268,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 9.0,
-   "pos_rank_half_ppr": 31.0,
-   "pos_rank_ppr": 31.0,
-   "pos_rank_std": 32.0,
+   "off_snp": 39.0,
+   "pos_rank_half_ppr": 51.0,
+   "pos_rank_ppr": 51.0,
+   "pos_rank_std": 53.0,
    "pts_half_ppr": 4.5,
    "pts_ppr": 6.0,
    "pts_std": 3.0,
@@ -5910,7 +6288,10 @@
    "rec_yd": 30.0,
    "rec_ypr": 10.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 30.0
+   "rush_rec_yd": 30.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -5921,7 +6302,7 @@
    "TE"
   ],
   "first_name": "Darren",
-  "last_modified": 1796605732524,
+  "last_modified": 1796656135710,
   "last_name": "Waller",
   "opponent": "MIN",
   "player_id": "2505",
@@ -5933,8 +6314,9 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 6.0,
-   "pos_rank_ppr": 6.0,
+   "off_snp": 35.0,
+   "pos_rank_half_ppr": 7.0,
+   "pos_rank_ppr": 7.0,
    "pos_rank_std": 7.0,
    "pts_half_ppr": 10.6,
    "pts_ppr": 12.1,
@@ -5953,7 +6335,10 @@
    "rec_yd": 31.0,
    "rec_ypr": 10.33,
    "rec_ypt": 10.33,
-   "rush_rec_yd": 31.0
+   "rush_rec_yd": 31.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -5964,7 +6349,7 @@
    "QB"
   ],
   "first_name": "Josh",
-  "last_modified": 1796593544029,
+  "last_modified": 1796656132219,
   "last_name": "Johnson",
   "opponent": "PHI",
   "player_id": "260",
@@ -5975,6 +6360,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_pass_yd": 6.0,
+   "off_snp": 4.0,
    "pass_air_yd": 5.0,
    "pass_att": 1.0,
    "pass_cmp": 1.0,
@@ -5985,13 +6371,16 @@
    "pass_yd": 6.0,
    "pass_ypa": 6.0,
    "pass_ypc": 6.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 31.0,
+   "pos_rank_ppr": 31.0,
+   "pos_rank_std": 31.0,
    "pts_half_ppr": 0.24,
    "pts_ppr": 0.24,
    "pts_std": 0.24,
-   "q1_pass_yd": 6.0
+   "q1_pass_yd": 6.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -6059,7 +6448,7 @@
    "TE"
   ],
   "first_name": "Austin",
-  "last_modified": 1796652532551,
+  "last_modified": 1796656132260,
   "last_name": "Hooper",
   "opponent": "DET",
   "player_id": "3202",
@@ -6089,7 +6478,7 @@
    "st_snp": 6.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -6100,7 +6489,7 @@
    "TE"
   ],
   "first_name": "Hunter",
-  "last_modified": 1796599281879,
+  "last_modified": 1796656137902,
   "last_name": "Henry",
   "opponent": "BUF",
   "player_id": "3214",
@@ -6112,9 +6501,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 25.0,
-   "pos_rank_half_ppr": 6.0,
-   "pos_rank_ppr": 9.0,
-   "pos_rank_std": 5.0,
+   "off_snp": 42.0,
+   "pos_rank_half_ppr": 8.0,
+   "pos_rank_ppr": 8.0,
+   "pos_rank_std": 6.0,
    "pts_half_ppr": 10.3,
    "pts_ppr": 11.3,
    "pts_std": 9.3,
@@ -6131,7 +6521,10 @@
    "rec_yd": 33.0,
    "rec_ypr": 16.5,
    "rec_ypt": 16.5,
-   "rush_rec_yd": 33.0
+   "rush_rec_yd": 33.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -6185,7 +6578,7 @@
    "K"
   ],
   "first_name": "Ka'imi",
-  "last_modified": 1796614493505,
+  "last_modified": 1796656141056,
   "last_name": "Fairbairn",
   "opponent": "PIT",
   "player_id": "3451",
@@ -6210,6 +6603,10 @@
    "pts_half_ppr": 3.0,
    "pts_ppr": 3.0,
    "pts_std": 3.0,
+   "st_snp": 6.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0,
    "xpa": 1.0,
    "xpm": 1.0
   },
@@ -6270,7 +6667,7 @@
    "K"
   ],
   "first_name": "Wil",
-  "last_modified": 1796599783296,
+  "last_modified": 1796656135139,
   "last_name": "Lutz",
   "opponent": "MIA",
   "player_id": "3678",
@@ -6294,6 +6691,10 @@
    "pts_half_ppr": 14.0,
    "pts_ppr": 14.0,
    "pts_std": 14.0,
+   "st_snp": 15.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0,
    "xpa": 5.0,
    "xpm": 5.0
   },
@@ -6306,7 +6707,7 @@
    "TE"
   ],
   "first_name": "David",
-  "last_modified": 1796594936070,
+  "last_modified": 1796656141719,
   "last_name": "Njoku",
   "opponent": "TB",
   "player_id": "4033",
@@ -6317,9 +6718,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 10.0,
-   "pos_rank_ppr": 9.0,
-   "pos_rank_std": 12.0,
+   "off_snp": 27.0,
+   "pos_rank_half_ppr": 16.0,
+   "pos_rank_ppr": 15.0,
+   "pos_rank_std": 20.0,
    "pts_half_ppr": 6.3,
    "pts_ppr": 8.8,
    "pts_std": 3.8,
@@ -6336,7 +6738,10 @@
    "rec_yd": 38.0,
    "rec_ypr": 7.6,
    "rec_ypt": 7.6,
-   "rush_rec_yd": 38.0
+   "rush_rec_yd": 38.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -6347,7 +6752,7 @@
    "RB"
   ],
   "first_name": "Christian",
-  "last_modified": 1796594932294,
+  "last_modified": 1796656138619,
   "last_name": "McCaffrey",
   "opponent": "NYG",
   "player_id": "4034",
@@ -6362,10 +6767,11 @@
    "gs": 1.0,
    "h1_rec_yd": 26.0,
    "h1_rush_yd": 10.0,
+   "off_snp": 55.0,
    "pass_rush_yd": 95.0,
-   "pos_rank_half_ppr": 1.0,
+   "pos_rank_half_ppr": 2.0,
    "pos_rank_ppr": 1.0,
-   "pos_rank_std": 2.0,
+   "pos_rank_std": 3.0,
    "pts_half_ppr": 22.3,
    "pts_ppr": 24.8,
    "pts_std": 19.8,
@@ -6394,7 +6800,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
    "rush_yd": 95.0,
-   "rush_ypa": 6.33
+   "rush_ypa": 6.33,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -6405,7 +6814,7 @@
    "RB"
   ],
   "first_name": "Alvin",
-  "last_modified": 1796586940252,
+  "last_modified": 1796656138018,
   "last_name": "Kamara",
   "opponent": "GB",
   "player_id": "4035",
@@ -6414,10 +6823,11 @@
    "bonus_rec_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 6.0,
    "pass_rush_yd": -3.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 59.0,
+   "pos_rank_ppr": 56.0,
+   "pos_rank_std": 59.0,
    "pts_half_ppr": 1.0,
    "pts_ppr": 1.5,
    "pts_std": 0.5,
@@ -6438,7 +6848,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -3.0,
    "rush_yd": -3.0,
-   "rush_ypa": -3.0
+   "rush_ypa": -3.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -6449,7 +6862,7 @@
    "WR"
   ],
   "first_name": "Chris",
-  "last_modified": 1796588525813,
+  "last_modified": 1796656141651,
   "last_name": "Godwin Jr.",
   "opponent": "LAC",
   "player_id": "4037",
@@ -6464,9 +6877,10 @@
    "h1_rec_yd": 34.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
-   "pos_rank_half_ppr": 29.0,
-   "pos_rank_ppr": 25.0,
-   "pos_rank_std": 37.0,
+   "off_snp": 36.0,
+   "pos_rank_half_ppr": 61.0,
+   "pos_rank_ppr": 55.0,
+   "pos_rank_std": 77.0,
    "pts_half_ppr": 3.4,
    "pts_idp": 2.0,
    "pts_ppr": 5.4,
@@ -6485,7 +6899,10 @@
    "rec_yd": 34.0,
    "rec_ypr": 8.5,
    "rec_ypt": 6.8,
-   "rush_rec_yd": 34.0
+   "rush_rec_yd": 34.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -6554,7 +6971,7 @@
    "TE"
   ],
   "first_name": "Evan",
-  "last_modified": 1796605731971,
+  "last_modified": 1796656135133,
   "last_name": "Engram",
   "opponent": "MIA",
   "player_id": "4066",
@@ -6566,10 +6983,11 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 1.0,
+   "off_snp": 30.0,
    "pass_rush_yd": 1.0,
-   "pos_rank_half_ppr": 15.0,
-   "pos_rank_ppr": 19.0,
-   "pos_rank_std": 13.0,
+   "pos_rank_half_ppr": 17.0,
+   "pos_rank_ppr": 22.0,
+   "pos_rank_std": 15.0,
    "pts_half_ppr": 6.1,
    "pts_ppr": 6.1,
    "pts_std": 6.1,
@@ -6580,7 +6998,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 1.0,
    "rush_yd": 1.0,
-   "rush_ypa": 1.0
+   "rush_ypa": 1.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -6636,7 +7057,7 @@
    "WR"
   ],
   "first_name": "Mack",
-  "last_modified": 1796605736064,
+  "last_modified": 1796656137942,
   "last_name": "Hollins",
   "opponent": "BUF",
   "player_id": "4177",
@@ -6648,9 +7069,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 18.0,
+   "off_snp": 44.0,
    "pos_rank_half_ppr": 42.0,
-   "pos_rank_ppr": 41.0,
-   "pos_rank_std": 47.0,
+   "pos_rank_ppr": 37.0,
+   "pos_rank_std": 44.0,
    "pts_half_ppr": 6.7,
    "pts_ppr": 9.2,
    "pts_std": 4.2,
@@ -6666,7 +7088,10 @@
    "rec_yd": 42.0,
    "rec_ypr": 8.4,
    "rec_ypt": 8.4,
-   "rush_rec_yd": 42.0
+   "rush_rec_yd": 42.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -6677,7 +7102,7 @@
    "K"
   ],
   "first_name": "Jake",
-  "last_modified": 1796599793384,
+  "last_modified": 1796656132302,
   "last_name": "Elliott",
   "opponent": "ARI",
   "player_id": "4195",
@@ -6699,6 +7124,10 @@
    "pts_half_ppr": 8.0,
    "pts_ppr": 8.0,
    "pts_std": 8.0,
+   "st_snp": 13.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0,
    "xpa": 5.0,
    "xpm": 5.0
   },
@@ -6711,7 +7140,7 @@
    "RB"
   ],
   "first_name": "Aaron",
-  "last_modified": 1796605732358,
+  "last_modified": 1796656135572,
   "last_name": "Jones Sr.",
   "opponent": "CAR",
   "player_id": "4199",
@@ -6724,9 +7153,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 35.0,
+   "off_snp": 32.0,
    "pass_rush_yd": 56.0,
-   "pos_rank_half_ppr": 9.0,
-   "pos_rank_ppr": 10.0,
+   "pos_rank_half_ppr": 8.0,
+   "pos_rank_ppr": 8.0,
    "pos_rank_std": 8.0,
    "pts_half_ppr": 15.8,
    "pts_ppr": 16.8,
@@ -6751,7 +7181,10 @@
    "rush_lng": 15.0,
    "rush_rec_yd": 88.0,
    "rush_yd": 56.0,
-   "rush_ypa": 5.09
+   "rush_ypa": 5.09,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -6819,7 +7252,7 @@
    "TE"
   ],
   "first_name": "George",
-  "last_modified": 1796594932261,
+  "last_modified": 1796656138605,
   "last_name": "Kittle",
   "opponent": "NYG",
   "player_id": "4217",
@@ -6832,6 +7265,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 4.0,
+   "off_snp": 60.0,
    "pos_rank_half_ppr": 2.0,
    "pos_rank_ppr": 2.0,
    "pos_rank_std": 2.0,
@@ -6853,7 +7287,10 @@
    "rec_yd": 58.0,
    "rec_ypr": 19.33,
    "rec_ypt": 11.6,
-   "rush_rec_yd": 58.0
+   "rush_rec_yd": 58.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -6864,7 +7301,7 @@
    "RB"
   ],
   "first_name": "Patrick",
-  "last_modified": 1796594932157,
+  "last_modified": 1796656138508,
   "last_name": "Ricard",
   "opponent": "SF",
   "player_id": "4353",
@@ -6874,9 +7311,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 5.0,
-   "pos_rank_half_ppr": 43.0,
-   "pos_rank_ppr": 40.0,
-   "pos_rank_std": 48.0,
+   "off_snp": 20.0,
+   "pos_rank_half_ppr": 58.0,
+   "pos_rank_ppr": 55.0,
+   "pos_rank_std": 58.0,
    "pts_half_ppr": 1.0,
    "pts_ppr": 1.5,
    "pts_std": 0.5,
@@ -6891,7 +7329,10 @@
    "rec_yd": 5.0,
    "rec_ypr": 5.0,
    "rec_ypt": 5.0,
-   "rush_rec_yd": 5.0
+   "rush_rec_yd": 5.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -6902,7 +7343,7 @@
    "TE"
   ],
   "first_name": "Robert",
-  "last_modified": 1796613263260,
+  "last_modified": 1796656140870,
   "last_name": "Tonyan",
   "opponent": "HOU",
   "player_id": "4602",
@@ -6912,6 +7353,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 5.0,
+   "off_snp": 10.0,
    "penalty": 1.0,
    "penalty_yd": 5.0,
    "pos_rank_half_ppr": 45.0,
@@ -6930,7 +7372,11 @@
    "rec_yd": 5.0,
    "rec_ypr": 5.0,
    "rec_ypt": 5.0,
-   "rush_rec_yd": 5.0
+   "rush_rec_yd": 5.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -6941,7 +7387,7 @@
    "RB"
   ],
   "first_name": "Austin",
-  "last_modified": 1796588111593,
+  "last_modified": 1796656144034,
   "last_name": "Ekeler",
   "opponent": "TEN",
   "player_id": "4663",
@@ -6957,10 +7403,11 @@
    "kr_lng": 33.0,
    "kr_yd": 75.0,
    "kr_ypa": 25.0,
+   "off_snp": 19.0,
    "pass_rush_yd": 5.0,
-   "pos_rank_half_ppr": 27.0,
-   "pos_rank_ppr": 26.0,
-   "pos_rank_std": 28.0,
+   "pos_rank_half_ppr": 35.0,
+   "pos_rank_ppr": 34.0,
+   "pos_rank_std": 36.0,
    "pts_half_ppr": 4.2,
    "pts_ppr": 5.2,
    "pts_std": 3.2,
@@ -6979,7 +7426,11 @@
    "rush_lng": 4.0,
    "rush_rec_yd": 32.0,
    "rush_yd": 5.0,
-   "rush_ypa": 2.5
+   "rush_ypa": 2.5,
+   "st_snp": 6.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -6990,7 +7441,7 @@
    "RB"
   ],
   "first_name": "Saquon",
-  "last_modified": 1796605728064,
+  "last_modified": 1796656132360,
   "last_name": "Barkley",
   "opponent": "ARI",
   "player_id": "4866",
@@ -7006,6 +7457,7 @@
    "gs": 1.0,
    "h1_rec_yd": 8.0,
    "h1_rush_yd": 77.0,
+   "off_snp": 20.0,
    "pass_rush_yd": 100.0,
    "pos_rank_half_ppr": 1.0,
    "pos_rank_ppr": 2.0,
@@ -7036,7 +7488,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
    "rush_yd": 100.0,
-   "rush_ypa": 7.69
+   "rush_ypa": 7.69,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -7047,7 +7502,7 @@
    "QB"
   ],
   "first_name": "Baker",
-  "last_modified": 1796591333197,
+  "last_modified": 1796656141602,
   "last_name": "Mayfield",
   "opponent": "LAC",
   "player_id": "4892",
@@ -7062,6 +7517,7 @@
    "gs": 1.0,
    "h1_pass_yd": 185.0,
    "h1_rush_yd": 6.0,
+   "off_snp": 69.0,
    "pass_air_yd": 155.0,
    "pass_att": 27.0,
    "pass_cmp": 19.0,
@@ -7077,9 +7533,9 @@
    "pass_yd": 234.0,
    "pass_ypa": 8.67,
    "pass_ypc": 12.32,
-   "pos_rank_half_ppr": 6.0,
-   "pos_rank_ppr": 6.0,
-   "pos_rank_std": 6.0,
+   "pos_rank_half_ppr": 11.0,
+   "pos_rank_ppr": 11.0,
+   "pos_rank_std": 11.0,
    "pts_half_ppr": 20.36,
    "pts_ppr": 20.36,
    "pts_std": 20.36,
@@ -7093,7 +7549,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 1.0,
    "rush_yd": 20.0,
-   "rush_ypa": 2.86
+   "rush_ypa": 2.86,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -7104,7 +7563,7 @@
    "QB"
   ],
   "first_name": "Mason",
-  "last_modified": 1796620141437,
+  "last_modified": 1796656140841,
   "last_name": "Rudolph",
   "opponent": "HOU",
   "player_id": "4972",
@@ -7117,6 +7576,7 @@
    "gs": 1.0,
    "h1_pass_yd": 213.0,
    "h1_rush_yd": 3.0,
+   "off_snp": 61.0,
    "pass_air_yd": 152.0,
    "pass_att": 29.0,
    "pass_cmp": 20.0,
@@ -7146,7 +7606,10 @@
    "rush_rec_yd": 2.0,
    "rush_rz_att": 4.0,
    "rush_yd": 2.0,
-   "rush_ypa": 0.4
+   "rush_ypa": 0.4,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -7157,7 +7620,7 @@
    "WR"
   ],
   "first_name": "DJ",
-  "last_modified": 1796605736284,
+  "last_modified": 1796656138070,
   "last_name": "Moore",
   "opponent": "NE",
   "player_id": "4983",
@@ -7169,9 +7632,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 8.0,
-   "pos_rank_half_ppr": 67.0,
-   "pos_rank_ppr": 65.0,
-   "pos_rank_std": 74.0,
+   "off_snp": 41.0,
+   "pos_rank_half_ppr": 46.0,
+   "pos_rank_ppr": 45.0,
+   "pos_rank_std": 50.0,
    "pts_half_ppr": 5.5,
    "pts_ppr": 7.5,
    "pts_std": 3.5,
@@ -7188,7 +7652,10 @@
    "rec_yd": 35.0,
    "rec_ypr": 8.75,
    "rec_ypt": 7.0,
-   "rush_rec_yd": 35.0
+   "rush_rec_yd": 35.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -7199,7 +7666,7 @@
    "QB"
   ],
   "first_name": "Josh",
-  "last_modified": 1796605736230,
+  "last_modified": 1796656138038,
   "last_name": "Allen",
   "opponent": "NE",
   "player_id": "4984",
@@ -7214,6 +7681,7 @@
    "h1_rush_yd": 20.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 61.0,
    "pass_air_yd": 71.0,
    "pass_att": 31.0,
    "pass_cmp": 18.0,
@@ -7232,9 +7700,9 @@
    "pass_yd": 217.0,
    "pass_ypa": 7.0,
    "pass_ypc": 12.06,
-   "pos_rank_half_ppr": 11.0,
-   "pos_rank_ppr": 11.0,
-   "pos_rank_std": 11.0,
+   "pos_rank_half_ppr": 5.0,
+   "pos_rank_ppr": 5.0,
+   "pos_rank_std": 5.0,
    "pts_half_ppr": 22.68,
    "pts_idp": 2.0,
    "pts_ppr": 22.68,
@@ -7246,7 +7714,10 @@
    "rush_rec_yd": 70.0,
    "rush_rz_att": 3.0,
    "rush_yd": 70.0,
-   "rush_ypa": 8.75
+   "rush_ypa": 8.75,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -7300,7 +7771,7 @@
    "TE"
   ],
   "first_name": "Dalton",
-  "last_modified": 1796620141631,
+  "last_modified": 1796656140993,
   "last_name": "Schultz",
   "opponent": "PIT",
   "player_id": "5001",
@@ -7310,6 +7781,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
+   "off_snp": 36.0,
    "pos_rank_half_ppr": 46.0,
    "pos_rank_ppr": 46.0,
    "pos_rank_std": 46.0,
@@ -7325,7 +7797,10 @@
    "rec_yd": 5.0,
    "rec_ypr": 5.0,
    "rec_ypt": 2.5,
-   "rush_rec_yd": 5.0
+   "rush_rec_yd": 5.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -7336,7 +7811,7 @@
    "K"
   ],
   "first_name": "Daniel",
-  "last_modified": 1796600483631,
+  "last_modified": 1796656135244,
   "last_name": "Carlson",
   "opponent": "DEN",
   "player_id": "5095",
@@ -7358,6 +7833,10 @@
    "pts_half_ppr": 5.0,
    "pts_ppr": 5.0,
    "pts_std": 5.0,
+   "st_snp": 5.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0,
    "xpa": 1.0,
    "xpm": 1.0
   },
@@ -7412,7 +7891,7 @@
    "K"
   ],
   "first_name": "Eddy",
-  "last_modified": 1796590426152,
+  "last_modified": 1796656138632,
   "last_name": "Pineiro",
   "opponent": "NYG",
   "player_id": "5189",
@@ -7435,6 +7914,10 @@
    "pts_half_ppr": 8.0,
    "pts_ppr": 8.0,
    "pts_std": 8.0,
+   "st_snp": 6.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0,
    "xpa": 4.0,
    "xpm": 3.0,
    "xpmiss": 1.0
@@ -7448,7 +7931,7 @@
    "TE"
   ],
   "first_name": "T.J.",
-  "last_modified": 1796605732439,
+  "last_modified": 1796656135627,
   "last_name": "Hockenson",
   "opponent": "CAR",
   "player_id": "5844",
@@ -7460,9 +7943,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 47.0,
-   "pos_rank_half_ppr": 10.0,
-   "pos_rank_ppr": 10.0,
-   "pos_rank_std": 11.0,
+   "off_snp": 55.0,
+   "pos_rank_half_ppr": 11.0,
+   "pos_rank_ppr": 11.0,
+   "pos_rank_std": 13.0,
    "pts_half_ppr": 8.8,
    "pts_ppr": 10.8,
    "pts_std": 6.8,
@@ -7478,7 +7962,10 @@
    "rec_yd": 68.0,
    "rec_ypr": 17.0,
    "rec_ypt": 17.0,
-   "rush_rec_yd": 68.0
+   "rush_rec_yd": 68.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -7489,7 +7976,7 @@
    "WR"
   ],
   "first_name": "DK",
-  "last_modified": 1796620141514,
+  "last_modified": 1796656140912,
   "last_name": "Metcalf",
   "opponent": "HOU",
   "player_id": "5846",
@@ -7503,6 +7990,7 @@
    "h1_rec_yd": 57.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 56.0,
    "pos_rank_half_ppr": 36.0,
    "pos_rank_ppr": 32.0,
    "pos_rank_std": 33.0,
@@ -7523,7 +8011,10 @@
    "rec_yd": 59.0,
    "rec_ypr": 14.75,
    "rec_ypt": 8.43,
-   "rush_rec_yd": 59.0
+   "rush_rec_yd": 59.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -7534,7 +8025,7 @@
    "RB"
   ],
   "first_name": "Josh",
-  "last_modified": 1796594932288,
+  "last_modified": 1796656138130,
   "last_name": "Jacobs",
   "opponent": "NO",
   "player_id": "5850",
@@ -7547,10 +8038,11 @@
    "gs": 1.0,
    "h1_rec_yd": 8.0,
    "h1_rush_yd": 30.0,
+   "off_snp": 39.0,
    "pass_rush_yd": 69.0,
-   "pos_rank_half_ppr": 16.0,
-   "pos_rank_ppr": 13.0,
-   "pos_rank_std": 16.0,
+   "pos_rank_half_ppr": 24.0,
+   "pos_rank_ppr": 21.0,
+   "pos_rank_std": 24.0,
    "pts_half_ppr": 9.2,
    "pts_ppr": 10.7,
    "pts_std": 7.7,
@@ -7575,7 +8067,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -3.0,
    "rush_yd": 69.0,
-   "rush_ypa": 3.83
+   "rush_ypa": 3.83,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -7586,7 +8081,7 @@
    "TE"
   ],
   "first_name": "Noah",
-  "last_modified": 1796594932009,
+  "last_modified": 1796656137963,
   "last_name": "Fant",
   "opponent": "GB",
   "player_id": "5857",
@@ -7599,9 +8094,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 10.0,
-   "pos_rank_half_ppr": 4.0,
-   "pos_rank_ppr": 5.0,
-   "pos_rank_std": 5.0,
+   "off_snp": 32.0,
+   "pos_rank_half_ppr": 9.0,
+   "pos_rank_ppr": 10.0,
+   "pos_rank_std": 9.0,
    "pts_half_ppr": 9.5,
    "pts_ppr": 11.0,
    "pts_std": 8.0,
@@ -7621,7 +8117,10 @@
    "rec_yd": 20.0,
    "rec_ypr": 6.67,
    "rec_ypt": 5.0,
-   "rush_rec_yd": 20.0
+   "rush_rec_yd": 20.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -7632,7 +8131,7 @@
    "RB"
   ],
   "first_name": "David",
-  "last_modified": 1796620141695,
+  "last_modified": 1796656141045,
   "last_name": "Montgomery",
   "opponent": "PIT",
   "player_id": "5892",
@@ -7645,6 +8144,7 @@
    "gs": 1.0,
    "h1_rec_yd": 12.0,
    "h1_rush_yd": 1.0,
+   "off_snp": 29.0,
    "pass_rush_yd": 10.0,
    "pos_rank_half_ppr": 29.0,
    "pos_rank_ppr": 27.0,
@@ -7675,7 +8175,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": 10.0,
-   "rush_ypa": 1.43
+   "rush_ypa": 1.43,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -7686,7 +8189,7 @@
    "TE"
   ],
   "first_name": "Dawson",
-  "last_modified": 1796605736205,
+  "last_modified": 1796656138030,
   "last_name": "Knox",
   "opponent": "NE",
   "player_id": "5906",
@@ -7697,9 +8200,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 31.0,
-   "pos_rank_ppr": 34.0,
-   "pos_rank_std": 28.0,
+   "off_snp": 40.0,
+   "pos_rank_half_ppr": 34.0,
+   "pos_rank_ppr": 37.0,
+   "pos_rank_std": 31.0,
    "pts_half_ppr": 2.5,
    "pts_ppr": 3.0,
    "pts_std": 2.0,
@@ -7713,7 +8217,10 @@
    "rec_yd": 20.0,
    "rec_ypr": 20.0,
    "rec_ypt": 6.67,
-   "rush_rec_yd": 20.0
+   "rush_rec_yd": 20.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -7770,7 +8277,7 @@
    "RB"
   ],
   "first_name": "Tony",
-  "last_modified": 1796591337198,
+  "last_modified": 1796656143882,
   "last_name": "Pollard",
   "opponent": "WAS",
   "player_id": "5967",
@@ -7785,10 +8292,11 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 46.0,
+   "off_snp": 65.0,
    "pass_rush_yd": 105.0,
-   "pos_rank_half_ppr": 9.0,
-   "pos_rank_ppr": 9.0,
-   "pos_rank_std": 8.0,
+   "pos_rank_half_ppr": 18.0,
+   "pos_rank_ppr": 18.0,
+   "pos_rank_std": 16.0,
    "pts_half_ppr": 11.2,
    "pts_ppr": 11.7,
    "pts_std": 10.7,
@@ -7810,7 +8318,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -3.0,
    "rush_yd": 105.0,
-   "rush_ypa": 2.84
+   "rush_ypa": 2.84,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -7821,7 +8332,7 @@
    "WR"
   ],
   "first_name": "Greg",
-  "last_modified": 1796601202784,
+  "last_modified": 1796656138043,
   "last_name": "Dortch",
   "opponent": "NE",
   "player_id": "5970",
@@ -7833,10 +8344,11 @@
    "kr_lng": 32.0,
    "kr_yd": 54.0,
    "kr_ypa": 27.0,
+   "off_snp": 4.0,
    "pass_rush_yd": 7.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 91.0,
+   "pos_rank_ppr": 91.0,
+   "pos_rank_std": 88.0,
    "pr": 1.0,
    "pr_lng": 4.0,
    "pr_yd": 4.0,
@@ -7849,7 +8361,11 @@
    "rush_rec_yd": 7.0,
    "rush_rz_att": 1.0,
    "rush_yd": 7.0,
-   "rush_ypa": 7.0
+   "rush_ypa": 7.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -7904,7 +8420,7 @@
    "RB"
   ],
   "first_name": "Ty",
-  "last_modified": 1796603478917,
+  "last_modified": 1796656138092,
   "last_name": "Johnson",
   "opponent": "NE",
   "player_id": "6039",
@@ -7915,10 +8431,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": 4.0,
+   "off_snp": 17.0,
    "pass_rush_yd": 6.0,
-   "pos_rank_half_ppr": 57.0,
-   "pos_rank_ppr": 57.0,
-   "pos_rank_std": 54.0,
+   "pos_rank_half_ppr": 43.0,
+   "pos_rank_ppr": 43.0,
+   "pos_rank_std": 45.0,
    "pts_half_ppr": 2.2,
    "pts_ppr": 2.7,
    "pts_std": 1.7,
@@ -7937,7 +8454,11 @@
    "rush_rec_yd": 17.0,
    "rush_rz_att": 1.0,
    "rush_yd": 6.0,
-   "rush_ypa": 3.0
+   "rush_ypa": 3.0,
+   "st_snp": 2.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -7948,7 +8469,7 @@
    "RB"
   ],
   "first_name": "Devin",
-  "last_modified": 1796594932098,
+  "last_modified": 1796656138473,
   "last_name": "Singletary",
   "opponent": "SF",
   "player_id": "6130",
@@ -7962,10 +8483,11 @@
    "gs": 1.0,
    "h1_rec_yd": 11.0,
    "h1_rush_yd": 22.0,
+   "off_snp": 49.0,
    "pass_rush_yd": 21.0,
-   "pos_rank_half_ppr": 13.0,
-   "pos_rank_ppr": 12.0,
-   "pos_rank_std": 13.0,
+   "pos_rank_half_ppr": 21.0,
+   "pos_rank_ppr": 20.0,
+   "pos_rank_std": 20.0,
    "pts_half_ppr": 10.2,
    "pts_ppr": 11.2,
    "pts_std": 9.2,
@@ -7991,7 +8513,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": 21.0,
-   "rush_ypa": 2.63
+   "rush_ypa": 2.63,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -8002,7 +8527,7 @@
    "QB"
   ],
   "first_name": "Jarrett",
-  "last_modified": 1796601635301,
+  "last_modified": 1796656135100,
   "last_name": "Stidham",
   "opponent": "MIA",
   "player_id": "6136",
@@ -8012,6 +8537,7 @@
    "cmp_pct": 50.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 12.0,
    "pass_air_yd": 14.0,
    "pass_att": 2.0,
    "pass_cmp": 1.0,
@@ -8023,9 +8549,9 @@
    "pass_yd": 14.0,
    "pass_ypa": 7.0,
    "pass_ypc": 14.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 30.0,
+   "pos_rank_ppr": 30.0,
+   "pos_rank_std": 30.0,
    "pts_half_ppr": 0.36,
    "pts_ppr": 0.36,
    "pts_std": 0.36,
@@ -8033,7 +8559,10 @@
    "rush_lng": -1.0,
    "rush_rec_yd": -2.0,
    "rush_yd": -2.0,
-   "rush_ypa": -1.0
+   "rush_ypa": -1.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -8085,7 +8614,7 @@
    "K"
   ],
   "first_name": "Joey",
-  "last_modified": 1796589601365,
+  "last_modified": 1796656143891,
   "last_name": "Slye",
   "opponent": "WAS",
   "player_id": "6528",
@@ -8106,6 +8635,10 @@
    "pts_half_ppr": 9.0,
    "pts_ppr": 9.0,
    "pts_std": 9.0,
+   "st_snp": 11.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0,
    "xpa": 3.0,
    "xpm": 3.0
   },
@@ -8118,7 +8651,7 @@
    "K"
   ],
   "first_name": "Chase",
-  "last_modified": 1796589165955,
+  "last_modified": 1796656141593,
   "last_name": "McLaughlin",
   "opponent": "LAC",
   "player_id": "6650",
@@ -8140,6 +8673,10 @@
    "pts_half_ppr": 10.0,
    "pts_ppr": 10.0,
    "pts_std": 10.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0,
    "xpa": 2.0,
    "xpm": 2.0
   },
@@ -8291,7 +8828,7 @@
    "WR"
   ],
   "first_name": "Justin",
-  "last_modified": 1796605732410,
+  "last_modified": 1796656135600,
   "last_name": "Jefferson",
   "opponent": "CAR",
   "player_id": "6794",
@@ -8309,6 +8846,7 @@
    "h1_rec_yd": 165.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 69.0,
    "pos_rank_half_ppr": 1.0,
    "pos_rank_ppr": 1.0,
    "pos_rank_std": 1.0,
@@ -8336,7 +8874,11 @@
    "rec_yd": 219.0,
    "rec_ypr": 16.85,
    "rec_ypt": 11.53,
-   "rush_rec_yd": 219.0
+   "rush_rec_yd": 219.0,
+   "st_snp": 1.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -8347,7 +8889,7 @@
    "QB"
   ],
   "first_name": "Justin",
-  "last_modified": 1796623741062,
+  "last_modified": 1796656141714,
   "last_name": "Herbert",
   "opponent": "TB",
   "player_id": "6797",
@@ -8360,6 +8902,7 @@
    "gs": 1.0,
    "h1_pass_yd": 70.0,
    "h1_rush_yd": 10.0,
+   "off_snp": 54.0,
    "pass_air_yd": 114.0,
    "pass_att": 28.0,
    "pass_cmp": 17.0,
@@ -8388,7 +8931,10 @@
    "rush_lng": 10.0,
    "rush_rec_yd": 14.0,
    "rush_yd": 14.0,
-   "rush_ypa": 4.67
+   "rush_ypa": 4.67,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -8399,7 +8945,7 @@
    "QB"
   ],
   "first_name": "Jordan",
-  "last_modified": 1796591969727,
+  "last_modified": 1796656138163,
   "last_name": "Love",
   "opponent": "NO",
   "player_id": "6804",
@@ -8412,6 +8958,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_pass_yd": 79.0,
+   "off_snp": 60.0,
    "pass_air_yd": 239.0,
    "pass_att": 31.0,
    "pass_cmp": 19.0,
@@ -8438,7 +8985,10 @@
    "pts_half_ppr": 24.76,
    "pts_ppr": 24.76,
    "pts_std": 24.76,
-   "q1_pass_yd": 16.0
+   "q1_pass_yd": 16.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -8449,7 +8999,7 @@
    "WR"
   ],
   "first_name": "Michael",
-  "last_modified": 1796616399010,
+  "last_modified": 1796656140840,
   "last_name": "Pittman Jr.",
   "opponent": "HOU",
   "player_id": "6819",
@@ -8460,6 +9010,7 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 19.0,
+   "off_snp": 16.0,
    "penalty": 1.0,
    "penalty_yd": 10.0,
    "pos_rank_half_ppr": 56.0,
@@ -8479,7 +9030,10 @@
    "rec_yd": 29.0,
    "rec_ypr": 14.5,
    "rec_ypt": 14.5,
-   "rush_rec_yd": 29.0
+   "rush_rec_yd": 29.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -8490,7 +9044,7 @@
    "RB"
   ],
   "first_name": "A.J.",
-  "last_modified": 1796599114895,
+  "last_modified": 1796656132375,
   "last_name": "Dillon",
   "opponent": "ARI",
   "player_id": "6828",
@@ -8500,9 +9054,10 @@
    "bonus_rec_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 8.0,
+   "pos_rank_half_ppr": 45.0,
+   "pos_rank_ppr": 44.0,
+   "pos_rank_std": 47.0,
    "pts_half_ppr": 2.1,
    "pts_ppr": 2.6,
    "pts_std": 1.6,
@@ -8515,7 +9070,11 @@
    "rec_yd": 16.0,
    "rec_ypr": 16.0,
    "rec_ypt": 8.0,
-   "rush_rec_yd": 16.0
+   "rush_rec_yd": 16.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -8526,7 +9085,7 @@
    "WR"
   ],
   "first_name": "Van",
-  "last_modified": 1796585140729,
+  "last_modified": 1796656144080,
   "last_name": "Jefferson",
   "opponent": "TEN",
   "player_id": "6853",
@@ -8537,9 +9096,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 27.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 13.0,
+   "pos_rank_half_ppr": 64.0,
+   "pos_rank_ppr": 68.0,
+   "pos_rank_std": 57.0,
    "pts_half_ppr": 3.2,
    "pts_ppr": 3.7,
    "pts_std": 2.7,
@@ -8553,7 +9113,10 @@
    "rec_yd": 27.0,
    "rec_ypr": 27.0,
    "rec_ypt": 6.75,
-   "rush_rec_yd": 27.0
+   "rush_rec_yd": 27.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -8611,7 +9174,7 @@
    "RB"
   ],
   "first_name": "DeeJay",
-  "last_modified": 1796597230101,
+  "last_modified": 1796656135563,
   "last_name": "Dallas",
   "opponent": "CAR",
   "player_id": "6931",
@@ -8621,9 +9184,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 9.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 9.0,
+   "pos_rank_half_ppr": 50.0,
+   "pos_rank_ppr": 49.0,
+   "pos_rank_std": 52.0,
    "pts_half_ppr": 1.4,
    "pts_ppr": 1.9,
    "pts_std": 0.9,
@@ -8636,7 +9200,11 @@
    "rec_yd": 9.0,
    "rec_ypr": 9.0,
    "rec_ypt": 9.0,
-   "rush_rec_yd": 9.0
+   "rush_rec_yd": 9.0,
+   "st_snp": 15.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -8647,7 +9215,7 @@
    "TE"
   ],
   "first_name": "Juwan",
-  "last_modified": 1796585707475,
+  "last_modified": 1796656137988,
   "last_name": "Johnson",
   "opponent": "GB",
   "player_id": "7002",
@@ -8658,9 +9226,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 3.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 24.0,
+   "pos_rank_half_ppr": 48.0,
+   "pos_rank_ppr": 48.0,
+   "pos_rank_std": 48.0,
    "pts_half_ppr": 0.8,
    "pts_ppr": 1.3,
    "pts_std": 0.3,
@@ -8674,7 +9243,10 @@
    "rec_yd": 3.0,
    "rec_ypr": 3.0,
    "rec_ypt": 1.5,
-   "rush_rec_yd": 3.0
+   "rush_rec_yd": 3.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -8685,7 +9257,7 @@
    "RB"
   ],
   "first_name": "Rico",
-  "last_modified": 1796608378675,
+  "last_modified": 1796656140905,
   "last_name": "Dowdle",
   "opponent": "HOU",
   "player_id": "7021",
@@ -8695,6 +9267,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": -7.0,
+   "off_snp": 7.0,
+   "pos_rank_half_ppr": 64.0,
+   "pos_rank_ppr": 64.0,
+   "pos_rank_std": 64.0,
    "pts_half_ppr": -0.2,
    "pts_ppr": 0.3,
    "pts_std": -0.7,
@@ -8711,7 +9287,10 @@
    "rush_lng": 2.0,
    "rush_rec_yd": -7.0,
    "rush_tkl_loss": 1.0,
-   "rush_tkl_loss_yd": -2.0
+   "rush_tkl_loss_yd": -2.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -8722,7 +9301,7 @@
    "K"
   ],
   "first_name": "Tyler",
-  "last_modified": 1796601373417,
+  "last_modified": 1796656138066,
   "last_name": "Bass",
   "opponent": "NE",
   "player_id": "7042",
@@ -8744,6 +9323,10 @@
    "pts_half_ppr": 7.0,
    "pts_ppr": 7.0,
    "pts_std": 7.0,
+   "st_snp": 4.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0,
    "xpa": 3.0,
    "xpm": 3.0
   },
@@ -8756,7 +9339,7 @@
    "WR"
   ],
   "first_name": "Darnell",
-  "last_modified": 1796594932101,
+  "last_modified": 1796656138475,
   "last_name": "Mooney",
   "opponent": "SF",
   "player_id": "7090",
@@ -8770,11 +9353,12 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 49.0,
+   "off_snp": 36.0,
    "penalty": 1.0,
    "penalty_yd": 10.0,
-   "pos_rank_half_ppr": 14.0,
-   "pos_rank_ppr": 13.0,
-   "pos_rank_std": 12.0,
+   "pos_rank_half_ppr": 19.0,
+   "pos_rank_ppr": 19.0,
+   "pos_rank_std": 17.0,
    "pts_half_ppr": 12.1,
    "pts_ppr": 13.6,
    "pts_std": 10.6,
@@ -8791,7 +9375,10 @@
    "rec_yd": 106.0,
    "rec_ypr": 35.33,
    "rec_ypt": 21.2,
-   "rush_rec_yd": 106.0
+   "rush_rec_yd": 106.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -8802,7 +9389,7 @@
    "WR"
   ],
   "first_name": "Chris",
-  "last_modified": 1796652532575,
+  "last_modified": 1796656132278,
   "last_name": "Blair",
   "opponent": "DET",
   "player_id": "7521",
@@ -8835,7 +9422,7 @@
    "st_snp": 12.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -8914,7 +9501,7 @@
    "WR"
   ],
   "first_name": "DeVonta",
-  "last_modified": 1796605728057,
+  "last_modified": 1796656132357,
   "last_name": "Smith",
   "opponent": "ARI",
   "player_id": "7525",
@@ -8929,6 +9516,7 @@
    "h1_rec_yd": 29.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 46.0,
    "pos_rank_half_ppr": 16.0,
    "pos_rank_ppr": 18.0,
    "pos_rank_std": 14.0,
@@ -8951,7 +9539,10 @@
    "rec_yd": 60.0,
    "rec_ypr": 15.0,
    "rec_ypt": 7.5,
-   "rush_rec_yd": 60.0
+   "rush_rec_yd": 60.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -8962,7 +9553,7 @@
    "WR"
   ],
   "first_name": "Jaylen",
-  "last_modified": 1796601089608,
+  "last_modified": 1796656135081,
   "last_name": "Waddle",
   "opponent": "MIA",
   "player_id": "7526",
@@ -8974,10 +9565,11 @@
    "gp": 1.0,
    "h1_rec_yd": 44.0,
    "h1_rush_yd": 10.0,
+   "off_snp": 32.0,
    "pass_rush_yd": 12.0,
-   "pos_rank_half_ppr": 33.0,
-   "pos_rank_ppr": 29.0,
-   "pos_rank_std": 33.0,
+   "pos_rank_half_ppr": 34.0,
+   "pos_rank_ppr": 30.0,
+   "pos_rank_std": 36.0,
    "pts_half_ppr": 8.1,
    "pts_ppr": 10.6,
    "pts_std": 5.6,
@@ -9001,7 +9593,10 @@
    "rush_lng": 10.0,
    "rush_rec_yd": 56.0,
    "rush_yd": 12.0,
-   "rush_ypa": 6.0
+   "rush_ypa": 6.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -9012,7 +9607,7 @@
    "TE"
   ],
   "first_name": "Hunter",
-  "last_modified": 1796591625169,
+  "last_modified": 1796656132222,
   "last_name": "Long",
   "opponent": "PHI",
   "player_id": "7535",
@@ -9023,9 +9618,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 10.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 26.0,
+   "pos_rank_half_ppr": 41.0,
+   "pos_rank_ppr": 41.0,
+   "pos_rank_std": 40.0,
    "pts_half_ppr": 1.5,
    "pts_ppr": 2.0,
    "pts_std": 1.0,
@@ -9039,7 +9635,11 @@
    "rec_yd": 10.0,
    "rec_ypr": 10.0,
    "rec_ypt": 10.0,
-   "rush_rec_yd": 10.0
+   "rush_rec_yd": 10.0,
+   "st_snp": 8.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -9050,7 +9650,7 @@
    "RB"
   ],
   "first_name": "Travis",
-  "last_modified": 1796594932146,
+  "last_modified": 1796656138038,
   "last_name": "Etienne Jr.",
   "opponent": "GB",
   "player_id": "7543",
@@ -9064,10 +9664,11 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 65.0,
+   "off_snp": 29.0,
    "pass_rush_yd": 118.0,
-   "pos_rank_half_ppr": 6.0,
-   "pos_rank_ppr": 7.0,
-   "pos_rank_std": 6.0,
+   "pos_rank_half_ppr": 12.0,
+   "pos_rank_ppr": 13.0,
+   "pos_rank_std": 10.0,
    "pts_half_ppr": 12.9,
    "pts_ppr": 13.4,
    "pts_std": 12.4,
@@ -9089,7 +9690,10 @@
    "rush_tkl_loss": 3.0,
    "rush_tkl_loss_yd": -4.0,
    "rush_yd": 118.0,
-   "rush_ypa": 6.94
+   "rush_ypa": 6.94,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -9148,7 +9752,7 @@
    "TE"
   ],
   "first_name": "Kyle",
-  "last_modified": 1796652532551,
+  "last_modified": 1796656132260,
   "last_name": "Pitts Sr.",
   "opponent": "DET",
   "player_id": "7553",
@@ -9183,7 +9787,7 @@
    "rush_rec_yd": 44.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -9290,7 +9894,7 @@
    "WR"
   ],
   "first_name": "Nico",
-  "last_modified": 1796620141648,
+  "last_modified": 1796656141004,
   "last_name": "Collins",
   "opponent": "PIT",
   "player_id": "7569",
@@ -9302,6 +9906,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 15.0,
+   "off_snp": 53.0,
    "pos_rank_half_ppr": 65.0,
    "pos_rank_ppr": 60.0,
    "pos_rank_std": 73.0,
@@ -9320,7 +9925,10 @@
    "rec_yd": 15.0,
    "rec_ypr": 5.0,
    "rec_ypt": 2.14,
-   "rush_rec_yd": 15.0
+   "rush_rec_yd": 15.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -9331,7 +9939,7 @@
    "WR"
   ],
   "first_name": "Dyami",
-  "last_modified": 1796591337441,
+  "last_modified": 1796656144026,
   "last_name": "Brown",
   "opponent": "TEN",
   "player_id": "7587",
@@ -9343,9 +9951,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 35.0,
-   "pos_rank_half_ppr": 33.0,
-   "pos_rank_ppr": 35.0,
-   "pos_rank_std": 31.0,
+   "off_snp": 35.0,
+   "pos_rank_half_ppr": 55.0,
+   "pos_rank_ppr": 59.0,
+   "pos_rank_std": 49.0,
    "pts_half_ppr": 4.0,
    "pts_ppr": 4.5,
    "pts_std": 3.5,
@@ -9360,7 +9969,10 @@
    "rec_yd": 35.0,
    "rec_ypr": 35.0,
    "rec_ypt": 11.67,
-   "rush_rec_yd": 35.0
+   "rush_rec_yd": 35.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -9371,7 +9983,7 @@
    "RB"
   ],
   "first_name": "Chuba",
-  "last_modified": 1796605732550,
+  "last_modified": 1796656135719,
   "last_name": "Hubbard",
   "opponent": "MIN",
   "player_id": "7594",
@@ -9383,10 +9995,11 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 30.0,
+   "off_snp": 49.0,
    "pass_rush_yd": 51.0,
-   "pos_rank_half_ppr": 22.0,
-   "pos_rank_ppr": 24.0,
-   "pos_rank_std": 22.0,
+   "pos_rank_half_ppr": 17.0,
+   "pos_rank_ppr": 14.0,
+   "pos_rank_std": 18.0,
    "pts_half_ppr": 11.2,
    "pts_ppr": 13.2,
    "pts_std": 9.2,
@@ -9412,7 +10025,10 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
    "rush_yd": 51.0,
-   "rush_ypa": 4.64
+   "rush_ypa": 4.64,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -9423,7 +10039,7 @@
    "TE"
   ],
   "first_name": "Pat",
-  "last_modified": 1796620141504,
+  "last_modified": 1796656140904,
   "last_name": "Freiermuth",
   "opponent": "HOU",
   "player_id": "7600",
@@ -9437,6 +10053,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 11.0,
+   "off_snp": 46.0,
    "pos_rank_half_ppr": 6.0,
    "pos_rank_ppr": 6.0,
    "pos_rank_std": 8.0,
@@ -9459,7 +10076,11 @@
    "rec_yd": 28.0,
    "rec_ypr": 7.0,
    "rec_ypt": 4.67,
-   "rush_rec_yd": 28.0
+   "rush_rec_yd": 28.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -9470,7 +10091,7 @@
    "RB"
   ],
   "first_name": "Rhamondre",
-  "last_modified": 1796605736121,
+  "last_modified": 1796656137968,
   "last_name": "Stevenson",
   "opponent": "BUF",
   "player_id": "7611",
@@ -9484,10 +10105,11 @@
    "gs": 1.0,
    "h1_rec_yd": 9.0,
    "h1_rush_yd": 31.0,
+   "off_snp": 54.0,
    "pass_rush_yd": 92.0,
-   "pos_rank_half_ppr": 23.0,
-   "pos_rank_ppr": 21.0,
-   "pos_rank_std": 25.0,
+   "pos_rank_half_ppr": 10.0,
+   "pos_rank_ppr": 10.0,
+   "pos_rank_std": 12.0,
    "pts_half_ppr": 13.6,
    "pts_ppr": 15.6,
    "pts_std": 11.6,
@@ -9513,7 +10135,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -9.0,
    "rush_yd": 92.0,
-   "rush_ypa": 5.41
+   "rush_ypa": 5.41,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -9524,7 +10149,7 @@
    "TE"
   ],
   "first_name": "Tommy",
-  "last_modified": 1796605732522,
+  "last_modified": 1796656135707,
   "last_name": "Tremble",
   "opponent": "MIN",
   "player_id": "7694",
@@ -9536,9 +10161,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 10.0,
-   "pos_rank_half_ppr": 16.0,
-   "pos_rank_ppr": 15.0,
-   "pos_rank_std": 16.0,
+   "off_snp": 45.0,
+   "pos_rank_half_ppr": 18.0,
+   "pos_rank_ppr": 17.0,
+   "pos_rank_std": 19.0,
    "pts_half_ppr": 6.0,
    "pts_ppr": 8.0,
    "pts_std": 4.0,
@@ -9555,7 +10181,11 @@
    "rec_yd": 40.0,
    "rec_ypr": 10.0,
    "rec_ypt": 8.0,
-   "rush_rec_yd": 40.0
+   "rush_rec_yd": 40.0,
+   "st_snp": 6.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -9566,7 +10196,7 @@
    "WR"
   ],
   "first_name": "Simi",
-  "last_modified": 1796605727844,
+  "last_modified": 1796656132180,
   "last_name": "Fehoko",
   "opponent": "PHI",
   "player_id": "7812",
@@ -9581,9 +10211,10 @@
    "idp_ff": 1.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
-   "pos_rank_half_ppr": 79.0,
-   "pos_rank_ppr": 79.0,
-   "pos_rank_std": 80.0,
+   "off_snp": 53.0,
+   "pos_rank_half_ppr": 88.0,
+   "pos_rank_ppr": 88.0,
+   "pos_rank_std": 89.0,
    "pts_half_ppr": 1.1,
    "pts_idp": 5.0,
    "pts_ppr": 1.6,
@@ -9599,7 +10230,11 @@
    "rec_yd": 6.0,
    "rec_ypr": 6.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 6.0
+   "rush_rec_yd": 6.0,
+   "st_snp": 2.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -9693,7 +10328,7 @@
    "TE"
   ],
   "first_name": "Luke",
-  "last_modified": 1796591254219,
+  "last_modified": 1796656138652,
   "last_name": "Farrell",
   "opponent": "NYG",
   "player_id": "7842",
@@ -9706,9 +10341,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 1.0,
-   "pos_rank_half_ppr": 4.0,
-   "pos_rank_ppr": 5.0,
-   "pos_rank_std": 4.0,
+   "off_snp": 26.0,
+   "pos_rank_half_ppr": 10.0,
+   "pos_rank_ppr": 12.0,
+   "pos_rank_std": 10.0,
    "pts_half_ppr": 8.8,
    "pts_ppr": 9.8,
    "pts_std": 7.8,
@@ -9728,7 +10364,11 @@
    "rec_ypr": 9.0,
    "rec_ypt": 9.0,
    "rush_rec_yd": 18.0,
-   "st_tkl_solo": 2.0
+   "st_snp": 21.0,
+   "st_tkl_solo": 2.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -9780,7 +10420,7 @@
    "RB"
   ],
   "first_name": "Adam",
-  "last_modified": 1796599579274,
+  "last_modified": 1796656135096,
   "last_name": "Prentice",
   "opponent": "MIA",
   "player_id": "8025",
@@ -9788,10 +10428,11 @@
   "stats": {
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 19.0,
    "pass_rush_yd": 3.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 62.0,
+   "pos_rank_ppr": 62.0,
+   "pos_rank_std": 62.0,
    "pts_half_ppr": 0.3,
    "pts_ppr": 0.3,
    "pts_std": 0.3,
@@ -9800,7 +10441,11 @@
    "rush_lng": 3.0,
    "rush_rec_yd": 3.0,
    "rush_yd": 3.0,
-   "rush_ypa": 3.0
+   "rush_ypa": 3.0,
+   "st_snp": 15.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -9811,7 +10456,7 @@
    "TE"
   ],
   "first_name": "Cade",
-  "last_modified": 1796594935901,
+  "last_modified": 1796656141590,
   "last_name": "Otton",
   "opponent": "LAC",
   "player_id": "8111",
@@ -9823,9 +10468,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 58.0,
-   "pos_rank_half_ppr": 9.0,
-   "pos_rank_ppr": 8.0,
-   "pos_rank_std": 10.0,
+   "off_snp": 63.0,
+   "pos_rank_half_ppr": 15.0,
+   "pos_rank_ppr": 13.0,
+   "pos_rank_std": 16.0,
    "pts_half_ppr": 7.8,
    "pts_ppr": 9.8,
    "pts_std": 5.8,
@@ -9841,7 +10487,10 @@
    "rec_yd": 58.0,
    "rec_ypr": 14.5,
    "rec_ypt": 14.5,
-   "rush_rec_yd": 58.0
+   "rush_rec_yd": 58.0,
+   "tm_def_snp": 54.0,
+   "tm_off_snp": 69.0,
+   "tm_st_snp": 19.0
   },
   "team": "TB"
  },
@@ -9852,7 +10501,7 @@
    "WR"
   ],
   "first_name": "Drake",
-  "last_modified": 1796652532553,
+  "last_modified": 1796656132261,
   "last_name": "London",
   "opponent": "DET",
   "player_id": "8112",
@@ -9891,7 +10540,7 @@
    "rush_rec_yd": 88.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -9902,7 +10551,7 @@
    "WR"
   ],
   "first_name": "Jalen",
-  "last_modified": 1796600066239,
+  "last_modified": 1796656135239,
   "last_name": "Tolbert",
   "opponent": "DEN",
   "player_id": "8117",
@@ -9912,9 +10561,10 @@
    "bonus_rec_wr": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 16.0,
+   "pos_rank_half_ppr": 81.0,
+   "pos_rank_ppr": 81.0,
+   "pos_rank_std": 78.0,
    "pts_half_ppr": 1.7,
    "pts_ppr": 2.2,
    "pts_std": 1.2,
@@ -9928,7 +10578,10 @@
    "rec_yd": 12.0,
    "rec_ypr": 12.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 12.0
+   "rush_rec_yd": 12.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -9939,7 +10592,7 @@
    "WR"
   ],
   "first_name": "Romeo",
-  "last_modified": 1796596308269,
+  "last_modified": 1796656137890,
   "last_name": "Doubs",
   "opponent": "BUF",
   "player_id": "8121",
@@ -9950,9 +10603,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 29.0,
-   "pos_rank_half_ppr": 45.0,
-   "pos_rank_ppr": 48.0,
-   "pos_rank_std": 42.0,
+   "off_snp": 17.0,
+   "pos_rank_half_ppr": 62.0,
+   "pos_rank_ppr": 67.0,
+   "pos_rank_std": 55.0,
    "pts_half_ppr": 3.4,
    "pts_ppr": 3.9,
    "pts_std": 2.9,
@@ -9968,7 +10622,10 @@
    "rec_yd": 29.0,
    "rec_ypr": 29.0,
    "rec_ypt": 14.5,
-   "rush_rec_yd": 29.0
+   "rush_rec_yd": 29.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -9979,7 +10636,7 @@
    "TE"
   ],
   "first_name": "Charlie",
-  "last_modified": 1796594936142,
+  "last_modified": 1796656141760,
   "last_name": "Kolar",
   "opponent": "TB",
   "player_id": "8127",
@@ -9989,9 +10646,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 34.0,
-   "pos_rank_ppr": 34.0,
-   "pos_rank_std": 34.0,
+   "off_snp": 32.0,
+   "pos_rank_half_ppr": 42.0,
+   "pos_rank_ppr": 42.0,
+   "pos_rank_std": 42.0,
    "pts_half_ppr": 1.1,
    "pts_ppr": 1.6,
    "pts_std": 0.6,
@@ -10003,7 +10661,11 @@
    "rec_yd": 6.0,
    "rec_ypr": 6.0,
    "rec_ypt": 6.0,
-   "rush_rec_yd": 6.0
+   "rush_rec_yd": 6.0,
+   "st_snp": 1.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -10014,7 +10676,7 @@
    "TE"
   ],
   "first_name": "Trey",
-  "last_modified": 1796605727908,
+  "last_modified": 1796656132229,
   "last_name": "McBride",
   "opponent": "PHI",
   "player_id": "8130",
@@ -10029,9 +10691,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 43.0,
-   "pos_rank_half_ppr": 2.0,
-   "pos_rank_ppr": 2.0,
-   "pos_rank_std": 1.0,
+   "off_snp": 61.0,
+   "pos_rank_half_ppr": 5.0,
+   "pos_rank_ppr": 5.0,
+   "pos_rank_std": 4.0,
    "pts_half_ppr": 11.9,
    "pts_ppr": 13.4,
    "pts_std": 10.4,
@@ -10049,7 +10712,10 @@
    "rec_yd": 64.0,
    "rec_ypr": 21.33,
    "rec_ypt": 16.0,
-   "rush_rec_yd": 64.0
+   "rush_rec_yd": 64.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -10060,7 +10726,7 @@
    "TE"
   ],
   "first_name": "Isaiah",
-  "last_modified": 1796594932188,
+  "last_modified": 1796656138533,
   "last_name": "Likely",
   "opponent": "SF",
   "player_id": "8131",
@@ -10076,6 +10742,7 @@
    "idp_ff": 1.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 50.0,
    "penalty": 1.0,
    "penalty_yd": 5.0,
    "pos_rank_half_ppr": 1.0,
@@ -10100,7 +10767,10 @@
    "rec_yd": 57.0,
    "rec_ypr": 8.14,
    "rec_ypt": 5.18,
-   "rush_rec_yd": 57.0
+   "rush_rec_yd": 57.0,
+   "tm_def_snp": 68.0,
+   "tm_off_snp": 63.0,
+   "tm_st_snp": 26.0
   },
   "team": "NYG"
  },
@@ -10111,7 +10781,7 @@
    "RB"
   ],
   "first_name": "Tyler",
-  "last_modified": 1796605727748,
+  "last_modified": 1796656132145,
   "last_name": "Allgeier",
   "opponent": "PHI",
   "player_id": "8132",
@@ -10129,6 +10799,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 80.0,
+   "off_snp": 55.0,
    "pass_rush_yd": 141.0,
    "pos_rank_half_ppr": 3.0,
    "pos_rank_ppr": 4.0,
@@ -10155,7 +10826,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 9.0,
    "rush_yd": 141.0,
-   "rush_ypa": 4.86
+   "rush_ypa": 4.86,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -10166,7 +10840,7 @@
    "WR"
   ],
   "first_name": "Khalil",
-  "last_modified": 1796601157273,
+  "last_modified": 1796656138054,
   "last_name": "Shakir",
   "opponent": "NE",
   "player_id": "8134",
@@ -10178,8 +10852,9 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 80.0,
-   "pos_rank_half_ppr": 10.0,
-   "pos_rank_ppr": 10.0,
+   "off_snp": 43.0,
+   "pos_rank_half_ppr": 12.0,
+   "pos_rank_ppr": 13.0,
    "pos_rank_std": 11.0,
    "pts_half_ppr": 17.5,
    "pts_ppr": 20.0,
@@ -10201,7 +10876,10 @@
    "rec_yd": 90.0,
    "rec_ypr": 18.0,
    "rec_ypt": 12.86,
-   "rush_rec_yd": 90.0
+   "rush_rec_yd": 90.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -10212,7 +10890,7 @@
    "WR"
   ],
   "first_name": "Treylon",
-  "last_modified": 1796591337491,
+  "last_modified": 1796656144067,
   "last_name": "Burks",
   "opponent": "TEN",
   "player_id": "8135",
@@ -10223,9 +10901,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "gs": 1.0,
-   "pos_rank_half_ppr": 18.0,
-   "pos_rank_ppr": 20.0,
-   "pos_rank_std": 17.0,
+   "off_snp": 42.0,
+   "pos_rank_half_ppr": 30.0,
+   "pos_rank_ppr": 34.0,
+   "pos_rank_std": 27.0,
    "pts_half_ppr": 8.6,
    "pts_ppr": 9.6,
    "pts_std": 7.6,
@@ -10240,7 +10919,10 @@
    "rec_yd": 76.0,
    "rec_ypr": 38.0,
    "rec_ypt": 25.33,
-   "rush_rec_yd": 76.0
+   "rush_rec_yd": 76.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -10251,7 +10933,7 @@
    "RB"
   ],
   "first_name": "James",
-  "last_modified": 1796605736307,
+  "last_modified": 1796656138092,
   "last_name": "Cook III",
   "opponent": "NE",
   "player_id": "8138",
@@ -10264,9 +10946,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rush_yd": 21.0,
+   "off_snp": 40.0,
    "pass_rush_yd": 53.0,
-   "pos_rank_half_ppr": 13.0,
-   "pos_rank_ppr": 13.0,
+   "pos_rank_half_ppr": 11.0,
+   "pos_rank_ppr": 12.0,
    "pos_rank_std": 11.0,
    "pts_half_ppr": 13.3,
    "pts_ppr": 14.3,
@@ -10291,7 +10974,10 @@
    "rush_td": 1.0,
    "rush_td_lng": 5.0,
    "rush_yd": 53.0,
-   "rush_ypa": 3.53
+   "rush_ypa": 3.53,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 26.0
   },
   "team": "BUF"
  },
@@ -10302,7 +10988,7 @@
    "RB"
   ],
   "first_name": "Jerome",
-  "last_modified": 1796600604365,
+  "last_modified": 1796656132155,
   "last_name": "Ford",
   "opponent": "PHI",
   "player_id": "8143",
@@ -10315,10 +11001,11 @@
    "kr_lng": 16.0,
    "kr_yd": 31.0,
    "kr_ypa": 15.5,
+   "off_snp": 4.0,
    "pass_rush_yd": 9.0,
-   "pos_rank_half_ppr": 52.0,
-   "pos_rank_ppr": 53.0,
-   "pos_rank_std": 49.0,
+   "pos_rank_half_ppr": 60.0,
+   "pos_rank_ppr": 60.0,
+   "pos_rank_std": 53.0,
    "pts_half_ppr": 0.9,
    "pts_ppr": 0.9,
    "pts_std": 0.9,
@@ -10327,7 +11014,11 @@
    "rush_lng": 4.0,
    "rush_rec_yd": 9.0,
    "rush_yd": 9.0,
-   "rush_ypa": 3.0
+   "rush_ypa": 3.0,
+   "st_snp": 7.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -10338,7 +11029,7 @@
    "WR"
   ],
   "first_name": "Chris",
-  "last_modified": 1796594932033,
+  "last_modified": 1796656137975,
   "last_name": "Olave",
   "opponent": "GB",
   "player_id": "8144",
@@ -10352,9 +11043,10 @@
    "h1_rec_yd": 9.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
-   "pos_rank_half_ppr": 64.0,
-   "pos_rank_ppr": 64.0,
-   "pos_rank_std": 62.0,
+   "off_snp": 59.0,
+   "pos_rank_half_ppr": 86.0,
+   "pos_rank_ppr": 86.0,
+   "pos_rank_std": 84.0,
    "pts_half_ppr": 1.4,
    "pts_idp": 2.0,
    "pts_ppr": 1.9,
@@ -10369,7 +11061,10 @@
    "rec_yd": 9.0,
    "rec_ypr": 9.0,
    "rec_ypt": 1.29,
-   "rush_rec_yd": 9.0
+   "rush_rec_yd": 9.0,
+   "tm_def_snp": 60.0,
+   "tm_off_snp": 72.0,
+   "tm_st_snp": 33.0
   },
   "team": "NO"
  },
@@ -10380,7 +11075,7 @@
    "WR"
   ],
   "first_name": "John",
-  "last_modified": 1796600898505,
+  "last_modified": 1796656135749,
   "last_name": "Metchie III",
   "opponent": "MIN",
   "player_id": "8147",
@@ -10389,11 +11084,12 @@
    "bonus_rec_wr": 2.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 20.0,
    "penalty": 1.0,
    "penalty_yd": 5.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 80.0,
+   "pos_rank_ppr": 77.0,
+   "pos_rank_std": 86.0,
    "pts_half_ppr": 1.8,
    "pts_ppr": 2.8,
    "pts_std": 0.8,
@@ -10407,7 +11103,10 @@
    "rec_yd": 8.0,
    "rec_ypr": 4.0,
    "rec_ypt": 4.0,
-   "rush_rec_yd": 8.0
+   "rush_rec_yd": 8.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -10578,7 +11277,7 @@
    "WR"
   ],
   "first_name": "Christian",
-  "last_modified": 1796594932310,
+  "last_modified": 1796656138144,
   "last_name": "Watson",
   "opponent": "NO",
   "player_id": "8167",
@@ -10593,9 +11292,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 22.0,
-   "pos_rank_half_ppr": 8.0,
-   "pos_rank_ppr": 8.0,
-   "pos_rank_std": 6.0,
+   "off_snp": 47.0,
+   "pos_rank_half_ppr": 11.0,
+   "pos_rank_ppr": 12.0,
+   "pos_rank_std": 9.0,
    "pts_half_ppr": 18.3,
    "pts_ppr": 20.3,
    "pts_std": 16.3,
@@ -10617,7 +11317,10 @@
    "rec_yd": 103.0,
    "rec_ypr": 25.75,
    "rec_ypt": 14.71,
-   "rush_rec_yd": 103.0
+   "rush_rec_yd": 103.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -10628,7 +11331,7 @@
    "WR"
   ],
   "first_name": "Skyy",
-  "last_modified": 1796591014229,
+  "last_modified": 1796656138127,
   "last_name": "Moore",
   "opponent": "NO",
   "player_id": "8168",
@@ -10643,9 +11346,10 @@
    "kr_lng": 27.0,
    "kr_yd": 103.0,
    "kr_ypa": 25.75,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 7.0,
+   "pos_rank_half_ppr": 75.0,
+   "pos_rank_ppr": 78.0,
+   "pos_rank_std": 71.0,
    "pr": 4.0,
    "pr_lng": 12.0,
    "pr_yd": 10.0,
@@ -10663,7 +11367,11 @@
    "rec_yd": 17.0,
    "rec_ypr": 17.0,
    "rec_ypt": 17.0,
-   "rush_rec_yd": 17.0
+   "rush_rec_yd": 17.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -10674,7 +11382,7 @@
    "TE"
   ],
   "first_name": "Greg",
-  "last_modified": 1796601664263,
+  "last_modified": 1796656135282,
   "last_name": "Dulcich",
   "opponent": "DEN",
   "player_id": "8172",
@@ -10685,9 +11393,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 5.0,
-   "pos_rank_half_ppr": 28.0,
-   "pos_rank_ppr": 28.0,
-   "pos_rank_std": 27.0,
+   "off_snp": 31.0,
+   "pos_rank_half_ppr": 31.0,
+   "pos_rank_ppr": 31.0,
+   "pos_rank_std": 30.0,
    "pts_half_ppr": 3.0,
    "pts_ppr": 4.0,
    "pts_std": 2.0,
@@ -10703,7 +11412,11 @@
    "rec_yd": 20.0,
    "rec_ypr": 10.0,
    "rec_ypt": 10.0,
-   "rush_rec_yd": 20.0
+   "rush_rec_yd": 20.0,
+   "st_snp": 10.0,
+   "tm_def_snp": 75.0,
+   "tm_off_snp": 50.0,
+   "tm_st_snp": 26.0
   },
   "team": "MIA"
  },
@@ -10714,7 +11427,7 @@
    "QB"
   ],
   "first_name": "Brock",
-  "last_modified": 1796594932342,
+  "last_modified": 1796656138652,
   "last_name": "Purdy",
   "opponent": "NYG",
   "player_id": "8183",
@@ -10730,6 +11443,7 @@
    "gs": 1.0,
    "h1_pass_yd": 152.0,
    "h1_rush_yd": 12.0,
+   "off_snp": 68.0,
    "pass_air_yd": 168.0,
    "pass_att": 34.0,
    "pass_cmp": 25.0,
@@ -10762,7 +11476,10 @@
    "rush_rec_yd": 10.0,
    "rush_rz_att": 1.0,
    "rush_yd": 10.0,
-   "rush_ypa": 2.0
+   "rush_ypa": 2.0,
+   "tm_def_snp": 63.0,
+   "tm_off_snp": 68.0,
+   "tm_st_snp": 26.0
   },
   "team": "SF"
  },
@@ -10773,7 +11490,7 @@
    "WR"
   ],
   "first_name": "Bo",
-  "last_modified": 1796589806994,
+  "last_modified": 1796656138103,
   "last_name": "Melton",
   "opponent": "NO",
   "player_id": "8204",
@@ -10783,9 +11500,10 @@
    "bonus_rec_wr": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "off_snp": 19.0,
+   "pos_rank_half_ppr": 35.0,
+   "pos_rank_ppr": 42.0,
+   "pos_rank_std": 29.0,
    "pts_half_ppr": 8.0,
    "pts_ppr": 8.5,
    "pts_std": 7.5,
@@ -10800,7 +11518,11 @@
    "rec_yd": 15.0,
    "rec_ypr": 15.0,
    "rec_ypt": 5.0,
-   "rush_rec_yd": 15.0
+   "rush_rec_yd": 15.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -10811,7 +11533,7 @@
    "RB"
   ],
   "first_name": "Tyler",
-  "last_modified": 1796601263821,
+  "last_modified": 1796656135102,
   "last_name": "Badie",
   "opponent": "MIA",
   "player_id": "8208",
@@ -10820,10 +11542,11 @@
    "bonus_fd_rb": 2.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 14.0,
    "pass_rush_yd": 24.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 42.0,
+   "pos_rank_ppr": 46.0,
+   "pos_rank_std": 40.0,
    "pts_half_ppr": 2.4,
    "pts_ppr": 2.4,
    "pts_std": 2.4,
@@ -10835,7 +11558,11 @@
    "rush_tkl_loss_yd": -3.0,
    "rush_yd": 24.0,
    "rush_ypa": 3.0,
-   "st_tkl_solo": 1.0
+   "st_snp": 13.0,
+   "st_tkl_solo": 1.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -10846,7 +11573,7 @@
    "TE"
   ],
   "first_name": "Chig",
-  "last_modified": 1796590134791,
+  "last_modified": 1796656144025,
   "last_name": "Okonkwo",
   "opponent": "TEN",
   "player_id": "8210",
@@ -10855,9 +11582,10 @@
    "bonus_rec_te": 2.0,
    "gms_active": 1.0,
    "gp": 1.0,
-   "pos_rank_half_ppr": 21.0,
-   "pos_rank_ppr": 21.0,
-   "pos_rank_std": 21.0,
+   "off_snp": 37.0,
+   "pos_rank_half_ppr": 35.0,
+   "pos_rank_ppr": 34.0,
+   "pos_rank_std": 36.0,
    "pts_half_ppr": 2.2,
    "pts_ppr": 3.2,
    "pts_std": 1.2,
@@ -10870,7 +11598,10 @@
    "rec_yd": 12.0,
    "rec_ypr": 6.0,
    "rec_ypt": 2.0,
-   "rush_rec_yd": 12.0
+   "rush_rec_yd": 12.0,
+   "tm_def_snp": 71.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 30.0
   },
   "team": "WAS"
  },
@@ -10881,7 +11612,7 @@
    "TE"
   ],
   "first_name": "Daniel",
-  "last_modified": 1796591337240,
+  "last_modified": 1796656143888,
   "last_name": "Bellinger",
   "opponent": "WAS",
   "player_id": "8225",
@@ -10893,9 +11624,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 23.0,
-   "pos_rank_half_ppr": 15.0,
-   "pos_rank_ppr": 14.0,
-   "pos_rank_std": 15.0,
+   "off_snp": 37.0,
+   "pos_rank_half_ppr": 26.0,
+   "pos_rank_ppr": 25.0,
+   "pos_rank_std": 27.0,
    "pts_half_ppr": 3.8,
    "pts_ppr": 5.3,
    "pts_std": 2.3,
@@ -10913,7 +11645,10 @@
    "rec_yd": 23.0,
    "rec_ypr": 7.67,
    "rec_ypt": 5.75,
-   "rush_rec_yd": 23.0
+   "rush_rec_yd": 23.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 71.0,
+   "tm_st_snp": 30.0
   },
   "team": "TEN"
  },
@@ -10924,7 +11659,7 @@
    "RB"
   ],
   "first_name": "Jaylen",
-  "last_modified": 1796620141442,
+  "last_modified": 1796656140843,
   "last_name": "Warren",
   "opponent": "HOU",
   "player_id": "8228",
@@ -10937,6 +11672,7 @@
    "gs": 1.0,
    "h1_rec_yd": 18.0,
    "h1_rush_yd": 8.0,
+   "off_snp": 48.0,
    "pass_rush_yd": 63.0,
    "pos_rank_half_ppr": 20.0,
    "pos_rank_ppr": 17.0,
@@ -10965,7 +11701,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -5.0,
    "rush_yd": 63.0,
-   "rush_ypa": 3.5
+   "rush_ypa": 3.5,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -10976,7 +11715,7 @@
    "K"
   ],
   "first_name": "Cameron",
-  "last_modified": 1796589850020,
+  "last_modified": 1796656141743,
   "last_name": "Dicker",
   "opponent": "TB",
   "player_id": "8259",
@@ -11001,7 +11740,11 @@
    "pos_rank_std": 999.0,
    "pts_half_ppr": 15.0,
    "pts_ppr": 15.0,
-   "pts_std": 15.0
+   "pts_std": 15.0,
+   "st_snp": 9.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -11012,7 +11755,7 @@
    "QB"
   ],
   "first_name": "Andy",
-  "last_modified": 1796652532577,
+  "last_modified": 1796656132280,
   "last_name": "Dalton",
   "opponent": "DET",
   "player_id": "829",
@@ -11054,7 +11797,7 @@
    "rush_ypa": 1.0,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -11065,7 +11808,7 @@
    "RB"
   ],
   "first_name": "Jordan",
-  "last_modified": 1796602784094,
+  "last_modified": 1796656135621,
   "last_name": "Mason",
   "opponent": "CAR",
   "player_id": "8408",
@@ -11076,10 +11819,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": 15.0,
+   "off_snp": 35.0,
    "pass_rush_yd": 55.0,
-   "pos_rank_half_ppr": 16.0,
-   "pos_rank_ppr": 17.0,
-   "pos_rank_std": 12.0,
+   "pos_rank_half_ppr": 15.0,
+   "pos_rank_ppr": 19.0,
+   "pos_rank_std": 13.0,
    "pts_half_ppr": 11.5,
    "pts_ppr": 11.5,
    "pts_std": 11.5,
@@ -11095,7 +11839,10 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -5.0,
    "rush_yd": 55.0,
-   "rush_ypa": 3.93
+   "rush_ypa": 3.93,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -11106,7 +11853,7 @@
    "WR"
   ],
   "first_name": "Britain",
-  "last_modified": 1796598094753,
+  "last_modified": 1796656132312,
   "last_name": "Covey",
   "opponent": "ARI",
   "player_id": "8414",
@@ -11120,9 +11867,10 @@
    "kr_lng": 32.0,
    "kr_yd": 108.0,
    "kr_ypa": 27.0,
-   "pos_rank_half_ppr": 73.0,
-   "pos_rank_ppr": 73.0,
-   "pos_rank_std": 74.0,
+   "off_snp": 2.0,
+   "pos_rank_half_ppr": 89.0,
+   "pos_rank_ppr": 89.0,
+   "pos_rank_std": 91.0,
    "pr": 1.0,
    "pr_lng": 13.0,
    "pr_yd": 13.0,
@@ -11139,7 +11887,11 @@
    "rec_yd": 3.0,
    "rec_ypr": 3.0,
    "rec_ypt": 3.0,
-   "rush_rec_yd": 3.0
+   "rush_rec_yd": 3.0,
+   "st_snp": 10.0,
+   "tm_def_snp": 70.0,
+   "tm_off_snp": 53.0,
+   "tm_st_snp": 33.0
   },
   "team": "PHI"
  },
@@ -11150,7 +11902,7 @@
    "RB"
   ],
   "first_name": "Evan",
-  "last_modified": 1796598893871,
+  "last_modified": 1796656132205,
   "last_name": "Hull",
   "opponent": "PHI",
   "player_id": "9220",
@@ -11159,10 +11911,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": 11.0,
+   "off_snp": 11.0,
    "pass_rush_yd": 14.0,
-   "pos_rank_half_ppr": 47.0,
-   "pos_rank_ppr": 50.0,
-   "pos_rank_std": 43.0,
+   "pos_rank_half_ppr": 51.0,
+   "pos_rank_ppr": 57.0,
+   "pos_rank_std": 49.0,
    "pts_half_ppr": 1.4,
    "pts_ppr": 1.4,
    "pts_std": 1.4,
@@ -11172,7 +11925,11 @@
    "rush_lng": 5.0,
    "rush_rec_yd": 14.0,
    "rush_yd": 14.0,
-   "rush_ypa": 3.5
+   "rush_ypa": 3.5,
+   "st_snp": 9.0,
+   "tm_def_snp": 53.0,
+   "tm_off_snp": 70.0,
+   "tm_st_snp": 33.0
   },
   "team": "ARI"
  },
@@ -11301,7 +12058,7 @@
    "QB"
   ],
   "first_name": "Bryce",
-  "last_modified": 1796603350163,
+  "last_modified": 1796656135720,
   "last_name": "Young",
   "opponent": "MIN",
   "player_id": "9228",
@@ -11313,6 +12070,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_pass_yd": 23.0,
+   "off_snp": 58.0,
    "pass_2pt": 1.0,
    "pass_air_yd": 69.0,
    "pass_att": 38.0,
@@ -11331,13 +12089,16 @@
    "pass_yd": 255.0,
    "pass_ypa": 6.71,
    "pass_ypc": 11.09,
-   "pos_rank_half_ppr": 13.0,
-   "pos_rank_ppr": 13.0,
-   "pos_rank_std": 13.0,
+   "pos_rank_half_ppr": 12.0,
+   "pos_rank_ppr": 12.0,
+   "pos_rank_std": 12.0,
    "pts_half_ppr": 20.2,
    "pts_ppr": 20.2,
    "pts_std": 20.2,
-   "q1_pass_yd": 6.0
+   "q1_pass_yd": 6.0,
+   "tm_def_snp": 76.0,
+   "tm_off_snp": 58.0,
+   "tm_st_snp": 25.0
   },
   "team": "CAR"
  },
@@ -11348,7 +12109,7 @@
    "TE"
   ],
   "first_name": "Darnell",
-  "last_modified": 1796620141521,
+  "last_modified": 1796656140918,
   "last_name": "Washington",
   "opponent": "HOU",
   "player_id": "9479",
@@ -11360,6 +12121,7 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 54.0,
+   "off_snp": 40.0,
    "pos_rank_half_ppr": 20.0,
    "pos_rank_ppr": 21.0,
    "pos_rank_std": 17.0,
@@ -11377,7 +12139,11 @@
    "rec_yd": 54.0,
    "rec_ypr": 54.0,
    "rec_ypt": 27.0,
-   "rush_rec_yd": 54.0
+   "rush_rec_yd": 54.0,
+   "st_snp": 3.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -11388,7 +12154,7 @@
    "TE"
   ],
   "first_name": "Tucker",
-  "last_modified": 1796594932232,
+  "last_modified": 1796656138108,
   "last_name": "Kraft",
   "opponent": "NO",
   "player_id": "9484",
@@ -11400,9 +12166,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 14.0,
-   "pos_rank_half_ppr": 22.0,
-   "pos_rank_ppr": 22.0,
-   "pos_rank_std": 22.0,
+   "off_snp": 58.0,
+   "pos_rank_half_ppr": 33.0,
+   "pos_rank_ppr": 33.0,
+   "pos_rank_std": 33.0,
    "pts_half_ppr": 2.7,
    "pts_ppr": 3.7,
    "pts_std": 1.7,
@@ -11417,7 +12184,10 @@
    "rec_yd": 17.0,
    "rec_ypr": 8.5,
    "rec_ypt": 8.5,
-   "rush_rec_yd": 17.0
+   "rush_rec_yd": 17.0,
+   "tm_def_snp": 72.0,
+   "tm_off_snp": 60.0,
+   "tm_st_snp": 33.0
   },
   "team": "GB"
  },
@@ -11428,7 +12198,7 @@
    "WR"
   ],
   "first_name": "Marvin",
-  "last_modified": 1796599148552,
+  "last_modified": 1796656135136,
   "last_name": "Mims Jr.",
   "opponent": "MIA",
   "player_id": "9494",
@@ -11444,10 +12214,11 @@
    "kr_lng": 15.0,
    "kr_yd": 15.0,
    "kr_ypa": 15.0,
+   "off_snp": 18.0,
    "pass_rush_yd": -13.0,
    "pos_rank_half_ppr": 53.0,
-   "pos_rank_ppr": 51.0,
-   "pos_rank_std": 55.0,
+   "pos_rank_ppr": 52.0,
+   "pos_rank_std": 56.0,
    "pr": 2.0,
    "pr_lng": 18.0,
    "pr_yd": 32.0,
@@ -11475,7 +12246,11 @@
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -13.0,
    "rush_yd": -13.0,
-   "rush_ypa": -6.5
+   "rush_ypa": -6.5,
+   "st_snp": 7.0,
+   "tm_def_snp": 50.0,
+   "tm_off_snp": 75.0,
+   "tm_st_snp": 26.0
   },
   "team": "DEN"
  },
@@ -11537,7 +12312,7 @@
    "WR"
   ],
   "first_name": "DeMario",
-  "last_modified": 1796602138472,
+  "last_modified": 1796656137886,
   "last_name": "Douglas",
   "opponent": "BUF",
   "player_id": "9501",
@@ -11548,9 +12323,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 53.0,
-   "pos_rank_half_ppr": 23.0,
+   "off_snp": 36.0,
+   "pos_rank_half_ppr": 24.0,
    "pos_rank_ppr": 20.0,
-   "pos_rank_std": 27.0,
+   "pos_rank_std": 28.0,
    "pts_half_ppr": 10.1,
    "pts_ppr": 12.6,
    "pts_std": 7.6,
@@ -11567,7 +12343,10 @@
    "rec_yd": 76.0,
    "rec_ypr": 15.2,
    "rec_ypt": 10.86,
-   "rush_rec_yd": 76.0
+   "rush_rec_yd": 76.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 26.0
   },
   "team": "NE"
  },
@@ -11578,7 +12357,7 @@
    "WR"
   ],
   "first_name": "Tank",
-  "last_modified": 1796614633972,
+  "last_modified": 1796656141065,
   "last_name": "Dell",
   "opponent": "PIT",
   "player_id": "9502",
@@ -11589,9 +12368,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 15.0,
-   "pos_rank_half_ppr": 59.0,
-   "pos_rank_ppr": 56.0,
-   "pos_rank_std": 68.0,
+   "off_snp": 24.0,
+   "pos_rank_half_ppr": 52.0,
+   "pos_rank_ppr": 48.0,
+   "pos_rank_std": 59.0,
    "pts_half_ppr": 4.5,
    "pts_ppr": 6.5,
    "pts_std": 2.5,
@@ -11607,7 +12387,10 @@
    "rec_yd": 25.0,
    "rec_ypr": 6.25,
    "rec_ypt": 5.0,
-   "rush_rec_yd": 25.0
+   "rush_rec_yd": 25.0,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
@@ -11618,7 +12401,7 @@
    "RB"
   ],
   "first_name": "Bijan",
-  "last_modified": 1796652532647,
+  "last_modified": 1796656132339,
   "last_name": "Robinson",
   "opponent": "DET",
   "player_id": "9509",
@@ -11665,7 +12448,7 @@
    "rush_ypa": 1.2,
    "tm_def_snp": 64.0,
    "tm_off_snp": 65.0,
-   "tm_st_snp": 28.0
+   "tm_st_snp": 31.0
   },
   "team": "ATL"
  },
@@ -11676,7 +12459,7 @@
    "RB"
   ],
   "first_name": "Lew",
-  "last_modified": 1796613453437,
+  "last_modified": 1796656140884,
   "last_name": "Nichols",
   "opponent": "HOU",
   "player_id": "9510",
@@ -11685,10 +12468,11 @@
    "bonus_fd_rb": 1.0,
    "gms_active": 1.0,
    "gp": 1.0,
+   "off_snp": 8.0,
    "pass_rush_yd": 3.0,
-   "pos_rank_half_ppr": 999.0,
-   "pos_rank_ppr": 999.0,
-   "pos_rank_std": 999.0,
+   "pos_rank_half_ppr": 63.0,
+   "pos_rank_ppr": 63.0,
+   "pos_rank_std": 63.0,
    "pts_half_ppr": 0.3,
    "pts_ppr": 0.3,
    "pts_std": 0.3,
@@ -11700,7 +12484,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -3.0,
    "rush_yd": 3.0,
-   "rush_ypa": 1.5
+   "rush_ypa": 1.5,
+   "st_snp": 9.0,
+   "tm_def_snp": 64.0,
+   "tm_off_snp": 61.0,
+   "tm_st_snp": 18.0
   },
   "team": "PIT"
  },
@@ -11711,7 +12499,7 @@
    "RB"
   ],
   "first_name": "Keaton",
-  "last_modified": 1796589672865,
+  "last_modified": 1796656141722,
   "last_name": "Mitchell",
   "opponent": "TB",
   "player_id": "9511",
@@ -11722,10 +12510,11 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rush_yd": -2.0,
+   "off_snp": 21.0,
    "pass_rush_yd": 3.0,
-   "pos_rank_half_ppr": 34.0,
-   "pos_rank_ppr": 34.0,
-   "pos_rank_std": 34.0,
+   "pos_rank_half_ppr": 54.0,
+   "pos_rank_ppr": 50.0,
+   "pos_rank_std": 55.0,
    "pts_half_ppr": 1.3,
    "pts_ppr": 1.8,
    "pts_std": 0.8,
@@ -11746,7 +12535,11 @@
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -2.0,
    "rush_yd": 3.0,
-   "rush_ypa": 1.0
+   "rush_ypa": 1.0,
+   "st_snp": 1.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -11757,7 +12550,7 @@
    "WR"
   ],
   "first_name": "Quentin",
-  "last_modified": 1796590528831,
+  "last_modified": 1796656141769,
   "last_name": "Johnston",
   "opponent": "TB",
   "player_id": "9754",
@@ -11768,9 +12561,10 @@
    "gms_active": 1.0,
    "gp": 1.0,
    "h1_rec_yd": 5.0,
-   "pos_rank_half_ppr": 43.0,
-   "pos_rank_ppr": 43.0,
-   "pos_rank_std": 43.0,
+   "off_snp": 42.0,
+   "pos_rank_half_ppr": 68.0,
+   "pos_rank_ppr": 66.0,
+   "pos_rank_std": 70.0,
    "pts_half_ppr": 2.9,
    "pts_ppr": 3.9,
    "pts_std": 1.9,
@@ -11784,7 +12578,10 @@
    "rec_yd": 19.0,
    "rec_ypr": 9.5,
    "rec_ypt": 4.75,
-   "rush_rec_yd": 19.0
+   "rush_rec_yd": 19.0,
+   "tm_def_snp": 69.0,
+   "tm_off_snp": 54.0,
+   "tm_st_snp": 19.0
   },
   "team": "LAC"
  },
@@ -11795,7 +12592,7 @@
    "WR"
   ],
   "first_name": "Jordan",
-  "last_modified": 1796605732344,
+  "last_modified": 1796656135562,
   "last_name": "Addison",
   "opponent": "CAR",
   "player_id": "9756",
@@ -11807,9 +12604,10 @@
    "gp": 1.0,
    "gs": 1.0,
    "h1_rec_yd": 21.0,
-   "pos_rank_half_ppr": 48.0,
-   "pos_rank_ppr": 44.0,
-   "pos_rank_std": 57.0,
+   "off_snp": 31.0,
+   "pos_rank_half_ppr": 54.0,
+   "pos_rank_ppr": 50.0,
+   "pos_rank_std": 65.0,
    "pts_half_ppr": 4.1,
    "pts_ppr": 6.1,
    "pts_std": 2.1,
@@ -11826,7 +12624,10 @@
    "rec_yd": 21.0,
    "rec_ypr": 5.25,
    "rec_ypt": 4.2,
-   "rush_rec_yd": 21.0
+   "rush_rec_yd": 21.0,
+   "tm_def_snp": 58.0,
+   "tm_off_snp": 76.0,
+   "tm_st_snp": 25.0
   },
   "team": "MIN"
  },
@@ -11837,7 +12638,7 @@
    "QB"
   ],
   "first_name": "C.J.",
-  "last_modified": 1796620141676,
+  "last_modified": 1796656141013,
   "last_name": "Stroud",
   "opponent": "PIT",
   "player_id": "9758",
@@ -11853,6 +12654,7 @@
    "h1_rush_yd": 3.0,
    "idp_tkl": 1.0,
    "idp_tkl_solo": 1.0,
+   "off_snp": 64.0,
    "pass_air_yd": 130.0,
    "pass_att": 39.0,
    "pass_cmp": 25.0,
@@ -11882,7 +12684,10 @@
    "rush_lng": 4.0,
    "rush_rec_yd": 3.0,
    "rush_yd": 3.0,
-   "rush_ypa": 1.5
+   "rush_ypa": 1.5,
+   "tm_def_snp": 61.0,
+   "tm_off_snp": 64.0,
+   "tm_st_snp": 18.0
   },
   "team": "HOU"
  },
