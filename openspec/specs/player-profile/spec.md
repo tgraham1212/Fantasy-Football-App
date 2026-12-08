@@ -565,7 +565,7 @@ For each season, the build SHALL write a Player's percentile for season points, 
 ### Requirement: 3.9.12 Profile text fit
 Every piece of text on the profile SHALL meet the text fit requirements 3.8.13, 3.8.13.1 and 3.8.13.2 at each standard width, with the stored data and with the longest stored values in every slot.
 
-**Rationale:** Owner's standing rule for the Players pages (2026-12-02). The three later tabs have their own run of the check.
+**Rationale:** Owner's standing rule for the Players pages (2026-12-02). The later tabs have their own run.
 **Traces to:** 3.9; 3.8.13
 **Verified by:** Test: `tests/layout/test_next_player.py::test_profile_text_fit`; Test: `tests/layout/test_next_player.py::test_profile_tabs_text_fit`
 
@@ -809,7 +809,7 @@ For a compared Player with fewer than 6 weeks played in his picked season, the C
 ### Requirement: 3.9.16.8 Bubble placed by percentile
 Each Compare cell SHALL show the value in a bubble at the end of a bar whose length and colour are the Player's percentile for that measure in his picked season, from the worse colour at 0 through grey at 50 to the better colour at 100.
 
-**Rationale:** Owner decision 2026-12-07 (wireframe review): percentile against that year's qualified Players, so a rank can be drawn too.
+**Rationale:** Owner decision 2026-12-07 (wireframe review): percentile against that year's qualified Players.
 **Traces to:** 3.9.16; 3.9.11.11; 9.9.4
 **Verified by:** Test: `tests/layout/test_next_player_tabs.py::test_compare_bubbles`
 
