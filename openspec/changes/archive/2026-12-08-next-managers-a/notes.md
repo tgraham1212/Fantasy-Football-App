@@ -137,3 +137,7 @@ Four notes, built on this computer after the deploy; not yet committed.
 | Every Season as a line graph with champion and loser icons | A line of final places, 1st at the top; a point a season (blue playoffs, grey missed, a dashed ring for the season in progress); the Champion or Toilet Bowl medal as the point of a season that won one. In a narrow card the labels shorten ("12", "'25") | 4.16.4.2 (reworded), 4.16.4.2.1 (new) |
 
 Checked: the Managers page tests (24 passed), the text fit test in Chromium, WebKit and Firefox (11 passed), then every layout test on the Managers views with both whole-site accessibility tests (59 passed). The whole layout check has not been rerun since these changes. Pictures: session scratchpad `mgr-notes`.
+
+## 10.6 The Deploy Run After the Review
+
+Site deploy run 48073189470 (commit d3dd1f90, 2026-12-08): every job passed. Unit 5.8 minutes; layout shards as whole jobs 15.3, 15.3, 14.8, 13.6, 14.7, 13.7, 18.8 and 13.4 minutes (shards 1 to 8); deploy 0.9 minutes. Shard 7 is 1.2 minutes inside the 20 minute limit of 9.4.3.2: the weights file predates the new and changed tests of section 10, so it is due a rewrite from the next whole layout run.

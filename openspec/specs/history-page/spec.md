@@ -105,16 +105,16 @@ Overview SHALL list the five Players with the most titles, one gold dot per titl
 - **WHEN** the dynasty Overview is shown
 - **THEN** CeeDee Lamb leads with three gold dots
 
-### Requirement: 4.14.5 Former Manager card
-`history.html?manager=<id>` SHALL open that Manager's History card with their seasons, record, win %, finishes, playoff appearances, points difference, last places, best Player and the league records they hold.
+### Requirement: 4.14.5 Former Manager address
+`history.html?manager=<id>` SHALL open that Manager's club page in the shown league.
 
-**Rationale:** Owner decision 2026-11-29: former Managers have no Manager page, so their record lives on History Overview with its own address.
-**Traces to:** 4.14; 4.8.4; 4.5.9
-**Verified by:** Test: `tests/layout/test_next_history.py::test_former_manager_card`
+**Rationale:** Owner decision 2026-12-08: a former Manager has a full club page (4.16.4.4), which holds what the History card held. The address is kept so saved links work.
+**Traces to:** 4.14; 4.16
+**Verified by:** Test: `tests/layout/test_next_history.py::test_former_manager_address`
 
 #### Scenario: Hildebrand009
 - **WHEN** a visitor opens `history.html?league=dynasty&manager=795789754338783232`
-- **THEN** Hildebrand009's card opens, reading 2022, 1 season, 6–8, 42.9%, no playoffs and −139 points difference
+- **THEN** the club page of that Manager opens with `league=dynasty`, reading 2022, 1 season, 6–8 and 42.9%
 
 ### Requirement: 4.14.6 Record Book team categories
 The Record Book SHALL list the top five of highest score, lowest score, biggest blowout, closest game, highest losing score, lowest winning score, highest combined and lowest combined, each row giving rank, Manager, week, season, opponent and value.

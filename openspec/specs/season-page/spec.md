@@ -249,15 +249,15 @@ For a season with no stored weekly Forecasts, Season SHALL leave out Preseason t
 - **THEN** it shows Standings without Playoffs, Bye and Title, Strength of Schedule, Week by Week, the season summary and the two cards, and no Preseason to Now or seed table
 
 ### Requirement: 1.6.14 Former Managers
-In past seasons, a Manager no longer in the league SHALL appear in the grey former colour, the name linking to their History card.
+In past seasons, a Manager no longer in the league SHALL appear in the grey former colour, the name linking to their club page.
 
-**Rationale:** R5-SeasonStates, "Former Managers"; their History record arrived with next-history-a (owner, 2026-11-29: a card on History Overview with its own address).
-**Traces to:** 1.6; 9.9.5; 4.14.5
+**Rationale:** R5-SeasonStates, "Former Managers". Owner decision 2026-12-08: a former Manager has a club page, which replaces the History card.
+**Traces to:** 1.6; 9.9.5; 4.16
 **Verified by:** Test: `tests/layout/test_next_season.py::test_former_managers`
 
 #### Scenario: A former Manager
 - **WHEN** the dynasty Season page shows 2022, when KoPe17 was in the league
-- **THEN** KoPe17's tick is the former grey and the name links to KoPe17's History card
+- **THEN** KoPe17's tick is the former grey and the name links to KoPe17's club page
 
 ### Requirement: 1.6.15 Layout by width
 Season SHALL place Preseason to now beside Strength of Schedule at 1000 px and wider, and every section in one column below 700 px in board order, with no table scrolling sideways.

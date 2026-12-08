@@ -68,15 +68,19 @@ On `/next/` pages, a value shown as better or worse than a reference SHALL be co
 - **THEN** the first bar is blue and the second red
 
 ### Requirement: 9.9.5 Fixed Manager colours
-Each current Manager SHALL keep one colour on every `/next/` page, league view and season, chosen from 6 hues in 2 lightnesses, with no hue within 20 degrees of blue (250) or red (25), and former Managers shown in grey.
+Each current Manager SHALL keep one colour on every `/next/` page, league view and season, set once for the person in the Manager directory and chosen from 6 hues in 2 lightnesses, with no hue within 20 degrees of blue (250) or red (25), and former Managers shown in grey.
 
-**Rationale:** Blue and red already mean better and worse.
+**Rationale:** Blue and red mean better and worse. Owner, 2026-12-08: one colour a person.
 **Traces to:** 9.9; 9.7
 **Verified by:** Test: `tests/test_next_site.py::test_manager_colours_fixed_and_clear_of_blue_and_red`
 
 #### Scenario: Same Manager, two seasons
 - **WHEN** a Manager appears in the 2024 and 2026 seasons
-- **THEN** both show the colour set for that Manager in the league configuration
+- **THEN** both show the colour set for that Manager in the Manager directory
+
+#### Scenario: Same person, two leagues
+- **WHEN** a person holds a roster in the dynasty league and in the redraft league
+- **THEN** both leagues show that person in the same colour
 
 #### Scenario: Manager left the league
 - **WHEN** a former Manager appears in a past season
@@ -254,3 +258,48 @@ A linked Player name SHALL follow the Player name standard (9.8): full name, the
 #### Scenario: Long name in a narrow row
 - **WHEN** "Marquez Valdes-Scantling" is drawn as a link in a row too narrow for it
 - **THEN** it reads "M. Valdes-Scantling" with the full name in its tooltip, and still opens his profile
+
+### Requirement: 9.9.5.2 Colours distinct within a league
+The build SHALL stop, with a message naming the league and the Managers, when two current Managers of one league have the same colour slot or a current Manager has none.
+
+**Rationale:** One directory serves both leagues, so the once-per-league rule can no longer be checked when the configuration is read; it needs the rosters.
+**Traces to:** 9.9.5; 4.5.13
+**Verified by:** Test: `tests/test_manager_directory.py::test_colours_distinct_within_a_league`
+
+#### Scenario: Two current Managers in one slot
+- **WHEN** two current Managers of the dynasty league both have h1-light
+- **THEN** the build stops and names both
+
+#### Scenario: A slot shared across leagues
+- **WHEN** a dynasty-only Manager and a redraft-only Manager both have h2-deep
+- **THEN** the build runs
+
+### Requirement: 9.9.11 Manager names link to the club page
+At 700 px and wider, on every `/next/` page, a Manager's name SHALL be a link to that Manager's club page in the shown league.
+
+**Rationale:** Owner decision 2026-12-08: the rule Player names follow (9.9.10), so the club pages have a way in from every page. Below 700 px names stay plain text, for the reason given in 9.9.10.
+**Traces to:** 9.9; 4.16
+**Verified by:** Test: `tests/layout/test_next_manager_links.py::test_manager_names_link`
+
+#### Scenario: Standings row
+- **WHEN** a visitor at 1280 px picks a Manager's name in the Season page standings of the redraft league
+- **THEN** that Manager's club page opens with `league=redraft`
+
+#### Scenario: Every page
+- **WHEN** each `/next/` page is drawn with stored data at 1280 px
+- **THEN** every element that shows a Manager's name and holds the Manager's id is a link to the club page
+
+#### Scenario: Phone
+- **WHEN** the Season page is drawn at 390 px
+- **THEN** no Manager name is a link, and the club pages are reached through the Managers tab
+
+### Requirement: 9.9.11.1 Manager name inside a card that is a link
+A Manager's name inside a card that is itself a link SHALL open the club page when picked, while the rest of the card opens what it opened before.
+
+**Rationale:** A link cannot hold a link; the same rule as a Player's name in such a card (9.9.10.1). The Home and Week game cards are links to the game.
+**Traces to:** 9.9.11
+**Verified by:** Test: `tests/layout/test_next_manager_links.py::test_manager_names_in_linked_cards`
+
+#### Scenario: Home game card
+- **WHEN** a visitor at 1280 px picks a Manager's name on a Home game card
+- **THEN** the club page opens, and picking the score opens the game
