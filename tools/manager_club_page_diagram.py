@@ -39,7 +39,7 @@ CALCS = [
 OUTPUTS = [
     ("League File", "", "site/data/<league>.json", ["Place, record, Playoff Forecast", "now and by week"], True),
     ("Manager File", "Calc 19", "site/data/<league>/managers.json", ["Everything else on the wall and", "the top bar; roster; head to head"], True),
-    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["Club Legends and the next tier"], True),
+    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["Club Legends"], True),
     ("Players Hub File", "Calc 33", "site/data/<league>/players/<season>.json", ["The roster's WAR and position rank"], True),
     ("Schedule File", "Calc 24", "site/data/<league>/schedule.json", ["The next meeting with the rival"], True),
     ("Records File", "Calc 23", "site/data/<league>/records.json", ["A former Manager's summary"], True),

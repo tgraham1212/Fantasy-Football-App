@@ -14,7 +14,9 @@ import { helpHtml } from "./help.js?v=__BUILD__";
 import { pillHtml } from "./players-awards.js?v=__BUILD__";
 import { T, DASH, ord } from "./managers-text.js?v=__BUILD__";
 import { formHtml, recordText, pctText } from "./managers-wall.js?v=__BUILD__";
+import { medalSvg } from "./medals.js?v=__BUILD__";
 
+export const LONG_ROSTER = 18;                             /* a roster this long is taller than This Season and Every Season together, so Club Legends sits beside it */
 export const WAR_SCALE = 1.5;                               /* the roster's WAR bar is full at this many wins (board R7-Overview) */
 const FLEX_SLOTS = new Set(["FLEX", "WRRB_FLEX", "REC_FLEX", "WRRBTE_FLEX"]);
 const GROUP_OF = { BN: "bench", IR: "ir", TX: "taxi" };
@@ -51,10 +53,10 @@ function rosterRow(p, rec) {
   const half = war == null ? 0 : Math.min(Math.abs(war) / WAR_SCALE, 1) * 50;
   const dir = war == null ? "" : war >= 0 ? "is-up" : "is-down";
   const bar = war == null ? "" : `<i class="mr-bar ${dir}" style="left:${(war >= 0 ? 50 : 50 - half).toFixed(1)}%;width:${half.toFixed(1)}%"></i>`;
-  const sub = [`${p.position || ""}${rec ? rec.rank : ""}`, p.nfl_team, p.status].filter(Boolean).map((t) => escapeHtml(t)).join(" · ");
+  const sub = [`${p.position || ""}${rec ? rec.rank : ""}`, p.nfl_team, p.status, p.keeper_eligible ? T.keeperWords : ""].filter(Boolean).map((t) => escapeHtml(t)).join(" · ");
   return `<tr class="mr-row" data-rplayer="${escapeHtml(p.player_id)}">
       <td class="mr-slot">${slotHtml(p.slot)}</td>
-      <td class="mr-who"><span class="mr-line">${nameHtml(p.name, p.position, "nm mr-name", p.player_id)}<span class="mr-team">${escapeHtml(p.nfl_team || "")}</span>${p.status ? `<span class="mr-status">${escapeHtml(p.status)}</span>` : ""}</span><span class="mr-sub">${sub}</span></td>
+      <td class="mr-who"><span class="mr-line">${nameHtml(p.name, p.position, "nm mr-name", p.player_id)}${p.keeper_eligible ? `<span class="mr-ke" data-keeper title="${escapeHtml(T.keeperWords)}">${escapeHtml(T.keeper)}</span>` : ""}<span class="mr-team">${escapeHtml(p.nfl_team || "")}</span>${p.status ? `<span class="mr-status">${escapeHtml(p.status)}</span>` : ""}</span><span class="mr-sub">${sub}</span></td>
       <td class="mr-rank">${pillHtml(p.position)}<span class="mr-rk" data-rrank>${rec ? rec.rank : DASH}</span></td>
       <td class="mr-warc"><span class="mr-track" aria-hidden="true">${bar}</span><strong class="mr-warv ${dir}" data-rwar>${war == null ? DASH : signed(war, 2)}</strong></td>
       <td class="mr-ppg">${p.ppg == null ? DASH : f1(p.ppg)}</td>
@@ -71,7 +73,7 @@ export function rosterHtml(ctx) {
     groups[groups.length - 1][1].push(p);
   }
   const body = groups.map(([key, rows]) => `<tbody class="mr-group" data-group="${key}"><tr class="mr-ghead${key === "starters" ? " is-first" : ""}"><th colspan="${ctx.phone ? 4 : 5}" scope="rowgroup">${escapeHtml(T.groups[key])}</th></tr>${rows.map((p) => rosterRow(p, ranks.get(String(p.player_id)))).join("")}</tbody>`).join("");
-  return `<section class="mg-card mr-card" data-card="roster">${head(escapeHtml(T.roster))}
+  return `<section class="mg-card mr-card" data-card="roster"${roster.length >= LONG_ROSTER ? " data-long" : ""}>${head(escapeHtml(T.roster))}
       ${roster.length ? `<table class="mr-table"><thead><tr><th class="mr-slot" scope="col"><span class="visually-hidden">${escapeHtml(T.slotWords.BN)}</span></th><th class="mr-who" scope="col"><span class="visually-hidden">${escapeHtml(T.roster)}</span></th>
         <th class="mr-rank" scope="col">${escapeHtml(T.cols.rank)}</th><th class="mr-warc" scope="col"><span class="mr-long">${escapeHtml(T.cols.war(ctx.season))}</span><span class="mr-short">${escapeHtml(T.cols.warShort)}</span></th><th class="mr-ppg" scope="col">${escapeHtml(T.cols.ppg)}</th></tr></thead>${body}</table>`
     : `<p class="px-none">${escapeHtml(T.noRoster)}</p>`}
@@ -129,19 +131,37 @@ export function seasonHtml(ctx) {
 
 /* -- Every Season (4.16.4.2) -------------------------------------------------------------------------------- */
 
+/* The final place of every season as a line, 1st at the top. A point is a dot (playoffs, missed, or the season
+   in progress as a dashed ring) or, for a title or a toilet bowl, that season's medal. The points are HTML in a
+   column a season, so their labels are text; the line is one stretched SVG behind them. */
 export function everyHtml(ctx) {
   const m = ctx.me;
   const finishes = (m.history || {}).finishes || [];
   const playoffs = new Set((((m.history || {}).honours || {}).playoffs) || []);
+  const won = { champion: new Set(((m.banners || {}).champion || []).map(String)), toilet_bowl: new Set(((m.banners || {}).toilet_bowl || []).map(String)) };
   const n = ctx.teamCount;
-  const bars = finishes.map((f) => {
+  const yOf = (f) => (n > 1 ? (Math.max(1, Math.min(n, f.place)) - 1) / (n - 1) : 0);          /* 0: 1st, at the top */
+  const cols = finishes.map((f) => {
     const kind = !f.final ? "now" : playoffs.has(f.season) ? "playoffs" : "missed";
-    const share = Math.max(0, Math.min(1, (n + 1 - f.place) / n));
-    return `<li class="me-col" data-season="${escapeHtml(f.season)}" data-kind="${kind}"><span class="me-place" aria-hidden="true">${escapeHtml(ord(f.place))}</span><span class="me-bar is-${kind}" style="--h:${share.toFixed(3)}"></span>
-        <span class="me-year" aria-hidden="true">${escapeHtml(f.season)}</span><span class="visually-hidden">${escapeHtml(T.seasonLine(f.season, f.place, T.how[kind]))}</span></li>`;
+    const honour = !f.final ? null : won.champion.has(String(f.season)) ? "champion" : won.toilet_bowl.has(String(f.season)) ? "toilet_bowl" : null;
+    const o = ord(f.place), num = String(f.place);
+    const mark = honour ? `<span class="me-pt me-medal" data-honour="${honour}" title="${escapeHtml((honour === "champion" ? T.champion : T.toiletBowl)(f.season))}">${medalSvg(honour, 24, `every-${f.season}`)}</span>`
+      : `<i class="me-pt me-dot is-${kind}"></i>`;
+    const said = T.seasonLine(f.season, f.place, T.how[kind]) + (honour ? T.honourSaid[honour] : "");
+    return `<li class="me-col" data-season="${escapeHtml(f.season)}" data-kind="${kind}"${honour ? ` data-honour="${honour}"` : ""} style="--y:${yOf(f).toFixed(4)}">
+        <span class="me-plot" aria-hidden="true"><span class="me-place">${escapeHtml(num)}<span class="me-suf">${escapeHtml(o.slice(num.length))}</span></span>${mark}</span>
+        <span class="me-year" aria-hidden="true"><span class="me-y4">${escapeHtml(f.season)}</span><span class="me-y2">${escapeHtml(`’${String(f.season).slice(-2)}`)}</span></span>
+        <span class="visually-hidden">${escapeHtml(said)}</span></li>`;
   }).join("");
+  const pt = (f, i) => `${(i + 0.5).toFixed(1)} ${(yOf(f) * 100).toFixed(2)}`;
+  const open = finishes.length > 1 && !finishes[finishes.length - 1].final;
+  const solid = open ? finishes.slice(0, -1) : finishes;
+  const line = solid.length > 1 ? `<path class="me-path" d="${solid.map((f, i) => `${i ? "L" : "M"}${pt(f, i)}`).join(" ")}"/>` : "";
+  const dash = open ? `<path class="me-path is-now" d="M${pt(finishes[finishes.length - 2], finishes.length - 2)} L${pt(finishes[finishes.length - 1], finishes.length - 1)}"/>` : "";
   const key = `<span class="me-key"><span><i class="me-sw is-playoffs"></i>${escapeHtml(T.key.playoffs)}</span><span><i class="me-sw is-missed"></i>${escapeHtml(T.key.missed)}</span>${finishes.some((f) => !f.final) ? `<span><i class="me-sw is-now"></i>${escapeHtml(T.key.now)}</span>` : ""}</span>`;
-  return `<section class="mg-card me-card" data-card="every">${head(escapeHtml(T.everySeason), key)}<ol class="me-bars">${bars}</ol></section>`;
+  return `<section class="mg-card me-card" data-card="every">${head(escapeHtml(T.everySeason), key)}
+      <div class="me-chart"><svg class="me-line" viewBox="0 0 ${Math.max(finishes.length, 1)} 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">${line}${dash}</svg>
+        <ol class="me-cols" style="--n:${Math.max(finishes.length, 1)}">${cols}</ol></div></section>`;
 }
 
 /* -- Club Legends (4.16.4.3) -------------------------------------------------------------------------------- */
@@ -155,12 +175,8 @@ export function legendsHtml(ctx) {
       : `<li class="ml-none">${escapeHtml(T.noneYet)}</li>`;
     return `<div class="ml-tier" data-tier="${tier}"><h3 class="ml-t is-${tier}">${escapeHtml(T.tiers[tier])}</h3><ul class="ml-chips">${chips}</ul></div>`;
   }).join("");
-  /* one elite season from Legend or Icon, for Players still on the roster: only they can add a season here */
-  const on = new Set((ctx.me.roster || []).map((p) => String(p.player_id)));
-  const near = !ctx.me.current ? [] : mine.filter((p) => on.has(String(p.player_id)) && (p.next_tier === "legend" || p.next_tier === "icon")).sort((a, b) => (a.next_tier === b.next_tier ? b.war - a.war : a.next_tier === "legend" ? -1 : 1));
-  const lines = near.map((p) => `<li class="ml-step" data-step="${escapeHtml(p.next_tier)}">${nameHtml(p.name, p.position, "nm ml-stepn", p.player_id)}<span class="ml-stept">${escapeHtml(T.oneStep(T.tierOne[p.next_tier]))}</span></li>`).join("");
   return `<section class="mg-card ml-card" data-card="legends">${head(helpHtml("ml-help", T.legends, T.legends, T.legendsHelp), `<span class="mg-note">${escapeHtml(T.legendsNote)}</span>`)}
-      ${tiers}${lines ? `<ul class="ml-steps">${lines}</ul>` : ""}</section>`;
+      <div class="ml-tiers">${tiers}</div></section>`;
 }
 
 /* -- a former Manager's summary (4.16.4.4) ------------------------------------------------------------------ */

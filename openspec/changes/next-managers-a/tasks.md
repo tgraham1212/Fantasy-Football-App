@@ -57,6 +57,14 @@
 - [x] 9.4 Rewrite `tests/layout/weights.json` with `tools/layout_weights.py` from that run. Verify `python -X utf8 -m pytest tests/test_layout_shards.py` passes and record the longest dealt shard in `notes.md`.
 - [x] 9.5 Update the redesign roadmap page (next-managers-a built) and republish it. Verify by the page's link.
 
+## 10. Owner Review of the Built Page (2026-12-08)
+
+- [x] 10.1 Balance the Overview: two columns from 1160 px, Club Legends beside a long roster and across the page below a short one (4.16.4.6). Add `test_overview_columns_are_even`. Verify it passes for all 24 current Managers.
+- [x] 10.2 Add the keeper-eligible badge to the redraft roster (4.16.4.5.2). Add `test_keeper_eligible_badge`. Verify it passes.
+- [x] 10.3 Remove the "one elite season from" lines from Club Legends (4.16.4.3). Verify `test_club_legends_card` passes.
+- [x] 10.4 Redraw Every Season as a line of final places with the Champion and Toilet Bowl medals (4.16.4.2). Verify `test_every_season_card` passes.
+- [x] 10.5 Run the text fit test in three browsers, the two whole-site accessibility tests by name and every layout test on the Managers views. Verify all pass by exit code.
+
 ## Workflow Follow-Up
 
 - After the owner asks for the commit: commit, rerun `python -X utf8 -m pytest tests/test_requirements.py` and re-date every review and inspection it reports, repeating until it passes; only then fetch, rebase and push.

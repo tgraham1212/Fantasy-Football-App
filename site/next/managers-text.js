@@ -45,6 +45,8 @@ export const T = {
   groups: { starters: /*copy:NX-1280*/"Starters", bench: /*copy:NX-1281*/"Bench", ir: /*copy:NX-1282*/"Injured Reserve", taxi: /*copy:NX-1283*/"Taxi Squad" },
   slots: { BN: /*copy:NX-1284*/"BN", IR: /*copy:NX-1285*/"IR", TX: /*copy:NX-1286*/"TX", FLEX: /*copy:NX-1287*/"FLEX" },
   slotWords: { BN: /*copy:NX-1288*/"Bench", IR: /*copy:NX-1289*/"Injured reserve", TX: /*copy:NX-1290*/"Taxi squad", FLEX: /*copy:NX-1291*/"Flex: running back, wide receiver or tight end" },
+  keeper: /*copy:NX-1362*/"KE",
+  keeperWords: /*copy:NX-1363*/"Keeper eligible",
   noRoster: /*copy:NX-1292*/"No roster on record.",
   warOf: (name, war) => /*copy:NX-1293*/`${name}: ${war} WAR`,
 
@@ -67,15 +69,14 @@ export const T = {
   key: { playoffs: /*copy:NX-1310*/"Playoffs", missed: /*copy:NX-1311*/"Missed", now: /*copy:NX-1312*/"In progress" },
   seasonLine: (season, place, how) => /*copy:NX-1313*/`${season}: ${ord(place)}, ${how}`,
   how: { playoffs: /*copy:NX-1314*/"made the playoffs", missed: /*copy:NX-1315*/"missed the playoffs", now: /*copy:NX-1316*/"in progress" },
+  honourSaid: { champion: /*copy:NX-1364*/", league champion", toilet_bowl: /*copy:NX-1365*/", toilet bowl winner" },
 
   /* Overview: Club Legends (4.16.4.3) */
   legends: /*copy:NX-1317*/"Club Legends",
   legendsNote: /*copy:NX-1318*/"Club WAR on this roster",
   tiers: { legend: /*copy:NX-1319*/"Legends", icon: /*copy:NX-1320*/"Icons", favorite: /*copy:NX-1321*/"Favorites" },
-  tierOne: { legend: /*copy:NX-1322*/"Legend", icon: /*copy:NX-1323*/"Icon", favorite: /*copy:NX-1324*/"Favorite" },
   noneYet: /*copy:NX-1325*/"None yet",
   seasonsOf: (n) => /*copy:NX-1326*/`${n} ${plural(n, "season", "seasons")}`,
-  oneStep: (tier) => /*copy:NX-1327*/` is one elite season from ${tier}`,
   legendsHelp: /*copy:NX-1328*/"A Legend has three seasons here in the top third of the league's starters at his position (two in redraft). An Icon has two great seasons, or a long stay as a solid starter. A Favorite has a long stay with WAR above zero, one elite season in two, or a season with a major honour.",
 
   /* Overview: a former Manager's summary (4.16.4.4) */

@@ -150,6 +150,32 @@ The Roster card SHALL list every Player on the Manager's roster in the groups st
 - **WHEN** a redraft Manager's Overview is shown
 - **THEN** the card has no taxi squad group
 
+### Requirement: 4.16.4.5.2 Keeper eligible badge
+On a redraft Manager's Roster card, each keeper-eligible Player SHALL carry a gold badge reading "KE" after his name at 700 px and wider, and the words "Keeper eligible" in the line under his name below 700 px.
+
+**Rationale:** Owner review 2026-12-08: the redraft roster needs the keeper badge, as on the current site (4.4.6.5).
+**Traces to:** 4.16.4.5; 4.4.6.5
+**Verified by:** Test: `tests/layout/test_next_managers.py::test_keeper_eligible_badge`
+
+#### Scenario: Redraft
+- **WHEN** a redraft Manager with three keeper-eligible Players is shown at 1280 px
+- **THEN** those three rows, and no others, have the badge
+
+#### Scenario: Dynasty
+- **WHEN** a dynasty Manager's roster is shown
+- **THEN** no row has the badge
+
+### Requirement: 4.16.4.6 Overview columns
+At 1160 px and wider, the Overview's two columns SHALL end within 250 px of each other for every current Manager, with Club Legends beside a roster of 18 or more Players and across the page below a shorter one.
+
+**Rationale:** Owner review 2026-12-08: the right side ran up to 620 px longer. Measured after: within 228 px.
+**Traces to:** 4.16.4
+**Verified by:** Test: `tests/layout/test_next_managers.py::test_overview_columns_are_even`
+
+#### Scenario: A redraft roster
+- **WHEN** a redraft Manager with 15 Players is shown at 1280 px
+- **THEN** the Roster ends within 250 px of Every Season, and Club Legends runs across the page below with its three tiers side by side
+
 ### Requirement: 4.16.4.5.1 Slot colours
 Each starting lineup slot on the Roster card SHALL be drawn in its position's colour, a flex slot in the colours of the three positions it can hold, an injured reserve slot tinted in the worse colour, a taxi squad slot tinted in gold, and a bench slot plain.
 
@@ -177,26 +203,37 @@ The This Season card SHALL show the current season's record, place, points for a
 - **THEN** the four figures and the Playoff Forecast equal the league file, and the line has one point for each forecast week
 
 ### Requirement: 4.16.4.2 Every Season card
-The Every Season card SHALL show one bar for each season the Manager held a roster, its height by final place, with the place written above it, playoff seasons in the better colour and the season in progress outlined.
+The Every Season card SHALL show one point for each season the Manager held a roster, joined by a line and placed by final place with 1st at the top, the place written above it, a playoff season in the better colour and the season in progress as a dashed ring.
 
-**Rationale:** Board R7-Overview; owner, Round 6: Every Season as a small bar chart.
+**Rationale:** Owner review 2026-12-08: a line graph with medals, in place of bars.
 **Traces to:** 4.16.4; 4.5.2
 **Verified by:** Test: `tests/layout/test_next_managers.py::test_every_season_card`
 
 #### Scenario: Five seasons
 - **WHEN** a Manager has four finished seasons and one in progress
-- **THEN** five bars are shown, the tallest for the best place, and the fifth is outlined
+- **THEN** five points are shown on one line, the highest for the best place, and the fifth is a dashed ring joined by a dashed step
+
+### Requirement: 4.16.4.2.1 Season medals
+On the Every Season card, the point of a season in which the Manager won the title or the toilet bowl SHALL be that honour's medal: the Champion medal or the Toilet Bowl medal.
+
+**Rationale:** Owner review 2026-12-08: champion and toilet bowl icons on the line.
+**Traces to:** 4.16.4.2; 4.16.3.3
+**Verified by:** Test: `tests/layout/test_next_managers.py::test_every_season_card`
+
+#### Scenario: A title and a toilet bowl
+- **WHEN** a Manager won the title in 2022 and the toilet bowl in 2025
+- **THEN** the 2022 point is the Champion medal and the 2025 point the Toilet Bowl medal
 
 ### Requirement: 4.16.4.3 Club Legends card
-The Club Legends card SHALL list the Manager's Legends, Icons and Favorites by tier, each Player with club WAR and seasons on the roster, the words "None yet" for an empty tier, and one line for each Player on the roster who is one elite season from Legend or Icon, naming that tier.
+The Club Legends card SHALL list the Manager's Legends, Icons and Favorites by tier, each Player with club WAR and seasons on the roster, and the words "None yet" for an empty tier.
 
-**Rationale:** Board R7-Overview. A line for Favorite would name nearly every Player.
+**Rationale:** Board R7-Overview. Owner review 2026-12-08: the lines naming Players one elite season from a tier are removed.
 **Traces to:** 4.16.4; 3.3.9.6
 **Verified by:** Test: `tests/layout/test_next_managers.py::test_club_legends_card`
 
 #### Scenario: Two Legends, no Favorites
 - **WHEN** a Manager has two Legends, four Icons and no Favorites
-- **THEN** the card lists them under their tiers, Favorites reads "None yet", and a line names each rostered Icon who is one elite season from Legend
+- **THEN** the card lists them under their tiers, and Favorites reads "None yet"
 
 ### Requirement: 4.16.4.4 Former Manager Overview
 For a former Manager, the Overview tab SHALL show, in place of the Roster and This Season cards, a summary with their seasons, record, win percentage, final places, playoff appearances, points difference, last places and best Player, beside Every Season and Club Legends.

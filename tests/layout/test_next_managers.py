@@ -254,7 +254,31 @@ def test_overview_tab(open_page):
     assert texts(page, "#mg-overview h2.mg-h")[:3] == ["This Season", "Roster", "Every Season"] and page.locator("[data-card='legends'] h2.mg-h .tx-long").inner_text() == "Club Legends"
     assert page.locator("[data-card='legends'] .tx-tip").text_content().startswith("A Legend has three seasons here in the top third")
     left = page.eval_on_selector_all("#mg-overview [data-card]", "els => Object.fromEntries(els.map((e) => [e.dataset.card, Math.round(e.getBoundingClientRect().left)]))")
-    assert left["roster"] < left["season"] == left["every"] == left["legends"], "the roster beside the other three at 1280 px"
+    assert left["roster"] < left["season"] == left["every"] == left["legends"], "a long roster beside the other three at 1280 px"
+
+
+def test_overview_columns_are_even(open_page):
+    """4.16.4.6: at 1160 px and wider the two columns end within 250 px of each other for every current Manager; a
+    short roster has Club Legends across the page below, its tiers side by side."""
+    for league in (LEAGUE, "redraft"):
+        page = None
+        for uid in current_ids(league):
+            if page is None:
+                page = open_club(open_page, uid, league=league)
+            else:
+                page.goto(page.url.split("&manager=")[0] + f"&manager={uid}")
+                page.wait_for_selector(f"body[data-managers-ready='{league}-{uid}-overview']", state="attached")
+                page.wait_for_timeout(150)
+            box = page.eval_on_selector_all("#mg-overview [data-card]", "els => Object.fromEntries(els.map((e) => { const r = e.getBoundingClientRect(); return [e.dataset.card, [Math.round(r.left), Math.round(r.bottom), Math.round(r.width)]]; }))")
+            long = len(manager(uid, league)["roster"]) >= 18
+            right = box["legends"][1] if long else box["every"][1]
+            assert abs(box["roster"][1] - right) <= 250, (league, name_of(league)[uid], box)
+            if long:
+                assert box["legends"][0] == box["season"][0]
+            else:
+                assert box["legends"][0] == box["roster"][0] and box["legends"][2] > box["roster"][2], "Club Legends across the page"
+                tops = page.eval_on_selector_all("[data-card='legends'] .ml-tier", "els => els.map((e) => Math.round(e.getBoundingClientRect().top))")
+                assert len(set(tops)) == 1 and len(tops) == 3, "the three tiers side by side"
 
 
 def _hub_ranks(league: str = LEAGUE) -> dict[str, tuple[float, int]]:
@@ -300,6 +324,26 @@ def test_roster_card(open_page):
     page = open_club(open_page, red, league="redraft")
     assert "taxi" not in page.eval_on_selector_all("[data-card='roster'] tbody", "els => els.map((e) => e.dataset.group)")
     assert page.locator("[data-card='roster'] tr.mr-row").count() == len(manager(red, "redraft")["roster"])
+
+
+def test_keeper_eligible_badge(open_page):
+    """4.16.4.5.2: on a redraft roster a keeper-eligible Player has a gold KE badge after his name; on a phone the words
+    are in the line under his name; the dynasty league has none."""
+    uid = next(m["user_id"] for m in managers("redraft") if m["current"] and any(r.get("keeper_eligible") for r in m["roster"]) and not all(r.get("keeper_eligible") for r in m["roster"]))
+    flagged = [r["player_id"] for r in manager(uid, "redraft")["roster"] if r.get("keeper_eligible")]
+    page = open_club(open_page, uid, league="redraft")
+    assert page.eval_on_selector_all("[data-card='roster'] tr.mr-row:has([data-keeper])", "els => els.map((e) => e.dataset.rplayer)") == flagged
+    badge = page.locator("[data-card='roster'] [data-keeper]").first
+    assert badge.inner_text() == "KE" and badge.get_attribute("title") == "Keeper eligible" and badge.is_visible()
+    assert badge.evaluate("e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color]; }") == [token(page, "gold"), token(page, "ink-on-light")]
+    name = page.locator(f"[data-card='roster'] tr[data-rplayer='{flagged[0]}'] .mr-name").bounding_box()
+    box = badge.bounding_box()
+    assert box["x"] >= name["x"] + name["width"] - 0.5, "after the name, not over it"
+    phone = open_club(open_page, uid, league="redraft", width=390)
+    assert not phone.locator("[data-card='roster'] [data-keeper]").first.is_visible()
+    subs = phone.eval_on_selector_all("[data-card='roster'] tr.mr-row", "els => els.filter((e) => e.querySelector('.mr-sub').textContent.includes('Keeper eligible')).map((e) => e.dataset.rplayer)")
+    assert subs == flagged
+    assert open_club(open_page, current_ids()[0]).locator("[data-card='roster'] [data-keeper]").count() == 0
 
 
 def test_roster_slot_colours(open_page):
@@ -348,26 +392,50 @@ def test_this_season_card(open_page):
 
 
 def test_every_season_card(open_page):
-    """4.16.4.2: a bar a season, its height by final place, playoff seasons in the better colour, the season in progress outlined."""
+    """4.16.4.2: a point a season on one line, higher for a better place, playoff seasons in the better colour, the season
+    in progress a dashed ring, and a medal in place of the point for a title or a toilet bowl."""
     uid = next(u for u in current_ids() if len(manager(u)["history"]["finishes"]) >= 5 and len({f["place"] for f in manager(u)["history"]["finishes"]}) >= 3)
     m = manager(uid)
     finishes, playoffs = m["history"]["finishes"], set(m["history"]["honours"].get("playoffs", []))
     page = open_club(open_page, uid)
-    bars = page.eval_on_selector_all("[data-card='every'] .me-col", """els => els.map((e) => [e.dataset.season, e.dataset.kind, e.querySelector('.me-place').textContent, e.querySelector('.me-year').textContent,
-        e.querySelector('.me-bar').getBoundingClientRect().height, e.querySelector('.visually-hidden').textContent])""")
-    assert [b[0] for b in bars] == [f["season"] for f in finishes] and len(bars) == len(finishes)
+    read_cols = """els => els.map((e) => { const p = e.querySelector('.me-pt').getBoundingClientRect(); return [e.dataset.season, e.dataset.kind, e.querySelector('.me-place').textContent,
+        e.querySelector('.me-y4').textContent, p.top + p.height / 2, e.querySelector('.visually-hidden').textContent, e.dataset.honour || null, p.left + p.width / 2]; })"""
+    cols = page.eval_on_selector_all("[data-card='every'] .me-col", read_cols)
+    assert [c[0] for c in cols] == [f["season"] for f in finishes] and len(cols) == len(finishes)
     words = {"playoffs": "made the playoffs", "missed": "missed the playoffs", "now": "in progress"}
-    for f, bar in zip(finishes, bars):
+    said = {"champion": ", league champion", "toilet_bowl": ", toilet bowl winner"}
+    won = {k: set(m["banners"][k]) for k in ("champion", "toilet_bowl")}
+    top = page.locator("[data-card='every'] .me-plot").first.evaluate("e => e.getBoundingClientRect().top")
+    for f, c in zip(finishes, cols):
         kind = "now" if not f["final"] else "playoffs" if f["season"] in playoffs else "missed"
-        assert bar[1:4] == [kind, ordinal(f["place"]), f["season"]] and bar[5] == f"{f['season']}: {ordinal(f['place'])}, {words[kind]}"
-        assert bar[4] == pytest.approx(max(6, (12 + 1 - f["place"]) / 12 * 100), abs=0.6), f
+        honour = next((k for k in won if f["final"] and f["season"] in won[k]), None)
+        assert c[1:4] == [kind, ordinal(f["place"]), f["season"]] and c[6] == honour, f
+        assert c[5] == f"{f['season']}: {ordinal(f['place'])}, {words[kind]}{said.get(honour, '')}"
+        assert c[4] - top == pytest.approx(36 + (f["place"] - 1) / 11 * 100, abs=0.8), f
     best = min(finishes, key=lambda f: f["place"])
-    assert max(bars, key=lambda b: b[4])[2] == ordinal(best["place"]), "the tallest bar is the best place"
-    colour = lambda kind, prop: page.locator(f"[data-card='every'] .me-col[data-kind='{kind}'] .me-bar").first.evaluate(f"e => getComputedStyle(e).{prop}")
-    assert colour("playoffs", "backgroundColor") == token(page, "better-3")
-    if any(b[1] == "missed" for b in bars):
+    assert min(cols, key=lambda c: c[4])[2] == ordinal(best["place"]), "the highest point is the best place"
+    # the line runs through every point: one solid path to the last finished season, one dashed step to the season in progress
+    d = page.locator("[data-card='every'] path.me-path:not(.is-now)").get_attribute("d")
+    assert d.count("L") == len([f for f in finishes if f["final"]]) - 1
+    assert page.locator("[data-card='every'] path.me-path.is-now").count() == int(not finishes[-1]["final"])
+    line = page.locator("[data-card='every'] svg.me-line").bounding_box()
+    xs = [float(seg.split()[0]) for seg in d.replace("M", "").split("L")]
+    for x, c in zip(xs, cols):
+        assert line["x"] + x / len(finishes) * line["width"] == pytest.approx(c[7], abs=1.0), "a point sits on the line"
+    assert page.locator("[data-card='every'] path.me-path").first.evaluate("e => getComputedStyle(e).stroke") == token(page, f"mgr-{m['colour']}")
+    colour = lambda kind, prop: page.locator(f"[data-card='every'] .me-col[data-kind='{kind}'] .me-dot").first.evaluate(f"e => getComputedStyle(e).{prop}")
+    if any(c[1] == "playoffs" and not c[6] for c in cols):
+        assert colour("playoffs", "backgroundColor") == token(page, "better-3")
+    if any(c[1] == "missed" and not c[6] for c in cols):
         assert colour("missed", "backgroundColor") == token(page, "neutral")
     assert colour("now", "borderTopColor") == token(page, f"mgr-{m['colour']}") and colour("now", "borderTopStyle") == "dashed"
+    # a title and a toilet bowl are that season's medal on the line (a redraft Manager with both)
+    red = with_medals("redraft")
+    rm = manager(red, "redraft")
+    page2 = open_club(open_page, red, league="redraft")
+    medals = page2.eval_on_selector_all("[data-card='every'] .me-col[data-honour]", "els => els.map((e) => [e.dataset.season, e.dataset.honour, e.querySelector('.me-medal svg').dataset.medal, e.querySelector('.me-medal').title, e.querySelectorAll('.me-dot').length])")
+    want = sorted([[s, "champion", "champion", f"{s} Champion", 0] for s in rm["banners"]["champion"]] + [[s, "toilet_bowl", "toilet_bowl", f"{s} Toilet Bowl", 0] for s in rm["banners"]["toilet_bowl"]])
+    assert sorted(medals) == want and want
     assert [t for t in texts(page, "[data-card='every'] .me-key > span")] == ["Playoffs", "Missed", "In progress"]
 
 
@@ -377,8 +445,7 @@ def _tiers(uid: str, league: str = LEAGUE) -> dict[str, list[dict]]:
 
 
 def test_club_legends_card(open_page):
-    """4.16.4.3: Legends, Icons and Favorites with club WAR and seasons; "None yet"; a line for each rostered Player one
-    elite season from Legend or Icon."""
+    """4.16.4.3: Legends, Icons and Favorites with club WAR and seasons; "None yet" for an empty tier."""
     uid = with_tiers()
     m, tiers = manager(uid), _tiers(uid)
     assert tiers["legend"], "the Manager has a Legend"
@@ -389,11 +456,7 @@ def test_club_legends_card(open_page):
         assert shown == [[p["player_id"], f"{p['war']:.2f}", f"{p['tier_counts']['counted']} season{'' if p['tier_counts']['counted'] == 1 else 's'}"] for p in rows], tier
         if not rows:
             assert texts(page, f"[data-card='legends'] [data-tier='{tier}'] .ml-none") == ["None yet"]
-    on = {str(p["player_id"]) for p in m["roster"]}
-    near = [p for p in roster_war()["managers"][uid]["players"] if p["player_id"] in on and p.get("next_tier") in ("legend", "icon")]
-    near.sort(key=lambda p: (p["next_tier"] != "legend", -p["war"]))
-    lines = page.eval_on_selector_all("[data-card='legends'] .ml-step", "els => els.map((e) => [e.dataset.step, e.querySelector('.ml-stept').textContent.trim()])")
-    assert lines == [[p["next_tier"], f"is one elite season from {p['next_tier'].capitalize()}"] for p in near] and near
+    assert page.locator("[data-card='legends'] .ml-step").count() == 0, "no 'one elite season from' line (owner, 2026-12-08)"
     assert page.locator("[data-card='legends'] .mg-note").inner_text() == "Club WAR on this roster"
     assert page.locator("[data-card='legends'] .ml-chip [data-player]").count() == sum(len(r) for r in tiers.values())
     # no Legend, Icon or Favorite at a position without a tier

@@ -50,7 +50,7 @@ The page reads six files, all derived data that the build rewrites and git does 
 |---|---|---|
 | `site/data/<league>.json` (the league file) | Place, record and Playoff Forecast on the wall and in This Season; the Forecast after each week | Both views |
 | `site/data/<league>/managers.json` (the Manager file) | Everything else on the wall and the top bar; the roster; This Season's last result and next game; Every Season; Head to Head | Both views |
-| `site/data/<league>/roster-war.json` | Club Legends and the Players one elite season from a higher tier | A club page |
+| `site/data/<league>/roster-war.json` | Club Legends | A club page |
 | `site/data/<league>/players/<season>.json` (the Players hub file) | The roster's season WAR and position rank | A current Manager's club page |
 | `site/data/<league>/schedule.json` | The next meeting with the rival | A current Manager's club page |
 | `site/data/<league>/records.json` | A former Manager's points difference and last places | A former Manager's club page |
@@ -62,11 +62,12 @@ The records behind them are the league data in `data/leagues/`, the Forecast rec
 1. **Manager history (Calc 19).** The build works out each Manager's all-time record, final places, playoff seasons, last five results and the record against every other Manager.
 2. **The rival (Calc 19).** The rival is the Manager set in the league configuration (redraft), or else the nemesis: the opponent with the lowest win rate over at least 5 games, ties broken by the larger points deficit. It was 4 games until 2026-12-08.
 3. **ELO (Calc 15).** One rating a Manager, updated after every game.
-4. **Club tiers (Calc 31).** Legend, Icon and Favorite are counted by seasons, and a pair one elite season from a higher tier is marked. The rules are in `docs/roster-war.md`.
+4. **Club tiers (Calc 31).** Legend, Icon and Favorite are counted by seasons. The file also marks a pair one elite season from a higher tier; the page does not show it (owner, 2026-12-08). The rules are in `docs/roster-war.md`.
 5. **On the page:**
    - **Position rank:** a Player's rank at his position by season WAR among the Players in the hub file.
    - **WAR bar:** from the centre, right for a positive WAR and left for a negative one, full at 1.5 wins.
-   - **Every Season bar:** height = (teams + 1 − place) / teams.
+   - **Every Season point:** height on the chart = (place − 1) / (teams − 1), with 1st at the top.
+   - **Overview columns:** from 1160 px the page has two columns. A roster of 18 or more Players (dynasty) has Club Legends beside it; a shorter one (redraft) has Club Legends across the page below. Measured on all 24 current Managers, the columns end within 228 px of each other.
    - **Head-to-head titles:** win rate = (wins + half the ties) / games. The favourite opponent has the highest and the toughest the lowest, among opponents met 5 or more times, ties broken by points difference. Most played is the most games, with every tied opponent named. One qualifying opponent is the favourite at a win rate of .500 or better and the toughest otherwise.
    - **Small sample:** a pairing with fewer than 5 games is muted and marked, and cannot take a title.
    - **Next meeting:** the first week still to play in which the two meet.
@@ -80,10 +81,10 @@ The build tests check the head-to-head records against each other: every pair's 
 | The wall | A card for each current Manager, in standings order: colour, place, name, Team Name, last five results, record, Playoff Forecast, ELO and all-time record. Former Managers follow under their own heading, in grey, with their seasons and record. Below 700 px the wall is a list with place, colour, name, last five results, record and Playoff Forecast |
 | Top bar | A band in the Manager's colour, the logo, the name, the Team Name and first season, a Champion medal for each title and a Toilet Bowl medal for each toilet bowl, then the all-time record, playoff appearances, ELO and rival |
 | Tabs and picker | Overview and Head to Head open; Players, Records, Trades and Drafts are greyed out until they are built. The picker lists every Manager, current first, and keeps the open tab. "All Managers" returns to the wall |
-| Overview: Roster | The whole roster in the groups starters, bench, injured reserve and taxi squad. A starting slot is drawn in its position's colour and FLEX in the three it can hold; an injured reserve slot is tinted red and a taxi slot gold; a bench slot is plain. Each Player has his NFL team, injury status, position rank, season WAR on a bar and points per game |
+| Overview: Roster | The whole roster in the groups starters, bench, injured reserve and taxi squad. A starting slot is drawn in its position's colour and FLEX in the three it can hold; an injured reserve slot is tinted red and a taxi slot gold; a bench slot is plain. Each Player has his NFL team, injury status, position rank, season WAR on a bar and points per game. In the redraft league a keeper-eligible Player has a gold KE badge after his name (the words under his name on a phone) |
 | Overview: This Season | Record, place, points for and ELO; the Playoff Forecast now and a line with one point for each forecast week; the last result and the next game with its win Forecast, each a link to that week |
-| Overview: Every Season | One bar a season, taller for a better place, blue for a playoff season, grey for a missed one and outlined for the season in progress |
-| Overview: Club Legends | Legends, Icons and Favorites with club WAR and seasons; "None yet" for an empty tier; a line for each Player on the roster who is one elite season from Legend or Icon |
+| Overview: Every Season | A line of final places, 1st at the top, with a point a season: blue for a playoff season, grey for a missed one, a dashed ring for the season in progress, and the Champion or Toilet Bowl medal for a season that won one |
+| Overview: Club Legends | Legends, Icons and Favorites with club WAR and seasons; "None yet" for an empty tier |
 | Overview, former Manager | A summary in place of Roster and This Season: seasons, record, win percentage, final places, playoff appearances, points difference, last places and best Player |
 | Head to Head | The rival with the record and the next meeting; the favourite, toughest and most played opponents; a row for every Manager ever met, ordered by points difference, with record, playoff record, the difference on a bar and the last meeting. Below 700 px a row opens to the playoff record and the last meeting |
 

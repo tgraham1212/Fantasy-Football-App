@@ -120,3 +120,20 @@ Site deploy run 48009362850 (commit 0a5d6b3a, 2026-12-08): unit passed (5.9 minu
 | `test_against_small_sample` (Player profile) | One Player has an opponent with exactly 3 starts | The test takes the opponent with the fewest starts at 3 or more |
 
 Checked on data rebuilt from the fetched records: the Home and Player tab tests (43 passed), then every test on the "ahead" state with both accessibility tests (7 passed).
+
+## 9.6 The Second Deploy Run
+
+Site deploy run 48014256549 (commit c536aba8, 2026-12-08): every job passed. Unit 4.2 minutes; layout shards as whole jobs 16.0, 15.6, 14.7, 13.7, 14.6, 12.7, 13.2 and 13.8 minutes (shards 1 to 8), all inside the 20 minute limit of 9.4.3.2; deploy 1.3 minutes. `https://fantasyfoosball.net/next/managers.html` then served the Managers page.
+
+## 10 The Owner's Review of the Built Page (2026-12-08)
+
+Four notes, built on this computer after the deploy; not yet committed.
+
+| Note | Built | Requirement |
+|---|---|---|
+| The Overview is unbalanced, the right side much longer | Card heights were measured in a browser for all 24 current Managers. Before: the right column ran 130 to 620 px longer than the roster. Now: two columns from 1160 px (they were from 1000 px, where roster rows wrap and the roster ran 250 to 420 px long); Club Legends beside a roster of 18 or more Players and across the page below a shorter one, its tiers side by side. After: within 228 px at 1280 px and 203 px at 1160 px | 4.16.4.6 (new) |
+| Redraft needs the keeper badge on the roster | A gold KE badge after the name from the Manager file's `keeper_eligible`; on a phone the words "Keeper eligible" in the line under the name | 4.16.4.5.2 (new) |
+| Club Legends: remove the "almost" list | The lines are gone. The WAR file still writes `next_tier` (3.3.9.6.1.8), unused by the page | 4.16.4.3 (reworded) |
+| Every Season as a line graph with champion and loser icons | A line of final places, 1st at the top; a point a season (blue playoffs, grey missed, a dashed ring for the season in progress); the Champion or Toilet Bowl medal as the point of a season that won one. In a narrow card the labels shorten ("12", "'25") | 4.16.4.2 (reworded), 4.16.4.2.1 (new) |
+
+Checked: the Managers page tests (24 passed), the text fit test in Chromium, WebKit and Firefox (11 passed), then every layout test on the Managers views with both whole-site accessibility tests (59 passed). The whole layout check has not been rerun since these changes. Pictures: session scratchpad `mgr-notes`.

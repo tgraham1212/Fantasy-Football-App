@@ -78,7 +78,7 @@ Style is APA, with title case for titles and headings.
 - **Hit/Bust:** a pick whose WAR beat / fell short of its slot WAR by at least 0.75 WAR (redraft) or 1.0 WAR over two seasons (rookie draft).
 - **Unlucky pick:** a pick whose Player missed more than half of his NFL team's games in the grading window while listed Out, on injured reserve or on PUP; graded Unlucky in place of Bust (a hit stays a hit).
 - **Keeper eligible:** a redraft Player his Manager drafted and kept on the roster through the championship week, who can be kept the next season for a pick one round higher (a first if he was kept this season; never a third season running).
-- **KE:** the gold badge on the Managers page's Roster card that marks a keeper-eligible Player.
+- **KE:** the gold badge on a redraft Roster card (the Managers page and the club page) that marks a keeper-eligible Player.
 - **Preseason Forecast:** the season Forecast made once when the draft is complete, from the drafted rosters and preseason projections, with injury absences filled from the bench.
 - **Preseason grade:** a team's A+ to F grade from its preseason Forecast title, playoff and last-place shares (`Calculations.txt`, section 26).
 - **Wins Saved:** the Forecast wins a team's bench saves over the season, against replacement-level fill-ins for its injured starters.
