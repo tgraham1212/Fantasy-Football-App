@@ -90,3 +90,24 @@ The whole layout check was stopped for these changes and started again.
 
 - The whole layout check, in Chromium, WebKit and Firefox, with the three review changes in place: 1,907 passed, none failed, in 1 hour 41 minutes on this computer.
 - `tools/layout_weights.py` rewrote `tests/layout/weights.json` from that run (1,128 timed tests, 101 minutes in all). The eight shards are now dealt 12.2 minutes each (shard 7 ran 18.8 of the 20 minutes allowed after next-managers-a).
+
+## After the Push: the Site Deploy Run (2026-12-08)
+
+Commits `ed6aef70` (the change) and `f27d0baa` (four inspections re-dated). Site deploy run 48123099444 passed on its third attempt.
+
+| Job | Result | Test step, minutes |
+|---|---|---|
+| unit | Passed | 5.6 |
+| layout 1 | Passed on attempt 3 | 16.0 |
+| layout 2 | Passed on attempt 2 | 12.6 |
+| layout 3 | Passed | 13.7 |
+| layout 4 | Passed | 13.0 |
+| layout 5 | Passed | 13.9 |
+| layout 6 | Passed | 14.2 |
+| layout 7 | Passed | 13.1 |
+| layout 8 | Passed | 14.3 |
+| deploy | Passed | |
+
+- Every shard's tests finished inside 20 minutes; the longest is shard 1 at 16.0 (dealt 12.2 on this computer's timings).
+- **No test failed on any attempt.** Shards 1 and 2 on attempt 1, and shard 1 on attempt 2, stopped in "Install WebKit and Firefox": Ubuntu's package server fed that runner about 80 packages in 25 minutes and the step timed out. Shard 6 took 7 minutes over the same step and passed.
+- **For the owner to note:** the tabs were live before this run passed, because the data refresh workflow (`refresh.yml`) also publishes the site from `main` and does not wait for the layout check.
