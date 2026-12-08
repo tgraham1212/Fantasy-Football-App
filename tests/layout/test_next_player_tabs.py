@@ -246,7 +246,7 @@ def test_against_small_sample(open_page):
         assert word == ppg == usual == (m in small), m
         assert (colour != plain) == (m in small)
     assert "small sample" in page.locator(f"tr[data-against='{next(iter(small))}']").inner_text()
-    three = next(r for r in want if r["starts"] == 3)
+    three = min((r for r in want if r["starts"] >= 3), key=lambda r: r["starts"])      # the fewest starts that count as a full sample
     assert "small sample" not in page.locator(f"tr[data-against='{three['m']}']").inner_text()
 
 

@@ -10,7 +10,7 @@ import copy
 import json
 
 from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
-from tests.layout.home_states import files_for, install_home, league_with_stakes, scoreboard, stakes_for
+from tests.layout.home_states import ahead_week, files_for, install_home, league_with_stakes, scoreboard, stakes_for
 
 WIDE = 1280
 PATH = f"next/index.html?league={LEAGUE}"
@@ -103,7 +103,7 @@ def test_game_cards(open_page):
 def test_matchup_cards_with_stakes(open_page):
     """2.14.2.1: before kickoff each side's win probability and what the game is worth; no line when the
     two figures round the same."""
-    n = current_week() + 1
+    n = ahead_week()
     league = league_with_stakes(n)
     clinched = league["teams"][0]
     clinched["stakes"] = {"week": n, "opponent": 0, "win": 1.0, "loss": 1.0}
@@ -218,7 +218,7 @@ def test_storylines(open_page):
 
 def test_look_ahead_storylines(open_page):
     """2.14.5.1: the games with the widest win-or-lose gap first, and the bubble teams' next games."""
-    n = current_week() + 1
+    n = ahead_week()
     league = league_with_stakes(n)
     week = read(f"{LEAGUE}/games/week_{n:02d}.json")
     target = week["games"][-1]["teams"][1]

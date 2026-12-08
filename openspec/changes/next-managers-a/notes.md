@@ -109,3 +109,14 @@ Departures from boards R7-Overview, R7-H2H, R14-Managers and R15-ClubPage:
 | `test_bracket_game_opens_the_game` (Week) | A real fault: a click in the middle of a bracket game landed on a Manager's name and opened the club page, not the game | Names inside a bracket game are plain text again; the bye cards keep their links |
 
 - `tests/layout/weights.json` rewritten from the run (1,095 measured entries). `tests/test_layout_shards.py`: 7 passed. The deal gives each of the eight shards 11.0 minutes of measured test time, before set-up.
+
+## 9.5 The First Deploy Run
+
+Site deploy run 48009362850 (commit 0a5d6b3a, 2026-12-08): unit passed (5.9 minutes); layout shards 2, 3, 4, 6, 7 and 8 passed (12.8 to 15.7 minutes as whole jobs); shards 1 (16.4) and 5 (14.8) each failed one test, so the deploy was skipped. Both tests held an assumption about the data that ended when Week 14 finished; neither showed a fault in the site:
+
+| Test | Assumption | Fix |
+|---|---|---|
+| `test_look_ahead_storylines` (Home) | Next week is a regular-season week. It is now the first playoff week, which by design has no stakes stories | The test's "ahead" state stops at the last regular-season week (`ahead_week()` in `home_states.py`) |
+| `test_against_small_sample` (Player profile) | One Player has an opponent with exactly 3 starts | The test takes the opponent with the fewest starts at 3 or more |
+
+Checked on data rebuilt from the fetched records: the Home and Player tab tests (43 passed), then every test on the "ahead" state with both accessibility tests (7 passed).
