@@ -1,10 +1,10 @@
 # How the Managers Tab Works
 
-The Managers tab at `/next/managers.html` has two views. Without a Manager in the address it is **the wall**: a card for each current Manager in standings order, and former Managers below in grey. With `manager=<Sleeper user id>` it is that Manager's **club page**: a top bar in the Manager's colour and six tabs, of which Overview and Head to Head are built. Players and Records come with next-managers-b; Trades, Drafts and the Manager awards with next-managers-c.
+The Managers tab at `/next/managers.html` has two views. Without a Manager in the address it is **the wall**: a card for each current Manager in standings order, and former Managers below in grey. With `manager=<Sleeper user id>` it is that Manager's **club page**: a top bar in the Manager's colour and six tabs, of which Overview, Head to Head, Players and Records are open; Trades and Drafts are greyed out until they are built. Players and Records come with next-managers-b; Trades, Drafts and the Manager awards with next-managers-c.
 
 There are 28 club pages: 12 current and 4 former Managers in dynasty, and 12 current Managers in redraft.
 
-The build works out every number ahead of time. The page reads files that already existed before the tab was built and calculates only two things: a Player's rank at his position within the Players hub file, and the head-to-head titles. The formulas are in `Calculations.txt`. "Calc N" in the diagram means section N of that file.
+The build works out every number ahead of time. The page reads files that already existed before the tab was built and calculates only three things: a Player's rank at his position within the Players hub file, the head-to-head titles, and which report card measures rank best and worst. The formulas are in `Calculations.txt`. "Calc N" in the diagram means section N of that file.
 
 A Manager's name on any `/next/` page opens the club page.
 
@@ -13,14 +13,18 @@ A Manager's name on any `/next/` page opens the club page.
   - `site/next/managers-wall.js`: the wall;
   - `site/next/managers-overview.js`: the Overview tab's cards;
   - `site/next/managers-h2h.js`: the Head to Head tab;
+  - `site/next/managers-players.js`: the Players tab (the lineup card, WAR by Position and the WAR grid with its filters and sorting);
+  - `site/next/managers-records.js`: the Records tab (the report card, Personal Records, the league records held and Luck);
   - `site/next/managers-text.js`: every word on the page, each with a copy ID;
   - `site/next/managers.css`: the layout and its fit rules;
   - `site/next/medals.js`: the Champion and Toilet Bowl medals;
   - `site/next/names.js`: turns every Manager name on `/next/` into a link to the club page;
   - `src/ffapp/managers.py`: the Manager file, with the rival rule;
+  - `src/ffapp/manager_report.py`: the lineup comparison and the report card;
+  - `tools/report_card_analysis.py`: both of those recalculated from the built files, with a spreadsheet for checking;
   - `src/ffapp/roster_war.py`: the club tiers (`docs/roster-war.md`).
 - **Runs:** nothing of its own. `python -m ffapp build`, and the export at the end of every cold run, write the files the page reads.
-- **Tests:** `tests/layout/test_next_managers.py` covers both views, every card and the text fit, using the states in `tests/layout/managers_states.py`; `tests/layout/test_next_manager_links.py` covers the name links on every page; `tests/test_managers.py` covers the rival rule and checks the head-to-head records against each other; `tests/test_roster_war.py` covers the club tiers.
+- **Tests:** `tests/layout/test_next_managers.py` covers both views, every card and the text fit, using the states in `tests/layout/managers_states.py`; `tests/layout/test_next_manager_tabs.py` covers the Players and Records tabs; `tests/layout/test_next_manager_links.py` covers the name links on every page; `tests/test_managers.py` covers the rival rule and checks the head-to-head records against each other; `tests/test_roster_war.py` covers the club tiers.
 
 ## Diagram
 
@@ -50,10 +54,10 @@ The page reads six files, all derived data that the build rewrites and git does 
 |---|---|---|
 | `site/data/<league>.json` (the league file) | Place, record and Playoff Forecast on the wall and in This Season; the Forecast after each week | Both views |
 | `site/data/<league>/managers.json` (the Manager file) | Everything else on the wall and the top bar; the roster; This Season's last result and next game; Every Season; Head to Head | Both views |
-| `site/data/<league>/roster-war.json` | Club Legends | A club page |
+| `site/data/<league>/roster-war.json` | Club Legends; on the Players tab, WAR by Position and the WAR grid | A club page |
 | `site/data/<league>/players/<season>.json` (the Players hub file) | The roster's season WAR and position rank | A current Manager's club page |
 | `site/data/<league>/schedule.json` | The next meeting with the rival | A current Manager's club page |
-| `site/data/<league>/records.json` | A former Manager's points difference and last places | A former Manager's club page |
+| `site/data/<league>/records.json` | A former Manager's points difference and last places; the league records a Manager holds | A former Manager's club page; anyone's Records tab |
 
 The records behind them are the league data in `data/leagues/`, the Forecast records in `data/odds/` and the WAR files in `data/war/`.
 
@@ -63,7 +67,10 @@ The records behind them are the league data in `data/leagues/`, the Forecast rec
 2. **The rival (Calc 19).** The rival is the Manager set in the league configuration (redraft), or else the nemesis: the opponent with the lowest win rate over at least 5 games, ties broken by the larger points deficit. It was 4 games until 2026-12-08.
 3. **ELO (Calc 15).** One rating a Manager, updated after every game.
 4. **Club tiers (Calc 31).** Legend, Icon and Favorite are counted by seasons. The file also marks a pair one elite season from a higher tier; the page does not show it (owner, 2026-12-08). The rules are in `docs/roster-war.md`.
-5. **On the page:**
+5. **The lineup comparison (Calc 19).** For each current Manager the build fills the league's lineup slots with the roster's highest points-per-game Players, leaving out injured reserve, the taxi squad and anyone with fewer than 3 games this season. A position's value is the sum of its starters' points per game above the replacement level; beside it go the league average and the Manager's rank. It is empty until Week 3 has been played.
+6. **The report card (Calc 19).** Nine measures the build has already worked out, each ranked among the current Managers who have a value: all-time win rate, the best Player's WAR, FAAB overpaid this season (less is better), all-play win rate, wins above pace, the share of finished seasons in the playoffs, trade net in Initial WAR, ELO, and playoff win rate. Equal values share a rank and are marked tied. A Manager with no trade, no playoff game, no finished season or no rating has no value for that measure and is left out of its ranking. The Manager file is written after the trades file for this reason.
+7. **Season roster rank (Calc 31).** Each season's place by total roster WAR among that season's Managers.
+8. **On the page:**
    - **Position rank:** a Player's rank at his position by season WAR among the Players in the hub file.
    - **WAR bar:** from the centre, right for a positive WAR and left for a negative one, full at 1.5 wins.
    - **Every Season point:** height on the chart = (place − 1) / (teams − 1), with 1st at the top.
@@ -71,6 +78,9 @@ The records behind them are the league data in `data/leagues/`, the Forecast rec
    - **Head-to-head titles:** win rate = (wins + half the ties) / games. The favourite opponent has the highest and the toughest the lowest, among opponents met 5 or more times, ties broken by points difference. Most played is the most games, with every tied opponent named. One qualifying opponent is the favourite at a win rate of .500 or better and the toughest otherwise.
    - **Small sample:** a pairing with fewer than 5 games is muted and marked, and cannot take a title.
    - **Next meeting:** the first week still to play in which the two meet.
+   - **Best At and Weakest At:** up to three best-ranked report card measures from the upper half of the Managers ranked, and up to three worst-ranked from the lower half, with every measure tied on the third, so a Manager ranked 2nd at something is never called weakest at it; a rank is compared as its place among the Managers ranked, so a measure ranked over 9 Managers sits fairly beside one ranked over 12.
+   - **A dot on a strip:** its place between the league's lowest and highest value, with the best at the right.
+   - **The WAR grid:** weeks on the roster is the sum of a Player's weeks in each season; the default order is weeks, most first, then total WAR.
 
 The build tests check the head-to-head records against each other: every pair's record equals its opposite with wins and losses swapped and points for and against swapped, and over a league wins equal losses.
 
@@ -85,10 +95,18 @@ The build tests check the head-to-head records against each other: every pair's 
 | Overview: This Season | Record, place, points for and ELO; the Playoff Forecast now and a line with one point for each forecast week; the last result and the next game with its win Forecast, each a link to that week |
 | Overview: Every Season | A line of final places, 1st at the top, with a point a season: blue for a playoff season, grey for a missed one, a dashed ring for the season in progress, and the Champion or Toilet Bowl medal for a season that won one |
 | Overview: Club Legends | Legends, Icons and Favorites with club WAR and seasons; "None yet" for an empty tier |
+| Players: Best Lineup on Paper | A row a position with the Players chosen, the Manager's points per game above replacement, the league average and the rank, beside a small radar with a spoke a position. On a phone each row is two lines |
+| Players: WAR by Position | All-time roster WAR at each position on a bar from the centre |
+| Players: WAR Earned on This Roster | Every Player who has been on the roster, defences and kickers included: tier, each season's WAR on a blue-to-red cell, a running total line (1000 px and wider), weeks and total, with each season's roster rank under its heading. At 700 px and wider it is a box of 12 rows that scrolls on its own under a fixed heading row; the headings sort, and a position picker and a name search limit the rows. Below 700 px it is a list of Player, tier, weeks and total: 15 rows, then "Show all"; a row opens to its seasons. The filters and the order are not kept in the address |
+| Records: Best At and Weakest At | Up to three best-ranked measures from the upper half of the league and up to three worst-ranked from the lower half; a line says so when a half is empty |
+| Records: Against the League | Nine cards, in both leagues: the value, the rank on a chip from blue to red, and a strip with a dot a Manager; pointing at or tapping a dot names its Manager under the strip. A measure with no value reads why ("No trades") with no rank and no dot for this Manager |
+| Records: Personal Records | Eight records with where each happened and its rank in league history; a record from this season links to its week. Under them, the league records the Manager holds |
+| Records: Luck | The all-play record, wins above pace, opponents' points against the league average and bench points, explained in the heading's help tip |
+| Players and Records, former Manager | The WAR grid and WAR by Position; Personal Records, the league records held and Luck. No Best Lineup on Paper and no report card, which ranks the current Managers |
 | Overview, former Manager | A summary in place of Roster and This Season: seasons, record, win percentage, final places, playoff appearances, points difference, last places and best Player |
 | Head to Head | The rival with the record and the next meeting; the favourite, toughest and most played opponents; a row for every Manager ever met, ordered by points difference, with record, playoff record, the difference on a bar and the last meeting. Below 700 px a row opens to the playoff record and the last meeting |
 
-The address holds the view: `league`, `manager` and `tab` (`h2h`; Overview is left out). A `manager` that matches no Manager of the shown league shows one line and a link to the wall. `history.html?manager=<id>`, the address of the former Manager card this page replaced, opens the club page.
+The address holds the view: `league`, `manager` and `tab` (`h2h`, `players` or `records`; Overview is left out). A `manager` that matches no Manager of the shown league shows one line and a link to the wall. `history.html?manager=<id>`, the address of the former Manager card this page replaced, opens the club page.
 
 ## 5. Manager Names on Other Pages
 
@@ -96,8 +114,8 @@ A page writes a Manager's name with the Manager's Sleeper user id (`managerHtml`
 
 ## 6. Text Fit
 
-Every piece of text on the wall and the club page stays inside its card, clear of other text and whole, at 360, 390, 414, 440, 768, 1000 and 1280 px. `test_managers_text_fit` measures this in three browsers with the stored data, a former Manager, a redraft Manager, a Manager in a first season, a Manager with no rival, and the longest values (a 20-character name, a 22-character Team Name, the longest Player name and the widest numbers) in a wider font.
+Every piece of text on the wall and the club page stays inside its card, clear of other text and whole, at 360, 390, 414, 440, 768, 1000 and 1280 px. `test_managers_text_fit` measures this in three browsers with the stored data, the Players and Records tabs, a former Manager, a redraft Manager, a Manager in a first season, a Manager with no rival, and the longest values (a 20-character name, a 22-character Team Name, the longest Player name and the widest numbers) in a wider font.
 
 ## Keeping This Document Current
 
-Change this document and the diagram's generator together whenever a file the page reads, a calculation on the page, the rival rule, a view or the name link rules change. A change to the club tiers also updates `docs/roster-war.md` and `Calculations.txt` section 31.
+Change this document and the diagram's generator together whenever a file the page reads, a calculation on the page, the rival rule, the lineup comparison, the report card's measures, a view or the name link rules change. A change to the club tiers also updates `docs/roster-war.md` and `Calculations.txt` section 31.

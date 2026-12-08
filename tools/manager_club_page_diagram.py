@@ -30,19 +30,20 @@ STORED = [
 
 CALCS = [
     ("Manager History", "Calc 19", "", ["Record, places, playoff seasons,", "head to head, last five results;", "rival: the nemesis needs 5 games"], False),
+    ("Lineup Comparison and Report Card", "Calc 19", "", ["Best lineup above replacement;", "nine measures ranked among", "the current Managers"], False),
     ("Manager Ratings (ELO)", "Calc 15", "", ["One rating a Manager, after every game"], False),
-    ("WAR by Roster and Club Tiers", "Calc 31", "", ["Legend, Icon and Favorite counted", "by seasons; one step from a tier"], False),
+    ("WAR by Roster and Club Tiers", "Calc 31", "", ["Legend, Icon and Favorite counted", "by seasons; season roster rank"], False),
     ("Players Hub", "Calc 33", "", ["Season WAR of every Player;", "the page ranks it by position"], False),
-    ("On the Page", "Calc 19", "", ["Favourite and toughest opponent", "(5 games or more), most played;", "small sample below 5 games"], False),
+    ("On the Page", "Calc 19", "", ["Favourite, toughest, most played;", "Best At and Weakest At; grid", "order, filters and search"], False),
 ]
 
 OUTPUTS = [
     ("League File", "", "site/data/<league>.json", ["Place, record, Playoff Forecast", "now and by week"], True),
-    ("Manager File", "Calc 19", "site/data/<league>/managers.json", ["Everything else on the wall and", "the top bar; roster; head to head"], True),
-    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["Club Legends"], True),
+    ("Manager File", "Calc 19", "site/data/<league>/managers.json", ["Wall, top bar, roster, head to head,", "lineup, report card, records, luck"], True),
+    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["Club Legends; WAR by Position;", "the WAR grid"], True),
     ("Players Hub File", "Calc 33", "site/data/<league>/players/<season>.json", ["The roster's WAR and position rank"], True),
     ("Schedule File", "Calc 24", "site/data/<league>/schedule.json", ["The next meeting with the rival"], True),
-    ("Records File", "Calc 23", "site/data/<league>/records.json", ["A former Manager's summary"], True),
+    ("Records File", "Calc 23", "site/data/<league>/records.json", ["A former Manager's summary;", "league records held"], True),
 ]
 
 FEATURES = [
@@ -50,6 +51,8 @@ FEATURES = [
     ("Club Page: Top Bar", ["Colour band, name, Team Name,", "title and toilet bowl medals,", "record, playoffs, ELO, rival"]),
     ("Club Page: Overview", ["Roster, This Season, Every Season,", "Club Legends; a summary for a", "former Manager"]),
     ("Club Page: Head to Head", ["A row for every Manager met;", "rival, favourite, toughest and", "most played"]),
+    ("Club Page: Players", ["Best Lineup on Paper, WAR by", "Position, WAR Earned on This", "Roster (every Player)"]),
+    ("Club Page: Records", ["Report card of nine measures,", "Personal Records, league", "records held, Luck"]),
     ("Every Other /next/ Page", ["A Manager's name is a link to", "the club page (700 px and wider)"]),
 ]
 

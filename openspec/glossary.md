@@ -46,8 +46,11 @@ Style is APA, with title case for titles and headings.
 - **Legend:** the highest club tier: at least three seasons with a Manager, three of them elite (two in redraft).
 - **Icon:** the second club tier: two great seasons with a Manager, or a long stay as a solid Player.
 - **Favorite:** the third club tier: a long stay with roster WAR above zero, two seasons with one of them elite, or one season with a major honour.
-- **Club page:** a Manager's own page on the Managers tab of `/next/`: a top bar in the Manager's colour and the tabs Overview and Head to Head.
+- **Club page:** a Manager's own page on the Managers tab of `/next/`: a top bar in the Manager's colour and the tabs Overview, Head to Head, Players and Records.
 - **Wall:** the Managers tab's landing view: a card for each current Manager in standings order, and former Managers below in grey.
+- **Best Lineup on Paper:** the lineup a Manager can start today, as points per game above replacement at each position: the league's lineup slots filled with the roster's highest points-per-game Players, leaving out injured reserve, the taxi squad and Players with fewer than 3 games this season.
+- **Report card:** nine measures of a Manager, each ranked among the current Managers, on the club page's Records tab under the heading Against the League.
+- **All-play win rate:** a Manager's share of wins if every team had played every other team each week.
 - **Small sample:** a head-to-head pairing with fewer than 5 games; it is shown muted and cannot make a rival, a favourite opponent or a toughest opponent.
 - **Rival:** the Manager set as a rival in the league configuration, or else the nemesis: the opponent with the worst head-to-head record over at least 5 games.
 - **Tier:** a rating's percentile in words: Elite (90th and above), Strong (70th), Average (40th), Weak (15th), Poor (below the 15th).

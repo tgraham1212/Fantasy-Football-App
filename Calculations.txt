@@ -637,7 +637,35 @@ Formula:
   the one that got away = the largest single departed window (shown when above 0); in redraft
     only windows starting in the manager's latest season count (rosters start over each year),
     in dynasty the whole history
+  lineup comparison (current Managers; src/ffapp/manager_report.py), from the season's positional
+    rankings file (section 17: each roster's Players with points per game, games, reserve and
+    taxi marks; replacement level R_pos):
+    eligible Player = on the roster, not on injured reserve, not on the taxi squad, games >= 3
+    fill            = the league's starting slots: each fixed position by points per game,
+                      highest first; then each flex slot by (ppg - R_pos), highest first, among
+                      the Players left who may fill it
+    value(position) = sum over its starters of (ppg - R_pos), to 2 decimals; FLEX is its own row;
+                      a position nobody can fill has no value
+    average(position) = mean of value over the current Managers who have one
+    rank(position)  = 1 + the number of Managers with a higher value
+  report card (current Managers; nine measures, each ranked among the Managers with a value):
+    win rate        = all-time (wins + 0.5 ties) / games
+    best Player     = the WAR of "best player all-time" above
+    FAAB overpaid   = this season's waiver overpay (section 21); lower is better
+    all-play        = all-play (wins + 0.5 ties) / all-play games
+    wins above pace = as above
+    playoffs        = playoff seasons / finished seasons (no value with no finished season)
+    trade net       = the Manager's net Initial WAR over all trades (section 28; no value
+                      with no trade)
+    ELO             = the displayed rating (section 15; no value with no rating)
+    playoff wins    = playoff win rate (no value with no playoff game)
+    rank            = 1 + the number of Managers with a strictly better value; equal values
+                      share the rank and are marked tied; "of" = Managers with a value
+    The Manager file is written after the trades file, whose rankings give the trade net.
 In plain English:
+  The lineup comparison asks how strong a lineup each Manager can start today, position by
+  position, against the rest of the league. The report card puts nine figures the build has
+  already worked out side by side and ranks each Manager against the others.
   Everything on a manager's page is worked out here once: where they finished each year,
   what they won, how they did against each other manager, their best and worst games
   ranked against the whole league's history, how lucky the schedule was, who their rival
@@ -651,6 +679,11 @@ Assumptions and decisions:
   - Rivals follow the roster, so a team keeps its rival when its manager changes; a renamed
     account (SpookyCast, later Jdeguire) is one manager under the latest name.
   - Window WAR uses the same weekly quantity as Player WAR, so windows add up exactly.
+  - The lineup comparison leaves out injured reserve, the taxi squad and Players with fewer
+    than 3 games (owner, 2026-12-08), so it is empty until Week 3 has been played.
+  - The playoff measure ranks by the share of finished seasons, not the count, so a Manager
+    who joined later is compared fairly (owner accepted, 2026-12-08). Former Managers have no
+    report card: it ranks the current Managers.
 
 
 ================================================================
@@ -1401,6 +1434,8 @@ Formula:
                     solid, elite and great, its roster WAR unchanged; none when the tier stays
   titles of p     the seasons with place[m, s, p] = 1, with that Manager
   Manager totals  sum of credit (and started) per season and over all seasons, also by position
+  season rank     a Manager's place by a season's total among the Managers with a total that
+                  season, 1 the highest, ties by user id; written with the count ("of")
 In plain English:
   A Player's WAR is earned week by week, so each week goes to whichever Manager had him that week,
   on the bench or in the lineup. A Player traded in week 6 splits his season between the two

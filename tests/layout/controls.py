@@ -210,6 +210,10 @@ VIEWS = {
     "next-managers": View("next-managers", f"next/managers.html?league={LEAGUE}", _managers()),
     "next-manager": View("next-manager", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}", _managers()),
     "next-manager-h2h": View("next-manager-h2h", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=h2h", _managers()),
+    "next-manager-players": View("next-manager-players", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=players", _managers()),
+    "next-manager-records": View("next-manager-records", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=records", _managers()),
+    "next-manager-former-players": View("next-manager-former-players", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}&tab=players", _managers()),
+    "next-manager-former-records": View("next-manager-former-records", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}&tab=records", _managers()),
     "next-manager-former": View("next-manager-former", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}", _managers()),
     "next-manager-unknown": View("next-manager-unknown", f"next/managers.html?league={LEAGUE}&manager=nobody", _managers(ready="body[data-managers-ready='unknown']")),
     # Players (players-page 3.8): the hub, Positions, an earlier final season, redraft, a league with no hub files
@@ -270,7 +274,8 @@ NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-pl
               "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata",
               "next-player", "next-player-log", "next-player-defence", "next-player-unknown",
               "next-player-journey", "next-player-against", "next-player-compare",
-              "next-manager", "next-manager-h2h", "next-manager-former", "next-manager-unknown")
+              "next-manager", "next-manager-h2h", "next-manager-former", "next-manager-unknown",
+              "next-manager-players", "next-manager-records", "next-manager-former-players", "next-manager-former-records")
 
 
 def _bench_group(page, relay, ctx):
@@ -802,6 +807,15 @@ CONTROLS: tuple[Control, ...] = (
     Control("next manager head to head rows", "next-manager-h2h", "summary.mh-sum"),
     Control("next manager next meeting link", "next-manager-h2h", ".mv-next a.px-link"),
     Control("next manager wall link", "next-manager-unknown", "#mg-empty a.px-link"),
+    Control("next manager lineup and grid explanations", "next-manager-players", ".mg-main button.tx-help"),
+    Control("next manager grid position and sort pickers", "next-manager-players", ".gp-filters select[data-filter]"),
+    Control("next manager grid search", "next-manager-players", "input[data-gq]"),
+    Control("next manager grid headings", "next-manager-players", "button[data-gsort]"),
+    Control("next manager grid scroll box", "next-manager-players", ".gp-box"),
+    Control("next manager grid rows on a phone", "next-manager-players", "summary.gp-sum"),
+    Control("next manager grid show all", "next-manager-players", "button[data-gall]"),
+    Control("next manager records explanations", "next-manager-records", ".mg-main button.tx-help"),
+    Control("next manager record week links", "next-manager-records", "a.rc-rec"),
     Control("next Manager name links", "next-season", "a.mg-link"),
     Control("next player tabs", "next-player", ".pf-tabs a.px-tab"),
     Control("next player season picker", "next-player", ".pf-main select[data-filter]"),

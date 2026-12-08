@@ -2,14 +2,16 @@
    R15-ClubPage; docs/manager-club-page.md).
 
    One page, two views (4.16): without `manager=` the wall of Manager cards; with it that Manager's club
-   page, whose open tab is `tab=` (overview, left out of the address, or h2h) (4.16.1). A `manager=` that
+   page, whose open tab is `tab=` (overview, left out of the address, h2h, players or records) (4.16.1). A `manager=` that
    matches no Manager of the shown league shows one line and a link to the wall (4.16.1.1).
 
    Files, all written by the build already: the league export (place, record, Playoff Forecast and its
    value after each week) and managers.json for both views; for a club page also roster-war.json (Club
    Legends), the Players hub file of the current season (the roster's WAR and position rank),
-   schedule.json (the next meeting with the rival) and, for a former Manager, records.json (the summary).
-   Nothing is calculated here beyond formatting, ranks within a file and the head-to-head titles.
+   schedule.json (the next meeting with the rival) and records.json (a former Manager's summary; the league
+   records held, on the Records tab). Nothing is calculated here beyond formatting, ranks within a file and
+   the head-to-head titles. The Players tab's grid keeps its filters and order here (`page.grid`), not in the
+   address: they are a view of one card.
 
    The shell calls the draw again on every update; focus and the open rows survive. */
 
@@ -24,12 +26,16 @@ import { T, DASH } from "./managers-text.js?v=__BUILD__";
 import { wallHtml, recordText } from "./managers-wall.js?v=__BUILD__";
 import { overviewHtml } from "./managers-overview.js?v=__BUILD__";
 import { h2hHtml } from "./managers-h2h.js?v=__BUILD__";
+import { playersHtml, gridHtml } from "./managers-players.js?v=__BUILD__";
+import { recordsHtml } from "./managers-records.js?v=__BUILD__";
 
-const TABS = ["overview", "h2h"];
-const SOON = ["players", "records", "trades", "drafts"];        /* built by next-managers-b and -c (4.16.3.2) */
-const PANES = { overview: "mg-overview", h2h: "mg-h2h" };
+const TABS = ["overview", "h2h", "players", "records"];
+const SOON = ["trades", "drafts"];                              /* built by next-managers-c (4.16.3.2) */
+const PANES = { overview: "mg-overview", h2h: "mg-h2h", players: "mg-players", records: "mg-records" };
+const DRAW = { overview: overviewHtml, h2h: h2hHtml, players: playersHtml, records: recordsHtml };
+const GRID = { pos: "", q: "", sort: "weeks", dir: "desc", all: false };   /* the grid as it opens (4.16.8.3.1) */
 const PHONE = window.matchMedia("(max-width: 699.98px)");
-const page = { snap: null, key: "", files: {}, drawn: {}, asked: new Set() };
+const page = { snap: null, key: "", files: {}, drawn: {}, asked: new Set(), grid: { ...GRID }, gridFor: "" };
 const params = () => new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 
@@ -64,7 +70,7 @@ function ctxOf(st) {
   const colourOf = (u) => { const m = byId.get(String(u)); return m && m.current && m.colour ? `var(--mgr-${m.colour})` : "var(--mgr-former)"; };
   return { ...st, L, list, byId, teams, me, colourOf, nameOf: (u) => (byId.get(String(u)) || {}).name || String(u ?? ""), clubHref, phone: PHONE.matches,
     season: String(L.season || ""), teamCount: list.filter((m) => m.current).length || (L.teams || []).length || 12,
-    rw: page.files.rosterWar || null, hub: page.files.hub || null, schedule: page.files.schedule || null, records: page.files.records || null,
+    rw: page.files.rosterWar || null, hub: page.files.hub || null, schedule: page.files.schedule || null, records: page.files.records || null, grid: page.grid,
     weekHref: (week) => withLeague(`week.html?week=${encodeURIComponent(week)}`) };
 }
 
@@ -120,7 +126,7 @@ function fill(id, html) {
 function focusKey() {
   const a = document.activeElement;
   if (!a || a === document.body) return null;
-  for (const k of ["mtab", "wall", "hrow", "filter"]) if (a.dataset[k] != null) return `[data-${k}="${a.dataset[k]}"]`;
+  for (const k of ["mtab", "wall", "hrow", "filter", "gsort", "gall", "gq"]) if (a.dataset[k] != null) return `[data-${k}="${a.dataset[k]}"]`;
   return null;
 }
 
@@ -160,16 +166,42 @@ function draw() {
   const club = $("mg-club");
   club.style.setProperty("--mc", ctx.colourOf(ctx.me.user_id));
   club.classList.toggle("is-former", !ctx.me.current);
-  const open = [...main.querySelectorAll("details[open]")].map((d) => d.dataset.hrow).filter(Boolean);
+  const open = [...main.querySelectorAll("details[open]")].map((d) => (d.dataset.hrow != null ? `[data-hrow="${d.dataset.hrow}"]` : d.dataset.grow != null ? `[data-grow="${d.dataset.grow}"]` : "")).filter(Boolean);
+  const mine = `${league}|${ctx.me.user_id}`;
+  if (page.gridFor !== mine) { page.gridFor = mine; Object.assign(page.grid, GRID); }          /* another Manager: the grid as it opens */
   fill("mg-top", topHtml(ctx));
   fill("mg-tabs", tabsHtml(ctx)).setAttribute("aria-label", T.tabsLabel);
   fill("mg-pick", pickHtml(ctx));
   main.dataset.mtab = st.tab;
   for (const [k, id] of Object.entries(PANES)) $(id).hidden = st.tab !== k;
-  if (st.tab === "overview") fill("mg-overview", overviewHtml(ctx)); else fill("mg-h2h", h2hHtml(ctx));
-  for (const key of open) { const d = main.querySelector(`details[data-hrow="${key}"]`); if (d) d.open = true; }
+  fill(PANES[st.tab], DRAW[st.tab](ctx));
+  if (st.tab === "players") drawGrid(ctx);
+  for (const key of open) { const d = main.querySelector(`details${key}`); if (d) d.open = true; }
   show("mg-club");
   if (waiting) delete document.body.dataset.managersReady; else document.body.dataset.managersReady = `${league}-${ctx.me.user_id}-${st.tab}`;
+  restore(main, focus);
+}
+
+/* The grid's rows for the filters as they stand, and the controls set to match (4.16.8.3.1, 4.16.8.3.2).
+   The rows are replaced only when they change, so typing in the search leaves the box and the page alone. */
+function drawGrid(ctx) {
+  const pane = $("mg-players");
+  const box = pane.querySelector("[data-gridbody]");
+  if (!box) return;
+  const html = gridHtml(ctx);
+  if (box.gridHtml !== html) { box.innerHTML = html; box.gridHtml = html; }
+  const g = page.grid;
+  const set = (sel, value) => { const el = pane.querySelector(sel); if (el && el.value !== value) el.value = value; };
+  set("select[data-filter='gpos']", g.pos);
+  set("select[data-filter='gsort']", g.sort);
+  set("input[data-gq]", g.q);
+}
+
+function regrid(changes) {
+  Object.assign(page.grid, changes);
+  const main = $("main");
+  const focus = focusKey();
+  drawGrid(ctxOf(stateOf()));
   restore(main, focus);
 }
 
@@ -187,7 +219,7 @@ function ask(ctx) {
   const league = page.snap.league.key;
   const want = { rosterWar: (entry.roster_war || {}).file, schedule: ctx.me.current ? (entry.schedule || {}).file : null,
     hub: ctx.me.current && entry.players && entry.players.current ? `${league}/players/${entry.players.current}.json` : null,
-    records: ctx.me.current ? null : (entry.records || {}).file };
+    records: !ctx.me.current || ctx.tab === "records" ? (entry.records || {}).file : null };
   let waiting = false;
   for (const [name, file] of Object.entries(want)) {
     if (!file || page.files[name] !== undefined) continue;
@@ -235,8 +267,31 @@ function wire() {
     if (tab) { e.preventDefault(); setParams({ tab: tab.dataset.mtab === "overview" ? null : tab.dataset.mtab }, true); return draw(); }
     const card = t.closest("a[data-wall]");                 /* a wall card, or the way back to the wall: no reload */
     if (card) { e.preventDefault(); return go({ manager: card.dataset.wall || null, tab: null }); }
+    const sort = t.closest("button[data-gsort]");           /* a grid heading: sort by it; again reverses (4.16.8.3.1) */
+    if (sort) { const key = sort.dataset.gsort, g = page.grid; return regrid({ sort: key, dir: g.sort === key ? (g.dir === "asc" ? "desc" : "asc") : key === "name" ? "asc" : "desc" }); }
+    if (t.closest("button[data-gall]")) return regrid({ all: true });
+  });
+  /* a dot on a report card strip: its Manager's name under the strip while the pointer is on it, or after a tap */
+  const who = (e) => {
+    const dot = e.target.closest && e.target.closest(".rc-dot[data-who]");
+    const card = e.target.closest && e.target.closest(".rc-card[data-measure]");
+    if (!card) return;
+    const out = card.querySelector("[data-who-of]");
+    for (const d of card.querySelectorAll(".rc-dot.is-on")) d.classList.remove("is-on");
+    if (dot) dot.classList.add("is-on");
+    if (out) out.textContent = dot && e.type !== "mouseout" ? dot.dataset.who : "";
+    if (!dot || e.type === "mouseout") for (const d of card.querySelectorAll(".rc-dot.is-on")) d.classList.remove("is-on");
+  };
+  for (const type of ["mouseover", "mouseout", "click"]) main.addEventListener(type, who);
+  main.addEventListener("input", (e) => {
+    const q = e.target.closest("input[data-gq]");
+    if (q) regrid({ q: q.value, all: false });
   });
   main.addEventListener("change", (e) => {
+    const pos = e.target.closest("select[data-filter='gpos']");
+    if (pos) return regrid({ pos: pos.value, all: false });
+    const by = e.target.closest("select[data-filter='gsort']");
+    if (by) return regrid({ sort: by.value, dir: by.value === "name" ? "asc" : "desc" });
     const sel = e.target.closest("select[data-filter='manager']");
     if (!sel) return;
     setParams({ manager: sel.value }, true);                /* the open tab is kept (4.16.3.1) */

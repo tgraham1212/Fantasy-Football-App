@@ -105,6 +105,11 @@ def test_club_page_address(open_page):
     assert "tab=" not in page.url and f"manager={uid}" in page.url and page.locator("#mg-h2h").is_hidden()
     page.go_back()
     page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-h2h']", state="attached")
+    for tab, name, card in (("players", "Players", "grid"), ("records", "Records", "report")):
+        page = open_club(open_page, uid, tab)
+        page.reload()
+        page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-{tab}']", state="attached")
+        assert f"tab={tab}" in page.url and page.locator("#mg-tabs a[aria-current='page']").inner_text() == name and page.locator(f"[data-card='{card}']").is_visible()
     page = open_club(open_page, uid, "nonsense")                            # an unknown tab opens Overview
     assert page.locator("#mg-tabs a[aria-current='page']").inner_text() == "Overview"
 
@@ -229,14 +234,14 @@ def test_manager_picker(open_page):
 
 
 def test_tabs_to_come(open_page):
-    """4.16.3.2: six tabs; the last four are greyed out, open nothing and say they are not built."""
+    """4.16.3.2: six tabs; the last two are greyed out, open nothing and say they are not built."""
     uid = current_ids()[0]
     page = open_club(open_page, uid)
     assert [t.split(",")[0] for t in texts(page, "#mg-tabs .px-tab")] == ["Overview", "Head to Head", "Players", "Records", "Trades", "Drafts"]
-    assert texts(page, "#mg-tabs a.px-tab") == ["Overview", "Head to Head"]
+    assert texts(page, "#mg-tabs a.px-tab") == ["Overview", "Head to Head", "Players", "Records"]
     soon = page.locator("#mg-tabs span.px-tab.is-soon")
-    assert soon.count() == 4 and page.eval_on_selector_all("#mg-tabs .is-soon", "els => els.every((e) => e.getAttribute('aria-disabled') === 'true' && !e.querySelector('a') && e.tabIndex < 0)")
-    assert texts(page, "#mg-tabs .is-soon .visually-hidden") == [", not built yet"] * 4
+    assert soon.count() == 2 and page.eval_on_selector_all("#mg-tabs .is-soon", "els => els.every((e) => e.getAttribute('aria-disabled') === 'true' && !e.querySelector('a') && e.tabIndex < 0)")
+    assert texts(page, "#mg-tabs .is-soon .visually-hidden") == [", not built yet"] * 2
     before = page.url
     soon.first.click()
     page.wait_for_timeout(150)
@@ -622,7 +627,8 @@ def test_h2h_titles(open_page):
 # -- phones and text fit -----------------------------------------------------------------------------------------------------
 
 def test_club_page_on_a_phone(open_page):
-    """4.16.6: one column, This Season first; Head to Head rows open to the playoff record and last meeting."""
+    """4.16.6: one column, This Season first; Head to Head rows open to the playoff record and last meeting; Players
+    and Records one card under the last, in the wider page's order."""
     uid = with_rival()
     m = manager(uid)
     page = open_club(open_page, uid, width=PHONE)
@@ -643,6 +649,20 @@ def test_club_page_on_a_phone(open_page):
     used = page.evaluate("""() => { const t = document.querySelector('.mr-table'), last = t.querySelector('tr.mr-row td.mr-ppg').getBoundingClientRect(), box = t.getBoundingClientRect();
         return [box.right - last.right, box.width, t.parentElement.clientWidth]; }""")
     assert used[0] <= 1 and used[1] >= used[2] - 30, "the roster's four columns fill the card"
+
+    for tab, pane, cards, controls in (
+            ("players", "mg-players", ["lineup", "bypos", "grid"], ("[data-card='grid'] select", "[data-card='grid'] input[data-gq]", "summary.gp-sum", "button[data-gall]", "[data-card='lineup'] tr.mp-row")),
+            ("records", "mg-records", ["best", "weakest", "report", "personal", "held", "luck"], ("#mg-tabs .px-tab",))):
+        page = open_club(open_page, uid, tab, width=PHONE)
+        assert page.eval_on_selector_all(f"#{pane} [data-card]", "els => els.map((e) => e.dataset.card)") == cards
+        boxes = page.eval_on_selector_all(f"#{pane} [data-card]", "els => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; })")
+        assert [b[1] for b in boxes] == sorted(b[1] for b in boxes) and len({b[1] for b in boxes}) == len(boxes), f"{tab}: one card under the last"
+        assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), tab
+        for sel in controls:
+            found = page.eval_on_selector_all(sel, "els => els.filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().height)")
+            assert found and min(found) >= 48 - 0.01, (tab, sel, min(found))
+    lefts = page.eval_on_selector_all("[data-card='report'] .rc-card", "els => els.map((e) => Math.round(e.getBoundingClientRect().left))")
+    assert len(lefts) == 9 and len(set(lefts)) == 1, "the nine report card cards are one column"
 
     page = open_club(open_page, uid, "h2h", width=PHONE)
     order = page.eval_on_selector_all("#mg-h2h [data-card]", "els => els.map((e) => e.dataset.card)")
@@ -682,7 +702,11 @@ def _fit_cases():
     first, most = current_ids()[0], with_tiers()
     red = current_ids("redraft")[0]
     club = lambda uid, tab="": f"&manager={uid}{f'&tab={tab}' if tab else ''}"
-    return [(LEAGUE, "", "now"), (LEAGUE, club(most), "now"), (LEAGUE, club(most, "h2h"), "now"), (LEAGUE, club(FORMER_ONE_SEASON), "now"), (LEAGUE, club(FORMER_ONE_SEASON, "h2h"), "now"),
+    no_trade = next((m["user_id"] for m in managers("redraft") if m["current"] and any(r["value"] is None for r in m["report"])), red)
+    tabs = [(LEAGUE, club(most, "players"), "now"), (LEAGUE, club(most, "records"), "now"), ("redraft", club(no_trade, "players"), "now"), ("redraft", club(no_trade, "records"), "now"),
+            (LEAGUE, club(former_ids()[0], "players"), "now"), (LEAGUE, club(former_ids()[0], "records"), "now"), (LEAGUE, club(first, "records"), "first"),
+            (LEAGUE, club(first, "players"), "longest"), (LEAGUE, club(first, "records"), "longest")]
+    return tabs + [(LEAGUE, "", "now"), (LEAGUE, club(most), "now"), (LEAGUE, club(most, "h2h"), "now"), (LEAGUE, club(FORMER_ONE_SEASON), "now"), (LEAGUE, club(FORMER_ONE_SEASON, "h2h"), "now"),
             ("redraft", "", "now"), ("redraft", club(red), "now"), ("redraft", club(with_medals("redraft"), "h2h"), "now"),
             (LEAGUE, club(first), "first"), (LEAGUE, club(first, "h2h"), "norival"),
             (LEAGUE, "", "longest"), (LEAGUE, club(first), "longest"), (LEAGUE, club(first, "h2h"), "longest"), (LEAGUE, club(former_ids()[0]), "longest")]
@@ -698,6 +722,9 @@ def test_managers_text_fit(open_page, engine, width):
             assert page.locator("h1.mg-name").inner_text() == LONG_NAME
         if width < 700 and "h2h" in query:                                  # rows a tap can open are measured open
             for summary in page.locator("summary.mh-sum").all()[:2]:
+                summary.click()
+        if width < 700 and "players" in query:
+            for summary in page.locator("summary.gp-sum").all()[:2]:
                 summary.click()
         page.wait_for_timeout(150)
         _fit(page, f"Managers ({league}) {query or 'wall'}, {state} at {width} px in {engine}{' with the wide font' if state == 'longest' else ''}")

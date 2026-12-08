@@ -748,6 +748,11 @@ def managers_export(store: Store, config, league_key: str, league_payload: dict,
     statuses, byes = _current_statuses_and_byes(store, current, next_games)
     from ffapp.draft import keeper_eligible_ids
     keeper_ids = keeper_eligible_ids(store, config, league_key)  # redraft only; empty for the dynasty league (4.4.6.5)
+    from ffapp.league import starter_slots
+    from ffapp.manager_report import LINEUP_MIN_GAMES, lineup_comparison
+    now_file = pos_files.get(current, {})
+    lineups = lineup_comparison(starter_slots(seasons_data[current].league), now_file.get("teams", []),
+                                {pos: info.get("replacement") for pos, info in now_file.get("positions", {}).items()}) if current in seasons_data and now_file else {}
 
     out = []
     for uid, m in managers.items():
@@ -793,6 +798,8 @@ def managers_export(store: Store, config, league_key: str, league_payload: dict,
             "roster": [{**r, "keeper_eligible": True} if m.current and r["player_id"] in keeper_ids else r
                        for r in _roster_rows(data, rid, team, statuses if m.current else {}, byes if m.current else set())],
             "replacement": {pos: info.get("replacement") for pos, info in team_file.get("positions", {}).items()},
+            # the best lineup the roster can start against the league's (4.5.14); current Managers only
+            "lineup": {"season": current, "min_games": LINEUP_MIN_GAMES, "positions": lineups[rid]} if m.current and rid in lineups else None,
             "week_points": _latest_week_points(data, rid),
             "history": {
                 "finishes": [{"season": s, "place": places[s][0].get(m.roster_by_season[s]), "final": places[s][1]} for s in m.seasons],

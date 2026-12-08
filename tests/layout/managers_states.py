@@ -26,6 +26,9 @@ STATES = ("now", "longest", "first", "norival")
 LONG_NAME = "Maximilian Alexander"            # 20 characters, the longest name the Manager directory allows
 LONG_TEAM_NAME = "Chris Carter's Taco 22"     # 22 characters, the length of the longest stored Team Name
 IMAGES = re.compile(r"https://sleepercdn\.com/")
+# the widest value each report card measure can show
+WIDEST = {"win_rate": {"value": 1.0}, "best_player": {"value": 99.94}, "faab_overpaid": {"value": 1000}, "all_play": {"value": 1.0}, "wins_above_pace": {"value": -19.94},
+          "playoffs": {"value": 1.0, "made": 12, "seasons": 12}, "trade_net": {"value": -199.94}, "elo": {"value": 2999}, "playoff_wins": {"value": 0.5, "wins": 19, "losses": 19}}
 MIN_GAMES = 5
 
 
@@ -112,6 +115,19 @@ def _stretch(rel: str, body):
             best = (m.get("players") or {}).get("best")
             if best:
                 best.update(name=LONG_PLAYER, war=round(best["war"] + WIDE_BY, 2))
+            for row in (m.get("lineup") or {}).get("positions", []):        # the lineup comparison: longest names, widest numbers, the longest rank
+                for p in row["players"]:
+                    p["name"] = LONG_DEFENCE if p["position"] == "DEF" else LONG_PLAYER
+                row.update(value=-99.94, average=-99.94, rank=12, of=12, tied=True)
+            for r in m.get("report") or []:                                 # the report card: widest values, every rank tied 12th
+                r.update(WIDEST.get(r["key"], {}), rank=12, of=12, tied=True)
+                if r["key"] == "best_player":
+                    r["name"] = LONG_PLAYER
+            for r in (m.get("records") or {}).values():
+                r.update(value=19999.9 if "week" not in r and "from" not in r else 999.9 if "week" in r else 17, rank=999, **({"week": 17} if "week" in r else {"from": 10, "to": 17} if "from" in r else {}))
+            luck = (m.get("history") or {}).get("luck")
+            if luck:
+                luck.update(all_play={"wins": 1999, "losses": 1999, "ties": 19}, wins_above_pace=-19.94, pa_vs_league=-19.94, bench_points=19999.94)
     elif re.fullmatch(r"[a-z]+\.json", rel):                                   # the league file
         for t in body.get("teams", []):
             t.update(display_name=LONG_NAME, wins=14, losses=14, ties=1, playoffs=0.995)
@@ -126,6 +142,10 @@ def _stretch(rel: str, body):
     elif rel.endswith("records.json"):
         for s in body["standings"]:
             s["diff"] = -19999.9
+        holder = next(m["user_id"] for m in read(rel.replace("records.json", "managers.json"))["managers"] if m["current"])
+        for rows in body["weekly"].values():                                  # one Manager holds every list: the longest "records held"
+            if rows:
+                rows[0].update(user=holder, rank=1, value=999.94)
     return body
 
 
@@ -140,6 +160,9 @@ def _first_season(body):
         m["history"]["finishes"] = [f for f in m["history"]["finishes"] if not f["final"]]
         m["history"]["honours"] = {}
         m["all_time"] = dict(m["tiles"]["record"])
+        for r in m.get("report") or []:                                     # no finished season, no playoff game, no trade yet
+            if r["key"] in ("playoffs", "playoff_wins", "trade_net"):
+                r.update(value=None, rank=None, tied=False, made=0, seasons=0, wins=0, losses=0)
         m["head_to_head"] = [{**h, "games": 1, "wins": int(h["last"]["result"] == "W"), "losses": int(h["last"]["result"] == "L"), "ties": 0, "playoff_wins": 0, "playoff_losses": 0,
                               "pf": h["last"]["points"], "pa": h["last"]["opp_points"], "rival": False} for h in m["head_to_head"] if h["last"] and h["last"]["season"] == str(season)]
     return body

@@ -99,6 +99,15 @@ def starting_spots(roster_positions: list[str], teams: int) -> dict[str, int]:
     return {pos: roster_positions.count(pos) * int(teams) for pos in ("QB", "RB", "WR", "TE")}
 
 
+def season_ranks(managers: dict[str, dict]) -> None:
+    """Write each season's ``rank`` and ``of`` into every Manager's totals: the place by that season's total
+    roster WAR among the Managers with a total that season, 1 the highest, ties by user id (3.3.9.3.1)."""
+    for season in sorted({s for m in managers.values() for s in m["totals"] if s != "all"}):
+        order = sorted((uid for uid, m in managers.items() if season in m["totals"]), key=lambda u: (-managers[u]["totals"][season]["war"], u))
+        for i, uid in enumerate(order, 1):
+            managers[uid]["totals"][season].update(rank=i, of=len(order))
+
+
 def position_ranks(players: dict[str, dict]) -> dict[str, int]:
     """Player id -> rank at his position by season WAR, 1 the best (ties by Player id)."""
     out: dict[str, int] = {}
@@ -282,6 +291,7 @@ def roster_war(seasons: dict[str, SeasonInfo], war: dict[tuple[str, int, str], f
         mgr["totals"] = {k: {"war": round(t["war"], 4), "started": round(t["started"], 4),
                              "by_position": {p: round(v, 4) for p, v in sorted(t["by_position"].items())}}
                          for k, t in sorted(mgr["totals"].items())}
+    season_ranks(managers)
 
     by_pid: dict[str, list[tuple[str, dict]]] = {}
     for (uid, pid), by in sorted(pairs.items()):

@@ -43,7 +43,7 @@ CALCS = [
 ]
 
 OUTPUTS = [
-    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["Per Manager: Players, season credits,", "totals by position, club score, tier;", "per Player: roster split and titles"], True),
+    ("Roster WAR File", "Calc 31", "site/data/<league>/roster-war.json", ["Per Manager: Players, season credits,", "totals and season rank, club score, tier;", "per Player: roster split and titles"], True),
 ]
 
 FEATURES = [

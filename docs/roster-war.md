@@ -82,13 +82,13 @@ After changing a source, a stored path, a calculation or what reads the file, re
 
 | Output | Path | Tier |
 |---|---|---|
-| The roster WAR file (Calc 31). Per Manager: season and all-season totals (also by position), and each Player with his season credits (WAR, started WAR, weeks, starts, games, team games, place, position rank, and the marks counted, solid, elite and great), totals, placings, club score, tier, the season counts behind it and the tier one elite season away. Per Player: each season's WAR, roster split and free-agent share, and his titles. Also the league's tier rules and starting spots, and each season's last scored week | `site/data/<league>/roster-war.json` | Rebuilt (derived data, deployed with the site) |
+| The roster WAR file (Calc 31). Per Manager: season and all-season totals (also by position), each season's rank by its total among that season's Managers, and each Player with his season credits (WAR, started WAR, weeks, starts, games, team games, place, position rank, and the marks counted, solid, elite and great), totals, placings, club score, tier, the season counts behind it and the tier one elite season away. Per Player: each season's WAR, roster split and free-agent share, and his titles. Also the league's tier rules and starting spots, and each season's last scored week | `site/data/<league>/roster-war.json` | Rebuilt (derived data, deployed with the site) |
 
 ## 5. Where It Shows
 
 | Page | What it will show | Reads |
 |---|---|---|
-| `/next/` Manager club page (`docs/manager-club-page.md`) | Overview: Club Legends in Legend, Icon and Favorite tiers, and the Players one elite season from a higher tier. The Players tab (next-managers-b) will show WAR earned on this roster by season and by position | `site/data/<league>/roster-war.json` |
+| `/next/` Manager club page (`docs/manager-club-page.md`) | Overview: Club Legends in Legend, Icon and Favorite tiers. Players tab: WAR by Position (the all-season totals) and WAR Earned on This Roster (every Player's season credits, weeks and total, with each season's roster rank in its heading) | `site/data/<league>/roster-war.json` |
 | `/next/` History (next-history-a) | Players with the most titles | `site/data/<league>/roster-war.json` |
 | `/next/` Player profile (`docs/player-profile.md`) | Club standing with the current Manager | the Player's profile file, built from this one |
 

@@ -288,3 +288,160 @@ a.mt-game:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; 
   .mh-more dd { margin: 0; font-size: 14px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
   .mv-rec { font-size: var(--step-3); }
 }
+
+/* == Players and Records tabs (4.16.8, 4.16.9) ================================================================= */
+.mp-grid, .rc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; align-items: start; }
+.mp-grid[hidden], .rc-grid[hidden] { display: none; }
+@media (min-width: 1000px) {
+  .mp-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .mp-grid > .gp-card { grid-column: 1 / -1; }
+  .mg-club.is-former .mp-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* a rank on a chip, blue for the best to red for the worst (4.16.9.1) */
+.mg-rank { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; color: var(--ink); background: var(--raised); }
+.mg-rank.is-b2 { background: var(--heat-b3); } .mg-rank.is-b1 { background: var(--heat-b1); }
+.mg-rank.is-w1 { background: var(--heat-w1); } .mg-rank.is-w2 { background: var(--heat-w3); }
+
+/* Best Lineup on Paper (4.16.8.1): a small radar beside the table that holds its numbers */
+.mp-lineup-in { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--space-5); align-items: center; }
+.mp-radar { display: block; width: 200px; height: 200px; }
+.mp-ring { fill: none; stroke: var(--rule); stroke-width: 1; }
+.mp-avg { fill: none; stroke: var(--neutral); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.mp-mine { fill: var(--mc); fill-opacity: .28; stroke: var(--mc); stroke-width: 2; stroke-linejoin: round; }
+.mp-dot { fill: var(--ink); }
+.mp-spoke { font-size: 10px; font-weight: 700; fill: var(--ink-2); }
+.mp-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.mp-table th, .mp-table td { padding: 5px 6px; text-align: left; vertical-align: middle; font-weight: 400; }
+.mp-table thead th { padding-top: 0; font-size: 11.5px; color: var(--muted); }
+.mp-row th, .mp-row td { height: 36px; box-sizing: border-box; border-top: 1px solid var(--rule); font-size: 13.5px; }
+.mp-table .mp-c-pos { width: 48px; padding-left: 0; }
+.mp-table .mp-c-v, .mp-table .mp-c-avg { width: 60px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mp-table thead .mp-c-v { overflow-wrap: anywhere; white-space: normal; }
+.mp-table .mp-c-avg { color: var(--ink-2); }
+.mp-table .mp-c-rank { width: 92px; padding-right: 0; text-align: right; }
+.mp-c-who { min-width: 0; overflow-wrap: anywhere; }
+.mp-c-who .mp-who { white-space: normal; overflow-wrap: anywhere; }
+@media (min-width: 700px) and (max-width: 1159.98px) { .mp-lineup-in { grid-template-columns: 160px minmax(0, 1fr); gap: var(--space-4); } .mp-radar { width: 160px; height: 160px; } }
+.mp-nobody { color: var(--muted); }
+.mp-lab { display: none; }
+
+/* WAR by Position (4.16.8.2): bars from the centre */
+.mb-rows { list-style: none; margin: 0; padding: 0; }
+.mb-row { display: grid; grid-template-columns: 48px minmax(0, 1fr) 52px; gap: 8px; align-items: center; min-height: 34px; }
+.mb-div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; height: 12px; background: linear-gradient(var(--neutral), var(--neutral)) center / 1px 100% no-repeat; }
+.mb-neg { display: flex; justify-content: flex-end; }
+.mb-div i { display: block; height: 12px; }
+.mb-neg i { border-radius: 3px 0 0 3px; background: var(--worse-3); }
+.mb-pos i { border-radius: 0 3px 3px 0; background: var(--better-3); }
+.mb-v { text-align: right; font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* WAR Earned on This Roster (4.16.8.3): one table in a box that scrolls, its heading row fixed */
+.gp-key { display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-tier { display: inline-block; padding: 1px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; color: var(--ink-on-light); }
+.gp-tier.is-legend { background: var(--gold); } .gp-tier.is-icon { background: var(--silver); } .gp-tier.is-favorite { background: var(--bronze); }
+.gp-card .rb-select, .gp-find input { background: var(--page); }
+.gp-sortpick { display: none; }
+.gp-count { margin: 0 0 6px; font-size: 12.5px; color: var(--muted); }
+.gp-none { margin: var(--space-3) 0; color: var(--ink-2); }
+.gp-box { max-height: calc(var(--rows) * 40px + 58px); overflow: auto; border-radius: 8px; }
+.gp-box:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.gp-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.gp-table thead th { position: sticky; top: 0; z-index: 1; height: 58px; box-sizing: border-box; padding: 0 3px 6px; vertical-align: bottom; text-align: center; font-size: 12px; font-weight: 400; color: var(--muted);
+  background: var(--card); border-bottom: 1px solid var(--rule); }
+.gp-table tbody th, .gp-table tbody td { height: 40px; box-sizing: border-box; padding: 2px 3px; border-bottom: 1px solid var(--rule); font-size: 13px; font-weight: 400; vertical-align: middle; }
+.gp-table .gp-c-name { text-align: left; padding-left: 0; }
+.gp-table .gp-c-tier { width: 74px; text-align: left; }
+.gp-table .gp-c-s { width: 52px; text-align: center; }
+.gp-table .gp-c-spark { width: 104px; }
+.gp-table .gp-c-n { width: 58px; padding-right: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.gp-table .gp-c-n:last-child { width: 78px; padding-right: 20px; }      /* clear of the box's scroll bar (owner, 2026-12-08) */
+.gp-sort { min-height: 28px; justify-content: center; font-weight: 400; }
+.gp-table th.is-sort .gp-sort { font-weight: 700; }
+.gp-c-name .gp-sort { justify-content: flex-start; }
+.gp-c-n .gp-sort { justify-content: flex-end; }
+.gp-rank { display: block; font-size: 10.5px; line-height: 1.2; color: var(--muted); }
+.gp-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.gp-name { min-width: 0; overflow-wrap: anywhere; }
+.gp-cell { display: flex; align-items: center; justify-content: center; height: 28px; box-sizing: border-box; border-radius: 5px; font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;
+  color: var(--ink); background: var(--raised); }
+.gp-cell.is-b1 { background: var(--heat-b1); } .gp-cell.is-b2 { background: var(--heat-b2); } .gp-cell.is-b3 { background: var(--heat-b3); }
+.gp-cell.is-w1 { background: var(--heat-w1); } .gp-cell.is-w2 { background: var(--heat-w2); } .gp-cell.is-w3 { background: var(--heat-w3); }
+.gp-cell.is-off { background: transparent; border: 1px dashed var(--rule); }
+.gp-spark { display: block; width: 100%; height: 28px; }
+.gp-spark path { fill: none; stroke: var(--neutral); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.gp-spark circle { fill: var(--neutral); }
+.gp-zero { stroke: var(--rule); vector-effect: non-scaling-stroke; }
+@media (max-width: 999.98px) { .gp-table .gp-c-spark { display: none; } .gp-table .gp-c-tier { width: 68px; } .gp-table .gp-c-s { width: 46px; } }
+
+/* Records tab (4.16.9) */
+.rc-tops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); min-width: 0; }
+.rc-topc { min-width: 0; padding: 14px 18px; border-radius: var(--radius-card); }
+.rc-topc.is-best { background: var(--heat-b1); } .rc-topc.is-weak { background: var(--heat-w1); }
+.rc-toph { margin: 0; font-family: var(--font-text); font-size: 13px; font-weight: 400; color: var(--ink); }
+.rc-topl { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 8px; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; line-height: 1.25; }
+.rc-topl li { min-width: 0; overflow-wrap: anywhere; }
+.rc-sec { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.rc-cards, .rc-recs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.rc-recs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rc-item { display: flex; min-width: 0; }
+.rc-card { display: flex; flex-direction: column; gap: 8px; }
+.rc-rec { flex: 1; gap: 6px; color: inherit; text-decoration: none; }
+a.rc-rec:hover { background: var(--raised); }
+a.rc-rec:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.rc-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 8px; min-width: 0; }
+.rc-k { margin: 0; min-width: 0; font-family: var(--font-text); font-size: 13.5px; font-weight: 400; color: var(--ink-2); overflow-wrap: anywhere; }
+.rc-v { font-family: var(--font-display); font-size: var(--step-3); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.rc-v.is-none { font-size: var(--step-1); line-height: 1.8; color: var(--muted); }
+.rc-sub { font-size: 12.5px; color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+.rc-strip { position: relative; height: 28px; margin: 0 9px; background: linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat; }
+.rc-dot { position: absolute; top: 9px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--neutral); }
+.rc-dot.is-me { top: 5px; width: 18px; height: 18px; margin-left: -9px; background: var(--mc); box-shadow: 0 0 0 3px var(--card); }
+.rc-dot::after { content: ""; position: absolute; inset: -9px -3px; }      /* a taller place to point at; narrow, so neighbours stay reachable */
+.rc-dot.is-on { background: var(--ink); z-index: 1; }
+.rc-dot.is-me.is-on { background: var(--mc); box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink); }
+.rc-whose { flex: 1; min-width: 0; min-height: 15px; padding: 0 8px; text-align: center; font-size: 12px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.rc-topnone { font-family: var(--font-text); font-size: 14px; font-weight: 400; color: var(--ink); }
+.rc-ends { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; color: var(--muted); }
+.rc-where { font-size: 12.5px; line-height: 1.35; color: var(--ink-2); overflow-wrap: anywhere; }
+.rc-hist { align-self: flex-start; margin-top: auto; white-space: normal; }
+.rc-held { min-width: 0; }
+.rc-heldh { margin: 0 0 4px; font-family: var(--font-text); font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.rc-heldl { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
+.rc-heldnone { margin: 0; font-size: 14px; color: var(--muted); }
+.rc-luckl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3) var(--space-4); }
+.rc-luckf { min-width: 0; }
+.rc-luckf dt { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.rc-luckf dd { margin: 0; font-family: var(--font-display); font-size: 26px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 999.98px) { .rc-cards, .rc-recs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 699.98px) {
+  /* the lineup: the radar above, then a row a position with the Players on their own line */
+  .mp-lineup-in { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); justify-items: center; }
+  .mp-table, .mp-table tbody { display: block; justify-self: stretch; width: 100%; }
+  .mp-table thead { display: none; }
+  .mp-row { display: grid; grid-template-columns: 44px auto auto minmax(0, 1fr); grid-template-areas: "pos who who who" "pos v avg rank"; gap: 2px 12px; align-items: center;
+    min-height: var(--target); padding: 6px 0; box-sizing: border-box; border-top: 1px solid var(--rule); }
+  .mp-row th, .mp-row td, .mp-table .mp-c-pos, .mp-table .mp-c-v, .mp-table .mp-c-avg, .mp-table .mp-c-rank { width: auto; height: auto; padding: 0; border: 0; text-align: left; }
+  .mp-row .mp-c-pos { grid-area: pos; } .mp-row .mp-c-who { grid-area: who; font-size: 14px; } .mp-row .mp-c-v { grid-area: v; } .mp-row .mp-c-avg { grid-area: avg; }
+  .mp-row .mp-c-rank { grid-area: rank; justify-self: end; }
+  .mp-row .mp-c-v, .mp-row .mp-c-avg { white-space: nowrap; }
+  .mp-lab { display: inline; margin-right: 5px; font-size: 11.5px; color: var(--muted); }
+  /* the grid: rows that open, no box that scrolls on its own (4.16.8.3.4) */
+  .gp-sortpick { display: flex; }
+  .gp-filters .rb-select, .gp-find { flex: 1 1 100%; }
+  .gp-list { list-style: none; margin: 0; padding: 0; }
+  .gp-item + .gp-item { border-top: 1px solid var(--rule); }
+  .gp-sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto 52px; gap: 8px; align-items: center; min-height: var(--target); cursor: pointer; list-style: none; }
+  .gp-sum::-webkit-details-marker { display: none; }
+  .gp-sum:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .gp-sum .gp-who { flex-wrap: wrap; gap: 2px 6px; }
+  .gp-wk { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .gp-total { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gp-seasons { list-style: none; margin: 0; padding: 2px 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .gp-seasons li { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .gp-seasons .gp-cell { width: 52px; }
+  .gp-yr { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  /* Records: one column */
+  .rc-tops, .rc-cards, .rc-recs { grid-template-columns: minmax(0, 1fr); }
+  .rc-v { font-size: var(--step-2); }
+}

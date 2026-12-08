@@ -77,6 +77,25 @@ def test_manager_totals_by_position():
     assert totals["all"]["war"] == pytest.approx(15.4)
 
 
+def test_season_roster_rank():
+    """3.3.9.3.1: each season's rank by total roster WAR among the Managers with a roster that season."""
+    users = [f"U{i:02d}" for i in range(1, 13)]
+    war, held, p25, p26 = {}, {}, {}, {}
+    for i, u in enumerate(users, 1):
+        war[("2025", 1, f"r{i}")] = float(i)
+        held = _merge(held, _held(u, "2025", f"r{i}", [1]))
+        p25[f"r{i}"] = {"name": f"R{i}", "position": "RB", "war": float(i)}
+    for i, u in enumerate(users[:3], 1):          # only three of them held a roster in 2026
+        war[("2026", 1, f"s{i}")] = float(-i)
+        held = _merge(held, _held(u, "2026", f"s{i}", [1]))
+        p26[f"s{i}"] = {"name": f"S{i}", "position": "WR", "war": float(-i)}
+    managers = _run({"2025": _info(p25), "2026": _info(p26)}, war, held)["managers"]
+    assert [managers[u]["totals"]["2025"]["rank"] for u in users] == list(range(12, 0, -1)) and managers["U12"]["totals"]["2025"]["of"] == 12
+    assert [managers[u]["totals"]["2026"]["rank"] for u in users[:3]] == [1, 2, 3] and managers["U01"]["totals"]["2026"]["of"] == 3
+    assert "2026" not in managers["U04"]["totals"], "no roster that season: no rank"
+    assert "rank" not in managers["U01"]["totals"]["all"]
+
+
 def test_title_goes_to_end_of_season_roster():
     full = list(range(1, 18))
     games = {"A": full, "B": full}

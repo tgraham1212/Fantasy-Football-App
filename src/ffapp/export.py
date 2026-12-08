@@ -380,10 +380,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             colours = config.manager_colours
             for m in managers["managers"]:  # former Managers stay grey (next-site 9.9.5)
                 m["colour"] = colours.get(str(m.get("user_id"))) if m.get("current") else None
-            managers_path = out_dir / key / "managers.json"
-            write_json(managers_path, managers)
-            written.append(managers_path)
-            managers_entry = {"file": f"{key}/managers.json", "count": len(managers["managers"])}
+            managers_entry = {"file": f"{key}/managers.json", "count": len(managers["managers"])}   # written after the trades, which its report card reads
         records_entry = None
         if store.seasons(key):
             from ffapp.league_records import records_export
@@ -420,6 +417,13 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(trades_path, trades)
                 written.append(trades_path)
                 trades_entry = {"file": f"{key}/trades.json"}
+        if managers:
+            from ffapp.manager_report import set_report
+
+            set_report(managers, trades)   # the report card's trade net comes from the trade rankings (manager-history 4.5.15)
+            managers_path = out_dir / key / "managers.json"
+            write_json(managers_path, managers)
+            written.append(managers_path)
         draft_entry = None
         if store.seasons(key):
             from ffapp.draft import draft_export

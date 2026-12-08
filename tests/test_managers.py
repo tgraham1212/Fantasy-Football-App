@@ -239,3 +239,108 @@ def test_redraft_got_away_counts_only_the_latest_season():
     assert players_block([old, now], {"p1": "Old Star", "p2": "New Guy"})["got_away"]["name"] == "Old Star", "dynasty: the whole history"
     assert players_block([old, now], {"p1": "Old Star", "p2": "New Guy"}, got_away_season="2026")["got_away"]["name"] == "New Guy", "redraft: this season only"
 
+
+# -- the club page's league comparisons (manager-history 4.5.14 and 4.5.15) ------------------------------------------
+
+from ffapp.manager_report import best_lineup, lineup_comparison, measures_of, rank_among, set_report  # noqa: E402
+
+SLOTS = ["QB", "RB", "RB", "WR", "TE", "FLEX", "DEF"]
+REPLACEMENT = {"QB": 17.0, "RB": 8.0, "WR": 9.0, "TE": 6.0, "DEF": 7.0}
+
+
+def _p(pid, pos, ppg, games=10, **marks):
+    return {"id": pid, "name": pid.upper(), "position": pos, "ppg": ppg, "games": games, "reserve": False, "taxi": False, **marks}
+
+
+def _row(rows, pos):
+    return next(r for r in rows if r["pos"] == pos)
+
+
+def test_lineup_comparison():
+    """4.5.14: slots filled by points per game, flex last; a position's value is the sum above replacement."""
+    players = [_p("q1", "QB", 20.0), _p("r1", "RB", 18.0), _p("r2", "RB", 15.0), _p("r3", "RB", 12.0), _p("w1", "WR", 11.0), _p("w2", "WR", 10.0),
+               _p("t1", "TE", 9.0), _p("d1", "DEF", 8.5)]
+    rows = best_lineup(SLOTS, players, REPLACEMENT)
+    assert [r["pos"] for r in rows] == ["QB", "RB", "WR", "TE", "FLEX", "DEF"]
+    assert _row(rows, "RB")["value"] == pytest.approx(17.0) and [p["player_id"] for p in _row(rows, "RB")["players"]] == ["r1", "r2"]
+    assert _row(rows, "FLEX")["value"] == pytest.approx(4.0) and [p["player_id"] for p in _row(rows, "FLEX")["players"]] == ["r3"], "12.0 - 8.0 beats the second WR's 10.0 - 9.0"
+    assert _row(rows, "QB")["value"] == pytest.approx(3.0) and _row(rows, "DEF")["value"] == pytest.approx(1.5)
+    assert _row(rows, "WR")["players"][0]["ppg"] == 11.0
+
+
+def test_lineup_eligibility():
+    """4.5.14.1: injured reserve, the taxi squad and Players with fewer than 3 games fill no slot."""
+    players = [_p("q1", "QB", 25.0, reserve=True), _p("q2", "QB", 30.0, games=2), _p("q3", "QB", 28.0, taxi=True), _p("q4", "QB", 18.0, games=3),
+               _p("r1", "RB", 10.0), _p("w1", "WR", 10.0)]
+    rows = best_lineup(SLOTS, players, REPLACEMENT)
+    assert [p["player_id"] for p in _row(rows, "QB")["players"]] == ["q4"] and _row(rows, "QB")["value"] == pytest.approx(1.0)
+    te = _row(rows, "TE")
+    assert te["players"] == [] and te["value"] is None, "nobody eligible: no Player and no value"
+    assert _row(rows, "RB")["value"] == pytest.approx(2.0), "one of the two slots filled"
+    assert _row(rows, "FLEX")["value"] is None
+
+
+def test_lineup_average_and_rank():
+    """4.5.14.2: the mean over the rosters with a value, and the rank among them, 1 for the highest."""
+    teams = [{"roster_id": i, "players": [_p(f"q{i}", "QB", 17.0 + i)] + ([_p(f"t{i}", "TE", 6.0 + i)] if i != 12 else [])} for i in range(1, 13)]
+    out = lineup_comparison(SLOTS, teams, REPLACEMENT)
+    qb = {rid: _row(rows, "QB") for rid, rows in out.items()}
+    assert sorted(r["rank"] for r in qb.values()) == list(range(1, 13)) and qb[12]["rank"] == 1 and qb[1]["rank"] == 12
+    assert all(r["average"] == pytest.approx(6.5) and r["of"] == 12 for r in qb.values())
+    te = {rid: _row(rows, "TE") for rid, rows in out.items()}
+    assert te[12]["value"] is None and te[12]["rank"] is None and te[11]["rank"] == 1 and te[11]["of"] == 11
+    assert te[1]["average"] == pytest.approx(6.0), "the mean of the eleven with a tight end"
+
+
+def _manager(uid, wins, losses, ap=(60, 40), playoffs=("2023",), finished=("2023", "2024"), best=5.0, overpaid=10, pace=0.0, elo=1000, po=(1, 1), current=True):
+    games = wins + losses
+    return {"user_id": uid, "current": current, "all_time": {"wins": wins, "losses": losses, "ties": 0, "win_rate": round(wins / games, 4) if games else None},
+            "players": {"best": {"name": "Best", "player_id": "b", "war": best} if best is not None else None},
+            "faab": {"2025": {"overpaid": overpaid}}, "rating": {"mu": elo} if elo is not None else None,
+            "playoff_record": {"wins": po[0], "losses": po[1], "ties": 0, "win_rate": round(po[0] / sum(po), 4) if sum(po) else None},
+            "history": {"finishes": [{"season": s, "place": 1, "final": True} for s in finished] + [{"season": "2025", "place": 3, "final": False}],
+                        "honours": {"playoffs": list(playoffs)}, "luck": {"all_play": {"wins": ap[0], "losses": ap[1], "ties": 0}, "wins_above_pace": pace}}}
+
+
+def test_report_card_measures():
+    """4.5.15: the nine values come from the Manager's own figures and the trade rankings."""
+    m = _manager("a", 40, 29, ap=(461, 298), playoffs=("2023", "2024"), best=7.55, overpaid=24, pace=-1.91, elo=1338.4, po=(4, 2))
+    got = measures_of(m, "2025", 8.43)
+    assert got["win_rate"]["value"] == pytest.approx(0.5797, abs=1e-4) and got["all_play"]["value"] == pytest.approx(0.6074, abs=1e-4)
+    assert got["best_player"]["value"] == 7.55 and got["faab_overpaid"]["value"] == 24 and got["wins_above_pace"]["value"] == -1.91
+    assert got["playoffs"] == {"value": 1.0, "made": 2, "seasons": 2} and got["trade_net"]["value"] == 8.43 and got["elo"]["value"] == 1338
+    assert got["playoff_wins"]["value"] == pytest.approx(0.6667, abs=1e-4) and (got["playoff_wins"]["wins"], got["playoff_wins"]["losses"]) == (4, 2)
+    body = {"season": "2025", "managers": [m, _manager("gone", 1, 9, current=False)]}
+    set_report(body, {"rankings": [{"uid": "a", "trades": 3, "net_initial": 8.43}]})
+    assert [r["key"] for r in body["managers"][0]["report"]] == ["win_rate", "best_player", "faab_overpaid", "all_play", "wins_above_pace", "playoffs", "trade_net", "elo", "playoff_wins"]
+    assert "report" not in body["managers"][1], "a former Manager has no report card"
+
+
+def test_report_card_ranks_and_ties():
+    """4.5.15.1: 1 for the best, equal values share the rank and are marked tied; less FAAB overpaid is better."""
+    ms = [_manager("a", 9, 1, playoffs=("2023", "2024"), overpaid=50), _manager("b", 8, 2, overpaid=5), _manager("c", 7, 3, overpaid=20), _manager("d", 6, 4, overpaid=20),
+          _manager("e", 5, 5, playoffs=(), overpaid=90)]
+    body = {"season": "2025", "managers": ms}
+    set_report(body, None)
+    card = lambda uid, key: next(r for r in next(m for m in ms if m["user_id"] == uid)["report"] if r["key"] == key)   # noqa: E731
+    assert [card(u, "win_rate")["rank"] for u in "abcde"] == [1, 2, 3, 4, 5] and card("a", "win_rate")["of"] == 5 and not card("a", "win_rate")["tied"]
+    assert [card(u, "playoffs")["rank"] for u in "abcde"] == [1, 2, 2, 2, 5], "three at 1 of 2 share rank 2; the next is 5th"
+    assert [card(u, "playoffs")["tied"] for u in "abcde"] == [False, True, True, True, False]
+    assert [card(u, "faab_overpaid")["rank"] for u in "abcde"] == [4, 1, 2, 2, 5] and card("c", "faab_overpaid")["tied"]
+    assert sorted(v["value"] for v in card("a", "win_rate")["values"]) == [0.5, 0.6, 0.7, 0.8, 0.9] and {v["user_id"] for v in card("a", "win_rate")["values"]} == set("abcde")
+    assert rank_among({"x": 1.0, "y": None, "z": 1.0}) == {"x": {"rank": 1, "of": 2, "tied": True}, "z": {"rank": 1, "of": 2, "tied": True}}
+
+
+def test_report_card_without_a_value():
+    """4.5.15.2: no trade, no playoff game, no finished season or no rating: no value, no rank, and out of the count."""
+    ms = [_manager(f"u{i}", 10 - i, i + 1) for i in range(12)]
+    ms[0] = _manager("u0", 10, 1, po=(0, 0), finished=(), playoffs=(), elo=None)
+    body = {"season": "2025", "managers": ms}
+    set_report(body, {"rankings": [{"uid": f"u{i}", "trades": 2, "net_initial": float(i)} for i in range(3, 12)] + [{"uid": "u1", "trades": 0, "net_initial": 0.0}]})
+    card = lambda i, key: next(r for r in ms[i]["report"] if r["key"] == key)   # noqa: E731
+    for i in (0, 1, 2):
+        assert card(i, "trade_net")["value"] is None and card(i, "trade_net")["rank"] is None and card(i, "trade_net")["of"] == 9
+    assert sorted(card(i, "trade_net")["rank"] for i in range(3, 12)) == list(range(1, 10)) and len(card(5, "trade_net")["values"]) == 9
+    for key in ("playoff_wins", "playoffs", "elo"):
+        assert card(0, key)["value"] is None and card(0, key)["rank"] is None and card(1, key)["of"] == 11, key
+
