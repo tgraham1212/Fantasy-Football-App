@@ -6,3 +6,4 @@ Requirement IDs that are no longer in use (`project-standards` 10.6.1.1). An ID 
 
 | ID | Requirement | Date | Reason |
 |---|---|---|---|
+| 3.9.13 | Tabs to come (`player-profile`) | 2026-12-07 | The three greyed-out tabs were built by next-players-c; the tab row is covered by 3.9 |

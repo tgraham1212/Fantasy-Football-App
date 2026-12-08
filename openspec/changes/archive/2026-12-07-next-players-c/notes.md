@@ -78,3 +78,7 @@ Pictures of the three tabs at 390 and 1280 px (stored data, the longest values, 
 - **Whole layout check, Chromium, WebKit and Firefox:** 1,826 passed in 84 minutes on this computer, with every duration printed.
 - **Weights:** `tests/layout/weights.json` rewritten from that run (1,047 timed tests). Dealt into 8 shards, each holds 10.5 minutes of measured time here; the deploy run's own times are recorded after the push.
 
+## After the Push
+
+Site deploy run 47966429763 (commit 4a594e1f, 2026-12-08 UTC): every job passed. Unit 4.0 minutes; the eight layout shards 14.0, 14.1, 13.7, 12.8, 13.6, 12.3, 12.2 and 13.3 minutes, all inside the 20 minute limit (9.4.3.2) and within 1.9 minutes of each other; deploy 0.8 minutes.
+

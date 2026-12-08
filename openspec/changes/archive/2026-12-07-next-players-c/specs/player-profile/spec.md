@@ -35,7 +35,7 @@ The Player, the open tab, the picked season, the Game Log's week filter, the Aga
 ### Requirement: 3.9.12 Profile text fit
 Every piece of text on the profile SHALL meet the text fit requirements 3.8.13, 3.8.13.1 and 3.8.13.2 at each standard width, with the stored data and with the longest stored values in every slot.
 
-**Rationale:** Owner's standing rule for the Players pages (2026-12-02): text stays inside its card, clear of other text, and whole. The three later tabs have their own run of the same check.
+**Rationale:** Owner's standing rule for the Players pages (2026-12-02). The three later tabs have their own run of the check.
 **Traces to:** 3.9; 3.8.13
 **Verified by:** Test: `tests/layout/test_next_player.py::test_profile_text_fit`; Test: `tests/layout/test_next_player.py::test_profile_tabs_text_fit`
 
