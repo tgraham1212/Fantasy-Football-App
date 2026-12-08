@@ -154,7 +154,7 @@ def run_hot(client: SleeperClient, config: Config, data_root: Path, *, runs: int
     with tempfile.TemporaryDirectory(prefix="ffapp-hot-") as tmp:
         scratch = Path(tmp) / "data"
         shutil.copytree(data_root, scratch)
-        store = Store(scratch)
+        store = Store(scratch, names=config.manager_names)
         try:
             notes = sync_current_week(client, store, config, week)
         except SleeperError as exc:

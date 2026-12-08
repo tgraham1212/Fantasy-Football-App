@@ -45,40 +45,25 @@ def test_playoff_chips_follow_league_settings(start, weeks):
 
 
 def test_manager_colours_fixed_and_clear_of_blue_and_red():
-    """9.9.5: each current Manager has one slot, no slot repeats in a league, every listed Manager is
-    in the league, and every slot's hue is at least 20 degrees from blue (250) and red (25)."""
+    """9.9.5: each current Manager has one slot from the Manager directory, no slot repeats among a league's current
+    Managers, a person in two leagues has the same slot in both, and every slot's hue is at least 20 degrees from
+    blue (250) and red (25)."""
     tokens = next_tokens()
     for slot in COLOUR_SLOTS:
         assert f"mgr-{slot}" in tokens, f"next/tokens.css has no --mgr-{slot}"
         h = tokens[f"mgr-{slot}"][2]
         assert hue_gap(h, 250) >= 20 and hue_gap(h, 25) >= 20, f"--mgr-{slot} hue {h} is too close to blue or red"
     config = load_config(ROOT / "config" / "leagues.yaml")
-    for key, league in config.leagues.items():
-        assert len(set(league.colours.values())) == len(league.colours), f"{key}: a slot is used twice"
+    colours = config.manager_colours
+    for key in config.leagues:
         data = SITE / "data" / f"{key}.json"
         if not data.exists():
             pytest.skip("site/data not built (python -m ffapp build)")
         teams = json.loads(data.read_text(encoding="utf-8"))["teams"]
         current = {str(t["user_id"]) for t in teams}
-        assert current <= set(league.colours), f"{key}: Managers without a colour: {sorted(current - set(league.colours))}"
-        assert set(league.colours) <= current, f"{key}: colours listed for Managers not in the league: {sorted(set(league.colours) - current)}"
-        assert all(t["colour"] == league.colours[str(t["user_id"])] for t in teams)
-
-
-def _league_yaml(tmp_path: Path, colours: str) -> Path:
-    path = tmp_path / "leagues.yaml"
-    path.write_text(f'leagues:\n  dynasty:\n    league_id: "1"\n    colours:\n{colours}', encoding="utf-8")
-    return path
-
-
-@pytest.mark.parametrize("colours, message", [
-    ('      "1": h1-light\n      "2": h1-light\n', "twice"),
-    ('      "1": blue\n', "must be one of"),
-    ('      abc: h1-light\n', "Sleeper user ids"),
-])
-def test_bad_colour_config_is_refused(tmp_path, colours, message):
-    with pytest.raises(ConfigError, match=message):
-        load_config(_league_yaml(tmp_path, colours))
+        assert current <= set(colours), f"{key}: Managers without a colour: {sorted(current - set(colours))}"
+        assert len({colours[u] for u in current}) == len(current), f"{key}: a slot is used twice among the current Managers"
+        assert all(t["colour"] == colours[str(t["user_id"])] for t in teams)                  # the same slot in every league: one directory
 
 
 # -- 9.9 and 9.9.1: beside the current site, kept out of search --------------------------------------

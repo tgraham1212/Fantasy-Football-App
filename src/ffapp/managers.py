@@ -23,7 +23,8 @@ class Manager:
     """One league member across seasons, keyed by Sleeper user id."""
 
     user_id: str
-    name: str = ""                                                # latest display name
+    name: str = ""                                                # the Manager directory's name, else the latest display name
+    sleeper_name: str = ""                                        # the latest Sleeper account name (4.5.13.2)
     seasons: list[str] = field(default_factory=list)              # seasons with a roster, ascending
     roster_by_season: dict[str, int] = field(default_factory=dict)
     team_names: dict[str, str] = field(default_factory=dict)      # season -> team name
@@ -63,6 +64,7 @@ def managers_for_league(store: Store, league_key: str) -> dict[str, Manager]:
             user = users.get(uid, {})
             meta = user.get("metadata") or {}
             m.name = str(user.get("display_name") or m.name or uid)
+            m.sleeper_name = str(user.get("sleeper_name") or user.get("display_name") or m.sleeper_name or uid)
             m.team_names[season] = str(meta.get("team_name") or f"Team {m.name}")
             m.logo = meta.get("avatar") or m.logo
             m.avatar = user.get("avatar") or m.avatar
@@ -770,7 +772,7 @@ def managers_export(store: Store, config, league_key: str, league_payload: dict,
         live = teams_now.get(rid) if m.current else None
         nxt = next_games.get(rid) if m.current else None
         out.append({
-            "user_id": uid, "name": m.name, "current": m.current, "first": m.first, "last": m.last, "roster_id": rid if m.current else None,
+            "user_id": uid, "name": m.name, "sleeper_name": m.sleeper_name, "current": m.current, "first": m.first, "last": m.last, "roster_id": rid if m.current else None,
             "team_name": m.team_names[season], "team_names": _team_name_history(m), "logo": m.logo, "avatar": m.avatar,
             "banners": {"champion": hon.get(uid, {}).get("champion", []), "toilet_bowl": hon.get(uid, {}).get("toilet_bowl", [])},
             "form": form(games, uid, current) if m.current else None,

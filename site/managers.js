@@ -89,7 +89,9 @@ export function selectManager(nameOrId) {
 function findManager(nameOrId) {
   if (!nameOrId || !state.data) return null;
   const text = decodeURIComponent(String(nameOrId)).toLowerCase();
-  const hit = state.data.managers.find((m) => m.user_id === nameOrId || m.name.toLowerCase() === text);
+  /* by id, by the shown name, or by the Sleeper account name, so an address from before the Manager directory
+     still opens the Manager (manager-history 4.5.13.2) */
+  const hit = state.data.managers.find((m) => m.user_id === nameOrId || m.name.toLowerCase() === text || String(m.sleeper_name || "").toLowerCase() === text);
   return hit ? hit.user_id : null;
 }
 

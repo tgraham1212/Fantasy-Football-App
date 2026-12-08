@@ -9,6 +9,7 @@ import json
 import pytest
 
 from tests.layout.conftest import PHONE_WIDTHS, WIDE_FONT, WIDTHS
+from tests.layout.controls import shown_name
 from tests.layout.test_layout import OVERFLOW_JS, open_view
 
 CUT_JS = """(sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1)
@@ -47,7 +48,7 @@ def _worst_case(route):
 
 def test_link_names_the_manager_and_arrows_update_the_url(open_page):
     page, _, _ = open_view(open_page, "managers-retired", 1280)
-    assert page.locator("#mgr-select option:checked").inner_text().startswith("TateFM")
+    assert page.locator("#mgr-select option:checked").inner_text().startswith(shown_name("TateFM"))   # opened by his account name, shown by his directory name
     assert "Seasons" in page.locator(".mgr-facts").inner_text()   # a retired manager
     page.click("#mgr-next")
     page.wait_for_timeout(400)

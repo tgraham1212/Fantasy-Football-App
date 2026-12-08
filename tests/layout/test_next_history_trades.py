@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.layout.controls import LEAGUE
+from tests.layout.controls import LEAGUE, account_id, shown_name as shown
 from tests.layout.history_states import install_history, read
 
 WIDE, PHONE = 1280, 390
@@ -23,7 +23,8 @@ def trades(league: str = LEAGUE) -> dict:
 
 
 def uid(name: str, league: str = LEAGUE) -> str:
-    return next(u for u, m in trades(league)["managers"].items() if m["name"] == name)
+    """The user id of a Sleeper account name; the page shows the Manager directory's name, shown(name)."""
+    return account_id(name, league)
 
 
 def signed(v: float, d: int = 2) -> str:
@@ -102,8 +103,8 @@ def test_longest_tree(open_page):
     assert page.locator("#tx-longest .lt-card").count() == root["tree_size"] == 15
     assert page.locator("#tx-longest .lt-col").count() == len({x["gen"] for x in root["tree"]})
     first = page.locator("#tx-longest .lt-card").first
-    assert "is-root" in first.get_attribute("class") and "with MattCyg" in first.inner_text() and "2022" in first.inner_text()
-    assert "alwaysflexin's week 2, 2022 trade with MattCyg" in page.inner_text("#tx-longest .lt-line")
+    assert "is-root" in first.get_attribute("class") and f"with {shown('MattCyg')}" in first.inner_text() and "2022" in first.inner_text()
+    assert f"{shown('alwaysflexin')}'s week 2, 2022 trade with {shown('MattCyg')}" in page.inner_text("#tx-longest .lt-line")
     page.click("#tx-longest .lt-open")
     page.wait_for_selector("#hx-trade .tt-sec")
     assert f"trade={LONGEST}" in page.url and "view=tree" in page.url
@@ -121,7 +122,7 @@ def test_all_trades_rows(open_page):
     assert "Week 10, 2022" in text and "4 trades in the tree" in text
     gix, cory = side(GIBBS, "Gixxersean1"), side(GIBBS, "corygraham12")
     mine = row.locator(f".tl-side[data-uid='{gix['uid']}']")
-    assert "Gixxersean1" in mine.inner_text() and "2023 1st (Jahmyr Gibbs)" in mine.inner_text()
+    assert shown("Gixxersean1") in mine.inner_text() and "2023 1st (Jahmyr Gibbs)" in mine.inner_text()
     assert mine.locator(".tx-chip").inner_text() == f"Won {signed(gix['initial'])}"
     theirs = row.locator(f".tl-side[data-uid='{cory['uid']}']")
     assert "Austin Ekeler" in theirs.inner_text() and theirs.locator(".tx-chip").inner_text() == f"Lost {signed(cory['initial'])}"
@@ -209,7 +210,7 @@ def test_who_has_won(open_page):
     assert rows.count() == len(R)
     assert page.eval_on_selector_all("#tx-won .tw-row", "els => els.map((e) => e.dataset.uid)") == [r["uid"] for r in R]
     first = rows.first
-    assert "Gixxersean1" in first.inner_text() and first.locator(".tw-n").inner_text() == "27"
+    assert shown("Gixxersean1") in first.inner_text() and first.locator(".tw-n").inner_text() == "27"
     assert first.locator(".tw-rec").inner_text() == f"{R[0]['won']}–{R[0]['lost']}–{R[0]['even']}"
     assert first.locator("[data-col='initial']").inner_text() == signed(R[0]["net_initial"], 1)
     assert first.locator(".hx-fill.is-up").count() == 2
@@ -310,8 +311,8 @@ def test_tree_view(open_page):
     assert page.get_attribute("#hx-trade .tt-sec", "data-side") == gix          # the first side
     assert page.get_attribute(f"[data-tside='{gix}']", "aria-pressed") == "true"
     assert page.locator("#hx-trade .tt-sec h3").count() == 0     # the side switch stands where a heading would
-    assert page.get_attribute("#hx-trade .tt-sec", "aria-label") == "Gixxersean1's side of the trade tree"
-    assert page.inner_text(f"[data-tside='{gix}']") == "Gixxersean1's side"
+    assert page.get_attribute("#hx-trade .tt-sec", "aria-label") == f"{shown('Gixxersean1')}'s side of the trade tree"
+    assert page.inner_text(f"[data-tside='{gix}']") == f"{shown('Gixxersean1')}'s side"
     switch, sec = (page.evaluate(f"document.querySelector('{sel}').getBoundingClientRect().left") for sel in (".tt-sides", ".tt-sec"))
     assert switch - sec < 40
     page.click(f"[data-tside='{cory}']")
@@ -442,7 +443,7 @@ def test_phone_tree(open_page, width):
     page.click(branch)
     page.wait_for_selector(f".tt-phone .tn-kids .tn-card[data-node='{nxt}']")
     assert page.get_attribute(branch, "aria-expanded") == "true"
-    assert "with alwaysflexin" in page.inner_text(f".tt-phone .tn-card[data-node='{nxt}'] .tn-title")
+    assert f"with {shown('alwaysflexin')}" in page.inner_text(f".tt-phone .tn-card[data-node='{nxt}'] .tn-title")
     below = page.evaluate(f"""() => document.querySelector(".tt-phone .tn-card[data-node='{nxt}']").getBoundingClientRect().top
       >= document.querySelector("{branch}").getBoundingClientRect().bottom - 1""")
     assert below

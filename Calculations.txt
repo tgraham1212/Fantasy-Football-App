@@ -585,13 +585,18 @@ Assumptions and decisions:
 Code:          src/ffapp/managers.py
 Data sources:  Stored matchups (scores, weekly rosters, starters), winners and losers
                brackets, rosters (Sleeper's potential points, FAAB used), users (names,
-               team names, logos, avatars), the rivals block in config/leagues.yaml, manager
+               team names, logos, avatars), the rivals and managers blocks in config/leagues.yaml, manager
                ratings, the forecast export, the Games export, positions files and WAR files.
                Exported to site/data/<league>/managers.json.
 Depends on:    7, 8, 15, 16, 17
 Formula:
   identity: one manager per Sleeper user id across seasons (vacant rosters read as their
     inherited owner); current when holding a roster in the latest season, else retired
+  shown name: the name_overwrite set for that user id in the Manager directory (the managers
+    block of config/leagues.yaml), else the latest Sleeper display name. It is applied where
+    the users are read (src/ffapp/store.py), so every export shows it; a name copied from a
+    record stored before the directory is replaced by user id. The Sleeper name is kept in
+    the Manager file as sleeper_name
   games: every finished regular-season game and winners-bracket playoff game, from both
     sides; weeks after Sleeper's last scored week are left out
   final place: winners bracket placement game p gives place p to its winner and p + 1 to its

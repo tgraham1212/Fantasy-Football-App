@@ -118,8 +118,12 @@ def nfl_record(payload: dict) -> dict:
 
 
 class Store:
-    def __init__(self, root: Path | str = DEFAULT_DATA_ROOT):
+    def __init__(self, root: Path | str = DEFAULT_DATA_ROOT, names: dict[str, str] | None = None):
         self.root = Path(root)
+        # Sleeper user id -> the Manager directory's name (manager-history 4.5.13). ``read_users`` gives
+        # each user that name as ``display_name``, so every reader shows it; the account's own name
+        # stays beside it as ``sleeper_name``. Stored files are never changed.
+        self.names = dict(names or {})
         self._owners_cache: dict[str, dict[str, dict[int, str]]] = {}  # league -> season -> roster id -> owner
 
     # -- paths ---------------------------------------------------------------
@@ -227,7 +231,17 @@ class Store:
                         users.append(user)
                         known.add(uid)
                         break
-        return users
+        return [self._named(user) for user in users]
+
+    def _named(self, user: dict) -> dict:
+        """The user under the directory name, with the Sleeper account name kept as ``sleeper_name``."""
+        account = user.get("display_name")
+        return {**user, "sleeper_name": account, "display_name": self.shown_name(user.get("user_id"), account)}
+
+    def shown_name(self, user_id, stored: str | None) -> str | None:
+        """The directory name for a user id, or the given name where the directory has none. Used for
+        names copied out of records stored before the directory (manager-history 4.5.13.1)."""
+        return self.names.get(str(user_id), stored)
 
     def read_rosters(self, league_key: str, season: str) -> list:
         """The season's rosters, with each vacant roster read as owned by the owner it inherits.

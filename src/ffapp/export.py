@@ -104,12 +104,18 @@ def league_export(store: Store, config: Config, league_key: str) -> dict:
         previous = store.read_odds(league_key, season, weeks[-2]) if len(weeks) > 1 else None
     prev_by_roster = {t["roster_id"]: _enrich(t) for t in (previous or {}).get("teams", [])}
 
-    colours = config.leagues[league_key].colours
+    from ffapp.config import league_colours
+
+    # a name stored in the odds record before the Manager directory is replaced by user id (4.5.13.1)
+    shown = {str(t.get("user_id")): store.shown_name(t.get("user_id"), t.get("display_name")) for t in latest["teams"] if t.get("user_id")}
+    colours = league_colours(config, league_key, shown) if config.managers else {}   # one slot each, none shared (9.9.5.2)
     teams = []
     for stored in latest["teams"]:
         team = _enrich(stored)
         prev = prev_by_roster.get(team["roster_id"])
         change = {k: (_change(team.get(k), prev.get(k)) if prev else None) for k in RATE_KEYS}
+        if team.get("user_id"):
+            team["display_name"] = shown[str(team["user_id"])]
         # the redesign's fixed Manager colour slot (next-site 9.9.5); None = grey
         teams.append({**team, "change": change, "colour": colours.get(str(team.get("user_id")))})
 
@@ -180,7 +186,7 @@ def ratings_summary(store: Store, league_key: str) -> dict | None:
             if i is not None:
                 mu[i], career_z[i] = h["mu"], h["career_z"]
         managers[manager_id] = {
-            "display_name": entry.get("display_name"),
+            "display_name": store.shown_name(manager_id, entry.get("display_name")),   # the ratings record may predate the directory (4.5.13.1)
             "current": bool(entry.get("current")),
             "roster_id": entry.get("roster_id"),
             "mu": mu,
@@ -374,7 +380,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             from ffapp.managers import managers_export
 
             managers = managers_export(store, config, key, payload, games, positions)
-            colours = config.leagues[key].colours
+            colours = config.manager_colours
             for m in managers["managers"]:  # former Managers stay grey (next-site 9.9.5)
                 m["colour"] = colours.get(str(m.get("user_id"))) if m.get("current") else None
             managers_path = out_dir / key / "managers.json"

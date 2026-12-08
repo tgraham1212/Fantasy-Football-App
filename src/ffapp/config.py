@@ -45,7 +45,15 @@ class LeagueConfig:
     name: str
     rivals: Rivals | None = None
     keepers: dict[str, tuple[str, ...]] = field(default_factory=dict)  # season -> Sleeper ids kept (rules tracked outside Sleeper)
-    colours: dict[str, str] = field(default_factory=dict)  # Sleeper user id -> Manager colour slot (next-site 9.9.5)
+
+
+@dataclass(frozen=True)
+class ManagerEntry:
+    """One person in the Manager directory (manager-history 4.5.13): the name the site shows in place of
+    the Sleeper account name, and the fixed colour slot on the redesign (next-site 9.9.5). Either can be unset."""
+
+    name: str | None = None
+    colour: str | None = None
 
 
 @dataclass(frozen=True)
@@ -83,6 +91,17 @@ class Config:
     simulation: SimulationConfig = field(default_factory=SimulationConfig)
     ratings: RatingsConfig = field(default_factory=RatingsConfig)
     site: SiteConfig = field(default_factory=lambda: SiteConfig())
+    managers: dict[str, ManagerEntry] = field(default_factory=dict)  # Sleeper user id -> the directory entry, for every league
+
+    @property
+    def manager_names(self) -> dict[str, str]:
+        """Sleeper user id -> the name shown in place of the account name, for the people who have one."""
+        return {uid: m.name for uid, m in self.managers.items() if m.name}
+
+    @property
+    def manager_colours(self) -> dict[str, str]:
+        """Sleeper user id -> colour slot, for the people who have one."""
+        return {uid: m.colour for uid, m in self.managers.items() if m.colour}
 
     def overrides_for(self, league_key: str, season: str) -> list[ScoringOverride]:
         """Overrides for one league-season, ordered by from_week ascending."""
@@ -90,9 +109,11 @@ class Config:
         return sorted(matching, key=lambda o: o.from_week)
 
 
-_TOP_KEYS = {"leagues", "overrides", "simulation", "ratings", "site"}
+_TOP_KEYS = {"leagues", "overrides", "simulation", "ratings", "site", "managers"}
+_MANAGER_KEYS = {"name_overwrite", "colour"}
+MANAGER_NAME_MAX = 20  # characters in a directory name (manager-history 4.5.13.4)
 _SITE_KEYS = {"refresh_url"}
-_LEAGUE_KEYS = {"league_id", "name", "rivals", "keepers", "colours"}
+_LEAGUE_KEYS = {"league_id", "name", "rivals", "keepers"}
 # The redesign's Manager colours (next-site 9.9.5, docs/next-site.md): 6 hues in a light and a deep step.
 COLOUR_SLOTS = tuple(f"h{h}-{step}" for h in range(1, 7) for step in ("light", "deep"))
 _RIVALS_KEYS = {"pairs", "rivalry_week"}
@@ -116,6 +137,8 @@ def _reject_unknown(mapping: dict, allowed: set[str], where: str) -> None:
 def _parse_league(key: str, raw: Any) -> LeagueConfig:
     where = f"leagues.{key}"
     mapping = _require_mapping(raw, where)
+    if "colours" in mapping:
+        raise ConfigError(f"{where}.colours moved to the managers block: set each person's colour once there (manager-history 4.5.13)")
     _reject_unknown(mapping, _LEAGUE_KEYS, where)
     if not isinstance(key, str) or not key or not key.replace("-", "").replace("_", "").isalnum():
         raise ConfigError(f"league key {key!r} must be a short alphanumeric name")
@@ -129,28 +152,57 @@ def _parse_league(key: str, raw: Any) -> LeagueConfig:
     if not isinstance(name, str) or not name:
         raise ConfigError(f"{where}.name must be a non-empty string")
     return LeagueConfig(key=key, league_id=league_id, name=name, rivals=_parse_rivals(mapping.get("rivals"), where),
-                        keepers=_parse_keepers(mapping.get("keepers"), where),
-                        colours=_parse_colours(mapping.get("colours"), where))
+                        keepers=_parse_keepers(mapping.get("keepers"), where))
 
 
-def _parse_colours(raw: Any, where: str) -> dict[str, str]:
-    """``colours: {"<sleeper user id>": "h1-light", ...}``: each Manager's fixed colour on the redesign
-    (next-site 9.9.5). A slot is used once per league; Managers not listed are drawn grey."""
+def _parse_managers(raw: Any) -> dict[str, ManagerEntry]:
+    """``managers: {"<sleeper user id>": {name_overwrite: Tim, colour: h6-light}, ...}``: the Manager
+    directory (manager-history 4.5.13). One entry a person, for every league. ``name_overwrite`` is the
+    name the site shows in place of the Sleeper account name; ``colour`` is the person's slot on the
+    redesign (next-site 9.9.5). Both are optional. Whether two current Managers of one league share a
+    slot is checked at build time, where the rosters are known (next-site 9.9.5.2)."""
     if raw is None:
         return {}
-    where = f"{where}.colours"
-    mapping = _require_mapping(raw, where)
-    out: dict[str, str] = {}
-    for user_id, slot in mapping.items():
+    mapping = _require_mapping(raw, "managers")
+    out: dict[str, ManagerEntry] = {}
+    named: dict[str, str] = {}
+    for user_id, entry in mapping.items():
         user_id = str(user_id)
+        where = f"managers.{user_id}"
         if not user_id.isdigit():
-            raise ConfigError(f"{where} keys must be Sleeper user ids, got {user_id!r}")
-        if slot not in COLOUR_SLOTS:
-            raise ConfigError(f"{where}.{user_id} must be one of {', '.join(COLOUR_SLOTS)}, got {slot!r}")
-        if slot in out.values():
-            raise ConfigError(f"{where} uses {slot} twice")
-        out[user_id] = slot
+            raise ConfigError(f"managers keys must be Sleeper user ids, got {user_id!r}")
+        entry = _require_mapping(entry, where)
+        _reject_unknown(entry, _MANAGER_KEYS, where)
+        name, slot = entry.get("name_overwrite"), entry.get("colour")
+        if name is not None:
+            if not isinstance(name, str) or not name.strip() or len(name.strip()) > MANAGER_NAME_MAX:
+                raise ConfigError(f"{where}.name_overwrite must be 1 to {MANAGER_NAME_MAX} characters, got {name!r}")
+            name = name.strip()
+            other = named.get(name.lower())
+            if other:
+                raise ConfigError(f"managers.{other} and {where} have the same name_overwrite, {name!r}")
+            named[name.lower()] = user_id
+        if slot is not None and slot not in COLOUR_SLOTS:
+            raise ConfigError(f"{where}.colour must be one of {', '.join(COLOUR_SLOTS)}, got {slot!r}")
+        out[user_id] = ManagerEntry(name=name, colour=slot)
     return out
+
+
+def league_colours(config: "Config", league_key: str, current: dict[str, str]) -> dict[str, str]:
+    """Sleeper user id -> colour slot for one league's current Managers (``current``: user id -> shown
+    name). Stops with a message naming the Managers when two share a slot or one has none (next-site
+    9.9.5.2): one directory serves every league, so this cannot be checked when the configuration is read."""
+    colours = config.manager_colours
+    missing = sorted(name for uid, name in current.items() if uid not in colours)
+    if missing:
+        raise ConfigError(f"{league_key}: current Managers with no colour in the managers block: {', '.join(missing)}")
+    by_slot: dict[str, list[str]] = {}
+    for uid, name in current.items():
+        by_slot.setdefault(colours[uid], []).append(name)
+    shared = {slot: sorted(names) for slot, names in by_slot.items() if len(names) > 1}
+    if shared:
+        raise ConfigError(f"{league_key}: current Managers share a colour: " + "; ".join(f"{slot}: {', '.join(names)}" for slot, names in sorted(shared.items())))
+    return {uid: colours[uid] for uid in current}
 
 
 def _parse_keepers(raw: Any, where: str) -> dict[str, tuple[str, ...]]:
@@ -314,6 +366,7 @@ def parse_config(raw: Any) -> Config:
         simulation=_parse_simulation(top.get("simulation")),
         ratings=_parse_ratings(top.get("ratings")),
         site=_parse_site(top.get("site")),
+        managers=_parse_managers(top.get("managers")),
     )
 
 

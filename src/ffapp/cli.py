@@ -96,7 +96,7 @@ class Context:
     def __init__(self, args: argparse.Namespace, client: SleeperClient | None = None):
         self.args = args
         self.config: Config = load_config(args.config)
-        self.store = Store(args.data)
+        self.store = Store(args.data, names=self.config.manager_names)  # Managers read under their directory names (4.5.13)
         self.client = client or SleeperClient()
 
 

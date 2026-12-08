@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests.layout.controls import TRADE, TRADE_UID
+from tests.layout.controls import TRADE, TRADE_UID, shown_name as shown
 
 PHONES = (360, 390, 414, 440)
 MATTCYG = "475701695121190912"
@@ -96,7 +96,7 @@ def test_history_rows(open_page):
     d = data(page)
     row = page.locator(f"#tr-rows [data-tr-open='{TRADE}']").inner_text()
     side = d["nodes"][f"{TRADE}:{TRADE_UID}"]
-    assert "Sep 21, 2022" in row and "2022 · week 2" in row and "alwaysflexin" in row and "MattCyg" in row
+    assert "Sep 21, 2022" in row and "2022 · week 2" in row and shown("alwaysflexin") in row and shown("MattCyg") in row
     assert signed(side["initial"]) in row and f"chain {signed(side['chain'])}" in row
     assert f"WON BY {side['margin']:.2f}" in row.upper() and "Josh Jacobs" in row
     even = next(t for t in d["trades"] if all(d["nodes"][n]["result"] == "even" for n in t["sides"]))
@@ -135,7 +135,7 @@ def test_trade_sides(open_page):
     more.click()
     assert more.get_attribute("aria-expanded") == "true" and card.locator(".tr-by-season").is_visible()
     lamb = col.locator(".tr-asset", has_text="CeeDee Lamb").inner_text()
-    assert "Gixxersean1 ’23 wk 1" in lamb
+    assert f"{shown('Gixxersean1')} ’23 wk 1" in lamb
 
 
 def test_pick_cards(open_page):
@@ -159,8 +159,8 @@ def test_pick_cards(open_page):
     tx, uid, i, a = card_for(lambda a: (a.get("became") or {}).get("name") == "Xavier Legette")
     page = open_trades(open_page, f"/{tx}")
     card = page.locator(f"#tr-trade .tr-col[data-uid='{uid}'] .tr-asset[data-asset='{i}']")
-    assert "Became Xavier Legette (WR)" in card.inner_text() and "Pick 2.06 · MattCyg" in card.inner_text()
-    assert "MattCyg drafted Xavier Legette" in card.get_attribute("title")
+    assert "Became Xavier Legette (WR)" in card.inner_text() and f"Pick 2.06 · {shown('MattCyg')}" in card.inner_text()
+    assert f"{shown('MattCyg')} drafted Xavier Legette" in card.get_attribute("title")
     tx, uid, i, a = card_for(lambda a: a.get("drafted"))
     page = open_trades(open_page, f"/{tx}")
     text = page.locator(f"#tr-trade .tr-col[data-uid='{uid}'] .tr-asset[data-asset='{i}']").inner_text()
@@ -286,7 +286,7 @@ def test_manager_trades(open_page):
     subs = page.locator(f"#tr-rankings tr.tr-subrow[data-sub='{TRADE_UID}']")
     mine = [t for t in d["trades"] if any(d["nodes"][n]["uid"] == TRADE_UID for n in t["sides"])]
     assert subs.count() == len(mine) and page.locator("#tr-rankings .tr-subtable, #tr-rankings tr.tr-subrow th").count() == 0
-    sep = subs.filter(has_text="Week 2, 2022").filter(has_text="MattCyg")
+    sep = subs.filter(has_text="Week 2, 2022").filter(has_text=shown("MattCyg"))
     own, other = d["nodes"][f"{TRADE}:{TRADE_UID}"], d["nodes"][f"{TRADE}:{MATTCYG}"]
     assert signed(round(own["initial"] - other["initial"], 2)) in sep.inner_text()
     # columns line up with the parent row: the week under Manager, the bars under their own bars
@@ -344,7 +344,7 @@ def test_manager_colours(open_page):
     teams = page.evaluate("async () => (await (await fetch('data/dynasty.json')).json()).teams")
     rids = sorted(t["roster_id"] for t in teams)
     want = {str(t["user_id"]): f"--team-{rids.index(t['roster_id']) % 12 + 1}" for t in teams}
-    crest = page.locator(f"#tr-panel-h .tr-title-side", has_text="alwaysflexin").locator(".mgr-crest").get_attribute("style")
+    crest = page.locator(f"#tr-panel-h .tr-title-side", has_text=shown("alwaysflexin")).locator(".mgr-crest").get_attribute("style")
     assert want[TRADE_UID] in crest
     former = page.locator("#tr-tree .tr-strip .tr-chip", has_text="(former)").first.get_attribute("style")
     assert "--former-3" in former

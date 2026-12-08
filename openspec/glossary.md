@@ -19,6 +19,7 @@ Style is APA, with title case for titles and headings.
 
 - **Manager:** a member of a league, who sets a team's lineup and makes its moves.
 - **Team Name:** the name a Manager gives their team for one season.
+- **Manager directory:** the one block in the league configuration that gives a person, by Sleeper user id, the first name the site shows and a fixed colour, for every league.
 - **Player:** an NFL player, or a team defence, on a fantasy roster or available as a free agent.
 - **Forecast:** a probability or expected value produced by the simulation, such as a team's probability of making the playoffs or of winning a game.
 - **Forecast of record:** the game Forecast frozen at kickoff, which the finished game is judged against.

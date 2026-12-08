@@ -18,7 +18,7 @@ The site is being redesigned: dark only, one colour language, six tabs by questi
   - `site/next/movement.js` and `site/next/movement.css`: the movement chart, shared by the Week recap, Home and Season.
   - `site/data.js`: `setDataBase`, the shared data path.
   - `src/ffapp/export.py`: each team's `colour` and the league's `playoff_weeks`.
-  - `src/ffapp/config.py`: the `colours` block.
+  - `src/ffapp/config.py`: the `managers` block (the Manager directory: each person's shown name and colour).
   - `src/ffapp/stamp.py`: stamps subfolders.
   - `src/ffapp/site_copy.py`: scans `next/`.
 - **Runs:** `python -m ffapp build`, and every cold run's export, write the two new fields into `site/data/`. Every deploy uploads all of `site/`, stamped by `python -m ffapp stamp-site`, so `/next/` goes out with the current site.
@@ -69,7 +69,7 @@ The redesign needs two new fields, both added by the export:
 
 | Field | Where | What |
 |---|---|---|
-| `colour` | each team in `<league>.json`, each Manager in `<league>/managers.json` | The Manager's colour slot from `config/leagues.yaml`, or `null` for a former Manager or one not yet given a slot. |
+| `colour` | each team in `<league>.json`, each Manager in `<league>/managers.json` | The Manager's colour slot from the Manager directory in `config/leagues.yaml`, or `null` for a former Manager. |
 | `playoff_weeks` | `<league>.json` | One week per bracket round from Sleeper's `playoff_week_start`, such as `[15, 16, 17]`. |
 
 The timeline marks a week past, current or future from `<league>/games/index.json`. The current week shows **Live** while any game card in its week file is in the `scoring` or `bench_only` state.
@@ -92,7 +92,7 @@ The timeline marks a week past, current or future from `<league>/games/index.jso
 
 **Manager colours.**
 - **The palette:** six hues (60, 100, 145, 172, 300, 330) at a light step (L .695) and a deep step (L .535). Every hue is at least 20 degrees from blue and red, which already mean better and worse.
-- **Assignment:** each Manager's slot is set in `config/leagues.yaml` under `colours`, keyed by Sleeper user id, so the colour follows the Manager through Team Name changes. A Manager in both leagues has the same slot in each. A Manager with no slot is drawn grey (`--mgr-former`).
+- **Assignment:** each person's slot is set once in the Manager directory, the `managers` block of `config/leagues.yaml`, keyed by Sleeper user id, so the colour follows the person through Team Name changes and across leagues. The same block sets `name_overwrite`, the first name both sites show in place of the Sleeper account name; a person without one keeps the account name. A former Manager is drawn grey (`--mgr-former`) in the league they left. The build stops, naming the Managers, when two current Managers of one league share a slot or one has none.
 - **Changing one:** a one-line config edit, then a build.
 
 **Colour-blind check** (the dataviz palette validator, dark mode, on the card surface, in slot order):

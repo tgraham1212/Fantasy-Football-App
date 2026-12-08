@@ -82,7 +82,20 @@ def _games_states(page):
 
 
 PAST_SEASON = "2024"
-RETIRED = "TateFM"  # a dynasty manager who left after 2023
+RETIRED = "TateFM"  # a dynasty manager who left after 2023, by Sleeper account name: an address from before the Manager directory still opens him
+
+
+def shown_name(account: str, league: str = "dynasty") -> str:
+    """The name the site shows for a Sleeper account (manager-history 4.5.13): the Manager directory's name,
+    found through the account name the Manager file keeps beside it."""
+    managers = json.loads((Path(__file__).resolve().parents[2] / "site" / "data" / league / "managers.json").read_text(encoding="utf-8"))["managers"]
+    return next(m["name"] for m in managers if m.get("sleeper_name") == account)
+
+
+def account_id(account: str, league: str = "dynasty") -> str:
+    """The Sleeper user id of an account name."""
+    managers = json.loads((Path(__file__).resolve().parents[2] / "site" / "data" / league / "managers.json").read_text(encoding="utf-8"))["managers"]
+    return next(m["user_id"] for m in managers if m.get("sleeper_name") == account)
 RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: the former Manager card on History (history-page 4.14.5)
 TRADE = "878107333237170176"           # Trades tab: the Sep 21, 2022 dynasty trade (the longest tree)
 TRADE_UID = "785995674914312192"       # alwaysflexin, whose side of it has the tree

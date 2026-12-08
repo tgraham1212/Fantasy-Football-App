@@ -8,39 +8,9 @@ leagues:
   dynasty:
     league_id: "1339662153812025344"
     name: Taco Tuesdays
-    # Each Manager's fixed colour on the redesign at /next/ (next-site 9.9.5, docs/next-site.md), by
-    # Sleeper user id: slots h1..h6 (hues 60, 100, 145, 172, 300, 330), each light or deep, once per
-    # league. A Manager not listed (a former Manager, or a new one not yet given a slot) is grey.
-    colours:
-      "780972667925991424": h1-light   # Gixxersean1
-      "786091801542352896": h1-deep    # KingDso
-      "739284972489293824": h2-light   # corygraham12
-      "785995674914312192": h2-deep    # alwaysflexin
-      "996990298775420928": h3-light   # zagaplooza
-      "739353143170727936": h3-deep    # Jdeguire
-      "1066868199569928192": h4-light  # Z28kid86
-      "475701695121190912": h4-deep    # MattCyg
-      "740075424440332288": h5-light   # khar432
-      "1074157507347689472": h5-deep   # gonzas
-      "75490097898078208": h6-light    # tg1212
-      "877747207384969216": h6-deep    # CheefWiggum
   redraft:
     league_id: "1389347876550770688"
     name: Chris Carter's Fall Guys
-    # Managers in both leagues keep their dynasty colour (next-site 9.9.5).
-    colours:
-      "739272868935974912": h1-light   # jrizzo15
-      "727642823544893440": h1-deep    # NickLove17
-      "739284972489293824": h2-light   # corygraham12
-      "739294851916541952": h2-deep    # DeekBurg
-      "739298321264496640": h3-light   # shanhynes
-      "739353143170727936": h3-deep    # Jdeguire
-      "739328545955999744": h4-light   # micaelaconnors
-      "739705195117895680": h4-deep    # kjern17
-      "740075424440332288": h5-light   # khar432
-      "740044489435017216": h5-deep    # TateFM
-      "75490097898078208": h6-light    # tg1212
-      "740067972349095936": h6-deep    # djernberg
     # Fixed rivals, as pairs of roster ids (a rivalry follows the team when its manager
     # changes), and each season's rivalry week (null = none that season). Read by the
     # Managers page; leagues without this block use the nemesis rule instead.
@@ -57,6 +27,35 @@ leagues:
         - "9488"    # Jaxon Smith-Njigba
         - "12514"   # Emeka Egbuka
         - "12481"   # Cam Skattebo
+# The Manager directory (manager-history 4.5.13, docs/next-site.md): one entry a person, by Sleeper user id,
+# for every league. `name_overwrite` is the first name both sites show in place of the Sleeper account name
+# (first names only: the site is public); a person without one keeps the account name. `colour` is the
+# person's fixed colour on the redesign at /next/ (next-site 9.9.5): slots h1..h6 (hues 60, 100, 145, 172, 300,
+# 330), each light or deep. Two current Managers of one league cannot share a slot, and every current Manager
+# needs one: the build stops and names them. A former Manager is drawn grey in the league they left.
+managers:
+  "785995674914312192": {name_overwrite: Willy, colour: h2-deep}        # alwaysflexin (dynasty)
+  "877747207384969216": {colour: h6-deep}                               # CheefWiggum (dynasty)
+  "739284972489293824": {name_overwrite: Cory, colour: h2-light}        # corygraham12 (dynasty; redraft)
+  "739294851916541952": {name_overwrite: Richie, colour: h2-deep}       # DeekBurg (dynasty (former); redraft)
+  "740067972349095936": {name_overwrite: Dan, colour: h6-deep}          # djernberg (redraft)
+  "780972667925991424": {name_overwrite: Sean, colour: h1-light}        # Gixxersean1 (dynasty)
+  "1074157507347689472": {colour: h5-deep}                              # gonzas (dynasty)
+  "795789754338783232": {}                                              # Hildebrand009 (dynasty (former))
+  "739353143170727936": {name_overwrite: Jake, colour: h3-deep}         # Jdeguire (dynasty; redraft)
+  "739272868935974912": {name_overwrite: Scott, colour: h1-light}       # jrizzo15 (redraft)
+  "740075424440332288": {name_overwrite: Kyle, colour: h5-light}        # khar432 (dynasty; redraft)
+  "786091801542352896": {name_overwrite: Derrick, colour: h1-deep}      # KingDso (dynasty)
+  "739705195117895680": {name_overwrite: Kristen, colour: h4-deep}      # kjern17 (redraft)
+  "698579722984046592": {}                                              # KoPe17 (dynasty (former))
+  "475701695121190912": {name_overwrite: Matt, colour: h4-deep}         # MattCyg (dynasty)
+  "739328545955999744": {name_overwrite: Micaela, colour: h4-light}     # micaelaconnors (redraft)
+  "727642823544893440": {name_overwrite: Nick L, colour: h1-deep}       # NickLove17 (redraft)
+  "739298321264496640": {name_overwrite: Shannon, colour: h3-light}     # shanhynes (redraft)
+  "740044489435017216": {name_overwrite: Nick T, colour: h5-deep}       # TateFM (dynasty (former); redraft)
+  "75490097898078208": {name_overwrite: Tim, colour: h6-light}          # tg1212 (dynasty; redraft)
+  "1066868199569928192": {colour: h4-light}                             # Z28kid86 (dynasty)
+  "996990298775420928": {colour: h3-light}                              # zagaplooza (dynasty)
 site:
   refresh_url: https://ffapp-refresh.tgraham1212.workers.dev
 # Optional website settings. `refresh_url` is the address of the refresh relay (a Cloudflare
