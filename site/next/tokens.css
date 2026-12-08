@@ -73,6 +73,11 @@
   --pos-def: oklch(.74 .08 120);
   --pos-k: oklch(.76 .06 200);
 
+  /* Roster slots off the field (manager-club-page 4.16.4.5.1): a dark fill in the worse and gold hues, with
+     --worse-1 and --gold text, so an injured reserve or taxi slot never reads as a starter's solid pill */
+  --slot-ir: oklch(.30 .08 25);
+  --slot-tx: oklch(.30 .05 85);
+
   /* Live: green, used for nothing else */
   --live: oklch(.80 .17 145);
 

@@ -83,17 +83,3 @@ export const RB = {
   careerLine: (games, ppg) => /*copy:NX-459*/`${games} games, ${ppg} per game`,
 };
 
-/* The former Manager card (4.14.5) */
-export const CARDT = {
-  former: /*copy:NX-461*/"Former Manager",
-  seasons: (first, last, n) => n === 1 ? /*copy:NX-462*/`${first}, 1 season` : /*copy:NX-463*/`${first} to ${last}, ${n} seasons`,
-  record: (w, l, pct) => /*copy:NX-464*/`${w}–${l} (${pct})`,
-  playoffs: (n) => n === 1 ? /*copy:NX-465*/"Made the playoffs once" : n ? /*copy:NX-466*/`Made the playoffs ${n} times` : /*copy:NX-467*/"Never made the playoffs",
-  diff: /*copy:NX-468*/"Points difference",
-  lastPlaces: (n) => n === 1 ? /*copy:NX-469*/"Finished last once" : n ? /*copy:NX-470*/`Finished last ${n} times` : /*copy:NX-471*/"Never finished last",
-  best: (name, war) => /*copy:NX-472*/`Best Player: ${name}, ${war} WAR on the roster`,
-  held: /*copy:NX-473*/"League records held",
-  heldNone: /*copy:NX-474*/"No league records.",
-  finishes: /*copy:NX-475*/"Finishes",
-  lastPlace: /*copy:NX-480*/"Last place",
-};

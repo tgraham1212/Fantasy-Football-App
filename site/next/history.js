@@ -2,7 +2,7 @@
    docs/next-site.md).
 
    The address holds what is shown (next-history-a design.md, decision 2; next-history-b design.md, decision 2):
-   tab (overview | records | trades | drafts), cat, pos, season, mgr, manager (the former Manager card), on Trades
+   tab (overview | records | trades | drafts), cat, pos, season, mgr, on Trades
    sort, dir, all, trade, view and side, and on Drafts draft, dview, dmgr and picks (next-history-c design.md,
    decision 6). Overview and the Record Book are drawn from records.json, managers.json, schedule.json (the
    latest finished week) and the league export (the Title Forecast); Trades from trades.json and Drafts from
@@ -15,7 +15,7 @@ import { escapeHtml } from "./week-util.js?v=__BUILD__";
 import { fitNames } from "./names.js?v=__BUILD__";
 import { closeHelp, wireHelpHover } from "./help.js?v=__BUILD__";
 import { H, RB } from "./history-text.js?v=__BUILD__";
-import { championsHtml, standingsHtml, leagueRecordsHtml, titlesHtml, cardHtml } from "./history-overview.js?v=__BUILD__";
+import { championsHtml, standingsHtml, leagueRecordsHtml, titlesHtml } from "./history-overview.js?v=__BUILD__";
 import { recordBookHtml, top25Html, kindOf, TEAM_CATS, PLAYER_CATS } from "./history-records.js?v=__BUILD__";
 import { tradesTabHtml } from "./history-trades.js?v=__BUILD__";
 import { tradePageHtml } from "./history-trade.js?v=__BUILD__";
@@ -69,9 +69,7 @@ function ctxOf(snap) {
       return c && isCurrent(u) ? `var(--mgr-${c})` : "var(--mgr-former)";
     },
     isCurrent,
-    managerHref: (u) => withLeague(`history.html?manager=${encodeURIComponent(u)}`),
     recordHref: (c) => withLeague(`history.html?tab=records${c ? `&cat=${c}` : ""}`),
-    bestOf: (u) => ((byUser.get(String(u)) || {}).players || {}).best || null,
     latestWeek: (((page.files.schedule || {}).seasons || {})[String(L.season)] || {}).played_through || 0,
     managersList: standings.map((s) => String(s.user)),
     T, tx: p.get("trade") || "", view: p.get("view") === "tree" ? "tree" : "trade", side: p.get("side") || "", branches: page.branches,
@@ -182,34 +180,26 @@ function draw() {
   }
   page.scrolledTo = ctx.cat;
   page.drawn = true;
-  const m = params().get("manager");
-  const dlg = document.getElementById("hx-dialog");
-  if (m && !dlg.open) openDialog(cardHtml(ctx, m), null, m);
   document.body.dataset.historyReady = "1";
 }
 
-/* -- the dialog: the former Manager card (4.14.5) and the Top 25 lists (4.14.6.3) ---------------------------- */
+/* -- the dialog: the Top 25 lists (4.14.6.3) ---------------------------- */
 
-function openDialog(html, opener, manager) {
+function openDialog(html, opener) {
   if (!html) return;
   const dlg = document.getElementById("hx-dialog");
   document.getElementById("hx-dialog-body").innerHTML = html;
-  dlg.dataset.manager = manager || "";
   page.opener = opener;
   fitNames(dlg);
   if (!dlg.open) dlg.showModal();
   dlg.scrollTop = 0;                                   /* always open at the top of the list (4.14.6.3) */
   const title = dlg.querySelector("#hk-title");
   if (title) { if (!title.hasAttribute("tabindex")) title.setAttribute("tabindex", "-1"); title.focus({ preventScroll: true }); }
-  if (manager) setParams({ manager });
 }
 
 function wire() {
   const dlg = document.getElementById("hx-dialog");
-  const forgetCard = () => { if (dlg.dataset.manager) setParams({ manager: null }); dlg.dataset.manager = ""; };
-  dlg.addEventListener("cancel", forgetCard);              /* Escape: before the dialog closes */
   dlg.addEventListener("close", () => {
-    forgetCard();
     if (page.opener && document.contains(page.opener)) page.opener.focus();
     page.opener = null;
   });
@@ -287,12 +277,6 @@ function wire() {
     const help = t.closest("[data-help]");
     closeHelp(help);
     if (help) return help.classList.add("is-open");
-    const former = t.closest("a[data-manager]");
-    if (former && !e.metaKey && !e.ctrlKey) {
-      e.preventDefault();
-      const ctx = ctxOf(page.snap);
-      return openDialog(cardHtml(ctx, former.dataset.manager), former, former.dataset.manager);
-    }
     const toggle = t.closest(".hx-toggle");
     if (toggle) {
       const id = toggle.dataset.open;
@@ -338,6 +322,8 @@ function wire() {
 /* -- loading -------------------------------------------------------------------------------------------------- */
 
 async function load(snap) {
+  const manager = params().get("manager");                 /* the former Manager card's address opens the club page (4.14.5) */
+  if (manager) return location.replace(withLeague(`managers.html?manager=${encodeURIComponent(manager)}`));
   page.snap = snap;
   const entry = leagueEntry(snap);
   const get = (e) => (e && e.file ? fetchData(`data/${e.file}`).catch(() => null) : null);

@@ -4,8 +4,8 @@
    scores (Observable Plot, the shared chart style 9.9.8). */
 
 import { gridMark, plotDefaults, token } from "./charts.js?v=__BUILD__";
-import { nameHtml } from "./names.js?v=__BUILD__";
-import { chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, wpaText } from "./week-util.js?v=__BUILD__";
+import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
+import { chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, wpaText } from "./week-util.js?v=__BUILD__";
 
 const SLOT_LABEL = { FLEX: "FLX", SUPER_FLEX: "SF", REC_FLEX: "RWT", WRRB_FLEX: "W/R", IDP_FLEX: "IDP" };
 const WPA_FULL = 0.4; // a bar reaches full length at 40 points of win probability either way
@@ -34,7 +34,7 @@ function scoreboard(game, ctx) {
       : pre ? /*copy:NX-63*/`Forecast ${fmt(t.mean)}`
         : /*copy:NX-64*/`Forecast ${fmt(t.mean)}, ${t.to_play ?? 0} to play`;
     return `<div class="sb-side is-${align}">
-      <span class="sb-name">${tick(teamColour(teamOf, t.roster_id))}${escapeHtml(t.display_name)}</span>
+      <span class="sb-name">${tick(teamColour(teamOf, t.roster_id))}${managerHtml(t.display_name, teamUser(teamOf, t.roster_id))}</span>
       <span class="sb-team">${escapeHtml(t.team_name || "")}</span>
       <span class="sb-record">${[record, playoffs].filter(Boolean).join(", ")}</span>
       <strong class="sb-score">${fmt(scoreOf(t, game, kind))}</strong>
@@ -98,8 +98,8 @@ function starters(game, ctx) {
   const key = `<span class="wpa-key">${/*copy:NX-70*/"Win probability added"}<svg width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><rect x="2" y="2" width="18" height="6" rx="2" class="k-down"></rect><rect x="24" y="2" width="18" height="6" rx="2" class="k-up"></rect></svg></span>`;
   return `<section class="panel lineups" aria-labelledby="h-starters">
     <div class="panel-head"><h3 id="h-starters" class="panel-title">${/*copy:NX-71*/"Starters"}</h3>${key}</div>
-    <div class="lu-row lu-heads"><span class="cell is-left">${tick(teamColour(ctx.teamOf, a.roster_id))}${escapeHtml(a.display_name)}</span><span class="lu-wpa"></span><span></span><span></span><span></span><span class="lu-wpa"></span>
-      <span class="cell is-right">${escapeHtml(b.display_name)}${tick(teamColour(ctx.teamOf, b.roster_id))}</span></div>
+    <div class="lu-row lu-heads"><span class="cell is-left">${tick(teamColour(ctx.teamOf, a.roster_id))}${managerHtml(a.display_name, teamUser(ctx.teamOf, a.roster_id))}</span><span class="lu-wpa"></span><span></span><span></span><span></span><span class="lu-wpa"></span>
+      <span class="cell is-right">${managerHtml(b.display_name, teamUser(ctx.teamOf, b.roster_id))}${tick(teamColour(ctx.teamOf, b.roster_id))}</span></div>
     ${rows}${total}
   </section>`;
 }
@@ -147,7 +147,7 @@ function lineupChoices(game, ctx) {
   const items = game.teams.filter((t) => t.lineup_choices != null).map((t) => {
     const v = Number(t.lineup_choices);
     const cls = v > 0 ? "is-better" : v < 0 ? "is-worse" : "";
-    return `<li><span class="lc-name">${tick(teamColour(ctx.teamOf, t.roster_id))}${escapeHtml(t.display_name)}</span><strong class="lc-val ${cls}">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}</strong></li>`;
+    return `<li><span class="lc-name">${tick(teamColour(ctx.teamOf, t.roster_id))}${managerHtml(t.display_name, teamUser(ctx.teamOf, t.roster_id))}</span><strong class="lc-val ${cls}">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(1)}</strong></li>`;
   });
   if (!items.length) return "";
   return `<section class="panel choices" aria-labelledby="h-choices">

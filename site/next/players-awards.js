@@ -7,7 +7,7 @@
    fitNames; nothing is clipped or given an ellipsis. */
 
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
-import { nameHtml } from "./names.js?v=__BUILD__";
+import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
 import { helpHtml } from "./help.js?v=__BUILD__";
 import { selectHtml } from "./list.js?v=__BUILD__";
 import { P } from "./players-text.js?v=__BUILD__";
@@ -24,10 +24,11 @@ export function signed(v, d = 2) {
 
 export const pillHtml = (pos) => (pos ? `<span class="px-pill pos-${escapeHtml(String(pos).toLowerCase())}">${escapeHtml(pos)}</span>` : "");
 
-/* A Manager's name beside his colour tick; a Player on no roster reads "Free agent". */
-export function mgrHtml(ctx, user, cls = "") {
+/* A Manager's name beside his colour tick; a Player on no roster reads "Free agent". `link` false keeps the name
+   plain where it sits right under a Player's linked name: two links 17 px apart are too close to pick (WCAG 2.5.8). */
+export function mgrHtml(ctx, user, cls = "", link = true) {
   if (!user) return `<span class="px-mgr is-free ${cls}"><span class="px-mgr-n">${escapeHtml(P.freeAgent)}</span></span>`;
-  return `<span class="px-mgr ${cls}"><span class="px-tick" style="background:${ctx.colourOf(user)}"></span><span class="px-mgr-n">${escapeHtml(ctx.nameOf(user))}</span></span>`;
+  return `<span class="px-mgr ${cls}"><span class="px-tick" style="background:${ctx.colourOf(user)}"></span>${managerHtml(ctx.nameOf(user), link ? user : null, "px-mgr-n")}</span>`;
 }
 
 const barHtml = (frac, lead) => `<span class="px-bar${lead ? " is-lead" : ""}" aria-hidden="true"><span style="width:${(Math.max(0, Math.min(1, frac)) * 100).toFixed(1)}%"></span></span>`;
@@ -98,7 +99,7 @@ function moyHtml(ctx) {
 /* The All-Fantasy teams (3.8.4): the file's slots in order; WAR for the two teams, points for the rookies. */
 function teamHtml(key, title, rows, ctx, value) {
   const body = (rows || []).map((e) => `<li class="tm-row" data-pid="${escapeHtml(e.id)}"><span class="tm-slot">${escapeHtml(e.slot || e.position || "")}</span>
-    <span class="tm-who">${nameHtml(e.name, e.position, "nm tm-name", e.id)}${mgrHtml(ctx, e.manager, "tm-mgr")}</span><span class="tm-v">${escapeHtml(value(e))}</span></li>`).join("");
+    <span class="tm-who">${nameHtml(e.name, e.position, "nm tm-name", e.id)}${mgrHtml(ctx, e.manager, "tm-mgr", false)}</span><span class="tm-v">${escapeHtml(value(e))}</span></li>`).join("");
   return `<article class="tm-card is-${key}" data-card="team-${key}"><h3 class="tm-h">${escapeHtml(title)}</h3>${body ? `<ol class="tm-list">${body}</ol>` : `<p class="aw-none">${escapeHtml(P.notGiven)}</p>`}</article>`;
 }
 

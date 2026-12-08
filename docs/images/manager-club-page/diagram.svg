@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1634 725.0" width="1634" height="725.0" role="img" aria-labelledby="mc-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<style>
+.grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
+.g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
+.gl { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; fill: #4c5058; }
+.gs { font-size: 11.5px; fill: #4c5058; }
+.st { fill: #ffffff; stroke: #2b2f36; stroke-width: 1.4; } .st.rebuilt { stroke-dasharray: 5 3; }
+.stt { font-weight: 700; font-size: 12.5px; fill: #14161a; } .sd { font-size: 11.5px; fill: #4c5058; }
+.ref { font-size: 10.5px; font-weight: 700; fill: #b4530b; font-family: ui-monospace, Consolas, monospace; }
+.path { font-size: 11px; fill: #2b2f36; font-family: ui-monospace, Consolas, monospace; }
+.e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
+.lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
+</style>
+<rect width="1634" height="725.0" fill="#ffffff"/>
+<title id="mc-t">How the Managers tab is made: its sources, where the data is stored, the calculations, the files the page reads and what the wall and the club page show</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE MANAGERS TAB IS MADE</text>
+<rect x="24" y="64" width="270" height="533.0" rx="10" class="grp g1"/>
+<text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
+<text x="38" y="106" class="gs" text-anchor="start">Sleeper, the directory, the simulation</text>
+<rect x="36" y="122" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="142" class="stt" text-anchor="start">Sleeper: League Data</text>
+<text x="48" y="159.5" class="sd" text-anchor="start">Rosters, weekly matchups, brackets,</text>
+<text x="48" y="175.0" class="sd" text-anchor="start">league settings, team logos</text>
+<rect x="36" y="195.0" width="246" height="76.5" rx="8" class="st"/>
+<text x="48" y="215.0" class="stt" text-anchor="start">Manager Directory</text>
+<text x="48" y="232.5" class="path" text-anchor="start">config/leagues.yaml</text>
+<text x="48" y="248.0" class="sd" text-anchor="start">A first name and one colour</text>
+<text x="48" y="263.5" class="sd" text-anchor="start">for each person</text>
+<rect x="36" y="283.5" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="303.5" class="stt" text-anchor="start">Season Forecast</text>
+<text x="272" y="303.5" class="ref" text-anchor="end">Calc 7, 9, 10</text>
+<text x="48" y="321.0" class="sd" text-anchor="start">Playoff Forecast now and after</text>
+<text x="48" y="336.5" class="sd" text-anchor="start">each week; win probabilities</text>
+<rect x="36" y="356.5" width="246" height="45.5" rx="8" class="st"/>
+<text x="48" y="376.5" class="stt" text-anchor="start">Player WAR</text>
+<text x="272" y="376.5" class="ref" text-anchor="end">Calc 16</text>
+<text x="48" y="394.0" class="sd" text-anchor="start">Each Player&#x27;s season WAR</text>
+<rect x="328" y="64" width="270" height="533.0" rx="10" class="grp g2"/>
+<text x="342" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
+<text x="342" y="106" class="gs" text-anchor="start">Records in git</text>
+<rect x="340" y="122" width="246" height="61.0" rx="8" class="st"/>
+<text x="352" y="142" class="stt" text-anchor="start">League Data</text>
+<text x="352" y="159.5" class="path" text-anchor="start">data/leagues/</text>
+<text x="352" y="175.0" class="sd" text-anchor="start">One folder per league and season</text>
+<rect x="340" y="195.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="352" y="215.0" class="stt" text-anchor="start">Forecast Records</text>
+<text x="352" y="232.5" class="path" text-anchor="start">data/odds/</text>
+<text x="352" y="248.0" class="sd" text-anchor="start">One record per league and week</text>
+<rect x="340" y="268.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="352" y="288.0" class="stt" text-anchor="start">WAR Files</text>
+<text x="576" y="288.0" class="ref" text-anchor="end">Calc 16</text>
+<text x="352" y="305.5" class="path" text-anchor="start">data/war/&lt;league&gt;/&lt;season&gt;.json</text>
+<text x="352" y="321.0" class="sd" text-anchor="start">One file per league and season</text>
+<rect x="632" y="64" width="290" height="533.0" rx="10" class="grp g3"/>
+<text x="646" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
+<text x="646" y="106" class="gs" text-anchor="start">By the build, then on the page</text>
+<rect x="644" y="122" width="266" height="76.5" rx="8" class="st"/>
+<text x="656" y="142" class="stt" text-anchor="start">Manager History</text>
+<text x="900" y="142" class="ref" text-anchor="end">Calc 19</text>
+<text x="656" y="159.5" class="sd" text-anchor="start">Record, places, playoff seasons,</text>
+<text x="656" y="175.0" class="sd" text-anchor="start">head to head, last five results;</text>
+<text x="656" y="190.5" class="sd" text-anchor="start">rival: the nemesis needs 5 games</text>
+<rect x="644" y="216.5" width="266" height="45.5" rx="8" class="st"/>
+<text x="656" y="236.5" class="stt" text-anchor="start">Manager Ratings (ELO)</text>
+<text x="900" y="236.5" class="ref" text-anchor="end">Calc 15</text>
+<text x="656" y="254.0" class="sd" text-anchor="start">One rating a Manager, after every game</text>
+<path d="M777.0 199.5 V213.5" class="e" marker-end="url(#a)"/>
+<rect x="644" y="280.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="656" y="300.0" class="stt" text-anchor="start">WAR by Roster and Club Tiers</text>
+<text x="900" y="300.0" class="ref" text-anchor="end">Calc 31</text>
+<text x="656" y="317.5" class="sd" text-anchor="start">Legend, Icon and Favorite counted</text>
+<text x="656" y="333.0" class="sd" text-anchor="start">by seasons; one step from a tier</text>
+<path d="M777.0 263.0 V277.0" class="e" marker-end="url(#a)"/>
+<rect x="644" y="359.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="656" y="379.0" class="stt" text-anchor="start">Players Hub</text>
+<text x="900" y="379.0" class="ref" text-anchor="end">Calc 33</text>
+<text x="656" y="396.5" class="sd" text-anchor="start">Season WAR of every Player;</text>
+<text x="656" y="412.0" class="sd" text-anchor="start">the page ranks it by position</text>
+<path d="M777.0 342.0 V356.0" class="e" marker-end="url(#a)"/>
+<rect x="644" y="438.0" width="266" height="76.5" rx="8" class="st"/>
+<text x="656" y="458.0" class="stt" text-anchor="start">On the Page</text>
+<text x="900" y="458.0" class="ref" text-anchor="end">Calc 19</text>
+<text x="656" y="475.5" class="sd" text-anchor="start">Favourite and toughest opponent</text>
+<text x="656" y="491.0" class="sd" text-anchor="start">(5 games or more), most played;</text>
+<text x="656" y="506.5" class="sd" text-anchor="start">small sample below 5 games</text>
+<path d="M777.0 421.0 V435.0" class="e" marker-end="url(#a)"/>
+<rect x="956" y="64" width="330" height="533.0" rx="10" class="grp g4"/>
+<text x="970" y="88" class="gl" text-anchor="start">4. WHAT THE PAGE READS</text>
+<text x="970" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
+<rect x="968" y="122" width="306" height="76.5" rx="8" class="st rebuilt"/>
+<text x="980" y="142" class="stt" text-anchor="start">League File</text>
+<text x="980" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;.json</text>
+<text x="980" y="175.0" class="sd" text-anchor="start">Place, record, Playoff Forecast</text>
+<text x="980" y="190.5" class="sd" text-anchor="start">now and by week</text>
+<rect x="968" y="210.5" width="306" height="76.5" rx="8" class="st rebuilt"/>
+<text x="980" y="230.5" class="stt" text-anchor="start">Manager File</text>
+<text x="1264" y="230.5" class="ref" text-anchor="end">Calc 19</text>
+<text x="980" y="248.0" class="path" text-anchor="start">site/data/&lt;league&gt;/managers.json</text>
+<text x="980" y="263.5" class="sd" text-anchor="start">Everything else on the wall and</text>
+<text x="980" y="279.0" class="sd" text-anchor="start">the top bar; roster; head to head</text>
+<rect x="968" y="299.0" width="306" height="61.0" rx="8" class="st rebuilt"/>
+<text x="980" y="319.0" class="stt" text-anchor="start">Roster WAR File</text>
+<text x="1264" y="319.0" class="ref" text-anchor="end">Calc 31</text>
+<text x="980" y="336.5" class="path" text-anchor="start">site/data/&lt;league&gt;/roster-war.json</text>
+<text x="980" y="352.0" class="sd" text-anchor="start">Club Legends and the next tier</text>
+<rect x="968" y="372.0" width="306" height="61.0" rx="8" class="st rebuilt"/>
+<text x="980" y="392.0" class="stt" text-anchor="start">Players Hub File</text>
+<text x="1264" y="392.0" class="ref" text-anchor="end">Calc 33</text>
+<text x="980" y="409.5" class="path" text-anchor="start">site/data/&lt;league&gt;/players/&lt;season&gt;.json</text>
+<text x="980" y="425.0" class="sd" text-anchor="start">The roster&#x27;s WAR and position rank</text>
+<rect x="968" y="445.0" width="306" height="61.0" rx="8" class="st rebuilt"/>
+<text x="980" y="465.0" class="stt" text-anchor="start">Schedule File</text>
+<text x="1264" y="465.0" class="ref" text-anchor="end">Calc 24</text>
+<text x="980" y="482.5" class="path" text-anchor="start">site/data/&lt;league&gt;/schedule.json</text>
+<text x="980" y="498.0" class="sd" text-anchor="start">The next meeting with the rival</text>
+<rect x="968" y="518.0" width="306" height="61.0" rx="8" class="st rebuilt"/>
+<text x="980" y="538.0" class="stt" text-anchor="start">Records File</text>
+<text x="1264" y="538.0" class="ref" text-anchor="end">Calc 23</text>
+<text x="980" y="555.5" class="path" text-anchor="start">site/data/&lt;league&gt;/records.json</text>
+<text x="980" y="571.0" class="sd" text-anchor="start">A former Manager&#x27;s summary</text>
+<rect x="1320" y="64" width="290" height="533.0" rx="10" class="grp g5"/>
+<text x="1334" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
+<text x="1334" y="106" class="gs" text-anchor="start">/next/managers.html</text>
+<rect x="1332" y="122" width="266" height="76.5" rx="8" class="st"/>
+<text x="1344" y="142" class="stt" text-anchor="start">The Wall</text>
+<text x="1344" y="159.5" class="sd" text-anchor="start">A card for each current Manager in</text>
+<text x="1344" y="175.0" class="sd" text-anchor="start">standings order; former Managers</text>
+<text x="1344" y="190.5" class="sd" text-anchor="start">below in grey</text>
+<rect x="1332" y="210.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="1344" y="230.5" class="stt" text-anchor="start">Club Page: Top Bar</text>
+<text x="1344" y="248.0" class="sd" text-anchor="start">Colour band, name, Team Name,</text>
+<text x="1344" y="263.5" class="sd" text-anchor="start">title and toilet bowl medals,</text>
+<text x="1344" y="279.0" class="sd" text-anchor="start">record, playoffs, ELO, rival</text>
+<rect x="1332" y="299.0" width="266" height="76.5" rx="8" class="st"/>
+<text x="1344" y="319.0" class="stt" text-anchor="start">Club Page: Overview</text>
+<text x="1344" y="336.5" class="sd" text-anchor="start">Roster, This Season, Every Season,</text>
+<text x="1344" y="352.0" class="sd" text-anchor="start">Club Legends; a summary for a</text>
+<text x="1344" y="367.5" class="sd" text-anchor="start">former Manager</text>
+<rect x="1332" y="387.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="1344" y="407.5" class="stt" text-anchor="start">Club Page: Head to Head</text>
+<text x="1344" y="425.0" class="sd" text-anchor="start">A row for every Manager met;</text>
+<text x="1344" y="440.5" class="sd" text-anchor="start">rival, favourite, toughest and</text>
+<text x="1344" y="456.0" class="sd" text-anchor="start">most played</text>
+<rect x="1332" y="476.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="1344" y="496.0" class="stt" text-anchor="start">Every Other /next/ Page</text>
+<text x="1344" y="513.5" class="sd" text-anchor="start">A Manager&#x27;s name is a link to</text>
+<text x="1344" y="529.0" class="sd" text-anchor="start">the club page (700 px and wider)</text>
+<path d="M297 330.5 H324" class="e" marker-end="url(#a)"/>
+<path d="M601 330.5 H628" class="e" marker-end="url(#a)"/>
+<path d="M925 330.5 H952" class="e" marker-end="url(#a)"/>
+<path d="M1289 330.5 H1316" class="e" marker-end="url(#a)"/>
+<rect x="26" y="616.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="627.0" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="616.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="627.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1610" y="627.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="653.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the six files; the page calculates only ranks within a file and the head-to-head titles</text>
+<text x="24" y="677.0" class="lg"><tspan class="lgn">Records:</tspan> league data, Forecast records and WAR files are records; every file the page reads is derived data</text>
+</svg>

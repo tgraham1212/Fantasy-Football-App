@@ -8,8 +8,13 @@ Club score per Manager-Player pair: roster WAR over all seasons, plus 0.5 per se
 of the team's meaningful games that season, plus 1.5 / 1 / 0.5 per season he ended on the roster of a
 1st / 2nd / 3rd place team, times that games share and the share of his roster weeks he started. Meaningful games are the regular-season games and the bracket games the
 shared bracket shows (winners bracket without the 5th place game; toilet bowl without its 3rd and
-5th place games; consolation games never count). Tiers come from each league's ``TIER_CUTOFFS``;
-DEF and K get a score but no tier.
+5th place games; consolation games never count).
+
+Tiers (3.3.9.6.1, since 2026-12-08) count seasons, not the club score: a counted season is one on the
+roster for half the team's meaningful games; it is solid, elite or great by the Player's rank at his
+position and his honours; Legend, Icon and Favorite each need so many of them (``TIER_RULES``).
+``set_tiers`` runs after the awards export, because the tiers read the awards and the awards read the
+roster WAR. DEF and K get a score but no tier.
 
 Output: ``site/data/<league>/roster-war.json`` (derived, written by the build).
 """
@@ -23,14 +28,22 @@ from ffapp.bracket import BracketRules
 from ffapp.odds import completed_weeks, regular_season_range
 from ffapp.store import SeasonData, Store
 
-# Per league, chosen by the owner on 2026-11-29 from tools/club_tiers_analysis.py (Calculations.txt
-# section 31): the two leagues spread differently (dynasty keeps Players for years), so each league's
-# cutoffs give it about two Legends per Manager.
-TIER_CUTOFFS = {
-    "dynasty": {"legend": 6.0, "icon": 3.0, "favorite": 1.5},
-    "redraft": {"legend": 4.0, "icon": 2.5, "favorite": 1.5},
+# Chosen by the owner on 2026-12-08 from tools/club_tiers_analysis.py (Calculations.txt section 31; rule
+# set B). Dynasty keeps Players for years, so a long stay and a Legend ask for more there.
+TIER_RULES = {
+    "dynasty": {"legend_seasons": 3, "legend_elite": 3, "long_stay": 4, "icon_great": 2, "icon_solid": 2, "icon_war": 1.5,
+                "favorite_seasons": 2, "favorite_elite": 1},
+    "redraft": {"legend_seasons": 3, "legend_elite": 2, "long_stay": 3, "icon_great": 2, "icon_solid": 2, "icon_war": 1.0,
+                "favorite_seasons": 2, "favorite_elite": 1},
 }
-DEFAULT_CUTOFFS = TIER_CUTOFFS["dynasty"]
+DEFAULT_RULES = TIER_RULES["dynasty"]
+DEFAULT_SPOTS = {"QB": 12, "RB": 24, "WR": 24, "TE": 12}
+TIERS = ("legend", "icon", "favorite")
+COUNTED_SHARE = 0.5        # of the team's meaningful games, for a season to count (3.3.9.6.1.2)
+STARTER_SHARE = 0.5        # of his roster weeks started, for a title to be his (3.3.9.6.1.4)
+ELITE_PART = 3             # elite: the top third of the starting spots (3.3.9.6.1.3)
+ELITE_HONOURS = {"mvp", "first_team", "second_team"}
+MAJOR_HONOURS = {"mvp", "first_team", "championship_mvp"}
 UNTIERED = {"DEF", "K"}
 SEASON_POINT = 0.5
 PLACE_BONUS = {1: 1.5, 2: 1.0, 3: 0.5}
@@ -80,19 +93,107 @@ def meaningful_games(data: SeasonData, owners: dict[int, str]) -> dict[str, list
     return {u: sorted(w) for u, w in out.items()}
 
 
-def tier_of(score: float, position: str | None, cutoffs: dict[str, float] = DEFAULT_CUTOFFS) -> str | None:
-    """Highest tier whose cutoff the score reaches (3.3.9.6.1); none for DEF and K (3.3.9.6.1.1)."""
-    if position in UNTIERED:
-        return None
-    for tier in ("legend", "icon", "favorite"):
-        if score >= cutoffs[tier] - 1e-9:
-            return tier
+def starting_spots(roster_positions: list[str], teams: int) -> dict[str, int]:
+    """Position -> starting spots: the league's lineup slots at the position times its teams, flex
+    slots left out (3.3.9.6.1.3)."""
+    return {pos: roster_positions.count(pos) * int(teams) for pos in ("QB", "RB", "WR", "TE")}
+
+
+def position_ranks(players: dict[str, dict]) -> dict[str, int]:
+    """Player id -> rank at his position by season WAR, 1 the best (ties by Player id)."""
+    out: dict[str, int] = {}
+    groups: dict[str, list[tuple[float, str]]] = {}
+    for pid, p in players.items():
+        groups.setdefault(p.get("position") or "", []).append((-float(p.get("war") or 0.0), pid))
+    for group in groups.values():
+        for i, (_, pid) in enumerate(sorted(group), 1):
+            out[pid] = i
+    return out
+
+
+def honours_of(awards: dict | None) -> dict[tuple[str, str, str], set[str]]:
+    """(Manager, Player, season) -> the Player's honours for that Manager in finished seasons: mvp,
+    first_team, second_team, championship_mvp (awards 3.7)."""
+    out: dict[tuple[str, str, str], set[str]] = {}
+
+    def add(rec, season: str, kind: str) -> None:
+        if rec and rec.get("manager") and rec.get("id"):
+            out.setdefault((str(rec["manager"]), str(rec["id"]), season), set()).add(kind)
+
+    for season, a in ((awards or {}).get("seasons") or {}).items():
+        if a.get("status") != "final":
+            continue
+        player = a.get("player") or {}
+        add(((player.get("mvp") or {}).get("leaders") or [None])[0], str(season), "mvp")
+        for team, kind in (("first", "first_team"), ("second", "second_team")):
+            for rec in (player.get("all_fantasy") or {}).get(team) or []:
+                add(rec, str(season), kind)
+        final = (a.get("playoff") or {}).get("championship") or {}
+        if final.get("status") == "final":
+            add(final, str(season), "championship_mvp")
+    return out
+
+
+def season_marks(credit: dict, spots: int, honours: set[str]) -> dict[str, bool]:
+    """Whether one season of a pair is counted, solid, elite and great (3.3.9.6.1.2 to 3.3.9.6.1.4),
+    and whether it holds a major honour of the Player's own."""
+    counted = bool(credit.get("team_games")) and credit.get("games", 0) / credit["team_games"] >= COUNTED_SHARE - 1e-9
+    rank, positive = credit.get("rank"), float(credit.get("war") or 0.0) > 0
+    solid = counted and positive and rank is not None and rank <= spots
+    elite = counted and ((positive and rank is not None and rank <= spots // ELITE_PART) or bool(honours & ELITE_HONOURS))
+    major = counted and bool(honours & MAJOR_HONOURS)
+    title = counted and credit.get("place") == 1 and bool(credit.get("weeks")) and credit.get("starts", 0) / credit["weeks"] >= STARTER_SHARE - 1e-9
+    return {"counted": counted, "solid": solid, "elite": elite, "great": elite or major or title, "major": major}
+
+
+def tier_by_seasons(counts: dict[str, int], war: float, rules: dict = DEFAULT_RULES) -> str | None:
+    """The highest tier whose rule the counts meet (3.3.9.6.1, 3.3.9.6.1.5 to 3.3.9.6.1.7)."""
+    long_stay = counts["counted"] >= rules["long_stay"]
+    if counts["counted"] >= rules["legend_seasons"] and counts["elite"] >= rules["legend_elite"]:
+        return "legend"
+    if counts["great"] >= rules["icon_great"] or (long_stay and counts["solid"] >= rules["icon_solid"] and war >= rules["icon_war"] - 1e-9):
+        return "icon"
+    if (long_stay and war > 0) or (counts["counted"] >= rules["favorite_seasons"] and counts["elite"] >= rules["favorite_elite"]) or counts["major"] >= 1:
+        return "favorite"
     return None
 
 
+def one_step(counts: dict[str, int], war: float, tier: str | None, rules: dict = DEFAULT_RULES) -> str | None:
+    """The higher tier the pair would reach with one more elite season, or None (3.3.9.6.1.8). The
+    added season is counted, solid, elite and great; roster WAR is left as it is."""
+    more = {**counts, **{k: counts[k] + 1 for k in ("counted", "solid", "elite", "great")}}
+    then = tier_by_seasons(more, war, rules)
+    order = {None: 3, "favorite": 2, "icon": 1, "legend": 0}
+    return then if order[then] < order[tier] else None
+
+
+def set_tiers(body: dict, awards: dict | None = None) -> dict:
+    """Write each pair's tier, its season counts and the tier one elite season away into the roster WAR
+    payload, from its ``tiers`` entry (rules and starting spots) and the awards file. Returns it."""
+    rules, spots = body["tiers"]["rules"], body["tiers"]["spots"]
+    honours = honours_of(awards)
+    for uid, m in body["managers"].items():
+        for row in m["players"]:
+            counts = {"counted": 0, "solid": 0, "elite": 0, "great": 0, "major": 0}
+            for season, credit in row["seasons"].items():
+                marks = season_marks(credit, spots.get(row.get("position"), 0), honours.get((uid, row["player_id"], season), set()))
+                credit["marks"] = [k for k in ("counted", "solid", "elite", "great") if marks[k]]
+                for k, v in marks.items():
+                    counts[k] += int(v)
+            row["tier_counts"] = {k: counts[k] for k in ("counted", "solid", "elite", "great")}
+            if row.get("position") in UNTIERED:
+                row["tier"], row["next_tier"] = None, None
+                continue
+            row["tier"] = tier_by_seasons(counts, row["war"], rules)
+            row["next_tier"] = one_step(counts, row["war"], row["tier"], rules)
+    return body
+
+
 def roster_war(seasons: dict[str, SeasonInfo], war: dict[tuple[str, int, str], float], held: Weeks, started: Weeks,
-               names: dict[str, str], cutoffs: dict[str, float] = DEFAULT_CUTOFFS) -> dict:
-    """The roster WAR payload (without league key and timestamp) from plain inputs."""
+               names: dict[str, str], rules: dict = DEFAULT_RULES, spots: dict[str, int] = DEFAULT_SPOTS) -> dict:
+    """The roster WAR payload (without league key and timestamp) from plain inputs. Tiers are left
+    empty; ``set_tiers`` fills them once the awards exist."""
+    ranks = {season: position_ranks(info.players) for season, info in seasons.items()}
     holder: dict[tuple[str, int], dict[str, str]] = {}
     for uid, weeks in held.items():
         for wk, pids in weeks.items():
@@ -106,7 +207,7 @@ def roster_war(seasons: dict[str, SeasonInfo], war: dict[tuple[str, int, str], f
         info = seasons[season]
         return pairs.setdefault((uid, pid), {}).setdefault(season, {
             "war": 0.0, "started": 0.0, "weeks": 0, "starts": 0, "games": 0,
-            "team_games": len(info.team_games.get(uid, [])), "place": None})
+            "team_games": len(info.team_games.get(uid, [])), "place": None, "rank": ranks[season].get(pid)})
 
     for (season, week, pid), value in war.items():
         if season not in seasons or pid not in seasons[season].players:
@@ -165,7 +266,7 @@ def roster_war(seasons: dict[str, SeasonInfo], war: dict[tuple[str, int, str], f
             "season_count": len(by_season),
             "placings": placings,
             "club_score": round(score, 4),
-            "tier": tier_of(score, position, cutoffs),
+            "tier": None,
         }
         mgr = managers.setdefault(uid, {"name": names.get(uid, uid), "totals": {}, "players": []})
         mgr["players"].append(row)
@@ -196,7 +297,7 @@ def roster_war(seasons: dict[str, SeasonInfo], war: dict[tuple[str, int, str], f
     return {
         "seasons": sorted(seasons),
         "through_week": {s: info.through_week for s, info in sorted(seasons.items())},
-        "tiers": dict(cutoffs),
+        "tiers": {"rules": dict(rules), "spots": dict(spots)},
         "managers": dict(sorted(managers.items())),
         "players": players,
     }
@@ -208,12 +309,15 @@ def roster_war_export(store: Store, league_key: str) -> dict | None:
     from ffapp.war import read_war, war_seasons
 
     seasons: dict[str, SeasonInfo] = {}
+    spots = DEFAULT_SPOTS
     for season in war_seasons(store, league_key):
         payload = read_war(store, league_key, season)
         if not payload:
             continue
         data = store.read_season(league_key, season)
         owners = roster_owners(store, league_key, season)
+        if data.league.get("roster_positions") and data.league.get("total_rosters"):
+            spots = starting_spots(list(data.league["roster_positions"]), int(data.league["total_rosters"]))   # the latest season's
         stored = [w for w in sorted(data.matchups) if any(r.get("players") for r in data.matchups[w])]
         places = bracket_places(data) if data.status == "complete" else {}
         seasons[str(season)] = SeasonInfo(
@@ -230,5 +334,5 @@ def roster_war_export(store: Store, league_key: str) -> dict | None:
     _, held = roster_weeks(store, league_key)
     names = {u: m.name for u, m in managers_for_league(store, league_key).items()}
     body = roster_war(seasons, weekly_war(store, league_key), held, started_weeks(store, league_key), names,
-                      TIER_CUTOFFS.get(league_key, DEFAULT_CUTOFFS))
+                      TIER_RULES.get(league_key, DEFAULT_RULES), spots)
     return {"league_key": league_key, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **body}

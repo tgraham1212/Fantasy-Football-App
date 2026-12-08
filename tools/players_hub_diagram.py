@@ -69,7 +69,7 @@ def build():
     base.SOURCES, base.STORED, base.CALCS, base.OUTPUTS, base.FEATURES, base.RUNS, base.COLS = SOURCES, STORED, CALCS, OUTPUTS, FEATURES, RUNS, COLS
     svg = base.build()
     return (svg.replace("HOW WAR BY ROSTER IS MADE", "HOW THE PLAYERS HUB IS MADE").replace('"rw-t"', '"ph-t"')
-            .replace("How WAR by roster is made: its sources, where the data is stored, the calculations in order, the roster WAR file and the pages that will read it",
+            .replace("How WAR by roster is made: its sources, where the data is stored, the calculations in order, the roster WAR file and the pages that read it",
                      "How the Players hub is made: its sources, where the data is stored, the calculations, the hub files and the Players tab that reads them"))
 
 

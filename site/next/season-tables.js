@@ -7,6 +7,7 @@
    table), so a Manager's own score is read from the opponent's row for the same week (weekTable). */
 
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
+import { managerHtml } from "./names.js?v=__BUILD__";
 import { heatStep } from "./week-recap.js?v=__BUILD__";
 import { COL, WORD, CELL, T } from "./season-text.js?v=__BUILD__";
 
@@ -45,8 +46,9 @@ export function weekTable(entry) {
 
 const tick = (colour) => `<span class="tick" style="background:${colour}"></span>`;
 const who = (row) => `<span class="who">${tick(row.colour)}<span class="sn-name">${escapeHtml(row.name)}</span></span>`;
-/* The same, with a former Manager's name linking to their History card (1.6.14); never inside a button. */
-const whoLink = (row) => row.href ? `<span class="who">${tick(row.colour)}<a class="sn-name sn-former" href="${escapeHtml(row.href)}">${escapeHtml(row.name)}</a></span>` : who(row);
+/* The same outside a button: the name links to the Manager's club page (next-site 9.9.11), a former
+   Manager's in grey (1.6.14). */
+const whoLink = (row) => (row.user ? `<span class="who">${tick(row.colour)}${managerHtml(row.name, row.user, `sn-name${row.href ? " sn-former" : ""}`)}</span>` : who(row));
 
 function formHtml(form) {
   return `<span class="sn-form">${form.map((r) => `<span class="sn-res res-${r}" aria-label="${r === "W" ? WORD.won : r === "L" ? WORD.lost : CELL.resultTied}">${r === "W" ? WORD.win : r === "L" ? WORD.loss : WORD.tie}</span>`).join("")}</span>`;
@@ -119,7 +121,7 @@ export function sosHtml(entry, ctx, link) {
   const bar = (v) => v == null ? "<span></span>" : `<span class="sos-bar"><i class="${v < 6.5 ? "is-tough" : "is-easy"}" style="width:${(((12 - v) / 11) * 100).toFixed(1)}%"></i><b>${v.toFixed(1)}</b></span>`;
   const cols = [anyPlayed, anyAhead].filter(Boolean).length;
   const head = `<div class="sos-row sos-head" style="--sos:${cols}"><span></span>${anyPlayed ? `<span>${COL.played}</span>` : ""}${anyAhead ? `<span>${COL.toPlay}</span>` : ""}<span class="sos-season">${COL.season}</span></div>`;
-  const body = rows.map((r) => `<div class="sos-row" style="--sos:${cols}" data-user="${escapeHtml(r.user)}">${whoLink({ name: ctx.nameOf(r.user), colour: ctx.colourOf(r.user), href: ctx.formerHref ? ctx.formerHref(r.user) : null })}
+  const body = rows.map((r) => `<div class="sos-row" style="--sos:${cols}" data-user="${escapeHtml(r.user)}">${whoLink({ user: r.user, name: ctx.nameOf(r.user), colour: ctx.colourOf(r.user), href: ctx.formerHref ? ctx.formerHref(r.user) : null })}
     ${anyPlayed ? bar(r.played) : ""}${anyAhead ? bar(r.upcoming) : ""}<strong class="sos-season">${r.season.toFixed(1)}</strong></div>`).join("");
   return `<div class="sn-sec-top"><h2 class="sn-h" id="sn-sos-title">${T.sos}</h2><a class="sn-link" href="${escapeHtml(link)}">${T.sosLink}</a></div>
     <div class="sos-rows">${head}${body}</div>`;

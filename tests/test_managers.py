@@ -1,5 +1,7 @@
 """Managers page figures (src/ffapp/managers.py), on the recorded dynasty league and small hand-built seasons."""
 
+import pytest
+
 from ffapp.managers import bracket_places, final_places, managers_for_league, roster_owners
 from ffapp.store import SeasonData
 
@@ -72,7 +74,7 @@ def test_incomplete_brackets_give_no_places():
 
 from ffapp.config import Rivals  # noqa: E402
 from ffapp.managers import (  # noqa: E402
-    Game, all_play, form, head_to_head, luck, nemesis, records, rivalry_record, roster_bench_points, season_points,
+    Game, all_play, form, head_to_head, league_games, luck, nemesis, records, rivalry_record, roster_bench_points, season_points,
 )
 
 
@@ -136,12 +138,37 @@ def test_bench_points_example():
     assert roster_bench_points({"ppts": 1610, "ppts_decimal": 46, "fpts": 1497, "fpts_decimal": 0}) == 113.46
 
 
-def test_nemesis_needs_four_games_and_breaks_ties_by_deficit():
-    h = {"a": {"wins": 1, "losses": 3, "ties": 0, "games": 4, "pf": 400.0, "pa": 420.0},
-         "b": {"wins": 1, "losses": 3, "ties": 0, "games": 4, "pf": 380.0, "pa": 450.0},
-         "c": {"wins": 0, "losses": 3, "ties": 0, "games": 3, "pf": 300.0, "pa": 400.0}}
-    assert nemesis(h) == "b"
-    assert nemesis({"c": h["c"]}) is None
+def test_nemesis_needs_five_games_and_breaks_ties_by_deficit():
+    h = {"a": {"wins": 1, "losses": 4, "ties": 0, "games": 5, "pf": 500.0, "pa": 520.0},
+         "b": {"wins": 1, "losses": 4, "ties": 0, "games": 5, "pf": 480.0, "pa": 550.0},
+         "c": {"wins": 0, "losses": 4, "ties": 0, "games": 4, "pf": 300.0, "pa": 400.0}}
+    assert nemesis(h) == "b"                 # the same win share: the larger points deficit
+    assert nemesis({"c": h["c"]}) is None    # winless over 4 games is not yet a nemesis (4.5.7.1)
+
+
+def test_head_to_head_mirrors(seeded_store):
+    """Every pair's record equals its opposite with wins and losses, and points for and against, swapped."""
+    for games in (GAMES, league_games(seeded_store, "dynasty")):
+        users = sorted({g.user for g in games})
+        tables = {u: head_to_head(games, u) for u in users}
+        pairs = 0
+        for u in users:
+            for opp, r in tables[u].items():
+                o = tables[opp][u]
+                assert (r["wins"], r["losses"], r["ties"], r["games"]) == (o["losses"], o["wins"], o["ties"], o["games"]), (u, opp)
+                assert (r["playoff_wins"], r["playoff_losses"]) == (o["playoff_losses"], o["playoff_wins"]), (u, opp)
+                assert r["pf"] == pytest.approx(o["pa"], abs=0.01) and r["pa"] == pytest.approx(o["pf"], abs=0.01), (u, opp)
+                pairs += 1
+        assert pairs
+
+
+def test_league_wins_equal_losses(seeded_store):
+    """Over a league's games, wins equal losses and points for equal points against."""
+    for games in (GAMES, league_games(seeded_store, "dynasty")):
+        tables = [head_to_head(games, u) for u in sorted({g.user for g in games})]
+        rows = [r for t in tables for r in t.values()]
+        assert sum(r["wins"] for r in rows) == sum(r["losses"] for r in rows) > 0
+        assert sum(r["pf"] for r in rows) == pytest.approx(sum(r["pa"] for r in rows), abs=0.01)
 
 
 def test_rivalry_week_record_follows_the_roster():

@@ -8,14 +8,26 @@
   <link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="shell.css?v=__BUILD__">
+  <link rel="stylesheet" href="players.css?v=__BUILD__">
+  <link rel="stylesheet" href="managers.css?v=__BUILD__">
 </head>
 <body data-tab="managers" data-old="managers">
   <header id="site-header" class="site-header"></header>
-  <main id="main" class="main" tabindex="-1">
-    <h1 data-copy="NX-11" class="page-title">Managers</h1>
-    <p data-copy="NX-12" class="placeholder">This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.</p>
+  <main id="main" class="main px-main mg-main" tabindex="-1">
+    <div id="mg-empty" hidden></div>
+    <div id="mg-wall" class="mw" hidden></div>
+    <div id="mg-club" class="mg-club" hidden>
+      <section id="mg-top" class="mg-top" data-card="top"></section>
+      <div class="mg-tabrow">
+        <nav id="mg-tabs" class="px-tabs mg-tabs"></nav>
+        <div id="mg-pick" class="mg-pick"></div>
+      </div>
+      <div id="mg-overview" class="mg-grid"></div>
+      <div id="mg-h2h" class="mh-grid" hidden></div>
+    </div>
   </main>
   <nav id="tab-bar" class="tab-bar" aria-label="Site"></nav>
   <script type="module" src="shell.js?v=__BUILD__"></script>
+  <script type="module" src="managers.js?v=__BUILD__"></script>
 </body>
 </html>

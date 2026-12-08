@@ -348,10 +348,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
         roster_war = roster_war_export(store, key)
         roster_war_entry = None
         if roster_war:
-            roster_war_path = out_dir / key / "roster-war.json"
-            write_json(roster_war_path, roster_war)
-            written.append(roster_war_path)
-            roster_war_entry = {"file": f"{key}/roster-war.json"}
+            roster_war_entry = {"file": f"{key}/roster-war.json"}   # written after the awards, which its tiers read
         owners = {t["roster_id"]: {"display_name": t.get("display_name"), "team_name": t.get("team_name")} for t in payload["teams"]}
         games = games_export(store, config, key, owners)
         games_entry = None
@@ -443,6 +440,12 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(awards_path, awards)
                 written.append(awards_path)
                 awards_entry = {"file": f"{key}/awards.json"}
+            from ffapp.roster_war import set_tiers
+
+            set_tiers(roster_war, awards)   # club tiers count honours (roster-war 3.3.9.6.1); the awards read roster WAR, not tiers
+            roster_war_path = out_dir / key / "roster-war.json"
+            write_json(roster_war_path, roster_war)
+            written.append(roster_war_path)
         players_entry = None
         if war:
             from ffapp.players_hub import hub_export

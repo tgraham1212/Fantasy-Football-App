@@ -37,7 +37,7 @@ def home(open_page, state: str, width: int = WIDE, extra: dict | None = None):
 
 
 def pct(p: float) -> str:
-    return f"{round(p * 100)}%"
+    return f"{int(p * 100 + 0.5)}%"      # halves round up, as the page's Math.round
 
 
 def ordered(games):
@@ -118,7 +118,7 @@ def test_matchup_cards_with_stakes(open_page):
             for t in g["teams"]:
                 s = by_name[t["display_name"]]["stakes"]
                 line = f"Playoffs {pct(s['win'])} with a win, {pct(s['loss'])} with a loss"
-                assert (line in text) == (round(s["win"] * 100) != round(s["loss"] * 100)), (t["display_name"], text)
+                assert (line in text) == (pct(s["win"]) != pct(s["loss"])), (t["display_name"], text)
             assert pct(g["teams"][0]["win_prob"]) in text
 
 

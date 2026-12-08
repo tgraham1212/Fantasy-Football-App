@@ -19,6 +19,7 @@ import { liveState } from "./timeline.js?v=__BUILD__";
 import { movementChart } from "./movement.js?v=__BUILD__";
 import { renderBracket } from "./week-bracket.js?v=__BUILD__";
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
+import { managerHtml } from "./names.js?v=__BUILD__";
 import { T, CARD, RECORD, WORD, recordRow, playerRow, climb } from "./season-text.js?v=__BUILD__";
 import { weekTable, standingsHtml, sosHtml, seedTableHtml, weeksHtml, gradePill } from "./season-tables.js?v=__BUILD__";
 
@@ -73,7 +74,7 @@ function people(snap) {
     nameOf: (u) => (byUser.get(String(u)) || {}).display_name || (known[u] && known[u].name) || String(u ?? ""),
     colourOf: (u) => { const t = byUser.get(String(u)); return t && t.colour ? `var(--mgr-${t.colour})` : "var(--mgr-former)"; },
     current: (u) => byUser.has(String(u)),
-    formerHref: (u) => (byUser.has(String(u)) ? null : withLeague(`history.html?manager=${encodeURIComponent(u)}`)),   /* 1.6.14 */
+    formerHref: (u) => (byUser.has(String(u)) ? null : withLeague(`managers.html?manager=${encodeURIComponent(u)}`)),   /* a former Manager's club page (1.6.14) */
     teamByUser: (u) => byUser.get(String(u)) || null,
     playoffTeams: snap.leagueData.playoff_teams || 6,
   };
@@ -250,7 +251,7 @@ function championHtml(year, ctx) {
   const rec = c.record || {};
   const bp = c.best_player;
   return `<article class="sn-champ"><span class="award-tag tag-gold">${escapeHtml(T.champion(year))}</span>
-    <h3 class="sn-champ-name"><span class="who-dot" style="background:${ctx.colourOf(c.champion)}"></span>${escapeHtml(ctx.nameOf(c.champion))}</h3>
+    <h3 class="sn-champ-name"><span class="who-dot" style="background:${ctx.colourOf(c.champion)}"></span>${managerHtml(ctx.nameOf(c.champion), c.champion)}</h3>
     <p class="sn-champ-line">${escapeHtml(c.team_name || "")}</p>
     <p class="sn-champ-line">${escapeHtml(T.championLine(rec.wins ?? 0, rec.losses ?? 0, fmt(c.points)))}</p>
     ${bp ? `<p class="sn-champ-line">${escapeHtml(T.bestPlayer(bp.name, fmt(bp.war)))}</p>` : ""}</article>`;

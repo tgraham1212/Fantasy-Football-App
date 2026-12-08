@@ -22,7 +22,14 @@ export function nameHtml(name, position, cls = "nm", id = null) {
   return `<span class="${cls}"${extra}${who}>${escapeHtml(name)}</span>`;
 }
 
-/* -- names link to the Player profile (next-site 9.9.10 to 9.9.10.2) ------------------------------------
+/* A Manager's name, marked with the Manager's Sleeper user id so it becomes a link to the club page
+   (next-site 9.9.11; see linkNames below). Without an id it is plain text. */
+export function managerHtml(name, id = null, cls = "") {
+  const who = id != null && id !== "" ? ` data-manager="${escapeHtml(id)}"` : "";
+  return `<span class="mgn${cls ? ` ${cls}` : ""}"${who}>${escapeHtml(name)}</span>`;
+}
+
+/* -- names link to the Player profile (next-site 9.9.10 to 9.9.10.2) and the club page (9.9.11, 9.9.11.1) --
 
    Pages write a name as a <span data-player="id">; at 700 px and wider this module turns it into a link
    once it is in the page, so no page needs to know where the profile lives:
@@ -30,7 +37,10 @@ export function nameHtml(name, position, cls = "nm", id = null) {
    - a name inside a card that is itself a link stays a <span>, because a link cannot hold a link. A
      click or tap on it opens the profile and the rest of the card opens the card's own view (9.9.10.1).
    - a name inside a button (a trade tree node that opens on a tap) stays plain text: the tap is the button's.
-   The text and its fitting are untouched (9.9.10.2). */
+   The text and its fitting are untouched (9.9.10.2).
+
+   A Manager's name written as <span data-manager="user id"> follows the same three rules and opens
+   the Manager's club page (9.9.11, 9.9.11.1). */
 
 export function profileHref(id) {
   const league = new URLSearchParams(location.search).get("league") || document.body.dataset.league || "";
@@ -40,6 +50,17 @@ export function profileHref(id) {
   return `player.html?${q}`;
 }
 
+export function clubHref(id) {
+  const league = new URLSearchParams(location.search).get("league") || document.body.dataset.league || "";
+  const q = new URLSearchParams();
+  if (league) q.set("league", league);
+  q.set("manager", id);
+  return `managers.html?${q}`;
+}
+
+const hrefOf = (el) => (el.dataset.player != null ? profileHref(el.dataset.player) : clubHref(el.dataset.manager));
+const MARKED = "span.nm[data-player]:not(.nm-go):not(.nm-plain), span[data-manager]:not(.nm-go):not(.nm-plain)";
+
 /* Names are links at 700 px and wider. On a phone they stay plain text, so list rows keep their height:
    a link there would need a 48 px tap area of its own in every row (owner decision 2026-12-07). */
 const WIDE = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(min-width: 700px)") : { matches: true };
@@ -47,13 +68,14 @@ export const namesLink = () => WIDE.matches;
 
 export function linkNames(root) {
   if (!WIDE.matches) return unlinkNames(root);
-  for (const el of (root || document).querySelectorAll("span.nm[data-player]:not(.nm-go):not(.nm-plain)")) {
+  for (const el of (root || document).querySelectorAll(MARKED)) {
     if (el.closest("button, summary, [role='button']")) { el.classList.add("nm-plain"); continue; }   /* the control keeps its own tap */
     if (el.closest("a[href]")) { el.classList.add("nm-go"); continue; }
     const a = document.createElement("a");
     for (const at of el.attributes) a.setAttribute(at.name, at.value);
-    a.href = profileHref(el.dataset.player);
+    a.href = hrefOf(el);
     a.classList.add("nm-link");
+    if (el.dataset.manager != null) a.classList.add("mg-link");
     while (el.firstChild) a.appendChild(el.firstChild);
     el.replaceWith(a);
   }
@@ -61,14 +83,14 @@ export function linkNames(root) {
 
 /* Back to plain text when the page narrows to a phone's width. */
 function unlinkNames(root) {
-  for (const a of (root || document).querySelectorAll("a.nm.nm-link[data-player]")) {
+  for (const a of (root || document).querySelectorAll("a.nm.nm-link[data-player], a.nm-link[data-manager]")) {
     const span = document.createElement("span");
     for (const at of a.attributes) if (at.name !== "href") span.setAttribute(at.name, at.value);
-    span.classList.remove("nm-link");
+    span.classList.remove("nm-link", "mg-link");
     while (a.firstChild) span.appendChild(a.firstChild);
     a.replaceWith(span);
   }
-  for (const el of (root || document).querySelectorAll("span.nm.nm-go")) el.classList.remove("nm-go");
+  for (const el of (root || document).querySelectorAll("span.nm-go, span.nm-plain")) el.classList.remove("nm-go", "nm-plain");
 }
 
 if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") {
@@ -77,11 +99,11 @@ if (typeof document !== "undefined" && typeof MutationObserver !== "undefined") 
     new MutationObserver(() => linkNames(document)).observe(document.body, { childList: true, subtree: true });
     if (WIDE.addEventListener) WIDE.addEventListener("change", () => linkNames(document));
     document.addEventListener("click", (e) => {
-      const go = e.target.closest && e.target.closest("span.nm-go[data-player]");
+      const go = e.target.closest && e.target.closest("span.nm-go[data-player], span.nm-go[data-manager]");
       if (!go || e.defaultPrevented) return;
       e.preventDefault();
       e.stopPropagation();
-      location.href = profileHref(go.dataset.player);
+      location.href = hrefOf(go);
     }, true);
   };
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);

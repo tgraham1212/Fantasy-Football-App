@@ -23,7 +23,7 @@
 - [x] 4.2 Compare each Manager's colour in the built league files before and after the change and record in `notes.md` that none changed. Verify by the note.
 - [x] 4.3 Change the three layout test files that find a Manager by account name to the user id (`tests/layout/controls.py`, `test_next_history_trades.py`, `test_trades_page.py`; design decision 6). Verify each file's tests pass.
 - [x] 4.4 Take pictures of Home, Season, the Players Standings and the History Overview at 390 and 1280 px, and of the current site's Managers page, for the owner. Verify by the pictures in the scratchpad.
-- [ ] 4.5 Run the full unit suite, `python -X utf8 -m pytest tests --ignore=tests/layout`, and the whole layout check in Chromium, WebKit and Firefox. Verify all pass by exit code.
+- [x] 4.5 Run the full unit suite, `python -X utf8 -m pytest tests --ignore=tests/layout`, and the whole layout check in Chromium, WebKit and Firefox. Verify all pass by exit code.
 - [x] 4.6 Run the two whole-site checks by name and verify both pass: `python -X utf8 -m pytest "tests/layout/test_accessibility.py::test_touch_targets_on_phones" "tests/layout/test_accessibility.py::test_accessibility_wcag_22_aa"`.
 
 ## 5. Documents and Requirements

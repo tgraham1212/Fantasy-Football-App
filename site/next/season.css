@@ -54,9 +54,9 @@ body[data-season="predraft"] .sn-cards { order: -1; }
 .sn-lock { display: inline-flex; margin-left: 4px; color: var(--ink-2); vertical-align: -1px; }
 .sn-open { display: none; }
 .sn-mgr-static { display: inline-flex; }
-.sn-former { color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-.sn-former:hover { color: var(--ink); }
-.sn-former:focus-visible, .sn-hist:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.sn-former, a.sn-former.nm-link { color: var(--muted); }
+a.sn-former.nm-link:hover { color: var(--ink); }
+.sn-hist:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .sn-hist { display: none; }
 .sn-elo-ch { margin-left: 4px; font-size: 12px; font-weight: 700; }
 .sn-elo-ch.is-up { color: var(--better-2); }

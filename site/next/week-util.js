@@ -92,6 +92,12 @@ export function chipsHtml(game, kind) {
   return out.join("");
 }
 
+/* The Sleeper user id of the Manager holding a roster, or null. */
+export function teamUser(teamOf, rid) {
+  const rec = teamOf(rid);
+  return rec && rec.user_id != null ? String(rec.user_id) : null;
+}
+
 export function teamColour(teamOf, rid) {
   const rec = teamOf(rid);
   return rec && rec.colour ? `var(--mgr-${rec.colour})` : "var(--mgr-former)";

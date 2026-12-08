@@ -11,6 +11,7 @@
    the toilet bowl's "winner" (the lower scorer of its final, who advanced there) is marked too. */
 
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
+import { managerHtml } from "./names.js?v=__BUILD__";
 
 const pct = (p) => `${Math.round(p * 100)}%`;
 const REACH = { 1: "playoffs", 2: "semifinal", 3: "final" };   // league export field per round
@@ -43,7 +44,7 @@ function teamRow(team, seed, game, ctx, winnersBracket, mark) {
   return `<span class="br-team${cls}"${data}>
     <span class="br-seed">${seed == null ? "" : escapeHtml(seed)}</span>
     <span class="tick" style="background:${user ? ctx.colourOf(user) : "var(--mgr-former)"}"></span>
-    <span class="br-name">${escapeHtml(team.display_name)}</span>${badge}${right}</span>`;
+    <span class="br-name">${escapeHtml(team.display_name)}</span>${badge}${right}</span>`;   /* plain: a click anywhere on a bracket game opens the game */
 }
 
 /* The toilet bowl final's "winner": the lower scorer, who advanced there (managers.py: place last) */
@@ -87,7 +88,7 @@ function byeHtml(bye, ctx) {
   const user = rec ? String(rec.user_id) : null;
   return `<div class="bracket-bye"><span class="br-team"><span class="br-seed">${escapeHtml(bye.seed)}</span>
     <span class="tick" style="background:${user ? ctx.colourOf(user) : "var(--mgr-former)"}"></span>
-    <span class="br-name">${escapeHtml(bye.display_name)}</span><span class="br-reach">${/*copy:NX-183*/"Bye"}</span></span></div>`;
+    ${managerHtml(bye.display_name, user, "br-name")}<span class="br-reach">${/*copy:NX-183*/"Bye"}</span></span></div>`;
 }
 
 function bracketHtml(title, weeks, bracket, byes, ctx) {

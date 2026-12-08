@@ -1,12 +1,12 @@
 /* History Overview at /next/ (history-page 4.14.2 to 4.14.5, board R8-History, phone option H2).
    Pure drawing from records.json, managers.json and the league export; history.js owns state and events.
 
-   ctx: { R (records.json), L (league export), nameOf(u), colourOf(u), isCurrent(u), managerHref(u),
-          recordHref(cat), open (Set of opened phone rows), bestOf(u) } */
+   ctx: { R (records.json), L (league export), nameOf(u), colourOf(u), isCurrent(u),
+          recordHref(cat), open (Set of opened phone rows) } */
 
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
-import { nameHtml } from "./names.js?v=__BUILD__";
-import { H, COL, CAT, CARDT } from "./history-text.js?v=__BUILD__";
+import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
+import { H, COL, CAT } from "./history-text.js?v=__BUILD__";
 
 const fmt1 = (v) => Number(v).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const fmt2 = (v) => Number(v).toFixed(2);
@@ -16,11 +16,11 @@ const chevron = (open) => `<svg class="hx-chev${open ? " is-open" : ""}" width="
 
 export const tick = (colour) => `<span class="hx-tick" style="background:${colour}"></span>`;
 
-/* A Manager's name: grey and linking to the History card for a former Manager (4.14.3.1, 4.14.5). */
+/* A Manager's name, linking to the club page (next-site 9.9.11); grey for a former Manager (4.14.3.1).
+   `link` false keeps it plain: in rows too low for a link's own tap area, and inside buttons. */
 export function whoHtml(ctx, user, cls = "", link = true) {
-  const name = escapeHtml(ctx.nameOf(user));
-  const label = ctx.isCurrent(user) || !link ? `<span class="hx-name${ctx.isCurrent(user) ? "" : " is-former"}">${name}</span>`
-    : `<a class="hx-name hx-former" href="${ctx.managerHref(user)}" data-manager="${escapeHtml(user)}">${name}</a>`;
+  const former = ctx.isCurrent(user) ? "" : " is-former";
+  const label = link ? managerHtml(ctx.nameOf(user), user, `hx-name${former}`) : `<span class="hx-name${former}">${escapeHtml(ctx.nameOf(user))}</span>`;
   return `<span class="hx-who ${cls}">${tick(ctx.colourOf(user))}${label}</span>`;
 }
 
@@ -142,28 +142,4 @@ export function titlesHtml(ctx) {
   if (!rows.length) return "";
   return `<h2 class="hx-h">${escapeHtml(H.titles)}</h2><ol class="ht-list">${rows.map((t) => `<li class="ht-row">${posPill(t.position)}${nameHtml(t.name, t.position, "nm ht-name", t.player_id)}
       <span class="ht-dots" title="${escapeHtml(H.titleCount(t.value))}">${"<span class=\"ht-dot\"></span>".repeat(t.value)}<span class="visually-hidden">${escapeHtml(H.titleCount(t.value))}</span></span></li>`).join("")}</ol>`;
-}
-
-/* -- The former Manager card (4.14.5) ------------------------------------------------------------------------ */
-
-export function cardHtml(ctx, user) {
-  const s = ctx.R.standings.find((x) => String(x.user) === String(user));
-  if (!s) return "";
-  const r = s.record;
-  const held = [];
-  for (const [cat, list] of Object.entries(ctx.R.weekly || {})) for (const e of list) if (e.rank === 1 && String(e.user) === String(user)) held.push(`${CAT[cat]}: ${cat === "closest" ? fmt2(e.value) : fmt1(e.value)} (${e.season})`);
-  const best = ctx.bestOf(user);
-  const max = Math.max(1, ...ctx.R.standings.map((x) => Math.abs(x.diff)));
-  return `<div class="hk-head">${tick(ctx.colourOf(user))}<h2 class="hk-name" id="hk-title">${escapeHtml(ctx.nameOf(user))}</h2></div>
-    <p class="hk-sub">${escapeHtml(s.current ? "" : CARDT.former)}${s.current ? "" : " · "}${escapeHtml(CARDT.seasons(s.first, s.last_season, s.seasons))}</p>
-    <dl class="hk-facts">
-      <div><dt>${escapeHtml(COL.record)}</dt><dd>${escapeHtml(CARDT.record(r.wins, r.losses, pct1(s.pct)))}</dd></div>
-      <div><dt>${escapeHtml(CARDT.finishes)}</dt><dd>${s.first_place || s.second_place || s.third_place ? medalsHtml(s) : "–"}</dd></div>
-      <div><dt>${escapeHtml(COL.playoffs)}</dt><dd>${escapeHtml(CARDT.playoffs(s.playoffs))}</dd></div>
-      <div><dt>${escapeHtml(CARDT.diff)}</dt><dd>${diffHtml(s.diff, max)}</dd></div>
-      <div><dt>${escapeHtml(CARDT.lastPlace)}</dt><dd>${escapeHtml(CARDT.lastPlaces(s.last_place))}</dd></div>
-    </dl>
-    ${best ? `<p class="hk-best">${escapeHtml(CARDT.best(best.name, fmt2(best.war)))}</p>` : ""}
-    <h3 class="hk-h3">${escapeHtml(CARDT.held)}</h3>
-    ${held.length ? `<ul class="hk-held">${held.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>` : `<p class="hk-none">${escapeHtml(CARDT.heldNone)}</p>`}`;
 }

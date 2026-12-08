@@ -1,5 +1,5 @@
 """Draw docs/images/roster-war/diagram.svg: where WAR by roster and the club score come from, where the
-data is stored, how they are calculated and where they will show.
+data is stored, how they are calculated and where they show.
 
 Run after changing a source, a stored path, a calculation or what reads the roster WAR file:
     python -X utf8 tools/roster_war_diagram.py
@@ -38,7 +38,8 @@ CALCS = [
     ("Weekly WAR", "Calc 16", "", ["Each active week: win probability", "minus the replacement level's"], False),
     ("Roster Credit", "Calc 31", "", ["Each week to the roster holding him", "(any slot); started weeks beside it;", "weeks on no roster = free-agent share"], False),
     ("Season Share and Place", "Calc 19, 31", "", ["Share of the team's meaningful games;", "final place if on the roster at the", "season's end; titles"], False),
-    ("Club Score and Tier", "Calc 31", "", ["WAR + 0.5 x share + place bonus", "(1.5 / 1 / 0.5 x share x starts);", "per-league cutoffs; no tier for DEF, K"], False),
+    ("Club Score", "Calc 31", "", ["WAR + 0.5 x share + place bonus", "(1.5 / 1 / 0.5 x share x starts)"], False),
+    ("Tiers by Seasons", "Calc 31, 32", "", ["Counted, solid, elite and great seasons", "by position rank and awards; a rule for", "each tier; no tier for DEF, K"], False),
 ]
 
 OUTPUTS = [
@@ -46,7 +47,7 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("Manager Pages (next-managers)", ["Players tab: WAR earned on this", "roster by season and position;", "Overview: Club legends by tier"]),
+    ("Manager Club Page", ["Overview: Club Legends by tier,", "and who is one elite season", "from a higher tier"]),
     ("History (next-history-a)", ["Players with the most titles"]),
 ]
 
@@ -60,7 +61,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git; rebuilt files in the build cache", "g2", 270),
     ("3. HOW IT IS CALCULATED", "In this order, every build", "g3", 290),
     ("4. WHAT IT PRODUCES", "Derived data, deployed with the site", "g4", 310),
-    ("5. WHERE IT WILL SHOW", "/next/ pages still to come", "g5", 300),
+    ("5. WHERE IT SHOWS", "/next/ pages", "g5", 300),
 ]
 GAP, LEFT, TOP, LINE = 34, 24, 64, 15.5
 
@@ -125,7 +126,7 @@ def build():
            f'aria-labelledby="rw-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">',
            f"<style>{STYLE}</style>", f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
            '<title id="rw-t">How WAR by roster is made: its sources, where the data is stored, the calculations in order, '
-           'the roster WAR file and the pages that will read it</title>',
+           'the roster WAR file and the pages that read it</title>',
            '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
            '<path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>',
            text(LEFT, 34, "HOW WAR BY ROSTER IS MADE", "gl")]

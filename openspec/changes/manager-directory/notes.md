@@ -34,3 +34,7 @@ Every other reader gets the name from `Store.read_users`, where the directory is
 ## 4.4 Pictures
 
 Home, Season, Players Standings and History Overview at 390 and 1280 px, and the current site's Managers page, are in the session scratchpad under `names-shots`.
+
+## 4.5 Full Runs
+
+The whole layout check in Chromium, WebKit and Firefox, run locally on 2026-12-08 on the committed build: 1,826 passed, 0 failed, in 1 h 26 min. The unit suite passed before the commit.

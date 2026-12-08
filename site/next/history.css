@@ -34,10 +34,7 @@
 .hx-who { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .hx-tick { flex: none; width: 4px; height: 18px; border-radius: 2px; }
 .hx-name { overflow-wrap: anywhere; color: var(--ink); }
-a.hx-former { color: var(--muted); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
-a.hx-former:hover { color: var(--ink); }
 .hx-name.is-former { color: var(--muted); }
-a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hx-toggle { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
 .hx-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .hx-chev { transition: transform .15s ease; }
@@ -136,15 +133,6 @@ a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px
 .hx-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .hk-head { display: flex; align-items: center; gap: var(--space-2); }
 .hk-name { margin: 0; font-family: var(--font-display); font-size: var(--step-2); line-height: 1.15; }
-.hk-sub { margin: 0; color: var(--ink-2); }
-.hk-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: var(--space-2) 0; }
-.hk-facts div { display: flex; flex-direction: column; gap: 2px; }
-.hk-facts dt { font-size: 12px; color: var(--muted); }
-.hk-facts dd { margin: 0; font-size: 15px; }
-.hk-best { margin: 0; color: var(--ink-2); }
-.hk-h3 { margin: var(--space-3) 0 0; font-family: var(--font-display); font-size: var(--step-1); }
-.hk-held { margin: 0; padding-left: 18px; color: var(--ink-2); }
-.hk-none { margin: 0; color: var(--muted); }
 
 /* -- phone, below 700 px (PH-History H2; 4.14.8.1, 4.14.8.2) ---------------------------------------------------- */
 @media (max-width: 699.98px) {
@@ -178,9 +166,7 @@ a.hx-former:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px
   .hs-more td > span { display: inline-flex; align-items: center; gap: 6px; margin-right: var(--space-4); font-size: 13px; color: var(--ink-2); }
   .hs-row.is-open > * { border-bottom: 0; }
   .rb-filters { flex-direction: column; align-items: stretch; }
-  .hs-mgr a.hx-former { display: inline-flex; align-items: center; min-height: var(--target); min-width: var(--target); }
   .rb-grid { display: none; }
   .rb-phone { display: flex; flex-direction: column; gap: var(--space-3); }
   .rb-picker select { width: 100%; min-height: 52px; font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; }
-  .hk-facts { grid-template-columns: minmax(0, 1fr); }
 }

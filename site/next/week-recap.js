@@ -5,6 +5,7 @@
 
 import { storyText, awardText, RECORD_TEXT } from "./recap-text.js?v=__BUILD__";
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
+import { managerHtml } from "./names.js?v=__BUILD__";
 import { movementChart } from "./movement.js?v=__BUILD__";
 import { withLeague } from "./shell.js?v=__BUILD__";
 
@@ -14,7 +15,7 @@ const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven
 const pct = (p) => `${Math.round(p * 100)}%`;
 
 function who(user, ctx) {
-  return `<span class="who"><span class="who-dot" style="background:${ctx.colourOf(user)}"></span>${escapeHtml(ctx.nameOf(user))}</span>`;
+  return `<span class="who"><span class="who-dot" style="background:${ctx.colourOf(user)}"></span>${managerHtml(ctx.nameOf(user), user)}</span>`;
 }
 
 function storyHtml(story, ctx, cls, tag) {
@@ -91,7 +92,7 @@ function tableHtml(recap, ctx) {
       return `<td class="st-cell ${shade}${wk === recap.week ? " is-now" : ""}" data-rank="${w.rank}" data-result="${w.result}">${Math.round(w.points)}<span class="st-mark mark-${w.result}" aria-hidden="true"></span><span class="visually-hidden">, ${RESULT_TEXT[w.result]}</span></td>`;
     }).join("");
     const rec = `${r.record.w}–${r.record.l}${r.record.t ? `–${r.record.t}` : ""}`;
-    return `<tr data-user="${escapeHtml(r.user)}"><th scope="row" class="st-name"><span class="who"><span class="tick" style="background:${ctx.colourOf(r.user)}"></span>${escapeHtml(ctx.nameOf(r.user))}</span></th>${cells}<td class="st-rec">${rec}</td><td class="st-pf">${Math.round(r.points_for)}</td></tr>`;
+    return `<tr data-user="${escapeHtml(r.user)}"><th scope="row" class="st-name"><span class="who"><span class="tick" style="background:${ctx.colourOf(r.user)}"></span>${managerHtml(ctx.nameOf(r.user), r.user)}</span></th>${cells}<td class="st-rec">${rec}</td><td class="st-pf">${Math.round(r.points_for)}</td></tr>`;
   }).join("");
   const key = `<div class="st-key" aria-hidden="true"><span>${/*copy:NX-197*/"Shade: rank that week in points, most to fewest"}</span>
     <span class="st-ramp">${["b3", "b2", "b1", "0", "w1", "w2", "w3"].map((s) => `<i class="heat-${s}"></i>`).join("")}</span>

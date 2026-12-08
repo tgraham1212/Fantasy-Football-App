@@ -10,7 +10,7 @@ This document follows the data from where it comes from to where it shows. The f
   - `src/ffapp/roster_war.py`: the credits, club score, tiers and export;
   - `src/ffapp/managers.py` supplies the weekly parts: `weekly_war`, `roster_weeks`, `started_weeks`, `roster_owners` and `bracket_places`;
   - `src/ffapp/export.py` writes the file;
-  - `tools/club_tiers_analysis.py` reports how the tier cutoffs split every pair.
+  - `tools/club_tiers_analysis.py` reports what the tier rules, and candidate rules, give every pair.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write `site/data/<league>/roster-war.json`. See `docs/refresh-modes.md` for when cold runs happen.
 - **Tests:** `tests/test_roster_war.py` covers the credits, shares, places, titles, club score, tiers and the export.
 
@@ -56,32 +56,44 @@ After changing a source, a stored path, a calculation or what reads the file, re
    - plus 0.5 × the season share;
    - plus a place bonus of 1.5, 1 or 0.5 for a 1st, 2nd or 3rd place season, times the season share and times the share of his regular-season roster weeks he started.
 
-   The tier is the highest one the score reaches:
-
-   | League | Legend | Icon | Favorite |
-   |---|---|---|---|
-   | Dynasty | 6.0 | 3.0 | 1.5 |
-   | Redraft | 4.0 | 2.5 | 1.5 |
-
    DEF and K get a score but never a tier.
+5. **Tiers by seasons (Calc 31, 32).** Since 2026-12-08 the club score does not set the tier. Each season of a pair is marked:
 
-   The cutoffs and the place bonus were chosen on 2026-11-29 after a sensitivity analysis. The reasons and counts are in Calculations.txt section 31. Re-run `python -X utf8 tools/club_tiers_analysis.py` after a build to see how the cutoffs split the pairs.
+   | Mark | Meaning |
+   |---|---|
+   | Counted | On the roster for at least half of the team's meaningful games |
+   | Solid | Counted, positive roster WAR, and a rank at his position (by season WAR) inside the league's starting spots: lineup slots at the position times teams, flex left out (12 quarterbacks, 24 running backs, 24 wide receivers, 12 tight ends) |
+   | Elite | Counted, and positive roster WAR with a rank in the top third of the starting spots (top 4 or top 8), or an All-Fantasy First or Second Team place or MVP for that Manager |
+   | Great | Counted, and elite, or MVP, First Team or Championship MVP for that Manager, or a title with him starting at least half his roster weeks |
+
+   The pair takes the highest tier whose rule it meets:
+
+   | Tier | Dynasty | Redraft |
+   |---|---|---|
+   | Legend | 3 counted and 3 elite seasons | 3 counted and 2 elite seasons |
+   | Icon | 2 great seasons; or 4 counted seasons, 2 solid and 1.5 roster WAR | 2 great seasons; or 3 counted seasons, 2 solid and 1.0 roster WAR |
+   | Favorite | 4 counted seasons with roster WAR above zero; or 2 counted seasons and an elite one; or a season with MVP, First Team or Championship MVP | The same, with 3 counted seasons for the first route |
+
+   A pair that would reach a higher tier with one more elite season is marked with that tier. The awards are worked out from the roster WAR, and the tiers from the awards, so the build sets the tiers (`set_tiers`) after the awards file and then writes this file.
+
+   The rules were chosen by the owner on 2026-12-08 (rule set B); the place bonus on 2026-11-29. The reasons and counts are in Calculations.txt section 31. Re-run `python -X utf8 tools/club_tiers_analysis.py` after a build to see what the rules and the other candidates give.
 
 ## 4. What It Produces
 
 | Output | Path | Tier |
 |---|---|---|
-| The roster WAR file (Calc 31). Per Manager: season and all-season totals (also by position), and each Player with his season credits (WAR, started WAR, weeks, starts, games, team games, place), totals, placings, club score and tier. Per Player: each season's WAR, roster split and free-agent share, and his titles. Also the league's tier cutoffs and each season's last scored week | `site/data/<league>/roster-war.json` | Rebuilt (derived data, deployed with the site) |
+| The roster WAR file (Calc 31). Per Manager: season and all-season totals (also by position), and each Player with his season credits (WAR, started WAR, weeks, starts, games, team games, place, position rank, and the marks counted, solid, elite and great), totals, placings, club score, tier, the season counts behind it and the tier one elite season away. Per Player: each season's WAR, roster split and free-agent share, and his titles. Also the league's tier rules and starting spots, and each season's last scored week | `site/data/<league>/roster-war.json` | Rebuilt (derived data, deployed with the site) |
 
 ## 5. Where It Shows
 
 | Page | What it will show | Reads |
 |---|---|---|
-| `/next/` Manager pages (next-managers) | Players tab: WAR earned on this roster by season and by position. Overview: Club legends in Legend, Icon and Favorite tiers | `site/data/<league>/roster-war.json` |
+| `/next/` Manager club page (`docs/manager-club-page.md`) | Overview: Club Legends in Legend, Icon and Favorite tiers, and the Players one elite season from a higher tier. The Players tab (next-managers-b) will show WAR earned on this roster by season and by position | `site/data/<league>/roster-war.json` |
 | `/next/` History (next-history-a) | Players with the most titles | `site/data/<league>/roster-war.json` |
+| `/next/` Player profile (`docs/player-profile.md`) | Club standing with the current Manager | the Player's profile file, built from this one |
 
-No page reads the file yet. The current site's Player WAR page still credits each season to the end-of-season Manager.
+The current site's Player WAR page still credits each season to the end-of-season Manager.
 
 ## Keeping This Document Current
 
-Change this document, the diagram's generator and `Calculations.txt` section 31 together whenever a source, a stored path, a WAR-by-roster calculation, the cutoffs or what reads the file changes.
+Change this document, the diagram's generator and `Calculations.txt` section 31 together whenever a source, a stored path, a WAR-by-roster calculation, the tier rules or what reads the file changes.

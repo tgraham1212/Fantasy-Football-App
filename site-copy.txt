@@ -1997,16 +1997,6 @@ WHERE: site/next/managers.html line 7
 TEXT:
 Managers: Taco Tuesdays at Chris Carter's (Redesign)
 
-[NX-11] page title
-WHERE: site/next/managers.html line 15
-TEXT:
-Managers
-
-[NX-12] paragraph
-WHERE: site/next/managers.html line 16
-TEXT:
-This page is being rebuilt. Until it is ready, the <a id="old-link" href="../">current site</a> has everything.
-
 [NX-13] browser tab title
 WHERE: site/next/players.html line 7
 TEXT:
@@ -2738,47 +2728,47 @@ TEXT:
 The top Player of the week by ${pts(a.margin)}.
 
 [NX-161] generated text
-WHERE: site/next/week-recap.js line 48 (generated)
+WHERE: site/next/week-recap.js line 49 (generated)
 TEXT:
 How the Playoff Forecast moved
 
 [NX-162] generated text
-WHERE: site/next/week-recap.js line 100 (generated)
+WHERE: site/next/week-recap.js line 101 (generated)
 TEXT:
 The season through week ${recap.week}
 
 [NX-166] generated text
-WHERE: site/next/week-recap.js line 11 (generated)
+WHERE: site/next/week-recap.js line 12 (generated)
 TEXT:
 The recap for this week is being written. The results are below.
 
 [NX-167] generated text
-WHERE: site/next/week-recap.js line 81 (generated)
+WHERE: site/next/week-recap.js line 82 (generated)
 TEXT:
 Manager
 
 [NX-168] generated text
-WHERE: site/next/week-recap.js line 83 (generated)
+WHERE: site/next/week-recap.js line 84 (generated)
 TEXT:
 Record
 
 [NX-169] generated text
-WHERE: site/next/week-recap.js line 83 (generated)
+WHERE: site/next/week-recap.js line 84 (generated)
 TEXT:
 Points
 
 [NX-170] generated text
-WHERE: site/next/week-recap.js line 12 (generated)
+WHERE: site/next/week-recap.js line 13 (generated)
 TEXT:
 won
 
 [NX-171] generated text
-WHERE: site/next/week-recap.js line 12 (generated)
+WHERE: site/next/week-recap.js line 13 (generated)
 TEXT:
 lost
 
 [NX-172] generated text
-WHERE: site/next/week-recap.js line 12 (generated)
+WHERE: site/next/week-recap.js line 13 (generated)
 TEXT:
 tied
 
@@ -2788,107 +2778,107 @@ TEXT:
 ${ctx.nameOf(m.user)} ${pct(m.before == null ? after : m.before)} to ${pct(after)}
 
 [NX-177] generated text
-WHERE: site/next/week-bracket.js line 125 (generated)
+WHERE: site/next/week-bracket.js line 126 (generated)
 TEXT:
 Championship
 
 [NX-178] generated text
-WHERE: site/next/week-bracket.js line 21 (generated)
+WHERE: site/next/week-bracket.js line 22 (generated)
 TEXT:
 Quarterfinals
 
 [NX-179] generated text
-WHERE: site/next/week-bracket.js line 21 (generated)
+WHERE: site/next/week-bracket.js line 22 (generated)
 TEXT:
 Semifinals
 
 [NX-180] generated text
-WHERE: site/next/week-bracket.js line 21 (generated)
+WHERE: site/next/week-bracket.js line 22 (generated)
 TEXT:
 Final
 
 [NX-181] generated text
-WHERE: site/next/week-bracket.js line 21 (generated)
+WHERE: site/next/week-bracket.js line 22 (generated)
 TEXT:
 Round ${round}
 
 [NX-182] generated text
-WHERE: site/next/week-bracket.js line 22 (generated)
+WHERE: site/next/week-bracket.js line 23 (generated)
 TEXT:
 Week ${week}
 
 [NX-183] generated text
-WHERE: site/next/week-bracket.js line 90 (generated)
+WHERE: site/next/week-bracket.js line 91 (generated)
 TEXT:
 Bye
 
 [NX-184] generated text
-WHERE: site/next/week-bracket.js line 72 (generated)
+WHERE: site/next/week-bracket.js line 73 (generated)
 TEXT:
 ${ordinal(game.place)} place
 
 [NX-186] generated text
-WHERE: site/next/week-bracket.js line 74 (generated)
+WHERE: site/next/week-bracket.js line 75 (generated)
 TEXT:
 Pairing in ${pct(game.frequency || 0)} of Forecasts
 
 [NX-187] generated text
-WHERE: site/next/week-bracket.js line 116 (generated)
+WHERE: site/next/week-bracket.js line 117 (generated)
 TEXT:
 Title: ${escapeHtml(list)}
 
 [NX-188] generated text
-WHERE: site/next/week-bracket.js line 39 (generated)
+WHERE: site/next/week-bracket.js line 40 (generated)
 TEXT:
 Champion
 
 [NX-189] generated text
-WHERE: site/next/week-bracket.js line 126 (generated)
+WHERE: site/next/week-bracket.js line 127 (generated)
 TEXT:
 Consolation
 
 [NX-190] generated text
-WHERE: site/next/week-bracket.js line 126 (generated)
+WHERE: site/next/week-bracket.js line 127 (generated)
 TEXT:
 Toilet bowl
 
 [NX-191] generated text
-WHERE: site/next/week-bracket.js line 37 (generated)
+WHERE: site/next/week-bracket.js line 38 (generated)
 TEXT:
 ${pct(p)} to reach this round
 
 [NX-192] generated text
-WHERE: site/next/week-recap.js line 60 (generated)
+WHERE: site/next/week-recap.js line 61 (generated)
 TEXT:
 This season now holds ${n} of the league's weekly records.
 
 [NX-194] generated text
-WHERE: site/next/week-recap.js line 59 (generated)
+WHERE: site/next/week-recap.js line 60 (generated)
 TEXT:
 ${ctx.nameOf(fresh.user)}'s ${fmt(fresh.value)} is the ${(RECORD_TEXT[fresh.kind] || "").toLowerCase()} in league history.
 
 [NX-195] generated text
-WHERE: site/next/week-recap.js line 62 (generated)
+WHERE: site/next/week-recap.js line 63 (generated)
 TEXT:
 League record
 
 [NX-196] generated text
-WHERE: site/next/week-recap.js line 82 (generated)
+WHERE: site/next/week-recap.js line 83 (generated)
 TEXT:
 W${w}
 
 [NX-197] generated text
-WHERE: site/next/week-recap.js line 96 (generated)
+WHERE: site/next/week-recap.js line 97 (generated)
 TEXT:
 Shade: rank that week in points, most to fewest
 
 [NX-198] generated text
-WHERE: site/next/week-recap.js line 98 (generated)
+WHERE: site/next/week-recap.js line 99 (generated)
 TEXT:
 Won
 
 [NX-199] generated text
-WHERE: site/next/week-recap.js line 98 (generated)
+WHERE: site/next/week-recap.js line 99 (generated)
 TEXT:
 Lost
 
@@ -3813,12 +3803,12 @@ TEXT:
 ${label}: ${player} ${value}${manager ? `, ${manager}` : ""}, week ${week}
 
 [NX-386] generated text
-WHERE: site/next/week-bracket.js line 40 (generated)
+WHERE: site/next/week-bracket.js line 41 (generated)
 TEXT:
 3rd Place
 
 [NX-387] generated text
-WHERE: site/next/week-bracket.js line 40 (generated)
+WHERE: site/next/week-bracket.js line 41 (generated)
 TEXT:
 Toilet Bowl
 
@@ -4172,81 +4162,6 @@ WHERE: site/next/history-text.js line 83 (generated)
 TEXT:
 ${games} games, ${ppg} per game
 
-[NX-461] generated text
-WHERE: site/next/history-text.js line 88 (generated)
-TEXT:
-Former Manager
-
-[NX-462] generated text
-WHERE: site/next/history-text.js line 89 (generated)
-TEXT:
-${first}, 1 season
-
-[NX-463] generated text
-WHERE: site/next/history-text.js line 89 (generated)
-TEXT:
-${first} to ${last}, ${n} seasons
-
-[NX-464] generated text
-WHERE: site/next/history-text.js line 90 (generated)
-TEXT:
-${w}–${l} (${pct})
-
-[NX-465] generated text
-WHERE: site/next/history-text.js line 91 (generated)
-TEXT:
-Made the playoffs once
-
-[NX-466] generated text
-WHERE: site/next/history-text.js line 91 (generated)
-TEXT:
-Made the playoffs ${n} times
-
-[NX-467] generated text
-WHERE: site/next/history-text.js line 91 (generated)
-TEXT:
-Never made the playoffs
-
-[NX-468] generated text
-WHERE: site/next/history-text.js line 92 (generated)
-TEXT:
-Points difference
-
-[NX-469] generated text
-WHERE: site/next/history-text.js line 93 (generated)
-TEXT:
-Finished last once
-
-[NX-470] generated text
-WHERE: site/next/history-text.js line 93 (generated)
-TEXT:
-Finished last ${n} times
-
-[NX-471] generated text
-WHERE: site/next/history-text.js line 93 (generated)
-TEXT:
-Never finished last
-
-[NX-472] generated text
-WHERE: site/next/history-text.js line 94 (generated)
-TEXT:
-Best Player: ${name}, ${war} WAR on the roster
-
-[NX-473] generated text
-WHERE: site/next/history-text.js line 95 (generated)
-TEXT:
-League records held
-
-[NX-474] generated text
-WHERE: site/next/history-text.js line 96 (generated)
-TEXT:
-No league records.
-
-[NX-475] generated text
-WHERE: site/next/history-text.js line 97 (generated)
-TEXT:
-Finishes
-
 [NX-476] generated text
 WHERE: site/next/history-text.js line 23 (generated)
 TEXT:
@@ -4267,20 +4182,15 @@ WHERE: site/next/history-text.js line 26 (generated)
 TEXT:
 a free agent
 
-[NX-480] generated text
-WHERE: site/next/history-text.js line 98 (generated)
-TEXT:
-Last place
-
 [NX-481] generated text
-WHERE: site/next/week-recap.js line 64 (generated)
+WHERE: site/next/week-recap.js line 65 (generated)
 TEXT:
 Open the Record Book
 
 [NX-482] generated text
 WHERE: site/next/season-text.js line 53 (generated)
 TEXT:
-History card
+Club page
 
 [NX-483] generated text
 WHERE: site/next/history-trades-text.js line 4 (generated)
@@ -8032,178 +7942,813 @@ WHERE: site/next/player-text.js line 202 (generated)
 TEXT:
 Sort by
 
+[NX-1235] generated text
+WHERE: site/next/managers-text.js line 9 (generated)
+TEXT:
+Managers
+
+[NX-1236] generated text
+WHERE: site/next/managers-text.js line 10 (generated)
+TEXT:
+Former Managers
+
+[NX-1237] generated text
+WHERE: site/next/managers-text.js line 11 (generated)
+TEXT:
+Manager Not Found
+
+[NX-1238] generated text
+WHERE: site/next/managers-text.js line 12 (generated)
+TEXT:
+No Manager of this league has that address.
+
+[NX-1239] generated text
+WHERE: site/next/managers-text.js line 13 (generated)
+TEXT:
+All Managers
+
+[NX-1240] generated text
+WHERE: site/next/managers-text.js line 14 (generated)
+TEXT:
+The Managers of this league are not on record yet.
+
+[NX-1241] generated text
+WHERE: site/next/managers-text.js line 16 (generated)
+TEXT:
+Record
+
+[NX-1242] generated text
+WHERE: site/next/managers-text.js line 17 (generated)
+TEXT:
+Playoff Forecast
+
+[NX-1243] generated text
+WHERE: site/next/managers-text.js line 18 (generated)
+TEXT:
+ELO
+
+[NX-1244] generated text
+WHERE: site/next/managers-text.js line 19 (generated)
+TEXT:
+All Time
+
+[NX-1245] generated text
+WHERE: site/next/managers-text.js line 20 (generated)
+TEXT:
+Last five results
+
+[NX-1246] generated text
+WHERE: site/next/managers-text.js line 21 (generated)
+TEXT:
+${ord(n)} place
+
+[NX-1247] generated text
+WHERE: site/next/managers-text.js line 22 (generated)
+TEXT:
+${first === last ? first : `${first} to ${last}`} · ${n} ${plural(n, "season", "seasons")}
+
+[NX-1248] generated text
+WHERE: site/next/managers-text.js line 23 (generated)
+TEXT:
+${name}: open the club page
+
+[NX-1249] generated text
+WHERE: site/next/managers-text.js line 25 (generated)
+TEXT:
+W
+
+[NX-1250] generated text
+WHERE: site/next/managers-text.js line 25 (generated)
+TEXT:
+L
+
+[NX-1251] generated text
+WHERE: site/next/managers-text.js line 25 (generated)
+TEXT:
+T
+
+[NX-1252] generated text
+WHERE: site/next/managers-text.js line 26 (generated)
+TEXT:
+Won
+
+[NX-1253] generated text
+WHERE: site/next/managers-text.js line 26 (generated)
+TEXT:
+Lost
+
+[NX-1254] generated text
+WHERE: site/next/managers-text.js line 26 (generated)
+TEXT:
+Tied
+
+[NX-1255] generated text
+WHERE: site/next/managers-text.js line 29 (generated)
+TEXT:
+${team ? `${team}, ` : ""}since ${first}
+
+[NX-1256] generated text
+WHERE: site/next/managers-text.js line 30 (generated)
+TEXT:
+${team ? `${team}, ` : ""}${first === last ? first : `${first} to ${last}`} · Former Manager
+
+[NX-1257] generated text
+WHERE: site/next/managers-text.js line 31 (generated)
+TEXT:
+All Time
+
+[NX-1258] generated text
+WHERE: site/next/managers-text.js line 31 (generated)
+TEXT:
+Playoffs
+
+[NX-1259] generated text
+WHERE: site/next/managers-text.js line 31 (generated)
+TEXT:
+ELO
+
+[NX-1260] generated text
+WHERE: site/next/managers-text.js line 31 (generated)
+TEXT:
+Rival
+
+[NX-1261] generated text
+WHERE: site/next/managers-text.js line 32 (generated)
+TEXT:
+${n} of ${of}
+
+[NX-1262] generated text
+WHERE: site/next/managers-text.js line 33 (generated)
+TEXT:
+Titles and toilet bowls
+
+[NX-1263] generated text
+WHERE: site/next/managers-text.js line 34 (generated)
+TEXT:
+${season} Champion
+
+[NX-1264] generated text
+WHERE: site/next/managers-text.js line 35 (generated)
+TEXT:
+${season} Toilet Bowl
+
+[NX-1265] generated text
+WHERE: site/next/managers-text.js line 36 (generated)
+TEXT:
+Overview
+
+[NX-1266] generated text
+WHERE: site/next/managers-text.js line 36 (generated)
+TEXT:
+Head to Head
+
+[NX-1267] generated text
+WHERE: site/next/managers-text.js line 36 (generated)
+TEXT:
+Players
+
+[NX-1268] generated text
+WHERE: site/next/managers-text.js line 36 (generated)
+TEXT:
+Records
+
+[NX-1269] generated text
+WHERE: site/next/managers-text.js line 36 (generated)
+TEXT:
+Trades
+
+[NX-1270] generated text
+WHERE: site/next/managers-text.js line 36 (generated)
+TEXT:
+Drafts
+
+[NX-1271] generated text
+WHERE: site/next/managers-text.js line 37 (generated)
+TEXT:
+Club page
+
+[NX-1272] generated text
+WHERE: site/next/managers-text.js line 38 (generated)
+TEXT:
+, not built yet
+
+[NX-1273] generated text
+WHERE: site/next/managers-text.js line 39 (generated)
+TEXT:
+Manager
+
+[NX-1274] generated text
+WHERE: site/next/managers-text.js line 40 (generated)
+TEXT:
+${name} (former)
+
+[NX-1275] generated text
+WHERE: site/next/managers-text.js line 43 (generated)
+TEXT:
+Roster
+
+[NX-1276] generated text
+WHERE: site/next/managers-text.js line 44 (generated)
+TEXT:
+Pos Rank
+
+[NX-1277] generated text
+WHERE: site/next/managers-text.js line 44 (generated)
+TEXT:
+${season} WAR
+
+[NX-1278] generated text
+WHERE: site/next/managers-text.js line 44 (generated)
+TEXT:
+WAR
+
+[NX-1279] generated text
+WHERE: site/next/managers-text.js line 44 (generated)
+TEXT:
+PPG
+
+[NX-1280] generated text
+WHERE: site/next/managers-text.js line 45 (generated)
+TEXT:
+Starters
+
+[NX-1281] generated text
+WHERE: site/next/managers-text.js line 45 (generated)
+TEXT:
+Bench
+
+[NX-1282] generated text
+WHERE: site/next/managers-text.js line 45 (generated)
+TEXT:
+Injured Reserve
+
+[NX-1283] generated text
+WHERE: site/next/managers-text.js line 45 (generated)
+TEXT:
+Taxi Squad
+
+[NX-1284] generated text
+WHERE: site/next/managers-text.js line 46 (generated)
+TEXT:
+BN
+
+[NX-1285] generated text
+WHERE: site/next/managers-text.js line 46 (generated)
+TEXT:
+IR
+
+[NX-1286] generated text
+WHERE: site/next/managers-text.js line 46 (generated)
+TEXT:
+TX
+
+[NX-1287] generated text
+WHERE: site/next/managers-text.js line 46 (generated)
+TEXT:
+FLEX
+
+[NX-1288] generated text
+WHERE: site/next/managers-text.js line 47 (generated)
+TEXT:
+Bench
+
+[NX-1289] generated text
+WHERE: site/next/managers-text.js line 47 (generated)
+TEXT:
+Injured reserve
+
+[NX-1290] generated text
+WHERE: site/next/managers-text.js line 47 (generated)
+TEXT:
+Taxi squad
+
+[NX-1291] generated text
+WHERE: site/next/managers-text.js line 47 (generated)
+TEXT:
+Flex: running back, wide receiver or tight end
+
+[NX-1292] generated text
+WHERE: site/next/managers-text.js line 48 (generated)
+TEXT:
+No roster on record.
+
+[NX-1293] generated text
+WHERE: site/next/managers-text.js line 49 (generated)
+TEXT:
+${name}: ${war} WAR
+
+[NX-1294] generated text
+WHERE: site/next/managers-text.js line 52 (generated)
+TEXT:
+This Season
+
+[NX-1295] generated text
+WHERE: site/next/managers-text.js line 53 (generated)
+TEXT:
+Record
+
+[NX-1296] generated text
+WHERE: site/next/managers-text.js line 53 (generated)
+TEXT:
+Place
+
+[NX-1297] generated text
+WHERE: site/next/managers-text.js line 53 (generated)
+TEXT:
+Points For
+
+[NX-1298] generated text
+WHERE: site/next/managers-text.js line 53 (generated)
+TEXT:
+ELO
+
+[NX-1299] generated text
+WHERE: site/next/managers-text.js line 54 (generated)
+TEXT:
+Playoff Forecast by Week
+
+[NX-1300] generated text
+WHERE: site/next/managers-text.js line 55 (generated)
+TEXT:
+Playoff Forecast after each of ${weeks} ${plural(weeks, "week", "weeks")}: now ${pct}, lowest ${low}, highest ${high}
+
+[NX-1301] generated text
+WHERE: site/next/managers-text.js line 56 (generated)
+TEXT:
+Week ${n}
+
+[NX-1302] generated text
+WHERE: site/next/managers-text.js line 57 (generated)
+TEXT:
+Week ${n}, next
+
+[NX-1303] generated text
+WHERE: site/next/managers-text.js line 58 (generated)
+TEXT:
+Won ${a} to ${b}
+
+[NX-1304] generated text
+WHERE: site/next/managers-text.js line 59 (generated)
+TEXT:
+Lost ${a} to ${b}
+
+[NX-1305] generated text
+WHERE: site/next/managers-text.js line 60 (generated)
+TEXT:
+Tied ${a} to ${b}
+
+[NX-1306] generated text
+WHERE: site/next/managers-text.js line 61 (generated)
+TEXT:
+against ${name}
+
+[NX-1307] generated text
+WHERE: site/next/managers-text.js line 62 (generated)
+TEXT:
+Win Forecast ${pct}
+
+[NX-1308] generated text
+WHERE: site/next/managers-text.js line 63 (generated)
+TEXT:
+No game left this season
+
+[NX-1309] generated text
+WHERE: site/next/managers-text.js line 66 (generated)
+TEXT:
+Every Season
+
+[NX-1310] generated text
+WHERE: site/next/managers-text.js line 67 (generated)
+TEXT:
+Playoffs
+
+[NX-1311] generated text
+WHERE: site/next/managers-text.js line 67 (generated)
+TEXT:
+Missed
+
+[NX-1312] generated text
+WHERE: site/next/managers-text.js line 67 (generated)
+TEXT:
+In progress
+
+[NX-1313] generated text
+WHERE: site/next/managers-text.js line 68 (generated)
+TEXT:
+${season}: ${ord(place)}, ${how}
+
+[NX-1314] generated text
+WHERE: site/next/managers-text.js line 69 (generated)
+TEXT:
+made the playoffs
+
+[NX-1315] generated text
+WHERE: site/next/managers-text.js line 69 (generated)
+TEXT:
+missed the playoffs
+
+[NX-1316] generated text
+WHERE: site/next/managers-text.js line 69 (generated)
+TEXT:
+in progress
+
+[NX-1317] generated text
+WHERE: site/next/managers-text.js line 72 (generated)
+TEXT:
+Club Legends
+
+[NX-1318] generated text
+WHERE: site/next/managers-text.js line 73 (generated)
+TEXT:
+Club WAR on this roster
+
+[NX-1319] generated text
+WHERE: site/next/managers-text.js line 74 (generated)
+TEXT:
+Legends
+
+[NX-1320] generated text
+WHERE: site/next/managers-text.js line 74 (generated)
+TEXT:
+Icons
+
+[NX-1321] generated text
+WHERE: site/next/managers-text.js line 74 (generated)
+TEXT:
+Favorites
+
+[NX-1322] generated text
+WHERE: site/next/managers-text.js line 75 (generated)
+TEXT:
+Legend
+
+[NX-1323] generated text
+WHERE: site/next/managers-text.js line 75 (generated)
+TEXT:
+Icon
+
+[NX-1324] generated text
+WHERE: site/next/managers-text.js line 75 (generated)
+TEXT:
+Favorite
+
+[NX-1325] generated text
+WHERE: site/next/managers-text.js line 76 (generated)
+TEXT:
+None yet
+
+[NX-1326] generated text
+WHERE: site/next/managers-text.js line 77 (generated)
+TEXT:
+${n} ${plural(n, "season", "seasons")}
+
+[NX-1327] generated text
+WHERE: site/next/managers-text.js line 78 (generated)
+TEXT:
+is one elite season from ${tier}
+
+[NX-1328] generated text
+WHERE: site/next/managers-text.js line 79 (generated)
+TEXT:
+A Legend has three seasons here in the top third of the league's starters at his position (two in redraft). An Icon has two great seasons, or a long stay as a solid starter. A Favorite has a long stay with WAR above zero, one elite season in two, or a season with a major honour.
+
+[NX-1329] generated text
+WHERE: site/next/managers-text.js line 82 (generated)
+TEXT:
+In This League
+
+[NX-1330] generated text
+WHERE: site/next/managers-text.js line 83 (generated)
+TEXT:
+Seasons
+
+[NX-1331] generated text
+WHERE: site/next/managers-text.js line 83 (generated)
+TEXT:
+Record
+
+[NX-1332] generated text
+WHERE: site/next/managers-text.js line 83 (generated)
+TEXT:
+Win Percentage
+
+[NX-1333] generated text
+WHERE: site/next/managers-text.js line 83 (generated)
+TEXT:
+Final Places
+
+[NX-1334] generated text
+WHERE: site/next/managers-text.js line 83 (generated)
+TEXT:
+Playoff Appearances
+
+[NX-1335] generated text
+WHERE: site/next/managers-text.js line 84 (generated)
+TEXT:
+Points Difference
+
+[NX-1336] generated text
+WHERE: site/next/managers-text.js line 84 (generated)
+TEXT:
+Last Places
+
+[NX-1337] generated text
+WHERE: site/next/managers-text.js line 84 (generated)
+TEXT:
+Best Player
+
+[NX-1338] generated text
+WHERE: site/next/managers-text.js line 85 (generated)
+TEXT:
+${first === last ? first : `${first} to ${last}`}, ${n} ${plural(n, "season", "seasons")}
+
+[NX-1339] generated text
+WHERE: site/next/managers-text.js line 86 (generated)
+TEXT:
+${war} WAR
+
+[NX-1340] generated text
+WHERE: site/next/managers-text.js line 89 (generated)
+TEXT:
+Opponent
+
+[NX-1341] generated text
+WHERE: site/next/managers-text.js line 89 (generated)
+TEXT:
+Record
+
+[NX-1342] generated text
+WHERE: site/next/managers-text.js line 89 (generated)
+TEXT:
+Playoffs
+
+[NX-1343] generated text
+WHERE: site/next/managers-text.js line 89 (generated)
+TEXT:
+Points Difference
+
+[NX-1344] generated text
+WHERE: site/next/managers-text.js line 89 (generated)
+TEXT:
+Points
+
+[NX-1345] generated text
+WHERE: site/next/managers-text.js line 89 (generated)
+TEXT:
+Last Meeting
+
+[NX-1346] generated text
+WHERE: site/next/managers-text.js line 90 (generated)
+TEXT:
+small sample
+
+[NX-1347] generated text
+WHERE: site/next/managers-text.js line 91 (generated)
+TEXT:
+Rival
+
+[NX-1348] generated text
+WHERE: site/next/managers-text.js line 92 (generated)
+TEXT:
+${word} ${a}–${b}, Week ${week} ${season}
+
+[NX-1349] generated text
+WHERE: site/next/managers-text.js line 93 (generated)
+TEXT:
+${name}: ${diff} points
+
+[NX-1350] generated text
+WHERE: site/next/managers-text.js line 94 (generated)
+TEXT:
+No games on record.
+
+[NX-1351] generated text
+WHERE: site/next/managers-text.js line 95 (generated)
+TEXT:
+Rival
+
+[NX-1352] generated text
+WHERE: site/next/managers-text.js line 96 (generated)
+TEXT:
+${n} ${plural(n, "meeting", "meetings")}
+
+[NX-1353] generated text
+WHERE: site/next/managers-text.js line 97 (generated)
+TEXT:
+${n} of the ${of} ${plural(of, "loss", "losses")} came in the playoffs.
+
+[NX-1354] generated text
+WHERE: site/next/managers-text.js line 98 (generated)
+TEXT:
+${n} of the ${of} ${plural(of, "win", "wins")} came in the playoffs.
+
+[NX-1355] generated text
+WHERE: site/next/managers-text.js line 99 (generated)
+TEXT:
+Next meeting: Week ${week}
+
+[NX-1356] generated text
+WHERE: site/next/managers-text.js line 100 (generated)
+TEXT:
+Opponents
+
+[NX-1357] generated text
+WHERE: site/next/managers-text.js line 101 (generated)
+TEXT:
+Favourite Opponent
+
+[NX-1358] generated text
+WHERE: site/next/managers-text.js line 102 (generated)
+TEXT:
+Toughest Opponent
+
+[NX-1359] generated text
+WHERE: site/next/managers-text.js line 103 (generated)
+TEXT:
+Most Played
+
+[NX-1360] generated text
+WHERE: site/next/managers-text.js line 104 (generated)
+TEXT:
+${n} ${plural(n, "game", "games")}
+
+[NX-1361] generated text
+WHERE: site/next/managers-text.js line 105 (generated)
+TEXT:
+Rival, favourite and toughest need ${n} games against the opponent.
+
 
 ##############################################################################
 # NEWS
 ##############################################################################
 
 [NEWS-01] generated text
-WHERE: site/managers.js line 581 (generated)
+WHERE: site/managers.js line 583 (generated)
 TEXT:
 ${team} and ${opp} finish level at ${score}
 
 [NEWS-02] generated text
-WHERE: site/managers.js line 581 (generated)
+WHERE: site/managers.js line 583 (generated)
 TEXT:
 ${team} beat ${opp} ${score}
 
 [NEWS-03] generated text
-WHERE: site/managers.js line 581 (generated)
+WHERE: site/managers.js line 583 (generated)
 TEXT:
 ${team} fall to ${opp} ${score}
 
 [NEWS-04] generated text
-WHERE: site/managers.js line 582 (generated)
+WHERE: site/managers.js line 584 (generated)
 TEXT:
 ${escapeHtml(f.top_player)} led the way with ${fmt1(f.top_points)} points.
 
 [NEWS-05] generated text
-WHERE: site/managers.js line 587 (generated)
+WHERE: site/managers.js line 589 (generated)
 TEXT:
 Rivalry week goes to ${team}, ${score} over ${opp}
 
 [NEWS-06] generated text
-WHERE: site/managers.js line 587 (generated)
+WHERE: site/managers.js line 589 (generated)
 TEXT:
 ${opp} take rivalry week from ${team}, ${score}
 
 [NEWS-07] generated text
-WHERE: site/managers.js line 590 (generated)
+WHERE: site/managers.js line 592 (generated)
 TEXT:
 Rivalry week is next: ${team} face ${opp}
 
 [NEWS-08] generated text
-WHERE: site/managers.js line 594 (generated)
+WHERE: site/managers.js line 596 (generated)
 TEXT:
 Playoff forecast up ${Math.round(f.change * 100)} to ${pct(f.to)}
 
 [NEWS-09] generated text
-WHERE: site/managers.js line 594 (generated)
+WHERE: site/managers.js line 596 (generated)
 TEXT:
 Playoff forecast down ${Math.round(-f.change * 100)} to ${pct(f.to)}
 
 [NEWS-10] generated text
-WHERE: site/managers.js line 598 (generated)
+WHERE: site/managers.js line 600 (generated)
 TEXT:
 New team high: ${fmt1(f.value)}, #${f.rank} all time in the league
 
 [NEWS-11] generated text
-WHERE: site/managers.js line 598 (generated)
+WHERE: site/managers.js line 600 (generated)
 TEXT:
 New team high: ${fmt1(f.value)}, beating ${fmt1(f.previous)}
 
 [NEWS-12] generated text
-WHERE: site/managers.js line 601 (generated)
+WHERE: site/managers.js line 603 (generated)
 TEXT:
 ${f.length} straight wins for ${team}
 
 [NEWS-13] generated text
-WHERE: site/managers.js line 601 (generated)
+WHERE: site/managers.js line 603 (generated)
 TEXT:
 ${f.length} straight losses for ${team}
 
 [NEWS-14] generated text
-WHERE: site/managers.js line 603 (generated)
+WHERE: site/managers.js line 605 (generated)
 TEXT:
 ${escapeHtml(f.player)} passes +${f.war}.0 WAR for ${team}
 
 [NEWS-15] generated text
-WHERE: site/managers.js line 606 (generated)
+WHERE: site/managers.js line 608 (generated)
 TEXT:
 ${escapeHtml(f.player)} listed as ${escapeHtml(f.status)} (${escapeHtml(String(f.body_part).toLowerCase())})
 
 [NEWS-16] generated text
-WHERE: site/managers.js line 606 (generated)
+WHERE: site/managers.js line 608 (generated)
 TEXT:
 ${escapeHtml(f.player)} listed as ${escapeHtml(f.status)}
 
 [NEWS-17] generated text
-WHERE: site/managers.js line 609 (generated)
+WHERE: site/managers.js line 611 (generated)
 TEXT:
 ${escapeHtml(f.player)} did not practise this week
 
 [NEWS-18] generated text
-WHERE: site/managers.js line 609 (generated)
+WHERE: site/managers.js line 611 (generated)
 TEXT:
 ${escapeHtml(f.player)} limited in practice this week
 
 [NEWS-19] generated text
-WHERE: site/managers.js line 612 (generated)
+WHERE: site/managers.js line 614 (generated)
 TEXT:
 ${escapeHtml(f.player)} moves up to ${escapeHtml(f.depth_pos || "")}${f.to} on the depth chart
 
 [NEWS-20] generated text
-WHERE: site/managers.js line 612 (generated)
+WHERE: site/managers.js line 614 (generated)
 TEXT:
 ${escapeHtml(f.player)} drops to ${escapeHtml(f.depth_pos || "")}${f.to} on the depth chart
 
 [NEWS-21] generated text
-WHERE: site/managers.js line 614 (generated)
+WHERE: site/managers.js line 616 (generated)
 TEXT:
 ${escapeHtml(f.player)} is the ${ordinal(f.rank)} most-added player on Sleeper today
 
 [NEWS-22] generated text
-WHERE: site/managers.js line 617 (generated)
+WHERE: site/managers.js line 619 (generated)
 TEXT:
 Team of the Week: ${escapeHtml(f.players[0])} makes the cut
 
 [NEWS-23] generated text
-WHERE: site/managers.js line 617 (generated)
+WHERE: site/managers.js line 619 (generated)
 TEXT:
 Team of the Week: ${f.players.map(escapeHtml).join(" and ")} make the cut
 
 [NEWS-24] generated text
-WHERE: site/managers.js line 620 (generated)
+WHERE: site/managers.js line 622 (generated)
 TEXT:
 ${team} close their final season in ${ordinal(f.place)} place
 
 [NEWS-25] generated text
-WHERE: site/managers.js line 620 (generated)
+WHERE: site/managers.js line 622 (generated)
 TEXT:
 ${team} close their final season, ${f.season}
 
 [NEWS-26] generated text
-WHERE: site/managers.js line 588 (generated)
+WHERE: site/managers.js line 590 (generated)
 TEXT:
 ${escapeHtml(f.top_player)} led the way with ${fmt1(f.top_points)} points.
 
 [NEWS-27] generated text
-WHERE: site/managers.js line 623 (generated)
+WHERE: site/managers.js line 625 (generated)
 TEXT:
 ${team} trade ${tradeSide(f.gave, f.gave_picks, f.gave_faab)} to ${opp} for ${tradeSide(f.got, f.got_picks, f.got_faab)}
 
 [NEWS-28] generated text
-WHERE: site/managers.js line 626 (generated)
+WHERE: site/managers.js line 628 (generated)
 TEXT:
 ${team} win ${escapeHtml(f.player)} for $${f.bid}; the next bid was $${f.next}
 
 [NEWS-29] generated text
-WHERE: site/managers.js line 626 (generated)
+WHERE: site/managers.js line 628 (generated)
 TEXT:
 ${team} win ${escapeHtml(f.player)} for $${f.bid} with no other bids
 
 [NEWS-30] generated text
-WHERE: site/managers.js line 628 (generated)
+WHERE: site/managers.js line 630 (generated)
 TEXT:
 ${escapeHtml(f.player)}, picked up in week ${f.since}, passes +1.0 WAR for ${team}
 
 [NEWS-31] generated text
-WHERE: site/managers.js line 631 (generated)
+WHERE: site/managers.js line 633 (generated)
 TEXT:
 ${escapeHtml(f.player)}, dropped in week ${f.since}, passes +1.0 WAR for ${escapeHtml(f.team)}
 
 [NEWS-32] generated text
-WHERE: site/managers.js line 631 (generated)
+WHERE: site/managers.js line 633 (generated)
 TEXT:
 ${escapeHtml(f.player)}, dropped in week ${f.since}, passes +1.0 WAR since leaving
 
 [NEWS-33] generated text
-WHERE: site/managers.js line 634 (generated)
+WHERE: site/managers.js line 636 (generated)
 TEXT:
 Lost ${escapeHtml(f.player)} on waiver priority: ${team} and ${escapeHtml(f.winner)} both bid $${f.bid}
 
 [NEWS-34] generated text
-WHERE: site/managers.js line 634 (generated)
+WHERE: site/managers.js line 636 (generated)
 TEXT:
 Outbid on ${escapeHtml(f.player)}: ${team}'s $${f.bid} lost to ${escapeHtml(f.winner)}'s $${f.winning_bid}
 
@@ -8218,101 +8763,101 @@ TEXT:
 Manager pages are not yet available for this league: the site data has not been exported.
 
 [MGR-03] generated text
-WHERE: site/managers.js line 192 (generated)
+WHERE: site/managers.js line 194 (generated)
 TEXT:
 Form, oldest first: ${five.map((r) => WORD[r]).join(", ")}
 
 [MGR-04] generated text
-WHERE: site/managers.js line 307 (generated)
+WHERE: site/managers.js line 309 (generated)
 TEXT:
 No roster is stored for this manager.
 
 [MGR-05] generated text
-WHERE: site/managers.js line 342 (generated)
+WHERE: site/managers.js line 344 (generated)
 TEXT:
 ${escapeHtml(m.name)} founded ${escapeHtml(m.team_name)} in ${m.first}. Since then: ${titles === 1 ? "one title" : `${titles} titles`}, ${trips === 1 ? "one playoff trip" : `${trips} playoff trips`} and a ${record(m.all_time)} regular-season record.
 
 [MGR-06] generated text
-WHERE: site/managers.js line 343 (generated)
+WHERE: site/managers.js line 345 (generated)
 TEXT:
 ${escapeHtml(m.name)} managed in the league from ${m.first} to ${m.last}: ${titles === 1 ? "one title" : `${titles} titles`}, ${trips === 1 ? "one playoff trip" : `${trips} playoff trips`} and a ${record(m.all_time)} regular-season record.
 
 [MGR-07] generated text
-WHERE: site/managers.js line 374 (generated)
+WHERE: site/managers.js line 376 (generated)
 TEXT:
 No finished season yet.
 
 [MGR-08] generated text
-WHERE: site/managers.js line 381 (generated)
+WHERE: site/managers.js line 383 (generated)
 TEXT:
 Final finish each season: ${fin.map((f) => `${f.season} ${ordinal(f.place)}`).join(", ")}
 
 [MGR-09] generated text
-WHERE: site/managers.js line 399 (generated)
+WHERE: site/managers.js line 401 (generated)
 TEXT:
 No games played yet.
 
 [MGR-11] generated text
-WHERE: site/managers.js line 644 (generated)
+WHERE: site/managers.js line 646 (generated)
 TEXT:
 No news yet this season.
 
 [MGR-12] generated text
-WHERE: site/managers.js line 429 (generated)
+WHERE: site/managers.js line 431 (generated)
 TEXT:
 No games played yet.
 
 [MGR-13] generated text
-WHERE: site/managers.js line 332 (generated)
+WHERE: site/managers.js line 334 (generated)
 TEXT:
 Wins above all-play pace
 
 [MGR-14] generated text
-WHERE: site/managers.js line 333 (generated)
+WHERE: site/managers.js line 335 (generated)
 TEXT:
 Points against vs league average
 
 [MGR-15] generated text
-WHERE: site/managers.js line 334 (generated)
+WHERE: site/managers.js line 336 (generated)
 TEXT:
 Points left on bench (all-time)
 
 [MGR-16] generated text
-WHERE: site/managers.js line 409 (generated)
+WHERE: site/managers.js line 411 (generated)
 TEXT:
 Most points in a season
 
 [MGR-17] generated text
-WHERE: site/managers.js line 525 (generated)
+WHERE: site/managers.js line 527 (generated)
 TEXT:
 Most seasons on this team
 
 [MGR-18] generated text
-WHERE: site/managers.js line 526 (generated)
+WHERE: site/managers.js line 528 (generated)
 TEXT:
 The one that got away
 
 [MGR-19] generated text
-WHERE: site/managers.js line 450 (generated)
+WHERE: site/managers.js line 452 (generated)
 TEXT:
 no games yet
 
 [MGR-20] generated text
-WHERE: site/managers.js line 465 (generated)
+WHERE: site/managers.js line 467 (generated)
 TEXT:
 Tied with the next bid and won on waiver priority
 
 [MGR-21] generated text
-WHERE: site/managers.js line 481 (generated)
+WHERE: site/managers.js line 483 (generated)
 TEXT:
 WAR since the trade
 
 [MGR-22] generated text
-WHERE: site/managers.js line 508 (generated)
+WHERE: site/managers.js line 510 (generated)
 TEXT:
 No winning bids yet
 
 [MGR-23] generated text
-WHERE: site/managers.js line 298 (generated)
+WHERE: site/managers.js line 300 (generated)
 TEXT:
 Keeper eligible for next season

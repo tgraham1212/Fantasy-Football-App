@@ -403,12 +403,12 @@ def honours(store: Store, league_key: str) -> dict[str, dict[str, list[str]]]:
 
 # ---- rivals -----------------------------------------------------------------------------------
 
-NEMESIS_MIN_GAMES = 4
+NEMESIS_MIN_GAMES = 5   # owner, 2026-12-08 (manager-history 4.5.7.1): the least games the club page's head-to-head titles need
 
 
 def nemesis(h2h: dict[str, dict]) -> str | None:
-    """The opponent with the worst head-to-head record (lowest win share) over at least 4 games,
-    ties broken by the larger points deficit; None when no opponent has 4 games."""
+    """The opponent with the worst head-to-head record (lowest win share) over at least 5 games,
+    ties broken by the larger points deficit; None when no opponent has 5 games."""
     rows = [(opp, r) for opp, r in h2h.items() if r["games"] >= NEMESIS_MIN_GAMES]
     if not rows:
         return None

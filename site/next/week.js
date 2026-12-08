@@ -15,8 +15,8 @@ import { liveState } from "./timeline.js?v=__BUILD__";
 import { renderGame } from "./week-game.js?v=__BUILD__";
 import { renderRecap } from "./week-recap.js?v=__BUILD__";
 import { renderBracket } from "./week-bracket.js?v=__BUILD__";
-import { fitNames, nameHtml } from "./names.js?v=__BUILD__";
-import { GROUP, groupName, biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, wpaText } from "./week-util.js?v=__BUILD__";
+import { fitNames, managerHtml, nameHtml } from "./names.js?v=__BUILD__";
+import { GROUP, groupName, biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, wpaText } from "./week-util.js?v=__BUILD__";
 
 const WIDE = window.matchMedia("(min-width: 1000px)");
 
@@ -51,7 +51,7 @@ function cardHtml(game, ctx) {
     const s = scoreOf(t, game, kind);
     const leads = t === lead;
     return `<span class="tick" style="background:${teamColour(teamOf, t.roster_id)}"></span>
-      <span class="mgr${leads ? " is-lead" : ""}">${escapeHtml(t.display_name)}</span>
+      ${managerHtml(t.display_name, teamUser(teamOf, t.roster_id), `mgr${leads ? " is-lead" : ""}`)}
       ${showDots ? dots(t) : "<span></span>"}
       <span class="proj" title="${/*copy:NX-53*/"Forecast final score"}">${pre ? "" : fmt(t.mean)}</span>
       <strong class="score${leads ? "" : " is-trail"}">${fmt(s)}</strong>`;
@@ -84,7 +84,7 @@ function cardShell(game, ctx, rows, foot, meta) {
 
 function byeHtml(bye, teamOf) {
   return `<div class="bye-card"><span class="tick" style="background:${teamColour(teamOf, bye.roster_id)}"></span>
-    <span class="mgr">${escapeHtml(bye.display_name)}</span><span class="bye-note">${/*copy:NX-54*/`Seed ${escapeHtml(bye.seed)}, on a bye`}</span></div>`;
+    ${managerHtml(bye.display_name, teamUser(teamOf, bye.roster_id), "mgr")}<span class="bye-note">${/*copy:NX-54*/`Seed ${escapeHtml(bye.seed)}, on a bye`}</span></div>`;
 }
 
 function listHtml(ordered, ctx) {

@@ -9,6 +9,7 @@
    word, not a colour alone (3.9.4.1). */
 
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
+import { managerHtml } from "./names.js?v=__BUILD__";
 import { helpHtml } from "./help.js?v=__BUILD__";
 import { segHtml } from "./list.js?v=__BUILD__";
 import { pillHtml } from "./players-awards.js?v=__BUILD__";
@@ -29,7 +30,7 @@ const kv = (k, v, cls = "") => `<div class="pf-kv${cls ? ` ${cls}` : ""}"><dt>${
 
 export function mgrHtml(ctx, uid) {
   if (!uid) return `<span class="px-mgr is-free"><span class="px-mgr-n">${escapeHtml(T.freeAgent)}</span></span>`;
-  return `<span class="px-mgr"><span class="px-tick" style="background:${ctx.colourOf(uid)}" aria-hidden="true"></span><span class="px-mgr-n">${escapeHtml(ctx.nameOf(uid))}</span></span>`;
+  return `<span class="px-mgr"><span class="px-tick" style="background:${ctx.colourOf(uid)}" aria-hidden="true"></span>${managerHtml(ctx.nameOf(uid), uid, "px-mgr-n")}</span>`;
 }
 
 export function ageOf(birth, today) {

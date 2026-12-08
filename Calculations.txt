@@ -619,7 +619,12 @@ Formula:
   points left on bench = sum over seasons of (Sleeper potential points - actual points)
   rival: the config pair's other roster in the manager's latest season; without a rivals
     block, the nemesis = the opponent with the lowest head-to-head win share over at least
-    4 games (ties: the larger points deficit)
+    5 games (ties: the larger points deficit); 4 games until 2026-12-08
+  head-to-head titles (the /next/ club page): win rate = (wins + 0.5 x ties) / games;
+    favourite opponent = the highest win rate and toughest opponent = the lowest, among
+    opponents met 5 or more times (ties: the larger and the smaller points difference);
+    most played = the most games, every tied opponent named; fewer than 5 games is a
+    small sample
   rivalry week record: W-L-T in each season's rivalry week against the rival roster
   form: the last five results of the current season, oldest first
   move windows (from weekly matchup rosters): added = consecutive weeks on the team;
@@ -1341,15 +1346,18 @@ Assumptions and decisions:
 ================================================================
 31. WAR BY ROSTER AND CLUB SCORE
 ================================================================
-Code:          src/ffapp/roster_war.py (roster_war, meaningful_games, tier_of, roster_war_export), using
-               weekly_war, roster_weeks, started_weeks, roster_owners and bracket_places from
-               src/ffapp/managers.py; written by python -m ffapp build (src/ffapp/export.py);
-               cutoffs checked with tools/club_tiers_analysis.py
+Code:          src/ffapp/roster_war.py (roster_war, meaningful_games, roster_war_export; the tiers:
+               starting_spots, position_ranks, honours_of, season_marks, tier_by_seasons, one_step,
+               set_tiers), using weekly_war, roster_weeks, started_weeks, roster_owners and
+               bracket_places from src/ffapp/managers.py; written by python -m ffapp build
+               (src/ffapp/export.py) after the awards file, which the tiers read; tier rules
+               checked with tools/club_tiers_analysis.py
 Data sources:  The WAR files (section 16, data/war/<league>/<season>.json: each Player's weekly win
                probability and the season replacement level), the weekly matchup rosters (players and
-               starters) and the stored brackets in data/leagues/<league>/<season>/. Written to
+               starters) and the stored brackets in data/leagues/<league>/<season>/; for the
+               tiers, the season awards (section 32) and the league's lineup slots. Written to
                site/data/<league>/roster-war.json (derived, not committed).
-Depends on:    8, 16, 19, 21
+Depends on:    8, 16, 19, 21, 32
 Formula:
   weekly WAR      war[s, w, p] = p_win(s, w, p) - p_win(replacement of p's position)   (section 16)
   roster credit   credit[m, s, p] = sum of war[s, w, p] over weeks w with p in m's matchup roster
@@ -1370,10 +1378,27 @@ Formula:
                     credit[m, s, p] + 0.5 x share[m, s, p]
                     + bonus(place) x share[m, s, p] x starts[m, s, p],  bonus = 1.5 / 1.0 / 0.5
                       for 1st / 2nd / 3rd, 0 otherwise
-  tier            Legend if club >= L, else Icon if club >= I, else Favorite if club >= F
-                    dynasty  L = 6.0, I = 3.0, F = 1.5
-                    redraft  L = 4.0, I = 2.5, F = 1.5
-                  DEF and K: a club score, never a tier
+  tier (since 2026-12-08, counted by seasons; the club score no longer sets it)
+    starting spots  spots[pos] = the league's lineup slots at pos x its teams, flex slots left
+                    out (QB 12, RB 24, WR 24, TE 12 in both leagues)
+    rank[s, p]      p's rank at his position by season WAR in season s (1 = best)
+    counted season  share[m, s, p] >= 0.5
+    solid season    counted, credit[m, s, p] > 0 and rank[s, p] <= spots[pos]
+    elite season    counted, and (credit > 0 and rank[s, p] <= floor(spots[pos] / 3): top 4 QB and
+                    TE, top 8 RB and WR) or an All-Fantasy First or Second Team place or MVP
+                    credited to m in s (section 32, finished seasons)
+    great season    counted, and elite, or MVP, First Team or Championship MVP credited to m,
+                    or place[m, s, p] = 1 with starts[m, s, p] >= 0.5 (a title as a starter)
+    major honour    counted, and MVP, First Team or Championship MVP credited to m
+    long stay       counted seasons >= 4 (dynasty), >= 3 (redraft)
+    Legend          counted >= 3 and elite >= 3 (dynasty); counted >= 3 and elite >= 2 (redraft)
+    Icon            great >= 2; or a long stay with solid >= 2 and roster WAR >= 1.5 (dynasty),
+                    1.0 (redraft)
+    Favorite        a long stay with roster WAR > 0; or counted >= 2 and elite >= 1; or a season
+                    with a major honour
+    the tier is the highest one met; DEF and K: a club score, never a tier
+    one step        the higher tier the pair would reach with one more counted season that is
+                    solid, elite and great, its roster WAR unchanged; none when the tier stays
   titles of p     the seasons with place[m, s, p] = 1, with that Manager
   Manager totals  sum of credit (and started) per season and over all seasons, also by position
 In plain English:
@@ -1382,9 +1407,14 @@ In plain English:
   Managers, and weeks he sat unrostered are his free-agent share. The club score asks how much a
   Player meant to one Manager: the WAR he earned there, half a point for each full season with the
   club (less for part of one), and a bonus for a 1st, 2nd or 3rd place season, which only counts in
-  full for a Player who was there all year and started. Example: Jahmyr Gibbs with Gixxersean1 in
+  full for a Player who was there all year and started. Example: Jahmyr Gibbs with Sean in
   dynasty, 8.36 WAR over four seasons with two titles and a 3rd place, scores 13.4, the league's
   highest.
+  The tiers ask a different question, season by season. A Legend is jersey retirement level: three
+  seasons with the club in the top third of the league's starters at his position. An Icon either
+  stayed a long time as a good starter or had two great seasons (elite, a major honour, or a title
+  he started for). A Favorite stayed a long time around average, or has one elite season in two,
+  or one season with a major honour. One MVP season makes a Favorite, not an Icon.
 Assumptions and decisions:
   - A week on the roster in any slot is the main credit (owner, 2026-11-29), the same weeks as the
     move windows and Best Player All-Time (sections 19 and 21); started WAR is stored beside it.
@@ -1392,10 +1422,19 @@ Assumptions and decisions:
   - Place bonus halved from 3 / 2 / 1 and scaled by season share and started share (owner,
     2026-11-29, after a sensitivity analysis): with a flat bonus, places made up about 37% of the
     top scores and a final-week pickup collected the full 3 points.
-  - Cutoffs per league, chosen 2026-11-29 from tools/club_tiers_analysis.py: dynasty keeps Players
-    for years, so its scores run about twice as high (top 13.4 against redraft's 7.0). The cutoffs
-    give each league about two Legends per Manager (dynasty 27 Legends, 51 Icons, 74 Favorites;
-    redraft 26, 55, 115). Review them yearly as seasons accumulate.
+  - Tiers counted by seasons (owner, 2026-12-08, from tools/club_tiers_analysis.py, rule set B):
+    one club score cannot tell five average seasons from two great ones. Until then the tier was
+    the highest club score cutoff reached (dynasty 6.0 / 3.0 / 1.5, redraft 4.0 / 2.5 / 1.5,
+    chosen 2026-11-29), which gave dynasty 29 Legends, 49 Icons and 73 Favorites and redraft 26,
+    57 and 112. The season rules give TIERCOUNTS. Legends are meant to be rare.
+  - Elite is the top third of the starting spots, not a flat rank or a flat WAR (owner,
+    2026-12-08): a flat number is unfair to tight ends.
+  - A long stay above zero WAR is a Favorite and never an Icon by itself; the one-elite-season
+    route to Favorite needs two counted seasons (owner, 2026-12-08).
+  - The rank is by the Player's whole season WAR, wherever he earned it; the positive roster WAR
+    test keeps a Player who earned it elsewhere from counting here.
+  - The season in progress counts by its rank so far; its honours count once the season is final.
+    Review the rules yearly as seasons accumulate.
   - Regular-season WAR only, as in section 16; playoff weeks count only toward the season share.
 
 

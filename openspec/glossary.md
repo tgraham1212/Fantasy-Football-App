@@ -38,6 +38,18 @@ Style is APA, with title case for titles and headings.
 - **Floor:** the score a Player beats in four weeks out of five: the 20th percentile of his points in the weeks he played in a season.
 - **Ceiling:** the score a Player reaches in one week out of five: the 80th percentile of his points in the weeks he played in a season.
 - **Consistency:** a Player's spread divided by his points per game in a season. Smaller is steadier; it compares Players who score at different levels.
+- **Club score:** how much a Player meant to one Manager, as one number: roster WAR, plus half a point a full season, plus a bonus for a 1st, 2nd or 3rd place season (`Calculations.txt`, section 31).
+- **Counted season:** a season in which a Player was on a Manager's roster for at least half of the team's meaningful games.
+- **Solid season:** a counted season with positive roster WAR and a rank at the position inside the league's starting spots.
+- **Elite season:** a counted season with positive roster WAR and a rank in the top third of the starting spots at the position (top 4 quarterbacks and tight ends, top 8 running backs and wide receivers), or with an All-Fantasy place or MVP.
+- **Great season:** an elite season, or one with MVP, a First Team place or Championship MVP, or a title won as a starter.
+- **Legend:** the highest club tier: at least three seasons with a Manager, three of them elite (two in redraft).
+- **Icon:** the second club tier: two great seasons with a Manager, or a long stay as a solid Player.
+- **Favorite:** the third club tier: a long stay with roster WAR above zero, two seasons with one of them elite, or one season with a major honour.
+- **Club page:** a Manager's own page on the Managers tab of `/next/`: a top bar in the Manager's colour and the tabs Overview and Head to Head.
+- **Wall:** the Managers tab's landing view: a card for each current Manager in standings order, and former Managers below in grey.
+- **Small sample:** a head-to-head pairing with fewer than 5 games; it is shown muted and cannot make a rival, a favourite opponent or a toughest opponent.
+- **Rival:** the Manager set as a rival in the league configuration, or else the nemesis: the opponent with the worst head-to-head record over at least 5 games.
 - **Tier:** a rating's percentile in words: Elite (90th and above), Strong (70th), Average (40th), Weak (15th), Poor (below the 15th).
 - **Journey:** every recorded event of one Player in one league, oldest first: the trade of the pick that drafted him, his draft pick, keeper seasons, claims, pickups, drops, trades, honours and titles.
 - **Stint:** a run of consecutive stored weeks on one Manager's roster. Every stint in a journey begins with an event.

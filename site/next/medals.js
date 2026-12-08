@@ -7,6 +7,10 @@
    own colour. Inside the metal each honour has its own enamel field and motif, so a medal is never told
    apart by colour alone; its name is the element's accessible name, set by the caller.
 
+   The Toilet Bowl (manager-club-page 4.16.3.3; board R15-ClubPage, drawing A, the owner's pick of
+   2026-12-08) is a Manager's medal, not a Player's: a bowl on a porcelain coin, so it is never taken for
+   a title.
+
    The colours are drawn from the site's hues (gold 85, silver 250, the position and better/worse hues)
    and are part of the artwork: they are not text and carry no meaning that the motif does not. */
 
@@ -36,6 +40,8 @@ const MOTIF = {
   all_rookie: glyph("R"),
   comeback: `<path d="M12.4 2c.8 4 5.8 6 5.8 11.2a6.2 6.2 0 0 1-12.4 0c0-2.2 1-3.8 2.2-4.8 0 2.2.9 3.2 2 3.2 0-3.2 1.2-6 2.4-9.6z"/><path d="M12 13.4c1.6 1.4 2.4 2.6 2.4 4a2.4 2.4 0 0 1-4.8 0c0-1.4.8-2.6 2.4-4z" fill="var(--cut)"/>`,
   improved: `<path d="M3 17.5l6-6 4 4 6.4-7.4" ${S} stroke-width="2.6"/><path d="M14.4 5.2h6.8V12z"/>`,
+  /* a cistern and a bowl, side on */
+  toilet_bowl: `<rect x="4.6" y="3" width="5.2" height="9.4" rx="1.2"/><path d="M8.6 11h11c0 4.4-2.8 7-6.6 7.6V21H7.6v-3.6c-.8-1.8-.2-4.4 1-6.4z"/>`,
   twelfth_man: `<path d="M8.4 2.8L3 5.8l2 4.4 2.2-1V21h9.6V9.2l2.2 1 2-4.4-5.4-3a3.6 3.6 0 0 1-7.2 0z"/><text x="12" y="17" text-anchor="middle" font-size="8.4" font-weight="700" font-family="Atkinson Hyperlegible, Arial, sans-serif" fill="var(--cut)">12</text>`,
 };
 
@@ -52,6 +58,7 @@ export const MEDALS = {
   comeback: ["tertiary", "coin", metal(50, 0.14), deep(30, 0.1, 0.3), "oklch(.90 .12 75)"],
   improved: ["tertiary", "coin", metal(245, 0.12), deep(255, 0.1, 0.3), "oklch(.95 .04 245)"],
   twelfth_man: ["tertiary", "coin", metal(305, 0.11), deep(300, 0.1, 0.3), "oklch(.95 .03 305)"],
+  toilet_bowl: ["tertiary", "coin", metal(70, 0.045), deep(55, 0.07, 0.3), "oklch(.95 .02 80)"],
 };
 
 const SHIELD = "M24 2.5l18 6.2v13.6c0 11-7.6 18.6-18 23.2C13.6 40.9 6 33.3 6 22.3V8.7z";

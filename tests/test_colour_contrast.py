@@ -222,6 +222,8 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     *(("ink-on-deep", f"mgr-h{n}-deep") for n in range(1, 7)),
     ("ink-on-light", "pct-low"), ("ink-on-light", "neutral"), ("ink-on-light", "better-3"),  # Compare's bubbles: the value on the bar's colour (3.9.16.8)
     ("worse-2", "page"), ("gold", "card"), ("gold", "ink-on-light"),  # the Unlucky pill's cross, the six-picks note, the kept-this-season mark
+    # the club page (manager-club-page 4.16.4.5.1, 4.16.3.2): injured reserve and taxi slots, the tabs not built yet
+    ("worse-1", "slot-ir"), ("gold", "slot-tx"), ("neutral", "page"),
 )
 NEXT_EXEMPT = {
     "rule": "decorative dividers and chip outlines next to text",

@@ -19,7 +19,7 @@ const pct = (p) => `${Math.round(p * 100)}%`;
 const at = (p) => `${(p * 100).toFixed(1)}%`;
 
 function who(user, ctx) {
-  return `<span class="who"><span class="who-dot" style="background:${ctx.colourOf(user)}"></span>${escapeHtml(ctx.nameOf(user))}</span>`;
+  return `<span class="who"><span class="who-dot" style="background:${ctx.colourOf(user)}"></span>${escapeHtml(ctx.nameOf(user))}</span>`;   /* plain: the rows are one picture (role="img"), which cannot hold a link */
 }
 
 export function movementChart(rows, ctx, opts = {}) {

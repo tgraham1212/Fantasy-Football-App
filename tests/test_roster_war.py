@@ -2,11 +2,12 @@
 
 import pytest
 
-from ffapp.roster_war import TIER_CUTOFFS, SeasonInfo, meaningful_games, roster_war, roster_war_export, tier_of
+from ffapp.roster_war import (TIER_RULES, SeasonInfo, honours_of, meaningful_games, one_step, roster_war, roster_war_export, season_marks, set_tiers,
+                              starting_spots, tier_by_seasons)
 from ffapp.store import SeasonData, write_json
 from ffapp.war import war_path
 
-CUTOFFS = {"legend": 8.0, "icon": 4.0, "favorite": 2.0}
+DYN, RED = TIER_RULES["dynasty"], TIER_RULES["redraft"]
 WEEKS = list(range(1, 15))
 
 
@@ -29,7 +30,7 @@ def _merge(*parts):
 
 
 def _run(seasons, war, held, started=None):
-    return roster_war(seasons, war, held, started or {}, {"A": "Ann", "B": "Bo", "C": "Cy"}, CUTOFFS)
+    return roster_war(seasons, war, held, started or {}, {"A": "Ann", "B": "Bo", "C": "Cy"})
 
 
 def _pair(body, uid, pid):
@@ -105,7 +106,7 @@ def test_club_score():
     assert row["club_score"] == pytest.approx(4.2 + 1.5 + 1.5)
 
     assert row["placings"] == {"1": 1, "2": 0, "3": 0}
-    assert row["tier"] == "icon"
+    assert row["tier"] is None      # the score sets no tier; set_tiers counts seasons (3.3.9.6.1)
 
 
 def _league(playoff_type):
@@ -134,21 +135,119 @@ def test_season_share_is_prorated():
     war = {("2025", w, "rb"): 0.0 for w in range(8, 15)}
     held = _held("u3", "2025", "rb", range(8, 18))
     seasons = {"2025": _info({"rb": {"name": "R", "position": "RB", "war": 0.0}}, consolation)}
-    row = _pair(roster_war(seasons, war, held, {}, {}, CUTOFFS), "u3", "rb")
+    row = _pair(roster_war(seasons, war, held, {}, {}), "u3", "rb")
     assert (row["seasons"]["2025"]["games"], row["seasons"]["2025"]["team_games"]) == (10, 17)
     assert row["club_score"] == pytest.approx(0.5 * 10 / 17, abs=0.01)
 
 
+def _counts(counted=0, solid=0, elite=0, great=None, major=0):
+    return {"counted": counted, "solid": solid, "elite": elite, "great": elite if great is None else great, "major": major}
+
+
+def _credit(games=14, team_games=14, war=0.5, rank=None, place=None, weeks=14, starts=14):
+    return {"games": games, "team_games": team_games, "war": war, "rank": rank, "place": place, "weeks": weeks, "starts": starts}
+
+
 def test_club_tiers():
-    assert [tier_of(s, "WR", CUTOFFS) for s in (8.0, 7.99, 4.0, 3.99, 2.0, 1.99)] == ["legend", "icon", "icon", "favorite", "favorite", None]
+    # the club score no longer sets a tier: two elite seasons in dynasty make an Icon, whatever the score
+    assert tier_by_seasons(_counts(counted=2, solid=2, elite=2), 9.0, DYN) == "icon"
+    assert tier_by_seasons(_counts(counted=5, solid=5, elite=3), 2.0, DYN) == "legend"      # the highest rule met
+    assert tier_by_seasons(_counts(counted=4, solid=2, elite=1), 1.6, DYN) == "icon"        # meets Icon and Favorite
+    assert tier_by_seasons(_counts(counted=1), 0.4, DYN) is None                            # one season, no elite, no honour
+
+
+def test_counted_seasons():
+    assert not season_marks(_credit(games=6, team_games=15), 24, set())["counted"]
+    assert season_marks(_credit(games=8, team_games=15), 24, set())["counted"]
+    assert not season_marks(_credit(games=0, team_games=0), 24, set())["counted"]
+    # an elite rank in a season that is not counted is not an elite season
+    assert not season_marks(_credit(games=6, team_games=15, rank=1), 24, set())["elite"]
+
+
+def test_elite_and_solid_seasons():
+    assert starting_spots(["QB", "RB", "RB", "WR", "WR", "TE", "FLEX", "FLEX", "BN", "BN"], 12) == {"QB": 12, "RB": 24, "WR": 24, "TE": 12}
+    eighth, ninth = season_marks(_credit(rank=8), 24, set()), season_marks(_credit(rank=9), 24, set())
+    assert (eighth["elite"], eighth["solid"]) == (True, True) and (ninth["elite"], ninth["solid"]) == (False, True)
+    te = season_marks(_credit(rank=5), 12, set())
+    assert (te["elite"], te["solid"]) == (False, True)
+    assert not season_marks(_credit(rank=25), 24, set())["solid"]
+    negative = season_marks(_credit(rank=3, war=-0.1), 24, set())          # a top rank earned elsewhere
+    assert (negative["elite"], negative["solid"]) == (False, False)
+    assert season_marks(_credit(rank=30), 24, {"second_team"})["elite"] and season_marks(_credit(rank=30), 24, {"mvp"})["elite"]
+    assert not season_marks(_credit(rank=30), 24, {"championship_mvp"})["elite"]
+
+
+def test_great_seasons():
+    both = season_marks(_credit(rank=1), 24, {"mvp", "first_team"})
+    assert both["great"] and both["major"]                                  # one season, however many honours
+    assert season_marks(_credit(rank=30), 24, {"championship_mvp"})["great"]
+    assert season_marks(_credit(rank=30, place=1), 24, set())["great"]      # a title as a starter
+    assert not season_marks(_credit(rank=30, place=1, starts=6), 24, set())["great"]   # a title from the bench
+    assert not season_marks(_credit(rank=30, place=2), 24, set())["great"]
+    awards = {"seasons": {
+        "2024": {"status": "final", "player": {"mvp": {"leaders": [{"id": "p", "manager": "A"}, {"id": "q", "manager": "B"}]},
+                                              "all_fantasy": {"first": [{"id": "p", "manager": "A"}], "second": [{"id": "r", "manager": "B"}]}},
+                 "playoff": {"championship": {"status": "final", "id": "s", "manager": "A"}}},
+        "2025": {"status": "provisional", "player": {"mvp": {"leaders": [{"id": "p", "manager": "A"}]}}}}}
+    assert honours_of(awards) == {("A", "p", "2024"): {"mvp", "first_team"}, ("B", "r", "2024"): {"second_team"}, ("A", "s", "2024"): {"championship_mvp"}}
+
+
+def test_legend_rule():
+    assert tier_by_seasons(_counts(counted=3, solid=3, elite=3), 4.0, DYN) == "legend"
+    assert tier_by_seasons(_counts(counted=5, solid=5, elite=2), 4.0, DYN) == "icon"        # two elite seasons in five
+    assert tier_by_seasons(_counts(counted=3, solid=3, elite=2), 4.0, RED) == "legend"
+    assert tier_by_seasons(_counts(counted=2, solid=2, elite=2), 4.0, RED) == "icon"        # two counted seasons
+
+
+def test_icon_rule():
+    assert tier_by_seasons(_counts(counted=2, great=2), 0.2, DYN) == "icon"                 # two great seasons
+    assert tier_by_seasons(_counts(counted=4, solid=2), 1.5, DYN) == "icon"                 # a long stay as a good Player
+    assert tier_by_seasons(_counts(counted=3, solid=2), 1.5, DYN) is None                   # three seasons is not a long stay in dynasty
+    assert tier_by_seasons(_counts(counted=3, solid=2), 1.0, RED) == "icon"
+    assert tier_by_seasons(_counts(counted=1, elite=1, major=1), 2.0, DYN) == "favorite"    # one MVP season
+    assert tier_by_seasons(_counts(counted=5, solid=2), 0.31, DYN) == "favorite"            # a long stay just above zero
+
+
+def test_favorite_rule():
+    assert tier_by_seasons(_counts(counted=5), 0.31, DYN) == "favorite"                     # five seasons around average
+    assert tier_by_seasons(_counts(counted=5), -0.2, DYN) is None
+    assert tier_by_seasons(_counts(counted=2, elite=1), -0.2, DYN) == "favorite"            # two seasons, one elite
+    assert tier_by_seasons(_counts(counted=1, elite=1), 1.0, DYN) is None
+    assert tier_by_seasons(_counts(counted=1, great=1, major=1), 0.1, DYN) == "favorite"    # Championship MVP
+    assert tier_by_seasons(_counts(counted=1, great=1), 0.4, DYN) is None                   # a title only
+
+
+def test_one_step_from_a_tier():
+    icon = _counts(counted=4, solid=4, elite=2)
+    assert tier_by_seasons(icon, 3.0, DYN) == "icon" and one_step(icon, 3.0, "icon", DYN) == "legend"
+    assert one_step(_counts(counted=5, solid=2, elite=0), 2.0, "icon", DYN) is None         # an Icon far from Legend
+    assert one_step(_counts(counted=1, elite=1, major=1), 1.0, "favorite", DYN) == "icon"
+    assert one_step(_counts(counted=3, solid=3, elite=3), 4.0, "legend", DYN) is None
+    assert one_step(_counts(counted=1), 0.2, None, DYN) == "favorite"
+
+
+def test_set_tiers_reads_ranks_and_honours():
+    players = {"wr": {"name": "Wide", "position": "WR", "war": 2.0}} | {f"w{i}": {"name": f"W{i}", "position": "WR", "war": 3.0 + i} for i in range(8)}
+    seasons = {s: _info(players, {"A": WEEKS}) for s in ("2023", "2024", "2025")}
+    war = {(s, w, "wr"): 2.0 / 14 for s in seasons for w in WEEKS}
+    held = _merge(*[_held("A", s, "wr", WEEKS) for s in seasons])
+    body = _run(seasons, war, held)
+    row = _pair(body, "A", "wr")
+    assert row["tier"] is None and row["seasons"]["2024"]["rank"] == 9 and body["tiers"] == {"rules": DYN, "spots": {"QB": 12, "RB": 24, "WR": 24, "TE": 12}}
+    set_tiers(body, None)
+    assert row["tier_counts"] == {"counted": 3, "solid": 3, "elite": 0, "great": 0} and row["tier"] is None and row["next_tier"] == "icon"   # a fourth season would be a long stay
+    all_fantasy = {"status": "final", "player": {"all_fantasy": {"second": [{"id": "wr", "manager": "A"}]}}}
+    set_tiers(body, {"seasons": {"2023": all_fantasy, "2024": all_fantasy}})
+    assert row["tier_counts"]["elite"] == 2 and row["tier"] == "icon" and row["next_tier"] == "legend"
+    assert row["seasons"]["2023"]["marks"] == ["counted", "solid", "elite", "great"] and row["seasons"]["2025"]["marks"] == ["counted", "solid"]
 
 
 def test_def_and_k_have_no_tier():
-    assert tier_of(9.0, "DEF", CUTOFFS) is None and tier_of(9.0, "K", CUTOFFS) is None
     war = {("2025", w, "def"): 9.0 / 14 for w in WEEKS}
-    body = _run({"2025": _info({"def": {"name": "Broncos", "position": "DEF", "war": 9.0}})}, war, _held("A", "2025", "def", WEEKS))
+    body = _run({"2025": _info({"def": {"name": "Broncos", "position": "DEF", "war": 9.0}}, {"A": WEEKS})}, war, _held("A", "2025", "def", WEEKS))
+    set_tiers(body, {"seasons": {"2025": {"status": "final", "player": {"mvp": {"leaders": [{"id": "def", "manager": "A"}]}}}}})
     row = _pair(body, "A", "def")
-    assert row["club_score"] == pytest.approx(9.0) and row["tier"] is None
+    assert row["club_score"] == pytest.approx(9.5) and row["tier"] is None and row["next_tier"] is None
 
 
 def _seed_war(store):
@@ -170,7 +269,7 @@ def test_export_covers_every_war_season(seeded_store):
     body = roster_war_export(seeded_store, "dynasty")
     assert body["seasons"] == sorted(str(s) for s in seasons)
     assert set(body["through_week"]) == set(body["seasons"])
-    assert body["tiers"] == {"legend": 6.0, "icon": 3.0, "favorite": 1.5} == TIER_CUTOFFS["dynasty"]
+    assert body["tiers"]["rules"] == TIER_RULES["dynasty"] and set(body["tiers"]["spots"]) == {"QB", "RB", "WR", "TE"}
     assert body["managers"]
 
 

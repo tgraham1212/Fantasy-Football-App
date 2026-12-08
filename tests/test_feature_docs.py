@@ -58,6 +58,12 @@ FEATURE_DOCS = {
         "diagram": "tools/player_awards_diagram.py",
         "code": ("src/ffapp/awards.py", "src/ffapp/bios.py", "tools/awards_analysis.py", "tests/test_awards.py", "tests/test_bios.py"),
     },
+    "manager-club-page.md": {
+        "diagram": "tools/manager_club_page_diagram.py",
+        "code": ("site/next/managers.html", "site/next/managers.js", "site/next/managers-wall.js", "site/next/managers-overview.js", "site/next/managers-h2h.js",
+                 "site/next/managers-text.js", "site/next/managers.css", "tests/layout/test_next_managers.py", "tests/layout/managers_states.py",
+                 "tests/layout/test_next_manager_links.py"),
+    },
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",
         "code": ("src/ffapp/roster_war.py", "tools/club_tiers_analysis.py", "tests/test_roster_war.py"),

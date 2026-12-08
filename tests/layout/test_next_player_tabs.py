@@ -118,7 +118,7 @@ def test_journey_unrecorded_change(open_page):
     first = rows_of(page, "[data-jevent]")[0]
     event = profile(opening)["journey"][0]
     assert event["k"] == "opening" and "On the opening roster of" in first and name_of()[event["m"]] in first and "no record of the move is stored" in first
-    assert first.startswith("Start of 2022") and page.locator("[data-jevent='opening'] a").count() == 0
+    assert first.startswith("Start of 2022") and page.locator("[data-jevent='opening'] a:not(.mg-link)").count() == 0      # no link to a move; the Manager's name links to the club page
     takeover = with_journey(lambda e: e["k"] == "takeover")
     event = next(e for e in profile(takeover)["journey"] if e["k"] == "takeover")
     page = open_player(open_page, takeover, "&tab=journey")

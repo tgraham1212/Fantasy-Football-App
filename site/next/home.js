@@ -19,8 +19,8 @@ import { movementChart } from "./movement.js?v=__BUILD__";
 import { recordWatch } from "./home-watch.js?v=__BUILD__";
 import { storyText, TAG_TEXT } from "./recap-text.js?v=__BUILD__";
 import { T, STORY, RECAP, SEASON, WATCH_TAG, watchText, bubbleTitle, plusLine } from "./home-text.js?v=__BUILD__";
-import { GROUP, groupName, biggestSwing, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour } from "./week-util.js?v=__BUILD__";
-import { nameHtml } from "./names.js?v=__BUILD__";
+import { GROUP, groupName, biggestSwing, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser } from "./week-util.js?v=__BUILD__";
+import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
 
 const BUBBLE = [0.15, 0.85];          // Playoff Forecast range of a bubble team (2.14.5)
 const STORY_ROWS = 4;
@@ -86,7 +86,7 @@ function gameCard(g, ctx, n, kind) {
   const [a, b] = g.teams;
   const lead = a.win_prob >= 0.5 ? a : b;
   const pLead = lead === a ? a.win_prob : 1 - a.win_prob;
-  const rows = [a, b].map((t) => `<span class="hc-name${t === lead ? " is-lead" : ""}"><span class="tick" style="background:${teamColour(ctx.teamOf, t.roster_id)}"></span>${escapeHtml(t.display_name)}</span>
+  const rows = [a, b].map((t) => `<span class="hc-name${t === lead ? " is-lead" : ""}"><span class="tick" style="background:${teamColour(ctx.teamOf, t.roster_id)}"></span>${managerHtml(t.display_name, teamUser(ctx.teamOf, t.roster_id))}</span>
     <strong class="hc-score${t === lead ? "" : " is-trail"}">${fmt(scoreOf(t, g, kind))}</strong>`).join("");
   const sw = biggestSwing(g);
   const swing = sw && sw.points != null ? T.swing(sw.name, sw.points, sw.wpa) : "";
@@ -111,7 +111,7 @@ function matchupCard(g, ctx, n) {
   const [a, b] = g.teams;
   const rows = [[a, a.win_prob], [b, 1 - a.win_prob]].map(([t, p]) => {
     const s = stakeOf(ctx, t.roster_id, n);
-    return `<span class="hc-name is-lead"><span class="tick" style="background:${teamColour(ctx.teamOf, t.roster_id)}"></span>${escapeHtml(t.display_name)}</span>
+    return `<span class="hc-name is-lead"><span class="tick" style="background:${teamColour(ctx.teamOf, t.roster_id)}"></span>${managerHtml(t.display_name, teamUser(ctx.teamOf, t.roster_id))}</span>
       <strong class="hc-score">${pct(p)}</strong>${s ? `<span class="hc-stake">${escapeHtml(T.stakes(s.win, s.loss))}</span>` : ""}`;
   }).join("");
   return `<a class="home-card is-matchup" href="${gameHref(n, g.key)}" data-key="${escapeHtml(g.key)}" aria-label="${escapeHtml(`${a.display_name} ${pct(a.win_prob)}, ${b.display_name} ${pct(1 - a.win_prob)}`)}">
@@ -221,7 +221,7 @@ function bubbleStory(ctx, week) {
       else if (!isPreKickoff(m.g)) { state = mine > theirs ? STORY.leading : mine < theirs ? STORY.trailing : STORY.level; tone = mine > theirs ? "is-better" : mine < theirs ? "is-worse" : ""; }
       line = isPreKickoff(m.g) ? STORY.beforeLine(m.opp.display_name, m.p) : STORY.scoreLine(mine, theirs, m.opp.display_name, m.p);
     }
-    return `<div class="story-row" data-roster="${t.roster_id}"><span class="story-who"><span class="who-dot" style="background:${ctx.colourOf(t.user_id)}"></span>${escapeHtml(t.display_name)}, ${pct(t.playoffs)}</span>
+    return `<div class="story-row" data-roster="${t.roster_id}"><span class="story-who"><span class="who-dot" style="background:${ctx.colourOf(t.user_id)}"></span>${managerHtml(t.display_name, t.user_id)}, ${pct(t.playoffs)}</span>
       <span class="story-state ${tone}">${escapeHtml(state)}</span><span class="story-line">${escapeHtml(line)}</span></div>`;
   }).join("");
   return story("bubble", bubbleTitle(rows.length), html);
@@ -262,7 +262,7 @@ function nextGamesStory(ctx, week) {
   if (!rows.length) return "";
   const html = rows.map(({ t }) => {
     const m = gameOf(week, t.roster_id);
-    return `<div class="story-row" data-roster="${t.roster_id}"><span class="story-who"><span class="who-dot" style="background:${ctx.colourOf(t.user_id)}"></span>${escapeHtml(t.display_name)}, ${pct(t.playoffs)}</span>
+    return `<div class="story-row" data-roster="${t.roster_id}"><span class="story-who"><span class="who-dot" style="background:${ctx.colourOf(t.user_id)}"></span>${managerHtml(t.display_name, t.user_id)}, ${pct(t.playoffs)}</span>
       <span class="story-state"></span><span class="story-line">${m ? escapeHtml(STORY.beforeLine(m.opp.display_name, m.p)) : ""}</span></div>`;
   }).join("");
   return story("next", STORY.nextTitle, html);

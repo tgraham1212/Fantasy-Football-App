@@ -96,7 +96,8 @@ def account_id(account: str, league: str = "dynasty") -> str:
     """The Sleeper user id of an account name."""
     managers = json.loads((Path(__file__).resolve().parents[2] / "site" / "data" / league / "managers.json").read_text(encoding="utf-8"))["managers"]
     return next(m["user_id"] for m in managers if m.get("sleeper_name") == account)
-RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: the former Manager card on History (history-page 4.14.5)
+CLUB_MANAGER = "780972667925991424"    # the club page of the layout check: a dynasty Manager with titles, a rival, IR and taxi slots
+RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: a former Manager (the Record Book's Manager filter; the grey club page)
 TRADE = "878107333237170176"           # Trades tab: the Sep 21, 2022 dynasty trade (the longest tree)
 TRADE_UID = "785995674914312192"       # alwaysflexin, whose side of it has the tree
 REDRAFT_TRADE = "891498445729611776"   # a redraft trade: the panel has no Tree view
@@ -144,6 +145,14 @@ def _player(state="now", ready=None):
     def setup(page):
         from tests.layout.player_states import install_player  # imports this module, so loaded late
         install_player(page, state, ready=ready)
+    return setup
+
+
+def _managers(state="now", ready=None):
+    """The Managers tab in one of its states (manager-club-page 4.16; tests/layout/managers_states.py)."""
+    def setup(page):
+        from tests.layout.managers_states import install_managers  # imports this module, so loaded late
+        install_managers(page, state, ready=ready)
     return setup
 
 
@@ -197,7 +206,12 @@ VIEWS = {
     "next-home": View("next-home", f"next/index.html?league={LEAGUE}"),
     "next-week": View("next-week", f"next/week.html?league={LEAGUE}"),
     "next-season": View("next-season", f"next/season.html?league={LEAGUE}"),
-    "next-managers": View("next-managers", f"next/managers.html?league={LEAGUE}"),
+    # Managers (manager-club-page 4.16): the wall, a club page's two tabs, a former Manager, an unknown Manager
+    "next-managers": View("next-managers", f"next/managers.html?league={LEAGUE}", _managers()),
+    "next-manager": View("next-manager", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}", _managers()),
+    "next-manager-h2h": View("next-manager-h2h", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=h2h", _managers()),
+    "next-manager-former": View("next-manager-former", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}", _managers()),
+    "next-manager-unknown": View("next-manager-unknown", f"next/managers.html?league={LEAGUE}&manager=nobody", _managers(ready="body[data-managers-ready='unknown']")),
     # Players (players-page 3.8): the hub, Positions, an earlier final season, redraft, a league with no hub files
     "next-players": View("next-players", f"next/players.html?league={LEAGUE}", _players()),
     "next-players-positions": View("next-players-positions", f"next/players.html?league={LEAGUE}&tab=positions", _players()),
@@ -229,11 +243,10 @@ VIEWS = {
     "next-season-preseason": View("next-season-preseason", f"next/season.html?league={LEAGUE}", _season("preseason")),
     "next-season-playoffs": View("next-season-playoffs", f"next/season.html?league={LEAGUE}", _season("playoffs")),
     "next-season-past": View("next-season-past", f"next/season.html?league={LEAGUE}&season=2024"),
-    # History (history-page 4.14): Overview, the Record Book (teams and Players), the former Manager card
+    # History (history-page 4.14): Overview, the Record Book (teams and Players)
     "next-history-dynasty": View("next-history-dynasty", f"next/history.html?league={LEAGUE}"),
     "next-history-records": View("next-history-records", f"next/history.html?league={LEAGUE}&tab=records"),
     "next-history-players": View("next-history-players", f"next/history.html?league={LEAGUE}&tab=records&kind=players&mgr={RETIRED_ID}"),
-    "next-history-card": View("next-history-card", f"next/history.html?league={LEAGUE}&manager={RETIRED_ID}"),
     # History's Trades tab (history-page 4.14.9): the tab, redraft, one trade, the longest tree, How Trades Are Scored
     "next-history-trades": View("next-history-trades", f"next/history.html?league={LEAGUE}&tab=trades"),
     "next-history-trades-redraft": View("next-history-trades-redraft", "next/history.html?league=redraft&tab=trades"),
@@ -251,12 +264,13 @@ VIEWS = {
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
               "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
               "next-home-offseason", "next-season-preseason", "next-season-playoffs", "next-season-past",
-              "next-history-dynasty", "next-history-records", "next-history-players", "next-history-card",
+              "next-history-dynasty", "next-history-records", "next-history-players",
               "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored",
               "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded",
               "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata",
               "next-player", "next-player-log", "next-player-defence", "next-player-unknown",
-              "next-player-journey", "next-player-against", "next-player-compare")
+              "next-player-journey", "next-player-against", "next-player-compare",
+              "next-manager", "next-manager-h2h", "next-manager-former", "next-manager-unknown")
 
 
 def _bench_group(page, relay, ctx):
@@ -712,13 +726,12 @@ CONTROLS: tuple[Control, ...] = (
     Control("next season schedule link", "next-season", "a.sn-link"),
     Control("next season movement chart", "next-season", ".sn-pre .move-row"),
     Control("next season bracket", "next-season-past", ".sn-summary .bracket-game"),
-    Control("next season former link", "next-season-past", "a.sn-former"),
+    Control("next season club page link", "next-season-past", "a.sn-hist"),
     Control("next recap record link", "next-week-final", "a.record-link"),
-    # History (history-page 4.14): sub-tabs, record links, former Manager names and their card, Record Book filters
+    # History (history-page 4.14): sub-tabs, record links, Record Book filters
     Control("next history sub-tab", "next-history-dynasty", "a.hx-tab"),
     Control("next history champion row", "next-history-dynasty", "button.hc-open"),
     Control("next history standings row", "next-history-dynasty", ".hs-tog button"),
-    Control("next history former link", "next-history-dynasty", "a.hx-former"),
     Control("next history record cards", "next-history-dynasty", "a.hr-card"),
     Control("next history record book link", "next-history-dynasty", "a.hx-link"),
     Control("next history record filter", "next-history-records", ".rb-seg button"),
@@ -779,6 +792,17 @@ CONTROLS: tuple[Control, ...] = (
     Control("next players current site link", "next-players-nodata", "a.px-link"),
     Control("next Player name links", "next-players", "a.nm-link"),
     # the Player profile (player-profile 3.9)
+    # Managers (manager-club-page 4.16): the wall's cards, the club page's tabs, picker and link cards, Head to Head rows
+    Control("next managers wall cards", "next-managers", "a.mw-card"),
+    Control("next manager tabs", "next-manager", ".mg-tabs a.px-tab"),
+    Control("next manager picker", "next-manager", "#mg-pick select[data-filter]"),
+    Control("next manager all Managers link", "next-manager", "a.mg-all"),
+    Control("next manager game cards", "next-manager", "a.mt-game"),
+    Control("next manager Club Legends explanation", "next-manager", ".mg-main button.tx-help"),
+    Control("next manager head to head rows", "next-manager-h2h", "summary.mh-sum"),
+    Control("next manager next meeting link", "next-manager-h2h", ".mv-next a.px-link"),
+    Control("next manager wall link", "next-manager-unknown", "#mg-empty a.px-link"),
+    Control("next Manager name links", "next-season", "a.mg-link"),
     Control("next player tabs", "next-player", ".pf-tabs a.px-tab"),
     Control("next player season picker", "next-player", ".pf-main select[data-filter]"),
     Control("next player find a Player", "next-player", "#pf-q"),

@@ -119,7 +119,7 @@ def test_all_time_standings(open_page):
     assert f"{round(top['diff']):,}" in row.locator(".hs-diff").inner_text()
     first_former = page.locator(f".hs-row[data-user='{former[0]['user']}']")
     assert "is-divider" in first_former.get_attribute("class") and first_former.locator(".hs-rank").inner_text() == ""
-    assert first_former.locator("a.hx-former").count() == 1
+    assert first_former.locator("a.hx-name.is-former.mg-link").count() == 1
 
 
 def test_shared_ranks(open_page):
@@ -149,21 +149,23 @@ def test_most_titles(open_page):
     assert rows.first.locator(".ht-dot").count() == top["value"]
 
 
-def test_former_manager_card(open_page):
-    """4.14.5: the address opens a former Manager's card; Escape closes it, the address follows."""
-    page = open_history(open_page, f"&manager={RETIRED_ID}")
-    dlg = page.locator("#hx-dialog")
-    assert dlg.evaluate("d => d.open")
-    s = next(x for x in records()["standings"] if x["user"] == RETIRED_ID)
-    text = dlg.inner_text()
-    assert name_of()[RETIRED_ID] in text and f"{s['record']['wins']}–{s['record']['losses']}" in text and f"{s['pct'] * 100:.1f}%" in text
-    page.keyboard.press("Escape")
-    assert not dlg.evaluate("d => d.open") and "manager=" not in page.url
-    link = page.locator(f"a.hx-former[data-manager='{RETIRED_ID}']")
-    link.click()
-    assert dlg.evaluate("d => d.open") and f"manager={RETIRED_ID}" in page.url
-    page.locator("#hx-dialog .hx-close").click()
-    assert page.evaluate("document.activeElement.dataset.manager") == RETIRED_ID, "focus back on the name"
+def test_former_manager_address(open_page):
+    """4.14.5: the former Manager card's address opens that Manager's club page in the shown league."""
+    uid = "795789754338783232"                                              # held a dynasty roster in 2022 only
+    page, _ = open_page(f"next/history.html?league={LEAGUE}&manager={uid}", WIDE)
+    page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-overview']", state="attached", timeout=15000)
+    assert "managers.html" in page.url and f"league={LEAGUE}" in page.url and f"manager={uid}" in page.url
+    assert "is-former" in page.locator("#mg-club").get_attribute("class")
+    shown = dict(page.eval_on_selector_all("[data-card='summary'] .ms-kv", "els => els.map((e) => [e.querySelector('dt').innerText.trim(), e.querySelector('dd').innerText.trim()])"))
+    assert (shown["Seasons"], shown["Record"], shown["Win Percentage"]) == ("2022, 1 season", "6–8", "42.9%")
+    page.go_back()                                                          # the old address is replaced, not stacked
+    page.wait_for_timeout(300)
+    assert "history.html" not in page.url or "manager=" not in page.url
+    # History no longer holds the card: a former Manager's name there links to the club page
+    page = open_history(open_page)
+    link = page.locator(f".hs-row[data-user='{RETIRED_ID}'] a.mg-link")
+    assert link.count() == 1 and link.get_attribute("href") == f"managers.html?league={LEAGUE}&manager={RETIRED_ID}" and "is-former" in link.get_attribute("class")
+    assert page.locator("#hx-dialog").evaluate("d => d.open") is False and page.locator(".hk-facts").count() == 0
 
 
 # -- Record Book --------------------------------------------------------------------------------------------------

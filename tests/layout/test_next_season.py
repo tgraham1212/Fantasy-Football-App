@@ -24,7 +24,7 @@ def open_season(open_page, state: str = "regular", width: int = WIDE, query: str
 
 
 def pct(p: float) -> str:
-    return f"{round(p * 100)}%"
+    return f"{int(p * 100 + 0.5)}%"      # halves round up, as the page's Math.round
 
 
 def names() -> dict[str, str]:
@@ -337,17 +337,19 @@ def test_season_records(open_page):
 
 
 def test_former_managers(open_page):
-    """1.6.14: a Manager no longer in the league is grey, the name linking to their History card."""
+    """1.6.14: a Manager no longer in the league is grey, the name linking to their club page."""
     page, _, _ = open_season(open_page, "past", query="&season=2022")
     managers = read(f"{LEAGUE}/schedule.json")["managers"]
     former = [u for u in read(f"{LEAGUE}/schedule.json")["seasons"]["2022"]["ranks"] if not managers[u["user"]]["current"]]
     assert former, "2022 has a former Manager"
     row = page.locator(f"#sn-standings tr[data-user='{former[0]['user']}']")
     assert "--mgr-former" in row.locator(".sn-mgr-static .tick").get_attribute("style")
-    link = row.locator(".sn-mgr-static a.sn-former")
-    assert link.count() == 1 and f"manager={former[0]['user']}" in link.get_attribute("href") and link.get_attribute("href").startswith("history.html?")
+    link = row.locator(".sn-mgr-static a.sn-former.mg-link")
+    assert link.count() == 1 and link.get_attribute("href") == f"managers.html?league={LEAGUE}&manager={former[0]['user']}"
+    assert link.evaluate("e => getComputedStyle(e).color") == page.evaluate("(() => { const s = document.createElement('span'); s.style.color = 'var(--muted)'; document.body.appendChild(s); const c = getComputedStyle(s).color; s.remove(); return c; })()")
     current = [u for u in read(f"{LEAGUE}/schedule.json")["seasons"]["2022"]["ranks"] if managers[u["user"]]["current"]]
-    assert page.locator(f"#sn-standings tr[data-user='{current[0]['user']}'] a.sn-former").count() == 0, "current Managers stay plain"
+    now = page.locator(f"#sn-standings tr[data-user='{current[0]['user']}'] .sn-mgr-static a.mg-link")
+    assert now.count() == 1 and "sn-former" not in now.get_attribute("class"), "a current Manager links too (9.9.11), in the normal colour"
 
 
 # -- widths and updates ---------------------------------------------------------------------------------
