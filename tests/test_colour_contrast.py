@@ -207,7 +207,7 @@ NEXT_CSS = ROOT / "site" / "next" / "tokens.css"
 NEXT_SURFACES = ("page", "card", "raised")
 NEXT_TEXT = ("ink", "ink-2", "muted", "better-1", "better-2", "worse-1", "worse-2", "gold", "silver", "bronze", "live", "focus")
 NEXT_LINE_SURFACES = ("page", "card")
-NEXT_LINES = ("better-3", "worse-3", "neutral", "focus", "prob-4", "prob-5")  # chart marks, focus ring; Manager colours added below
+NEXT_LINES = ("better-3", "worse-3", "neutral", "focus", "prob-4", "prob-5", "pct-low")  # chart marks, focus ring; Manager colours added below
 NEXT_TEXT_ON_FILLS = (  # (text, fill)
     ("ink-on-light", "better-2"),  # the current week chip
     ("ink", "better-wash"), ("ink", "bar"), ("muted", "bar"), ("ink", "playoff-wash"), ("muted", "playoff-wash"),
@@ -220,6 +220,7 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     # the draft board's Manager band (4.14.10.1): dark text on the light and former colours, white on the deep ones
     *(("ink-on-light", f"mgr-h{n}-light") for n in range(1, 7)), ("ink-on-light", "mgr-former"),
     *(("ink-on-deep", f"mgr-h{n}-deep") for n in range(1, 7)),
+    ("ink-on-light", "pct-low"), ("ink-on-light", "neutral"), ("ink-on-light", "better-3"),  # Compare's bubbles: the value on the bar's colour (3.9.16.8)
     ("worse-2", "page"), ("gold", "card"), ("gold", "ink-on-light"),  # the Unlucky pill's cross, the six-picks note, the kept-this-season mark
 )
 NEXT_EXEMPT = {
@@ -268,3 +269,23 @@ def test_next_check_names_site_tokens_and_ratio():
     muted = re.search(r"--muted: oklch\([^)]*\)", css).group(0)
     found = next_problems(css.replace(muted, "--muted: oklch(.58 .01 60)", 1))
     assert any(p.startswith("/next/ dark: --muted on --card is 4.1") for p in found), found
+
+
+def test_compare_percentile_bars():
+    """player-profile 3.9.16.8: Compare mixes its bar colour in OKLab from --pct-low (percentile 0) through --neutral
+    (50) to --better-3 (100). At every step the bubble's dark text keeps 4.5:1 on it and the bar keeps 3:1 on its track."""
+    import math
+
+    css = NEXT_CSS.read_text(encoding="utf-8")
+    lch = {name: (float(L), float(C), float(h)) for name, L, C, h in re.findall(r"--([a-z0-9-]+):\s*oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)", css)}
+    hexes = next_token_hexes(css)
+    lab = lambda L, C, h: (L, C * math.cos(math.radians(h)), C * math.sin(math.radians(h)))
+    mid = lab(*lch["neutral"])
+    assert "color-mix(in oklab, var(--better-3) var(--k), var(--neutral))" in (ROOT / "site" / "next" / "player.css").read_text(encoding="utf-8")
+    for end in ("pct-low", "better-3"):
+        far = lab(*lch[end])
+        for share in range(0, 101, 10):
+            L, a, b = (m + (f - m) * share / 100 for m, f in zip(mid, far))
+            colour = to_hex(L, math.hypot(a, b), math.degrees(math.atan2(b, a)) % 360)
+            assert contrast(hexes["ink-on-light"], colour) >= TEXT_RATIO, (end, share, colour)
+            assert contrast(colour, hexes["raised"]) >= NON_TEXT_RATIO, (end, share, colour)

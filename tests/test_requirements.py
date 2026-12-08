@@ -311,6 +311,16 @@ def test_renamed_requirement_replaces_its_old_heading(tmp_path):
     assert not [f for f in findings(root) if "duplicate ID" in f]
 
 
+def test_requirement_removed_by_an_active_change_is_dropped(tmp_path):
+    """A requirement an active change removes is no longer checked, so its test can go in the same change;
+    the archive takes it out of the main spec."""
+    root = make_root(tmp_path, {"a": [req("1.1 Kept", traces="1"), req("1.2 Cut", traces="1")]})
+    delta = root / "openspec" / "changes" / "c" / "specs" / "a" / "spec.md"
+    delta.parent.mkdir(parents=True)
+    delta.write_text("\n".join(["## REMOVED Requirements", "", "### Requirement: 1.2 Cut", "**Reason:** built.", "**Migration:** none.", ""]), encoding="utf-8")
+    assert [r.heading for r in model.load(root) if r.spec == "a"] == ["1.1 Kept"]
+
+
 def test_requirement_changes_are_tracked_by_block(tmp_path):
     """GitHistory follows each requirement's own block: an edit to one requirement, or a new one, dates
     only that requirement, wherever it sits; an edit elsewhere in the file leaves the others alone,

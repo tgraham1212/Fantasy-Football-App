@@ -15,7 +15,8 @@ import pytest
 
 from tests.layout.conftest import engine_cases
 from tests.layout.controls import LEAGUE
-from tests.layout.player_states import (defence, few_games, id_of, injured_quarterback, install_player, names, profile, running_back, two_managers)
+from tests.layout.player_states import (defence, few_games, id_of, injured_quarterback, install_player, longest_journey, names, never_started, profile, running_back,
+                                        two_managers)
 from tests.layout.players_states import hub, hub_index, name_of
 from tests.layout.textfit import assert_clear, assert_inside, assert_whole, measure
 
@@ -60,6 +61,14 @@ def test_profile_page(open_page):
     assert page.locator("#pf-tabs a[aria-current='page']").inner_text() == "Profile"
     assert set(page.eval_on_selector_all("#pf-profile [data-card]", "els => els.map((e) => e.dataset.card)")) == {"details", "ratings", "summary", "nfl", "health", "stats"}
     assert page.locator(".tab-link[aria-current]").inner_text().strip() == "Players" and page.locator(".placeholder").count() == 0
+    # five tabs, each a link that opens its own pane (next-players-c)
+    assert texts(page, "#pf-tabs a.px-tab") == ["Profile", "Game Log", "League Journey", "Against Managers", "Compare"] and page.locator("#pf-tabs .px-tab:not(a)").count() == 0
+    for tab, pane, card_name in (("journey", "pf-journey", "journey"), ("against", "pf-against", "against"), ("compare", "pf-compare", "compare"), ("log", "pf-log", "log"), ("profile", "pf-profile", "ratings")):
+        page.click(f"#pf-tabs a[data-ptab='{tab}']")
+        page.wait_for_selector(f"#{pane} [data-card='{card_name}']")
+        assert page.locator("#pf-tabs a[aria-current='page']").get_attribute("data-ptab") == tab
+        shown = page.eval_on_selector_all("#pf-profile, #pf-log, #pf-journey, #pf-against, #pf-compare", "els => els.filter((e) => !e.hidden).map((e) => e.id)")
+        assert shown == [pane] and (f"tab={tab}" in page.url) == (tab != "profile")
 
 
 def test_profile_address(open_page):
@@ -80,6 +89,18 @@ def test_profile_address(open_page):
     page.go_back()
     page.wait_for_timeout(300)
     assert page.locator("[data-weeks='regular']").get_attribute("aria-pressed") == "true" or "tab=log" in page.url
+    # a comparison: the picked Player's place in vs= is his column, and a reload returns to it
+    receiver = next(n for n in names() if n["position"] == "WR" and current() in profile(n["id"])["seasons"])
+    page = open_player(open_page, pid, "&tab=compare")
+    page.fill("[data-cfind='right']", receiver["name"])
+    page.locator(f"#cp-found-right [data-cpick='{receiver['id']}']").click()
+    page.wait_for_selector(f"[data-chead='right'][data-cid='{receiver['id']}']")
+    assert "tab=compare" in page.url and page.url.replace("%2C", ",").endswith(f"vs=,{receiver['id']}")
+    page.reload()
+    page.wait_for_selector(f"[data-chead='right'][data-cid='{receiver['id']}']")
+    assert page.locator("[data-chead='left'].is-open").count() == 1
+    page = open_player(open_page, pid, "&tab=against&sort=usual")
+    assert page.locator("th[aria-sort='descending'] button").get_attribute("data-asort") == "usual"
 
 
 def test_unknown_player(open_page):
@@ -90,18 +111,6 @@ def test_unknown_player(open_page):
         assert "No Player with that address" in page.locator("#pf-empty").inner_text()
         assert page.locator("#pf-empty a").get_attribute("href").startswith("players.html") and page.locator("[data-card]:visible").count() == 0
         assert page.locator("#pf-page").is_hidden() and page.locator("h1").inner_text() == "Player Not Found"
-
-
-def test_tabs_to_come(open_page):
-    """3.9.13: the three later tabs are shown greyed out, are not links and change nothing."""
-    page = open_player(open_page, running_back())
-    assert [t.split(",")[0] for t in texts(page, "#pf-tabs .px-tab")] == ["Profile", "Game Log", "League Journey", "Against Managers", "Compare"]
-    soon = page.locator("#pf-tabs .px-tab.is-soon")
-    assert soon.count() == 3 and page.locator("#pf-tabs a.px-tab").count() == 2
-    assert soon.evaluate_all("els => els.every((e) => e.tagName === 'SPAN' && e.getAttribute('aria-disabled') === 'true' && e.tabIndex < 0)")
-    before = page.url
-    soon.first.click(force=True)
-    assert page.url == before and page.locator("#pf-tabs a[aria-current='page']").inner_text() == "Profile"
 
 
 # -- top bar ---------------------------------------------------------------------------------------------------------------
@@ -575,6 +584,14 @@ def test_profile_on_a_phone(open_page):
 FIT_CASES = [(e, w) for e, w in engine_cases()]
 
 
+def _fit(page, where: str) -> None:
+    found = measure(page)
+    assert_inside(found, where)
+    assert_clear(found, where)
+    assert_whole(found, where)
+    assert found["over"] == 0, f"{found['over']} texts marked data-fit=\"over\", {where}"
+
+
 @pytest.mark.parametrize("engine,width", FIT_CASES, indirect=["engine"])
 def test_profile_text_fit(open_page, engine, width):
     """3.9.12: at every standard width, with the stored data for four Players and with the longest stored values and
@@ -595,10 +612,31 @@ def test_profile_text_fit(open_page, engine, width):
                 check(measure(page), where)
             page.click("[data-pview='seasons']")
         page.wait_for_timeout(150)
-        found = measure(page)
-        where = f"Player {pid}{' Game Log' if query else ''}, {state} at {width} px in {engine}{' with the wide font' if state == 'longest' else ''}"
-        assert_inside(found, where)
-        assert_clear(found, where)
-        assert_whole(found, where)
-        assert found["over"] == 0, f"{found['over']} texts marked data-fit=\"over\", {where}"
+        _fit(page, f"Player {pid}{' Game Log' if query else ''}, {state} at {width} px in {engine}{' with the wide font' if state == 'longest' else ''}")
+        page.close()
+
+
+def _later_tab_cases():
+    """The League Journey, Against Managers and Compare tabs (next-players-c design.md, decision 9)."""
+    back = running_back()
+    others = [n["id"] for n in names() if n["position"] in ("RB", "WR") and n["id"] != back and (profile(n["id"])["seasons"].get(current()) or {"pct": None})["pct"]][:2]
+    trio = f"&tab=compare&vs={others[0]},{others[1]}"
+    return [(back, "now", "&tab=journey", LEAGUE), (back, "now", "&tab=against", LEAGUE), (back, "now", trio, LEAGUE), (back, "now", "&tab=compare", LEAGUE),
+            (back, "now", f"&tab=compare&vs={few_games()},{back}", LEAGUE), (longest_journey(), "now", "&tab=journey", "redraft"), (never_started(), "now", "&tab=against", LEAGUE),
+            (back, "longest", "&tab=journey", LEAGUE), (back, "longest", "&tab=against", LEAGUE), (back, "longest", trio, LEAGUE), (longest_journey(), "longest", "&tab=journey", "redraft")]
+
+
+@pytest.mark.parametrize("engine,width", FIT_CASES, indirect=["engine"])
+def test_profile_tabs_text_fit(open_page, engine, width):
+    """3.9.12 over the three later tabs: the stored data, the busiest journey, and the longest stored values with
+    the wider font; rows that open are measured open."""
+    for pid, state, query, league in _later_tab_cases():
+        page = open_player(open_page, pid, query, width, state, wide=state == "longest", league=league)
+        if "compare" in query:
+            page.wait_for_selector("body[data-compare-ready='true']", state="attached")
+        if "against" in query:
+            for opener in page.locator("details[data-against] > summary, button[data-arow]").all()[:2]:
+                opener.click()
+        page.wait_for_timeout(150)
+        _fit(page, f"Player {pid} ({league}) {query}, {state} at {width} px in {engine}{' with the wide font' if state == 'longest' else ''}")
         page.close()

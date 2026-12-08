@@ -55,8 +55,8 @@ function nowText(me) {
 
 /* -- top bar (3.9.2 to 3.9.2.3) --------------------------------------------------------------------------- */
 
-const SILHOUETTE = `<svg class="pf-ph" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="36" r="17"/><path d="M12 96c0-22 16-34 36-34s36 12 36 34z"/></svg>`;
-const photoUrl = (me) => (me.position === "DEF" ? `https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(String(me.team || "").toLowerCase())}.png`
+export const SILHOUETTE = `<svg class="pf-ph" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="36" r="17"/><path d="M12 96c0-22 16-34 36-34s36 12 36 34z"/></svg>`;
+export const photoUrl = (me) => (me.position === "DEF" ? `https://sleepercdn.com/images/team_logos/nfl/${encodeURIComponent(String(me.team || "").toLowerCase())}.png`
   : `https://sleepercdn.com/content/nfl/players/thumb/${encodeURIComponent(me.id)}.jpg`);
 
 export function topHtml(ctx) {

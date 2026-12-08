@@ -254,10 +254,10 @@ The Players tab is described in full in [players-hub.md](players-hub.md); the re
 
 ## Player Profile and Name Links
 
-Each Player has a page at `/next/player.html?id=<Player>`, described in full in [player-profile.md](player-profile.md); the requirements are in the `player-profile` spec (3.9 and below) and the boards are R11-PlayerProfile and PH-Players. The Players tab stays lit while it is open.
+Each Player has a page at `/next/player.html?id=<Player>`, described in full in [player-profile.md](player-profile.md); the requirements are in the `player-profile` spec (3.9 and below) and the boards are R11-PlayerProfile, R13-ProfileTabs and PH-Players. The Players tab stays lit while it is open.
 
-- **Tabs:** Profile (six cards) and Game Log, with League Journey, Against Managers and Compare shown greyed out until they are built. The address holds `id`, `tab`, `season` and `weeks`.
-- **Data:** the Player's own file (`site/data/<league>/players/p/<id>.json`), the hub index (Manager names and colours) and the league's name list (Find a Player).
+- **Tabs:** Profile (six cards), Game Log, League Journey, Against Managers and Compare, drawn by `player-cards.js`, `player-log.js`, `player-journey.js`, `player-against.js` and `player-compare.js`. The address holds `id`, `tab`, `season`, `weeks`, `sort` and `vs`.
+- **Data:** the Player's own file (`site/data/<league>/players/p/<id>.json`), the hub index (Manager names and colours), the league's name list (Find a Player and Compare's search) and, on Compare, the file of each picked Player.
 - **Name links (9.9.10):** `site/next/names.js` draws every Player's name. A page passes the Player's id as the fourth argument of `nameHtml`; the module then turns the name into a link to the profile once it is in the page, at 700 px and wider. On a phone names stay plain text. Inside a card that is itself a link the name stays plain text that opens the profile on a click or tap. Names inside sentences are not links.
 - **Photos** load from Sleeper's image server in the visitor's browser; a drawn placeholder shows when one does not load.
 

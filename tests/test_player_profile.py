@@ -2,7 +2,7 @@
 
 import pytest
 
-from ffapp.player_profile import (NFL_STATS, STAT_COLUMNS, floor_ceiling_consistency, health_state, honours_of, percentile, profile_export,
+from ffapp.player_profile import (NFL_STATS, STAT_COLUMNS, compare_percentiles, floor_ceiling_consistency, health_state, honours_of, percentile, profile_export,
                                   quantile, season_leads, season_ratings, season_rows, season_stat_ranks, sentence_facts, tier_of)
 from ffapp.players_hub import hub_export
 from tests.test_players_hub import _seed
@@ -133,6 +133,20 @@ def test_season_leads():
     assert season_leads("RB", {"points": 0.0, "war": -0.2}, {"points": 0.0, "war": -0.2}, 8) == []
 
 
+def test_compare_percentiles():
+    """3.9.11.11: season points and each stat total against the position's pool of 6 or more weeks played, the lowest
+    highest where fewer is better; position rank takes the WAR percentile; none outside the pool."""
+    cols = STAT_COLUMNS["QB"]
+    pool = {"points": [100.0, 200.0, 300.0, 400.0], "cols": {k: [1.0, 2.0, 3.0, 4.0] for k in cols}}
+    got = compare_percentiles("QB", 300.0, [4.0 if k != "pass_int" else 1.0 for k in cols], pool, 75.0)
+    assert got["points"] == 75.0 and got["pos_rank"] == 75.0 and len(got["cols"]) == len(cols)
+    assert got["cols"][cols.index("pass_yd")] == 100.0 and got["cols"][cols.index("pass_int")] == 100.0      # the fewest interceptions rank highest
+    worst = compare_percentiles("QB", 100.0, [1.0 if k != "pass_int" else 4.0 for k in cols], pool, 25.0)
+    assert worst["points"] == 25.0 and worst["cols"][cols.index("pass_int")] == 25.0
+    assert compare_percentiles("QB", 500.0, [9.0] * len(cols), pool, None) is None                           # under 6 weeks played: no percentile
+    assert compare_percentiles("QB", 500.0, [9.0] * len(cols), None, 50.0) is None
+
+
 def _profiles(store, config):
     _seed(store)
     hub = hub_export(store, config, "dynasty")
@@ -147,7 +161,7 @@ def test_profile_files(seeded_store, dynasty_config):
     assert set(got["files"]) == ids and [n["id"] for n in got["names"]] and {n["id"] for n in got["names"]} == ids
     assert got["names"] == sorted(got["names"], key=lambda n: (n["name"].lower(), n["id"])) and set(got["names"][0]) == {"id", "name", "position", "team"}
     one = next(iter(got["files"].values()))
-    assert {"id", "name", "position", "team", "bio", "manager", "team_name", "now", "acquired", "since", "club", "draft", "honours", "career_war", "columns", "seasons", "current", "league_key"} == set(one)
+    assert {"id", "name", "position", "team", "bio", "manager", "team_name", "now", "acquired", "since", "club", "draft", "honours", "career_war", "columns", "seasons", "current", "league_key", "journey", "against"} == set(one)
     assert one["columns"] == list(STAT_COLUMNS["RB"])
     for season, s in one["seasons"].items():
         row = next(p for p in hub["files"][season]["players"] if p["id"] == one["id"])
@@ -155,6 +169,7 @@ def test_profile_files(seeded_store, dynasty_config):
         assert s["facts"] and set(s["ratings"]["rows"]) >= {"ppg", "floor", "ceiling", "consistency", "war", "weeks"}
         assert isinstance(s["leads"], list) and "ppg" not in s["leads"]                             # one week played: no points-per-game lead
         assert s["ratings"]["rows"]["ppg"]["p"] is None                                             # one week played: no percentile
+        assert s["pct"] is None                                                                   # and none for Compare (3.9.11.11)
     assert one["career_war"] == pytest.approx(sum(s["war"] for s in one["seasons"].values()), abs=0.01)
 
 

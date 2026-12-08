@@ -1567,7 +1567,7 @@ Assumptions and decisions:
 ================================================================
 Code:          src/ffapp/player_profile.py (quantile, floor_ceiling_consistency, percentile, tier_of,
                season_ratings, stat_value, season_stat_ranks, health_state, sentence_facts,
-               honours_of, season_rows, profile_export); written by python -m ffapp build
+               honours_of, season_rows, compare_percentiles, profile_export); written by python -m ffapp build
                (src/ffapp/export.py)
 Data sources:  The hub files (section 33: each Player's weekly points, points per game, spread, WAR,
                MVP score and season WPA), the stored WAR records (section 16), the stored weekly
@@ -1593,6 +1593,11 @@ Formula:
                     pool with a value), to 0.1; for consistency, at or above his. None for a
                     Player with under 6 weeks played
   tier            Elite at 90 and above, Strong from 70, Average from 40, Weak from 15, Poor below
+  compare         for the Compare tab, the same percentile against the same rating pool for season
+    percentiles     points and for each stat column's season total (for interceptions thrown and
+                    points allowed, at or above his); position rank takes his WAR percentile,
+                    since the rank at a position is by WAR. None for a Player with under 6 weeks
+                    played
   NFL number      a game: season total / games; a count: season total; a rate: one total over
                     another. A rate needs a base: completion % and yards per attempt 50 pass
                     attempts, yards per carry 20 carries, yards per reception and per target
@@ -1663,3 +1668,73 @@ Assumptions and decisions:
   - Honours count finished seasons only; a race in progress is not an honour.
   - Career WAR is the sum of his season WAR over the league's stored seasons.
 
+
+================================================================
+35. PLAYER JOURNEY AND RECORD AGAINST MANAGERS
+================================================================
+Code:          src/ffapp/player_journey.py (transaction_events, draft_events, pick_events,
+               honour_events, stints_of, unrecorded_events, league_journeys, journey_of,
+               league_against, against_of); called by src/ffapp/player_profile.py
+               (profile_export); checked on the built files by tools/player_profile_check.py
+Data sources:  The stored Sleeper transactions (data/leagues/<league>/<season>/transactions:
+               claims, pickups, drops, trades, failed claims and bids), the stored drafts (start
+               time), the stored matchups (who held and who started each Player each week, his
+               points, and each team's score), the stored brackets, and the build's exports of
+               the draft (section 25: picks, keepers, grades), the trades (section 28: each
+               traded pick and the Player it became) and the awards (section 32). Written into
+               each Player's file (section 34) as "journey" and "against".
+Depends on:    19, 23, 25, 28, 32, 33, 34
+Formula:
+  event           one for each: trade of the pick that later drafted him; draft pick; keeper
+                    choice; won waiver claim; free agent pickup; drop outside a trade; trade;
+                    award or All-League place; title
+  other bidders   for a won claim: the rosters with a failed claim for the same Player in the
+                    same waiver run (the same status_updated time), the winner left out
+  order           by season; within a season: moves dated before the draft's start time, then
+                    the draft and keepers, then the season's moves by week and time, then the
+                    season's honours
+  stint           a run of consecutive stored weeks on one Manager's matchup roster
+  stint start     explained by an event of that Manager that puts him on the roster: a draft
+                    pick or keeper choice of that season (for a stint that starts in the
+                    season's first stored week), or a claim, pickup or trade dated from the
+                    stored week before the stint up to one week after its first week
+  unrecorded      a stint start with no such event gets one: "opening" in the league's first
+    change          stored week; "takeover" when the stint starts a season on a roster that
+                    another Manager held the season before and he was on it; "joined"
+                    otherwise. A stint that ends before the latest stored week with no drop by
+                    its Manager and no trade from him gets "left". Where the roster's new
+                    Manager dropped or traded him before a week was played, a "takeover" is
+                    written in place of "left"
+  redraft         in a league that is not a dynasty league, a stint that ends with a season's
+                    last stored week is not a change (rosters are emptied for the draft)
+  counted game    a Meaningful Game (section 23) in which he was in the starting lineup
+  game points     his points in that matchup as Sleeper stored them, to 0.01
+  difference      d = game points - his points per game in that season (section 33)
+  vs usual        mean(d) over his counted games against one Manager, to 0.1
+                    Example: 20.0 points against a Manager in a season he averaged 12.0, and
+                    20.0 in a season he averaged 24.0: d = +8.0 and -4.0, vs usual = +2.0
+  record          wins, losses and ties of the team he played for in those games
+  small sample    fewer than 3 counted games against a Manager
+In plain English:
+  The journey lists everything the league's records say happened to a Player, oldest first.
+  The weekly rosters are then used as a second opinion: every stretch on a roster must start
+  with an event, and where the records hold none (the dynasty league's first rosters, a roster
+  that changed Manager) a line says so. The record against Managers adds up what he scored as
+  a starter against each opponent and sets each game against his own average that season, so a
+  good year does not make every opponent look like a favourite.
+Assumptions and decisions:
+  - Events come from the raw transactions, not from the Managers export, which drops the time
+    and the transaction id.
+  - The dynasty league's startup draft is not stored, so its 160 first-week Players start with
+    an opening roster line (measured 2026-12-07).
+  - A roster that changes Manager between seasons is one takeover event, not a drop and a pickup.
+  - Honours are shown for finished seasons only, as on the top bar.
+  - Meaningful Games, not every game: the same games the league records count (owner, 2026-12-07).
+  - Total points rank the Managers, with starts, points per game and vs usual beside them
+    (owner, 2026-12-07). vs usual is taken game by game against that season's average, so seasons
+    of different quality do not mix.
+  - His points per game counts every week he played that season, started or not.
+  - Game points are Sleeper's matchup points; the Game Log's points come from the WAR record
+    and stat lines. The two agree to the Game Log's rounding (0.05) except after a late stat
+    correction (5 of 16,740 games, 2026-12-07) and in games where Sleeper credited a kicker or
+    defence with points and no stat line is stored (27 games).

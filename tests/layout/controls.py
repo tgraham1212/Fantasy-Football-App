@@ -124,6 +124,7 @@ def _home(state):
 
 PROFILE_PLAYER = "9221"     # Jahmyr Gibbs: on a dynasty roster since 2023, with honours and four seasons
 PROFILE_DEFENCE = "MIN"
+PROFILE_VERSUS = "7594"     # Chuba Hubbard: a second running back for the Compare view
 
 
 def _player(state="now", ready=None):
@@ -194,6 +195,9 @@ VIEWS = {
     "next-player": View("next-player", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}", _player()),
     "next-player-log": View("next-player-log", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}&tab=log", _player()),
     "next-player-defence": View("next-player-defence", f"next/player.html?league={LEAGUE}&id={PROFILE_DEFENCE}", _player()),
+    "next-player-journey": View("next-player-journey", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}&tab=journey", _player()),
+    "next-player-against": View("next-player-against", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}&tab=against", _player()),
+    "next-player-compare": View("next-player-compare", f"next/player.html?league={LEAGUE}&id={PROFILE_PLAYER}&tab=compare&vs={PROFILE_VERSUS},", _player(ready="body[data-compare-ready='true']")),
     "next-player-unknown": View("next-player-unknown", f"next/player.html?league={LEAGUE}&id=nobody", _player(ready="body[data-player-ready='unknown']")),
     "next-history": View("next-history", "next/history.html?league=redraft"),
     "next-week-sheet": View("next-week-sheet", f"next/week.html?league={LEAGUE}", _next_sheet),
@@ -238,7 +242,8 @@ NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-pl
               "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored",
               "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded",
               "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata",
-              "next-player", "next-player-log", "next-player-defence", "next-player-unknown")
+              "next-player", "next-player-log", "next-player-defence", "next-player-unknown",
+              "next-player-journey", "next-player-against", "next-player-compare")
 
 
 def _bench_group(page, relay, ctx):
@@ -771,6 +776,13 @@ CONTROLS: tuple[Control, ...] = (
     Control("next player stat rows", "next-player", "summary.pf-lsum"),
     Control("next player Game Log weeks", "next-player-log", ".pf-weeks button"),
     Control("next player Players page link", "next-player-unknown", "a.px-link"),
+    Control("next player journey links", "next-player-journey", "a.pj-link"),
+    Control("next player against sort headings", "next-player-against", "button.pa-sort"),
+    Control("next player against rows", "next-player-against", "button.pa-open, summary.pa-dsum"),
+    Control("next player against sort list", "next-player-against", "select[data-filter='asort']"),
+    Control("next player compare search", "next-player-compare", "input[data-cfind]"),
+    Control("next player compare seasons", "next-player-compare", "select[data-cseason]"),
+    Control("next player compare remove", "next-player-compare", "button.cp-remove"),
     Control("next bench groups", "next-week-game", "details.b-group summary",
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page

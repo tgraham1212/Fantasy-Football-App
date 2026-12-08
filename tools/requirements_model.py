@@ -123,7 +123,7 @@ RENAMED_FROM_RE = re.compile(r"^-\s*FROM:\s*`?###\s*Requirement:\s*(.+?)`?\s*$",
 
 def load(root: Path) -> list[Req]:
     """Every requirement: main specs, overridden by active changes' ADDED and MODIFIED versions; a
-    RENAMED requirement's old heading is dropped."""
+    RENAMED requirement's old heading is dropped, and so is a requirement an active change removes."""
     root = Path(root)
     by_key: dict[tuple[str, str], Req] = {}
     for path in sorted((root / "openspec" / "specs").glob("*/spec.md")):
@@ -137,6 +137,8 @@ def load(root: Path) -> list[Req]:
         secs = _sections(path.read_text(encoding="utf-8"))
         for old_heading in RENAMED_FROM_RE.findall(secs.get("RENAMED Requirements", "")):
             by_key.pop((path.parent.name, old_heading.strip()), None)  # the new name replaces it
+        for gone in parse_requirements(secs.get("REMOVED Requirements", ""), path.parent.name, change):
+            by_key.pop((gone.spec, gone.heading), None)  # the change cuts it; the archive takes it out of the main spec
         for name in ("ADDED Requirements", "MODIFIED Requirements"):
             for r in parse_requirements(secs.get(name, ""), path.parent.name, change):
                 old = by_key.get((r.spec, r.heading))

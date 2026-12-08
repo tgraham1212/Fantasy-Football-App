@@ -48,7 +48,9 @@ FEATURE_DOCS = {
     },
     "player-profile.md": {
         "diagram": "tools/player_profile_diagram.py",
-        "code": ("src/ffapp/player_profile.py", "site/next/player.html", "site/next/player.js", "site/next/player-cards.js", "site/next/player-log.js",
+        "code": ("src/ffapp/player_profile.py", "src/ffapp/player_journey.py", "site/next/player.html", "site/next/player.js", "site/next/player-cards.js", "site/next/player-log.js",
+                 "site/next/player-journey.js", "site/next/player-against.js", "site/next/player-compare.js", "tests/test_player_journey.py", "tests/layout/test_next_player_tabs.py",
+                 "tools/player_profile_check.py",
                  "site/next/player-text.js", "site/next/player.css", "site/next/medals.js", "tests/test_player_profile.py", "tests/layout/test_next_player.py",
                  "tests/layout/player_states.py", "tests/layout/test_next_player_links.py"),
     },

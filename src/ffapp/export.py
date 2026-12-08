@@ -454,7 +454,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 from ffapp.player_profile import profile_export
 
                 profiles = profile_export(store, config, key, hub, roster_war, managers, draft if store.seasons(key) else None,
-                                          awards if roster_war else None, games)   # the Player profiles (player-profile 3.9.11)
+                                          awards if roster_war else None, games, trades)   # the Player profiles (player-profile 3.9.11)
                 if profiles:
                     for pid, body in profiles["files"].items():
                         profile_path = out_dir / key / "players" / "p" / f"{pid}.json"

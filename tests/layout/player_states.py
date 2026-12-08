@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import base64
 import copy
+import functools
 import json
 import re
 
@@ -79,6 +80,39 @@ def two_managers() -> tuple[str, str]:
     raise LookupError("no Player with two stretches in a season")
 
 
+@functools.lru_cache(maxsize=None)
+def _every(league: str) -> tuple[dict, ...]:
+    return tuple(profile(n["id"], league) for n in names(league))
+
+
+def with_journey(test, league: str = LEAGUE) -> str:
+    """The first Player (by name) whose journey has an event passing ``test`` (next-players-c)."""
+    for body in _every(league):
+        if any(test(e) for e in body["journey"]):
+            return body["id"]
+    raise LookupError("no Player with such a journey event")
+
+
+def never_rostered(league: str = LEAGUE) -> str:
+    return next(b["id"] for b in _every(league) if not b["journey"])
+
+
+def never_started(league: str = LEAGUE) -> str:
+    """A Player some roster held and no Manager started in a Meaningful Game."""
+    return next(b["id"] for b in _every(league) if b["journey"] and not b["against"])
+
+
+def longest_journey(league: str = "redraft") -> str:
+    """The Player with the most journey events: a defence in the redraft league."""
+    return max(_every(league), key=lambda b: len(b["journey"]))["id"]
+
+
+def retired(group: tuple[str, ...], league: str = LEAGUE) -> str:
+    """A Player of the positions whose file ends before the league's current season."""
+    current = hub_index(league)["current"]
+    return next(b["id"] for b in _every(league) if b["position"] in group and max(b["seasons"]) < current)
+
+
 def _stretch_profile(body: dict) -> dict:
     body = copy.deepcopy(body)
     body["name"] = LONG_DEFENCE if body["position"] == "DEF" else LONG_PLAYER
@@ -87,6 +121,17 @@ def _stretch_profile(body: dict) -> dict:
     if body["bio"]:
         body["bio"].update(college=LONG_COLLEGE, height="77", weight="300")
     body["career_war"] = round(body["career_war"] + WIDE_BY, 2)
+    for event in body.get("journey", []):                  # the widest bid, pick and round a journey can hold
+        if "bid" in event:
+            event.update(bid=999, others=11)
+        if event.get("label"):
+            event.update(label="16.12", adp=999)
+        if "round" in event:
+            event["round"] = 12
+    for record in body.get("against", []):
+        record["usual"] = -99.9
+        for game in record["games"]:
+            game.update(pts=199.9, kind="Toilet Bowl Final")
     for s in body["seasons"].values():
         s.update(war=round(s["war"] + WIDE_BY, 2), rank=1000, of=1000, pos_rank=100, points=round(s["points"] + 1000, 1))
         if s["mvp"]:
@@ -142,5 +187,5 @@ def install_player(page, state: str = "now", wide: bool = False, ready: str | No
     page.wait_for_timeout(250)
 
 
-__all__ = ["LONG_MANAGER", "LONG_PLAYER", "LONG_TEAM_NAME", "STATES", "defence", "few_games", "id_of", "injured_quarterback", "install_player", "names", "profile",
-           "running_back", "two_managers"]
+__all__ = ["LONG_MANAGER", "LONG_PLAYER", "LONG_TEAM_NAME", "STATES", "defence", "few_games", "id_of", "injured_quarterback", "install_player", "longest_journey", "names",
+           "never_rostered", "never_started", "profile", "retired", "running_back", "two_managers", "with_journey"]

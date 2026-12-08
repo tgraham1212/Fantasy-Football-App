@@ -38,6 +38,8 @@ Style is APA, with title case for titles and headings.
 - **Ceiling:** the score a Player reaches in one week out of five: the 80th percentile of his points in the weeks he played in a season.
 - **Consistency:** a Player's spread divided by his points per game in a season. Smaller is steadier; it compares Players who score at different levels.
 - **Tier:** a rating's percentile in words: Elite (90th and above), Strong (70th), Average (40th), Weak (15th), Poor (below the 15th).
+- **Journey:** every recorded event of one Player in one league, oldest first: the trade of the pick that drafted him, his draft pick, keeper seasons, claims, pickups, drops, trades, honours and titles.
+- **Stint:** a run of consecutive stored weeks on one Manager's roster. Every stint in a journey begins with an event.
 - **Bench week:** a week a Player was on a Manager's matchup roster outside the starting lineup, the injured reserve slot and the taxi squad.
 - **Wins per point:** the wins one fantasy point is worth at an even game, which turns lineup-choice points into WAR for Manager of the Year.
 - **Rookie season:** a Player's first NFL season, set once from Sleeper's years of experience and kept in his bio.

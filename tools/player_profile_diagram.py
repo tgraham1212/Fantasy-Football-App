@@ -18,8 +18,9 @@ SOURCES = [
     ("Hub Files", "Calc 33", "", ["Each Player's weekly points, WAR,", "MVP score, spread and season WPA"], True),
     ("Sleeper: Stat Lines", "", "", ["Weekly NFL stat lines and", "opponents, 2021 onward"], False),
     ("NFL Injury Reports", "", "", ["IR, PUP and Out by week (2021", "onward); Questionable from 2026"], False),
-    ("Sleeper: Matchups", "", "", ["Who held and who started each", "Player each week"], False),
-    ("Build Exports", "Calc 13, 21, 25, 31, 32", "", ["WAR by roster, Managers, draft,", "awards and the week files"], True),
+    ("Sleeper: Matchups", "", "", ["Who held and who started each", "Player each week; his points"], False),
+    ("Sleeper: Transactions", "", "", ["Claims, bids, pickups, drops and", "trades, each with its time"], False),
+    ("Build Exports", "Calc 13, 21, 25, 28, 31, 32", "", ["WAR by roster, Managers, draft,", "trades, awards and the week files"], True),
     ("Sleeper: Player List", "", "", ["Birth date, college, height,", "weight (the Player bios)"], False),
 ]
 
@@ -27,7 +28,7 @@ STORED = [
     ("WAR Files", "Calc 16", "data/war/<league>/<season>.json", ["One file per league and season"], False),
     ("Stat Lines", "", "data/stats/<season>/", ["One file per week"], False),
     ("Injury Records", "", "data/injury-reports/, data/injuries/", ["Reports by season; status by week"], False),
-    ("League Records", "", "data/leagues/<league>/<season>/", ["Matchups, rosters, settings"], False),
+    ("League Records", "", "data/leagues/<league>/<season>/", ["Matchups, rosters, settings,", "transactions, drafts, brackets"], False),
     ("Player Bios", "", "data/players/bios.json", ["One bio per fantasy Player"], False),
 ]
 
@@ -38,6 +39,8 @@ CALCS = [
     ("Health Record", "Calc 34", "", ["Five states a week from the reports", "and the games he played"], False),
     ("Season Rows and Game Lines", "Calc 34", "", ["A row for each Manager and free agent", "weeks; a line a week with playoffs"], False),
     ("Honours and Sentence Facts", "Calc 34", "", ["Awards, team places and titles; up to", "two facts by a fixed order"], False),
+    ("Journey and Stints", "Calc 35", "", ["An event for each move and honour,", "checked against the weekly rosters"], False),
+    ("Record Against Managers", "Calc 35", "", ["Started Meaningful Games by opponent;", "each game against his season average"], False),
 ]
 
 OUTPUTS = [
@@ -50,13 +53,16 @@ FEATURES = [
     ("Player: Top Bar", ["Photo, facts, Manager, this week's", "status, medals, Find a Player"]),
     ("Player: Profile Tab", ["Personal Details, Fantasy Ratings,", "Summary, Percentile Rankings,", "Status and Health, Stats"]),
     ("Player: Game Log Tab", ["Every week of a season; regular", "season or playoffs"]),
+    ("Player: League Journey Tab", ["Every event, oldest first, with", "links to trades, drafts and seasons"]),
+    ("Player: Against Managers Tab", ["Starts, points and record against", "each Manager; rows open their games"]),
+    ("Player: Compare Tab", ["Three Players side by side; bars", "placed and coloured by percentile"]),
     ("Every /next/ Page", ["Player names link to the profile"]),
 ]
 
 RUNS = [
     ("Build", "python -m ffapp build (and every cold run's export) writes the profile files after the hub files"),
-    ("Page", "/next/player.html?id=<Player> reads his file, the hub index and the name list; photos load from Sleeper's image server"),
-    ("Check", "tests/layout/test_next_player.py checks each card against the file and measures every piece of text (text fit)"),
+    ("Page", "/next/player.html?id=<Player> reads his file, the hub index, the name list and, on Compare, each picked Player's file"),
+    ("Check", "tools/player_profile_check.py compares the journey with the weekly rosters and each started game with the Game Log"),
 ]
 
 COLS = [

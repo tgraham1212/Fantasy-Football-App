@@ -39,6 +39,7 @@
   --worse-1: oklch(.82 .08 25);
   --worse-2: oklch(.70 .16 25);
   --worse-3: oklch(.60 .18 25);
+  --pct-low: oklch(.62 .17 25);       /* Compare's percentile bars: this at 0, --neutral at 50, --better-3 at 100, all at one lightness */
   --neutral: oklch(.62 .01 60);
   --better-wash: oklch(.30 .05 250);  /* the active tab's pill and selected states */
   --focus: oklch(.80 .12 250);        /* focus rings */

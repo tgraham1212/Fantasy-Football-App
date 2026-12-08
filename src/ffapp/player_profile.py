@@ -189,6 +189,18 @@ def health_state(played: bool, report: str | None, listed: str | None) -> str:
     return ""
 
 
+def compare_percentiles(position: str, points: float | None, totals: list[float], pool: dict | None, war_pct: float | None) -> dict | None:
+    """His percentiles for the measures Compare draws that the ratings do not cover (3.9.11.11): season
+    points and each stat total against the Players at his position with POOL_MIN_WEEKS or more weeks
+    played (the lowest value highest where fewer is better), and position rank, which is his WAR
+    percentile, since the rank is by WAR. None for a Player outside the pool."""
+    if war_pct is None or not pool:
+        return None
+    cols = STAT_COLUMNS.get(position, ())
+    return {"points": percentile(points, pool["points"]), "pos_rank": war_pct,
+            "cols": [percentile(v, pool["cols"].get(k, []), k in FEWER_IS_BETTER) for k, v in zip(cols, totals)]}
+
+
 def season_leads(position: str, mine: dict, best: dict, weeks_played: int) -> list[str]:
     """The measures in which he led every Player at his position that season (3.9.11.8): points, points
     per game, WAR and each stat column. Only Players with POOL_MIN_WEEKS or more weeks played can lead,
@@ -402,6 +414,16 @@ def _season_frame(store, league_key: str, season: str, stored: dict, hub: dict, 
                 top[k] = min(v, top.get(k, float("inf")))
             else:
                 top[k] = max(v, top.get(k, float("-inf")))
+    # the pool Compare's percentiles are taken against (3.9.11.11)
+    cmp_pool: dict[str, dict] = {}
+    for p in players:
+        if sum(1 for v in p.get("weekly") or [] if v is not None) < POOL_MIN_WEEKS:
+            continue
+        pool = cmp_pool.setdefault(p["position"], {"points": [], "cols": {}})
+        if p.get("points") is not None:
+            pool["points"].append(p["points"])
+        for k in STAT_COLUMNS.get(p["position"], ()):
+            pool["cols"].setdefault(k, []).append(round(float(totals.get(p["id"], {}).get(k) or 0.0), 1))
     # each week's points by position, for the week's rank at the position (3.9.11.5)
     week_points: dict[int, dict[str, list[float]]] = {}
     for pid, sp in (stored.get("players") or {}).items():
@@ -413,7 +435,7 @@ def _season_frame(store, league_key: str, season: str, stored: dict, hub: dict, 
             if pid in positions:
                 week_points.setdefault(week, {}).setdefault(positions[pid], []).append(value)
     return {
-        "weeks": weeks, "regular": regular, "extra": extra, "week_points": week_points, "best": best, "held": held, "stats": stats, "slots": slots, "reports": read_reports(store, season),
+        "weeks": weeks, "regular": regular, "extra": extra, "week_points": week_points, "best": best, "cmp": cmp_pool, "held": held, "stats": stats, "slots": slots, "reports": read_reports(store, season),
         "listed": {week: store.read_injuries(season, week) or {} for week in weeks},
         "playoff_start": playoff_start,
         "ratings": season_ratings(players, bool(hub.get("has_wpa"))), "nfl": season_stat_ranks(positions, totals, nfl_games), "totals": totals,
@@ -449,13 +471,16 @@ def _log(pid: str, position: str, stored_player: dict, frame: dict) -> list[dict
 
 
 def profile_export(store, config, league_key: str, hub: dict | None, roster_war: dict | None = None, managers: dict | None = None,
-                   draft: dict | None = None, awards: dict | None = None, games: dict | None = None) -> dict | None:
+                   draft: dict | None = None, awards: dict | None = None, games: dict | None = None, trades: dict | None = None) -> dict | None:
     """``{"names": [...], "files": {Player id: payload}}`` for one league, or None without hub files.
     Every argument after ``league_key`` is one of the build's own exports for the league."""
+    from ffapp.player_journey import against_of, journey_of, league_against, league_journeys
     from ffapp.war import read_war
 
     if not hub or not hub.get("files"):
         return None
+    journeys = league_journeys(store, league_key, draft, trades)     # every Player's events (3.9.11.9)
+    records = league_against(store, league_key)                      # and started games by opposing Manager (3.9.11.10)
     seasons = sorted(hub["files"])
     current = hub["index"]["current"]
     bios = (store.read_bios() or {}).get("players") or {}
@@ -507,6 +532,7 @@ def profile_export(store, config, league_key: str, hub: dict | None, roster_war:
                 "war_change": None if prev_war is None else row["war"] - prev_war,
             })
             totals = frame["totals"].get(pid, {})
+            stat_totals = [round(float(totals.get(k) or 0.0), 1) for k in STAT_COLUMNS.get(position, ())]
             mine = {"points": row["points"], "war": row["war"], "ppg": row["ppg"]}
             mine.update({k: round(float(totals.get(k) or 0.0), 1) for k in STAT_COLUMNS.get(position, ())})
             out_seasons[season] = {
@@ -514,7 +540,8 @@ def profile_export(store, config, league_key: str, hub: dict | None, roster_war:
                 "rank": rank, "of": len(frame["wars"]), "pos_rank": pos_rank,
                 "mvp": None if row.get("mvp_score") is None else {"score": row["mvp_score"], "rank": _rank(row["mvp_score"], frame["mvp_scores"])},
                 "team": row.get("team"), "ratings": ratings, "nfl": frame["nfl"].get(pid, {"pool": 0, "rows": []}), "facts": facts, "rows": rows,
-                "totals": [round(float(totals.get(k) or 0.0), 1) for k in STAT_COLUMNS.get(position, ())],
+                "totals": stat_totals,
+                "pct": compare_percentiles(position, row["points"], stat_totals, frame["cmp"].get(position), ratings["rows"]["war"]["p"]),
                 "leads": season_leads(position, mine, frame["best"].get(position, {}), weeks_played), "log": log,
             }
             prev_war = row["war"]
@@ -531,6 +558,8 @@ def profile_export(store, config, league_key: str, hub: dict | None, roster_war:
             "draft": _draft_grade(pid, draft), "honours": honours,
             "career_war": round(sum(s["war"] for s in out_seasons.values()), 2),
             "columns": list(STAT_COLUMNS.get(position, ())), "seasons": out_seasons,
+            "journey": journey_of(pid, journeys, honours, {str(t.get("season")): (str(t["user"]) if t.get("user") else None) for t in titles}),
+            "against": against_of(records.get(pid), {s: body["ppg"] for s, body in out_seasons.items()}),
         }
         names.append({"id": pid, "name": me["name"], "position": position, "team": me.get("team")})
     names.sort(key=lambda n: (str(n["name"]).lower(), n["id"]))
