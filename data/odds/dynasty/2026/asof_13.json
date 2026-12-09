@@ -1856,62 +1856,62 @@
        [
         6,
         3,
-        3,
-        3,
-        6,
+        4,
+        4,
+        5,
         8,
-        8,
+        9,
         12,
         12,
         14,
-        19,
+        18,
         20,
         22,
-        28,
+        27,
         26,
-        28,
+        27,
         32,
         35,
-        35,
+        34,
         39,
         41,
         38,
         34,
         35,
+        39,
+        33,
         38,
+        37,
         34,
-        38,
-        38,
+        27,
         31,
-        28,
-        30,
-        30,
+        29,
         26,
-        24,
+        25,
         21,
-        19,
+        20,
         17,
         15,
-        16,
+        14,
         13,
         12,
-        8,
-        11,
+        9,
+        10,
         8,
         6,
-        5,
+        6,
         5,
         4,
-        3,
-        3,
+        4,
         2,
+        3,
         2,
         2,
         1,
         1,
         1,
         0,
-        0,
+        1,
         0,
         1
        ]
@@ -1920,7 +1920,7 @@
       "width": 2.0
      },
      "key": "winners-r1-m2",
-     "margin_mean": 9.01,
+     "margin_mean": 8.797,
      "margin_sd": 29.902,
      "match": 2,
      "place": null,
@@ -1984,7 +1984,7 @@
        ],
        "mean": 111.66,
        "roster_id": 3,
-       "win_prob": 0.6127
+       "win_prob": 0.61
       },
       {
        "lineup": [
@@ -2004,7 +2004,7 @@
          "RB",
          "12474",
          "RB",
-         10.0
+         10.3
         ],
         [
          "WR",
@@ -2037,9 +2037,9 @@
          9.7
         ]
        ],
-       "mean": 102.65,
+       "mean": 102.86,
        "roster_id": 4,
-       "win_prob": 0.3873
+       "win_prob": 0.39
       }
      ]
     }
@@ -2051,7 +2051,7 @@
    "games": [
     {
      "bracket": "winners",
-     "frequency": 0.3858,
+     "frequency": 0.3848,
      "hist": {
       "shares": [
        [
@@ -2314,7 +2314,7 @@
     },
     {
      "bracket": "winners",
-     "frequency": 0.6233,
+     "frequency": 0.6224,
      "hist": {
       "shares": [
        [
@@ -2569,12 +2569,11 @@
     },
     {
      "bracket": "winners",
-     "frequency": 0.1513,
+     "frequency": 0.1507,
      "hist": {
       "shares": [
        [
-        5,
-        1,
+        6,
         2,
         2,
         3,
@@ -2633,71 +2632,70 @@
         5
        ],
        [
-        5,
-        3,
-        3,
-        3,
-        6,
-        6,
-        9,
         8,
-        12,
-        14,
+        3,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11,
+        13,
         18,
-        18,
+        17,
         24,
-        24,
+        25,
         29,
-        32,
+        30,
         30,
         34,
-        35,
+        36,
         33,
-        39,
+        37,
         38,
-        42,
-        39,
-        38,
-        38,
+        41,
+        40,
+        37,
+        40,
+        35,
         35,
         34,
-        34,
         30,
-        32,
-        27,
+        30,
+        29,
         25,
         26,
-        21,
-        21,
-        18,
+        22,
+        22,
+        17,
         16,
         13,
         13,
-        12,
+        11,
         9,
         8,
         8,
         6,
-        5,
+        6,
         5,
         3,
-        4,
+        3,
         3,
         2,
         2,
         1,
         1,
-        1,
+        2,
         1,
         0,
         4
        ]
       ],
-      "start": 50.0,
+      "start": 52.0,
       "width": 2.0
      },
      "key": "winners-r2-m5",
-     "margin_mean": 3.45,
+     "margin_mean": 3.158,
      "margin_sd": 29.65,
      "match": 5,
      "place": 5,
@@ -2761,7 +2759,7 @@
        ],
        "mean": 102.41,
        "roster_id": 8,
-       "win_prob": 0.5491
+       "win_prob": 0.5447
       },
       {
        "lineup": [
@@ -2805,7 +2803,7 @@
          "FLEX",
          "12474",
          "RB",
-         10.2
+         10.5
         ],
         [
          "DEF",
@@ -2814,9 +2812,9 @@
          7.6
         ]
        ],
-       "mean": 98.96,
+       "mean": 99.25,
        "roster_id": 4,
-       "win_prob": 0.4509
+       "win_prob": 0.4553
       }
      ]
     }
@@ -2828,7 +2826,7 @@
    "games": [
     {
      "bracket": "winners",
-     "frequency": 0.3691,
+     "frequency": 0.3687,
      "hist": {
       "shares": [
        [
@@ -3095,7 +3093,7 @@
     },
     {
      "bracket": "winners",
-     "frequency": 0.1523,
+     "frequency": 0.1518,
      "hist": {
       "shares": [
        [
@@ -3352,7 +3350,7 @@
    "kind": "playoff"
   }
  },
- "generated_at": "2026-12-09T23:30:54+00:00",
+ "generated_at": "2026-12-09T23:46:50+00:00",
  "league_key": "dynasty",
  "model": {
   "drift": {
@@ -3417,7 +3415,7 @@
   {
    "bye": 1.0,
    "display_name": "Sean",
-   "final": 0.7277,
+   "final": 0.7274,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -3453,14 +3451,14 @@
    },
    "team_name": "#ManCrushMondays",
    "ties": 0,
-   "title": 0.4875,
+   "title": 0.4869,
    "user_id": "780972667925991424",
    "wins": 11
   },
   {
    "bye": 0.6896,
    "display_name": "Kyle",
-   "final": 0.5167,
+   "final": 0.5162,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -3487,7 +3485,7 @@
     0.0,
     0.0
    ],
-   "semifinal": 0.9036,
+   "semifinal": 0.9032,
    "stakes": {
     "loss": 1.0,
     "opponent": 1,
@@ -3503,7 +3501,7 @@
   {
    "bye": 0.3104,
    "display_name": "zagaplooza",
-   "final": 0.3558,
+   "final": 0.356,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -3530,7 +3528,7 @@
     0.0,
     0.0
    ],
-   "semifinal": 0.7587,
+   "semifinal": 0.7579,
    "stakes": {
     "loss": 1.0,
     "opponent": 2,
@@ -3539,14 +3537,14 @@
    },
    "team_name": "Jerry Jones",
    "ties": 0,
-   "title": 0.1405,
+   "title": 0.1404,
    "user_id": "996990298775420928",
    "wins": 9
   },
   {
    "bye": 0.0,
    "display_name": "Cory",
-   "final": 0.2322,
+   "final": 0.2318,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -3573,7 +3571,7 @@
     0.0,
     0.0
    ],
-   "semifinal": 0.6381,
+   "semifinal": 0.6371,
    "stakes": {
     "loss": 1.0,
     "opponent": 11,
@@ -3582,7 +3580,7 @@
    },
    "team_name": "The Kuppets",
    "ties": 0,
-   "title": 0.0862,
+   "title": 0.0867,
    "user_id": "739284972489293824",
    "wins": 8
   },
@@ -3592,7 +3590,7 @@
    "final": 0.0826,
    "last": 0.0,
    "losers_bracket": 0.2282,
-   "losers_title": 0.0726,
+   "losers_title": 0.0733,
    "losses": 6,
    "playoffs": 0.7718,
    "points_against": 1200.5,
@@ -3632,10 +3630,10 @@
   {
    "bye": 0.0,
    "display_name": "Willy",
-   "final": 0.0461,
+   "final": 0.0471,
    "last": 0.0,
    "losers_bracket": 0.4284,
-   "losers_title": 0.1401,
+   "losers_title": 0.1406,
    "losses": 7,
    "playoffs": 0.5716,
    "points_against": 1207.28,
@@ -3659,7 +3657,7 @@
     0.0,
     0.0
    ],
-   "semifinal": 0.2091,
+   "semifinal": 0.2113,
    "stakes": {
     "loss": 0.0,
     "opponent": 12,
@@ -3668,7 +3666,7 @@
    },
    "team_name": "WILL",
    "ties": 0,
-   "title": 0.0139,
+   "title": 0.0142,
    "user_id": "785995674914312192",
    "wins": 6
   },
@@ -3678,7 +3676,7 @@
    "final": 0.0112,
    "last": 0.0,
    "losers_bracket": 0.7665,
-   "losers_title": 0.0947,
+   "losers_title": 0.0944,
    "losses": 7,
    "playoffs": 0.2335,
    "points_against": 1392.5,
@@ -3721,7 +3719,7 @@
    "final": 0.0127,
    "last": 0.0,
    "losers_bracket": 0.8227,
-   "losers_title": 0.1699,
+   "losers_title": 0.1703,
    "losses": 7,
    "playoffs": 0.1773,
    "points_against": 1179.0,
@@ -3754,7 +3752,7 @@
    },
    "team_name": "SLOPPY SECONDS ",
    "ties": 0,
-   "title": 0.0035,
+   "title": 0.0034,
    "user_id": "1066868199569928192",
    "wins": 6
   },
@@ -3764,7 +3762,7 @@
    "final": 0.0134,
    "last": 0.0,
    "losers_bracket": 0.8419,
-   "losers_title": 0.333,
+   "losers_title": 0.3329,
    "losses": 8,
    "playoffs": 0.1581,
    "points_against": 1350.76,
@@ -3807,7 +3805,7 @@
    "final": 0.0016,
    "last": 0.0,
    "losers_bracket": 0.9123,
-   "losers_title": 0.0704,
+   "losers_title": 0.0698,
    "losses": 7,
    "playoffs": 0.0877,
    "points_against": 1193.78,
@@ -3850,7 +3848,7 @@
    "final": 0.0,
    "last": 0.0,
    "losers_bracket": 1.0,
-   "losers_title": 0.0556,
+   "losers_title": 0.0553,
    "losses": 9,
    "playoffs": 0.0,
    "points_against": 1211.8,
@@ -3893,7 +3891,7 @@
    "final": 0.0,
    "last": 1.0,
    "losers_bracket": 1.0,
-   "losers_title": 0.0637,
+   "losers_title": 0.0634,
    "losses": 12,
    "playoffs": 0.0,
    "points_against": 1368.16,
