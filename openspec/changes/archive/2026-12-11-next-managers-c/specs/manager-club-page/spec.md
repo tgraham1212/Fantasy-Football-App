@@ -42,7 +42,7 @@ The tab row SHALL show Overview, Head to Head, Players, Records, Trades and Draf
 ### Requirement: 4.16.6 Club page on a phone
 Below 700 px, the club page SHALL be one column: on Overview in the order This Season, Roster, Every Season, Club Legends; on Head to Head the cards first, then rows that open on a tap; on Players, Records, Trades and Drafts each card under the last, in the order of the wider page.
 
-**Rationale:** Board R14-Managers, section 4: what is happening now leads on a phone. Board R16-ManagerTabs, section 6, for Trades and Drafts.
+**Rationale:** Boards R14-Managers, section 4, and R16-ManagerTabs, section 6: now leads.
 **Traces to:** 4.16; 9.2
 **Verified by:** Test: `tests/layout/test_next_managers.py::test_club_page_on_a_phone`
 
