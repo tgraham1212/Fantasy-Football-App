@@ -352,6 +352,18 @@ def summary(picks: list[dict], seasons: dict[int, str] | None = None) -> list[di
     return out
 
 
+def rank_all_drafts(rows: list[dict]) -> list[dict]:
+    """Add ``rank`` and ``of`` to the all-drafts rows (4.11.4.2): by total WAR above slot or expected WAR,
+    1 for the highest, equal totals sharing a rank, among the Managers with a graded pick."""
+    from ffapp.manager_report import rank_among
+
+    ranks = rank_among({r["user"]: r.get("war_gap_total") for r in rows})
+    for r in rows:
+        r["rank"] = ranks[r["user"]]["rank"] if r["user"] in ranks else None
+        r["of"] = len(ranks)
+    return rows
+
+
 # -- keepers (redraft) -------------------------------------------------------------------------------
 
 KEEPERS_FROM = "2025"  # the league's current keeper rules; Sleeper's 2022-2024 flags followed earlier ones
@@ -566,6 +578,6 @@ def draft_export(store: Store, config, league_key: str, trades: dict | None = No
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "logo": m.logo, "avatar": m.avatar, "current": m.current}
                      for u, m in managers.items()},
         "seasons": out_seasons,
-        "all_drafts": summary(everything),
+        "all_drafts": rank_all_drafts(summary(everything)),
         **({"classes": draft_classes(out_seasons)} if rookie else {}),
     }

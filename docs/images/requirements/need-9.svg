@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36970 7828" width="36970" height="7828">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37590 7828" width="37590" height="7828">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="36970" height="7828"/>
+<rect class="bg" width="37590" height="7828"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">54 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1366,7 +1366,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="17098" y="7634">column: on Overview in the order This Season,</text>
 <text class="rtext" x="17098" y="7648">Roster, Every Season, Club Legends; on Head to</text>
 <text class="rtext" x="17098" y="7662">Head the cards first, then rows that open o…</text>
-<text class="spec" x="17098" y="7681">manager-club-page</text>
+<text class="spec" x="17098" y="7681">manager-club-page · proposed</text>
 <path class="trace" d="M17220.0,7570 V951 H460.0 V938" marker-end="url(#openg)"/>
 <rect class="ext" x="17400" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="17400.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
@@ -1975,6 +1975,26 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="36628" y="7662">joined by a line, blue for a rise and red f…</text>
 <text class="spec" x="36628" y="7681">week-page</text>
 <path class="trace" d="M36750.0,7570 V6316 H770.0 V6298" marker-end="url(#openg)"/>
+<rect class="ext" x="36930" y="7570" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="36930.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="37060.0" y="7583" text-anchor="middle">«requirement»</text>
+<text x="37060.0" y="7598" text-anchor="middle"><tspan class="rid">4.16.11.2</tspan><tspan class="rname" dx="6">Class by Class card</tspan></text>
+<text class="rtext" x="36938" y="7620">Class by Class SHALL show one cell for each of</text>
+<text class="rtext" x="36938" y="7634">the league&#x27;s drafts with the Manager&#x27;s total</text>
+<text class="rtext" x="36938" y="7648">WAR against slot, number of picks and best</text>
+<text class="rtext" x="36938" y="7662">pick, tinted in the better colour above +0.…</text>
+<text class="spec" x="36938" y="7681">manager-club-page · proposed</text>
+<path class="trace" d="M37060.0,7570 V4966 H770.0 V4958" marker-end="url(#openg)"/>
+<rect class="ext" x="37240" y="7570" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="37240.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="37370.0" y="7583" text-anchor="middle">«requirement»</text>
+<text x="37370.0" y="7598" text-anchor="middle"><tspan class="rid">4.16.11.4.2</tspan><tspan class="rname" dx="6">Picks scrolling box</tspan></text>
+<text class="rtext" x="37248" y="7620">At 700 px and wider, Every Pick SHALL sit in a</text>
+<text class="rtext" x="37248" y="7634">box 12 rows high, plus or minus 1 row, that</text>
+<text class="rtext" x="37248" y="7648">scrolls on its own, with the heading row fixed</text>
+<text class="rtext" x="37248" y="7662">at its top, reachable and scrollable by…</text>
+<text class="spec" x="37248" y="7681">manager-club-page · proposed</text>
+<path class="trace" d="M37370.0,7570 V415 H460.0 V402" marker-end="url(#openg)"/>
 <path class="derive" d="M40,7788 H86" marker-end="url(#open)"/><text class="lg" x="96" y="7792">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,7788 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="7792">«trace»: extra parent</text>
 <path class="verify" d="M680,7788 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="7792">«verify»: test, inspection or analysis</text>

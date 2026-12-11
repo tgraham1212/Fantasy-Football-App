@@ -105,7 +105,7 @@ def test_club_page_address(open_page):
     assert "tab=" not in page.url and f"manager={uid}" in page.url and page.locator("#mg-h2h").is_hidden()
     page.go_back()
     page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-h2h']", state="attached")
-    for tab, name, card in (("players", "Players", "grid"), ("records", "Records", "report")):
+    for tab, name, card in (("players", "Players", "grid"), ("records", "Records", "report"), ("trades", "Trades", "trades"), ("drafts", "Drafts", "picks")):
         page = open_club(open_page, uid, tab)
         page.reload()
         page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-{tab}']", state="attached")
@@ -233,20 +233,24 @@ def test_manager_picker(open_page):
     assert "manager=" not in page.url and page.locator(".mw-card").count() == 16
 
 
-def test_tabs_to_come(open_page):
-    """4.16.3.2: six tabs; the last two are greyed out, open nothing and say they are not built."""
-    uid = current_ids()[0]
+def test_six_open_tabs(open_page):
+    """4.16.3.2: six tabs in order, each a link that opens its tab; another Manager keeps the open tab."""
+    uid, other = current_ids()[0], current_ids()[1]
     page = open_club(open_page, uid)
-    assert [t.split(",")[0] for t in texts(page, "#mg-tabs .px-tab")] == ["Overview", "Head to Head", "Players", "Records", "Trades", "Drafts"]
-    assert texts(page, "#mg-tabs a.px-tab") == ["Overview", "Head to Head", "Players", "Records"]
-    soon = page.locator("#mg-tabs span.px-tab.is-soon")
-    assert soon.count() == 2 and page.eval_on_selector_all("#mg-tabs .is-soon", "els => els.every((e) => e.getAttribute('aria-disabled') === 'true' && !e.querySelector('a') && e.tabIndex < 0)")
-    assert texts(page, "#mg-tabs .is-soon .visually-hidden") == [", not built yet"] * 2
-    before = page.url
-    soon.first.click()
-    page.wait_for_timeout(150)
-    assert page.url == before and page.locator("#mg-tabs a[aria-current='page']").inner_text() == "Overview"
-    assert soon.first.evaluate("e => getComputedStyle(e).color") == token(page, "neutral")
+    names = ["Overview", "Head to Head", "Players", "Records", "Trades", "Drafts"]
+    assert texts(page, "#mg-tabs .px-tab") == names == texts(page, "#mg-tabs a.px-tab")
+    assert page.locator("#mg-tabs .is-soon, #mg-tabs [aria-disabled]").count() == 0, "none is greyed out"
+    for key, name in zip(["overview", "h2h", "players", "records", "trades", "drafts"], names):
+        page.click(f"#mg-tabs a[data-mtab='{key}']")
+        page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-{key}']", state="attached")
+        assert page.locator("#mg-tabs a[aria-current='page']").inner_text() == name
+        shown = page.eval_on_selector_all("#mg-club > div[id^='mg-']:not(.mg-tabrow)", "els => els.filter((e) => !e.hidden && e.id !== 'mg-tabs' && e.id !== 'mg-pick').map((e) => e.id)")
+        assert shown == [{"overview": "mg-overview", "h2h": "mg-h2h", "players": "mg-players", "records": "mg-records", "trades": "mg-trades", "drafts": "mg-drafts"}[key]]
+    page.click("#mg-tabs a[data-mtab='trades']")
+    page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-trades']", state="attached")
+    page.select_option("#mg-pick select", other)
+    page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{other}-trades']", state="attached")
+    assert "tab=trades" in page.url and page.locator("h1.mg-name").inner_text() == manager(other)["name"] and page.locator("#mg-trades").is_visible()
 
 
 # -- Overview ----------------------------------------------------------------------------------------------------------------
@@ -652,7 +656,11 @@ def test_club_page_on_a_phone(open_page):
 
     for tab, pane, cards, controls in (
             ("players", "mg-players", ["lineup", "bypos", "grid"], ("[data-card='grid'] select", "[data-card='grid'] input[data-gq]", "summary.gp-sum", "button[data-gall]", "[data-card='lineup'] tr.mp-row")),
-            ("records", "mg-records", ["best", "weakest", "report", "personal", "held", "luck"], ("#mg-tabs .px-tab",))):
+            ("records", "mg-records", ["best", "weakest", "report", "personal", "held", "luck"], ("#mg-tabs .px-tab",)),
+            ("trades", "mg-trades", ["ttiles", "partners", "best-trades", "worst-trades", "trades"],
+             ("[data-card='trades'] select", "a.mx-row", "a.mx-top", "button[data-tall]", "tr[data-partner]", "#mg-tabs .px-tab")),
+            ("drafts", "mg-drafts", ["dtiles", "classes", "picks", "best-picks", "worst-picks"],
+             ("[data-card='picks'] select", "li.md-item", "li.md-top", "#mg-tabs .px-tab"))):   # "Show all": test_drafts_on_a_phone
         page = open_club(open_page, uid, tab, width=PHONE)
         assert page.eval_on_selector_all(f"#{pane} [data-card]", "els => els.map((e) => e.dataset.card)") == cards
         boxes = page.eval_on_selector_all(f"#{pane} [data-card]", "els => els.map((e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; })")
@@ -660,13 +668,15 @@ def test_club_page_on_a_phone(open_page):
         assert page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth"), tab
         for sel in controls:
             found = page.eval_on_selector_all(sel, "els => els.filter((e) => e.offsetParent).map((e) => e.getBoundingClientRect().height)")
-            assert found and min(found) >= 48 - 0.01, (tab, sel, min(found))
-    lefts = page.eval_on_selector_all("[data-card='report'] .rc-card", "els => els.map((e) => Math.round(e.getBoundingClientRect().left))")
-    assert len(lefts) == 9 and len(set(lefts)) == 1, "the nine report card cards are one column"
+            assert found and min(found) >= 48 - 0.01, (tab, sel, min(found, default=None))
+        if tab == "records":
+            lefts = page.eval_on_selector_all("[data-card='report'] .rc-card", "els => els.map((e) => Math.round(e.getBoundingClientRect().left))")
+            assert len(lefts) == 9 and len(set(lefts)) == 1, "the nine report card cards are one column"
 
     page = open_club(open_page, uid, "h2h", width=PHONE)
     order = page.eval_on_selector_all("#mg-h2h [data-card]", "els => els.map((e) => e.dataset.card)")
-    assert order == ["rival", "titles", "h2h"], "the cards first, then the rows"
+    assert order == ["rival", "titles", "h2h", "against"], "the cards first, then the rows, then Scored Most Against"
+    assert page.locator("table.ma-table").count() == 0 and min(heights("li.ma-item")) >= 48, "Scored Most Against is a list of 48 px rows"
     rows = _rows(m)
     assert page.locator("details.mh-row").count() == len(rows) and page.locator("table.mh-table").count() == 0
     assert min(heights("summary.mh-sum")) >= 48 and page.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth")
@@ -706,6 +716,9 @@ def _fit_cases():
     tabs = [(LEAGUE, club(most, "players"), "now"), (LEAGUE, club(most, "records"), "now"), ("redraft", club(no_trade, "players"), "now"), ("redraft", club(no_trade, "records"), "now"),
             (LEAGUE, club(former_ids()[0], "players"), "now"), (LEAGUE, club(former_ids()[0], "records"), "now"), (LEAGUE, club(first, "records"), "first"),
             (LEAGUE, club(first, "players"), "longest"), (LEAGUE, club(first, "records"), "longest")]
+    trader = max(read(f"{LEAGUE}/trades.json")["rankings"], key=lambda r: r["trades"])["uid"]
+    tabs += [(lg, club(uid, tab), state) for tab in ("trades", "drafts") for lg, uid, state in (
+        (LEAGUE, trader, "now"), ("redraft", red, "now"), ("redraft", no_trade, "now"), (LEAGUE, former_ids()[0], "now"), (LEAGUE, first, "first"), (LEAGUE, first, "longest"))]
     return tabs + [(LEAGUE, "", "now"), (LEAGUE, club(most), "now"), (LEAGUE, club(most, "h2h"), "now"), (LEAGUE, club(FORMER_ONE_SEASON), "now"), (LEAGUE, club(FORMER_ONE_SEASON, "h2h"), "now"),
             ("redraft", "", "now"), ("redraft", club(red), "now"), ("redraft", club(with_medals("redraft"), "h2h"), "now"),
             (LEAGUE, club(first), "first"), (LEAGUE, club(first, "h2h"), "norival"),
@@ -723,6 +736,10 @@ def test_managers_text_fit(open_page, engine, width):
         if width < 700 and "h2h" in query:                                  # rows a tap can open are measured open
             for summary in page.locator("summary.mh-sum").all()[:2]:
                 summary.click()
+        if width < 700 and "trades" in query and page.locator("button[data-tall]").count():   # the whole list is measured
+            page.locator("button[data-tall]").click()
+        if width < 700 and "drafts" in query and page.locator("button[data-pall]").count():
+            page.locator("button[data-pall]").click()
         if width < 700 and "players" in query:
             for summary in page.locator("summary.gp-sum").all()[:2]:
                 summary.click()

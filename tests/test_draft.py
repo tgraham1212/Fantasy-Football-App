@@ -329,6 +329,18 @@ def test_managers_summary():
     assert [r["user"] for r in summary(picks)] == ["u1", "u2"], "highest mean WAR above slot first"
 
 
+def test_all_drafts_rank():
+    """4.11.4.2: rank by total WAR above slot among the Managers with a graded pick; equal totals share a rank."""
+    from ffapp.draft import rank_all_drafts
+
+    rows = [{"user": f"u{i}", "war_gap_total": 16.0 - i} for i in range(16)]
+    rank_all_drafts(rows)
+    assert (rows[11]["rank"], rows[11]["of"]) == (12, 16) and rows[0]["rank"] == 1
+    level = [{"user": "a", "war_gap_total": 2.5}, {"user": "b", "war_gap_total": 2.5}, {"user": "c", "war_gap_total": 1.0}, {"user": "d", "war_gap_total": None}]
+    rank_all_drafts(level)
+    assert [r["rank"] for r in level] == [1, 1, 3, None] and {r["of"] for r in level} == {3}
+
+
 def test_traded_pick_counts_for_its_maker(tmp_path):
     store = Store(tmp_path)
     picks = [pick(4, "t", roster=3, slot=4)]

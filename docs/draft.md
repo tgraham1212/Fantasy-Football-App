@@ -107,7 +107,8 @@ Redraw it after changing a source, a stored path, a calculation or what the Draf
    - **Summary:** for each draft and across all of a league's drafts, each Manager gets their picks,
      mean ADP difference, mean and total WAR above slot or expected WAR, total WAR, best pick, and
      counts of steals, reaches, hits, busts and unlucky picks. Each pick counts for the Manager whose
-     roster made it.
+     roster made it. The all-drafts rows also carry each Manager's rank by total WAR above slot or
+     expected WAR, among the Managers with a graded pick.
 5. **Rookie picks over time (Calc 25).**
    - **Record by season (`track`):** after each window season so far, the pick's cumulative WAR,
      cumulative expected WAR and their difference.
@@ -167,6 +168,7 @@ move.
 | Managers: Roster card (redraft) | A gold "KE" badge after each keeper-eligible Player's name | `site/data/<league>/managers.json` |
 | `/next/` History: Drafts, Board | One cell per pick: the Manager who made it as a coloured band, pick number and ADP rank, Player, a tag naming the slot's Manager on a traded pick (a link to the trade when the file names it), and Steal or Reach, Hit, Bust, Unlucky or Keeper pills. Shading is by ADP difference until a week is played, then by WAR against slot or expected WAR. A rookie draft of an earlier season adds each pick's graph against its Hit and Bust lines | `site/data/<league>/draft.json` |
 | `/next/` History: Drafts, Table, charts and Managers | Every pick with sortable columns; a chart of up to six selected picks; draft day against the result; each Manager's counts and WAR above expected for the draft | `site/data/<league>/draft.json` |
+| `/next/` Managers: a club page's Drafts tab ([manager-club-page.md](manager-club-page.md)) | One Manager's tiles with the rank over all drafts, Class by Class, Every Pick, Best Picks and Worst Picks | `site/data/<league>/draft.json` |
 | `/next/` History: Drafts, classes and all drafts | Dynasty: the draft classes ranked and each Manager's classes, on career WAR against expected. Redraft: each Manager across all drafts, and Keeper Eligible under the latest draft | `site/data/<league>/draft.json` |
 | `/next/` How Drafts Are Graded | The grades in words, per league kind | Static page |
 | League: Trades (redraft) | An unused redraft pick's value: the mean slot WAR of its round's picks, from the same slot-WAR history (Calc 28; see `docs/trades.md`) | `site/data/<league>/trades.json` |

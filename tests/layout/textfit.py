@@ -101,7 +101,16 @@ MEASURE_JS = r"""
   const flat = [];
   for (const it of items) {
     if (it.el.closest('[data-fit="over"]')) { out.over += 1; continue; }
-    for (const r of it.rects) flat.push({ it, r });
+    // rows scrolled out of a scroll box are not drawn: they touch nothing outside the box
+    let view = null;
+    for (let e = it.el.parentElement; e && e !== root.parentElement; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (/(auto|scroll)/.test(cs.overflowX + cs.overflowY)) { view = e.getBoundingClientRect(); break; }
+    }
+    for (const r of it.rects) {
+      if (view && (r.bottom <= view.top + TOL || r.top >= view.bottom - TOL || r.right <= view.left + TOL || r.left >= view.right - TOL)) continue;
+      flat.push({ it, r });
+    }
   }
   flat.sort((a, b) => a.r.left - b.r.left);
   const seen = new Set();

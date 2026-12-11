@@ -4,7 +4,8 @@
 - ``now``: the stored files;
 - ``longest``: a 20-character Manager name (the longest the directory allows), a 22-character Team Name, the
   longest stored Player name and the widest numbers in every slot, with five titles and three toilet bowls;
-- ``first``: every Manager in a first season: one season, no finished one, no rival, no medal, no Club Legend;
+- ``first``: every Manager in a first season: one season, no finished one, no rival, no medal, no Club Legend,
+  no trade and no graded pick;
 - ``norival``: the stored files with no rival for any Manager.
 A former Manager and a redraft Manager are the stored files of those Managers (``former_ids``, ``league="redraft"``).
 Every state keeps the page off Sleeper's image server: the request is refused, so the initials show.
@@ -125,6 +126,9 @@ def _stretch(rel: str, body):
                     r["name"] = LONG_PLAYER
             for r in (m.get("records") or {}).values():
                 r.update(value=19999.9 if "week" not in r and "from" not in r else 999.9 if "week" in r else 17, rank=999, **({"week": 17} if "week" in r else {"from": 10, "to": 17} if "from" in r else {}))
+            for a in m.get("against") or []:                                # Scored Most Against: longest names, widest numbers
+                a.update(name=LONG_DEFENCE if a["position"] == "DEF" else LONG_PLAYER, starts=199, points=19999.9, usual=-99.9, won=99, lost=99, tied=9)
+                a["top"].update(points=199.9, week=17)
             luck = (m.get("history") or {}).get("luck")
             if luck:
                 luck.update(all_play={"wins": 1999, "losses": 1999, "ties": 19}, wins_above_pace=-19.94, pa_vs_league=-19.94, bench_points=19999.94)
@@ -139,6 +143,39 @@ def _stretch(rel: str, body):
         for p in body["players"]:
             p["name"] = LONG_DEFENCE if p["position"] == "DEF" else LONG_PLAYER
             p["war"] = round(p["war"] - WIDE_BY, 2)
+    elif rel.endswith("trades.json"):                                       # the Trades tab: longest names, widest numbers, the most assets on every side
+        most = max((len(n["assets"]) for n in body["nodes"].values()), default=0)
+        for n in body["nodes"].values():
+            for a in n["assets"]:
+                if a.get("name"):
+                    a["name"] = LONG_DEFENCE if a.get("pos") == "DEF" else LONG_PLAYER
+            n["assets"] = (n["assets"] * most)[:most] if n["assets"] else n["assets"]
+            sign = -1 if (n.get("margin") or 0) < 0 else 1
+            n.update(initial=round(sign * 99.94, 2), margin=round(sign * 99.94, 2), tree_size=max(n.get("tree_size") or 1, 12))
+            if n.get("chain") is not None:
+                n["chain"] = round(sign * 99.94, 2)
+        for r in body["rankings"]:
+            r.update(trades=199, won=99, lost=99, even=99, net_initial=-199.94, rank_initial=r["of"], rank_trades=r["of"])
+            if "rank_chain" in r:
+                r.update(net_chain=-199.94, rank_chain=r["of"])
+        for rows in body["partners"].values():
+            for row in rows:
+                row.update(trades=99, won=99, lost=99, even=99, net=round((-1 if row["net"] < 0 else 1) * 199.94, 2))
+    elif rel.endswith("draft.json"):                                        # the Drafts tab: longest names, widest numbers, every mark
+        first, last = LONG_PLAYER.split(" ", 1)
+        for r in body["all_drafts"]:
+            r.update(picks=199, hits=99, busts=99, steals=99, reaches=99, war_gap_total=-199.94, rank=r["of"])
+        for season in body["seasons"].values():
+            for row in season["summary"]:
+                if row.get("war_gap_total") is not None:
+                    row["war_gap_total"] = round((-1 if row["war_gap_total"] < 0 else 1) * 99.94, 2)
+            for i, k in enumerate(season["picks"]):
+                k["player"].update(first=first, last=last)
+                if k.get("war") is not None:
+                    k.update(war=-19.94, slot_war=19.94, war_gap=-39.88)
+                    k["hit_bust"] = ("hit", "bust", "unlucky")[i % 3]
+                    if "steal_reach" in k:
+                        k["steal_reach"] = ("steal", "reach")[i % 2]
     elif rel.endswith("records.json"):
         for s in body["standings"]:
             s["diff"] = -19999.9
@@ -163,8 +200,28 @@ def _first_season(body):
         for r in m.get("report") or []:                                     # no finished season, no playoff game, no trade yet
             if r["key"] in ("playoffs", "playoff_wins", "trade_net"):
                 r.update(value=None, rank=None, tied=False, made=0, seasons=0, wins=0, losses=0)
+        m["against"] = []
         m["head_to_head"] = [{**h, "games": 1, "wins": int(h["last"]["result"] == "W"), "losses": int(h["last"]["result"] == "L"), "ties": 0, "playoff_wins": 0, "playoff_losses": 0,
                               "pf": h["last"]["points"], "pa": h["last"]["opp_points"], "rival": False} for h in m["head_to_head"] if h["last"] and h["last"]["season"] == str(season)]
+    return body
+
+
+def _no_trades(body):
+    """No trade yet: no trade, no side, no partner and no rank."""
+    return {**body, "trades": [], "nodes": {}, "partners": {}, "rankings": [], "superlatives": {}, "seasons": []}
+
+
+def _no_graded_pick(body):
+    """A first season: only the latest draft, and no pick of it with a full season to grade."""
+    body = copy.deepcopy(body)
+    latest = body["seasons"][body["latest"]]
+    for k in latest["picks"]:
+        k.update(war=None, slot_war=None, war_gap=None, hit_bust=None, steal_reach=None, track=[], career=None)
+    for row in latest["summary"]:
+        row.update(hits=0, busts=0, steals=0, reaches=0, unlucky=0, war=None, war_gap=None, war_gap_total=None, best=None)
+    latest["window_complete"] = False
+    body["seasons"] = {body["latest"]: latest}
+    body["all_drafts"] = [{**copy.deepcopy(row), "rank": None, "of": 0} for row in latest["summary"]]
     return body
 
 
@@ -195,11 +252,14 @@ def install_managers(page, state: str = "now", wide: bool = False, ready: str | 
         return handler
 
     if state == "longest":
-        for pattern in (r"/data/[^/]+/managers\.json", r"/data/(dynasty|redraft)\.json", r"/data/[^/]+/roster-war\.json", r"/data/[^/]+/players/2\d+\.json", r"/data/[^/]+/records\.json"):
+        for pattern in (r"/data/[^/]+/managers\.json", r"/data/(dynasty|redraft)\.json", r"/data/[^/]+/roster-war\.json", r"/data/[^/]+/players/2\d+\.json", r"/data/[^/]+/records\.json",
+                        r"/data/[^/]+/trades\.json", r"/data/[^/]+/draft\.json"):
             page.route(re.compile(pattern), serve(_stretch))
     if state == "first":
         page.route(re.compile(r"/data/[^/]+/managers\.json"), serve(lambda rel, body: _first_season(body)))
         page.route(re.compile(r"/data/[^/]+/roster-war\.json"), serve(lambda rel, body: {**body, "managers": {u: {**m, "players": []} for u, m in body["managers"].items()}}))
+        page.route(re.compile(r"/data/[^/]+/trades\.json"), serve(lambda rel, body: _no_trades(body)))
+        page.route(re.compile(r"/data/[^/]+/draft\.json"), serve(lambda rel, body: _no_graded_pick(body)))
     if state == "norival":
         page.route(re.compile(r"/data/[^/]+/managers\.json"), serve(lambda rel, body: _no_rival(body)))
     if wide:

@@ -63,7 +63,8 @@ FEATURE_DOCS = {
         "code": ("site/next/managers.html", "site/next/managers.js", "site/next/managers-wall.js", "site/next/managers-overview.js", "site/next/managers-h2h.js",
                  "site/next/managers-players.js", "site/next/managers-records.js", "src/ffapp/manager_report.py", "tools/report_card_analysis.py", "tests/layout/test_next_manager_tabs.py",
                  "site/next/managers-text.js", "site/next/managers.css", "tests/layout/test_next_managers.py", "tests/layout/managers_states.py",
-                 "tests/layout/test_next_manager_links.py"),
+                 "tests/layout/test_next_manager_links.py", "site/next/managers-trades.js", "site/next/managers-drafts.js",
+                 "tools/manager_tabs_analysis.py", "tests/layout/test_next_manager_trades.py"),
     },
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",

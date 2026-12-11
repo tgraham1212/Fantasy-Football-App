@@ -1,17 +1,18 @@
-/* The Managers tab at /next/ (manager-club-page 4.16; boards R7-Overview, R7-H2H, R14-Managers and
-   R15-ClubPage; docs/manager-club-page.md).
+/* The Managers tab at /next/ (manager-club-page 4.16; boards R7-Overview, R7-H2H, R14-Managers,
+   R15-ClubPage and R16-ManagerTabs; docs/manager-club-page.md).
 
    One page, two views (4.16): without `manager=` the wall of Manager cards; with it that Manager's club
-   page, whose open tab is `tab=` (overview, left out of the address, h2h, players or records) (4.16.1). A `manager=` that
+   page, whose open tab is `tab=` (overview, left out of the address, h2h, players, records, trades or drafts) (4.16.1). A `manager=` that
    matches no Manager of the shown league shows one line and a link to the wall (4.16.1.1).
 
    Files, all written by the build already: the league export (place, record, Playoff Forecast and its
    value after each week) and managers.json for both views; for a club page also roster-war.json (Club
    Legends), the Players hub file of the current season (the roster's WAR and position rank),
-   schedule.json (the next meeting with the rival) and records.json (a former Manager's summary; the league
-   records held, on the Records tab). Nothing is calculated here beyond formatting, ranks within a file and
-   the head-to-head titles. The Players tab's grid keeps its filters and order here (`page.grid`), not in the
-   address: they are a view of one card.
+   schedule.json (the next meeting with the rival), records.json (a former Manager's summary; the league
+   records held, on the Records tab), and, each on the first opening of its tab, trades.json (Trades) and
+   draft.json (Drafts). Nothing is calculated here beyond formatting, ranks within a file and the
+   head-to-head titles. The Players tab's grid, Every Trade and Every Pick keep their filters and order here
+   (`page.grid`, `page.tf`, `page.pf`), not in the address: they are a view of one card.
 
    The shell calls the draw again on every update; focus and the open rows survive. */
 
@@ -28,14 +29,17 @@ import { overviewHtml } from "./managers-overview.js?v=__BUILD__";
 import { h2hHtml } from "./managers-h2h.js?v=__BUILD__";
 import { playersHtml, gridHtml } from "./managers-players.js?v=__BUILD__";
 import { recordsHtml } from "./managers-records.js?v=__BUILD__";
+import { tradesHtml } from "./managers-trades.js?v=__BUILD__";
+import { draftsHtml } from "./managers-drafts.js?v=__BUILD__";
 
-const TABS = ["overview", "h2h", "players", "records"];
-const SOON = ["trades", "drafts"];                              /* built by next-managers-c (4.16.3.2) */
-const PANES = { overview: "mg-overview", h2h: "mg-h2h", players: "mg-players", records: "mg-records" };
-const DRAW = { overview: overviewHtml, h2h: h2hHtml, players: playersHtml, records: recordsHtml };
+const TABS = ["overview", "h2h", "players", "records", "trades", "drafts"];      /* six open tabs (4.16.3.2) */
+const PANES = { overview: "mg-overview", h2h: "mg-h2h", players: "mg-players", records: "mg-records", trades: "mg-trades", drafts: "mg-drafts" };
+const DRAW = { overview: overviewHtml, h2h: h2hHtml, players: playersHtml, records: recordsHtml, trades: tradesHtml, drafts: draftsHtml };
 const GRID = { pos: "", q: "", sort: "weeks", dir: "desc", all: false };   /* the grid as it opens (4.16.8.3.1) */
+const TRADES = { season: "", with: "", all: false };                       /* Every Trade as it opens (4.16.10.4.1) */
+const PICKS = { season: null, pos: "", sort: "order", dir: "desc", all: false };   /* Every Pick as it opens; a null season is the opening draft (4.16.11.4.1) */
 const PHONE = window.matchMedia("(max-width: 699.98px)");
-const page = { snap: null, key: "", files: {}, drawn: {}, asked: new Set(), grid: { ...GRID }, gridFor: "" };
+const page = { snap: null, key: "", files: {}, drawn: {}, asked: new Set(), grid: { ...GRID }, tf: { ...TRADES }, pf: { ...PICKS }, gridFor: "" };
 const params = () => new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 
@@ -71,6 +75,8 @@ function ctxOf(st) {
   return { ...st, L, list, byId, teams, me, colourOf, nameOf: (u) => (byId.get(String(u)) || {}).name || String(u ?? ""), clubHref, phone: PHONE.matches,
     season: String(L.season || ""), teamCount: list.filter((m) => m.current).length || (L.teams || []).length || 12,
     rw: page.files.rosterWar || null, hub: page.files.hub || null, schedule: page.files.schedule || null, records: page.files.records || null, grid: page.grid,
+    trades: page.files.trades || null, draft: page.files.draft || null, tf: page.tf, pf: page.pf,
+    tradeHref: (tx) => withLeague(`history.html?tab=trades&trade=${encodeURIComponent(tx)}&side=${encodeURIComponent(st.manager)}`),   /* History's trade page (4.16.10.4) */
     weekHref: (week) => withLeague(`week.html?week=${encodeURIComponent(week)}`) };
 }
 
@@ -105,9 +111,7 @@ function topHtml(ctx) {
 }
 
 function tabsHtml(ctx) {
-  const open = TABS.map((k) => `<a class="px-tab" href="${escapeHtml(clubHref(ctx.me.user_id, k))}" data-mtab="${k}"${k === ctx.tab ? ' aria-current="page"' : ""}>${escapeHtml(T.tabs[k])}</a>`).join("");
-  const soon = SOON.map((k) => `<span class="px-tab is-soon" data-soon="${k}" aria-disabled="true">${escapeHtml(T.tabs[k])}<span class="visually-hidden">${escapeHtml(T.soon)}</span></span>`).join("");
-  return open + soon;
+  return TABS.map((k) => `<a class="px-tab" href="${escapeHtml(clubHref(ctx.me.user_id, k))}" data-mtab="${k}"${k === ctx.tab ? ' aria-current="page"' : ""}>${escapeHtml(T.tabs[k])}</a>`).join("");
 }
 
 function pickHtml(ctx) {
@@ -126,7 +130,7 @@ function fill(id, html) {
 function focusKey() {
   const a = document.activeElement;
   if (!a || a === document.body) return null;
-  for (const k of ["mtab", "wall", "hrow", "filter", "gsort", "gall", "gq"]) if (a.dataset[k] != null) return `[data-${k}="${a.dataset[k]}"]`;
+  for (const k of ["mtab", "wall", "hrow", "filter", "gsort", "gall", "gq", "psort", "tall", "pall"]) if (a.dataset[k] != null) return `[data-${k}="${a.dataset[k]}"]`;
   return null;
 }
 
@@ -168,7 +172,7 @@ function draw() {
   club.classList.toggle("is-former", !ctx.me.current);
   const open = [...main.querySelectorAll("details[open]")].map((d) => (d.dataset.hrow != null ? `[data-hrow="${d.dataset.hrow}"]` : d.dataset.grow != null ? `[data-grow="${d.dataset.grow}"]` : "")).filter(Boolean);
   const mine = `${league}|${ctx.me.user_id}`;
-  if (page.gridFor !== mine) { page.gridFor = mine; Object.assign(page.grid, GRID); }          /* another Manager: the grid as it opens */
+  if (page.gridFor !== mine) { page.gridFor = mine; Object.assign(page.grid, GRID); Object.assign(page.tf, TRADES); Object.assign(page.pf, PICKS); }   /* another Manager: each list as it opens */
   fill("mg-top", topHtml(ctx));
   fill("mg-tabs", tabsHtml(ctx)).setAttribute("aria-label", T.tabsLabel);
   fill("mg-pick", pickHtml(ctx));
@@ -219,7 +223,8 @@ function ask(ctx) {
   const league = page.snap.league.key;
   const want = { rosterWar: (entry.roster_war || {}).file, schedule: ctx.me.current ? (entry.schedule || {}).file : null,
     hub: ctx.me.current && entry.players && entry.players.current ? `${league}/players/${entry.players.current}.json` : null,
-    records: !ctx.me.current || ctx.tab === "records" ? (entry.records || {}).file : null };
+    records: !ctx.me.current || ctx.tab === "records" ? (entry.records || {}).file : null,
+    trades: ctx.tab === "trades" ? (entry.trades || {}).file : null, draft: ctx.tab === "drafts" ? (entry.draft || {}).file : null };   /* on the tab's first opening (design.md, decision 8) */
   let waiting = false;
   for (const [name, file] of Object.entries(want)) {
     if (!file || page.files[name] !== undefined) continue;
@@ -270,6 +275,10 @@ function wire() {
     const sort = t.closest("button[data-gsort]");           /* a grid heading: sort by it; again reverses (4.16.8.3.1) */
     if (sort) { const key = sort.dataset.gsort, g = page.grid; return regrid({ sort: key, dir: g.sort === key ? (g.dir === "asc" ? "desc" : "asc") : key === "name" ? "asc" : "desc" }); }
     if (t.closest("button[data-gall]")) return regrid({ all: true });
+    const psort = t.closest("button[data-psort]");          /* an Every Pick heading: sort by it; again reverses (4.16.11.4.1) */
+    if (psort) { const key = psort.dataset.psort, f = page.pf; Object.assign(f, { sort: key, dir: f.sort === key ? (f.dir === "asc" ? "desc" : "asc") : key === "name" ? "asc" : "desc" }); return draw(); }
+    if (t.closest("button[data-tall]")) { page.tf.all = true; return draw(); }
+    if (t.closest("button[data-pall]")) { page.pf.all = true; return draw(); }
   });
   /* a dot on a report card strip: its Manager's name under the strip while the pointer is on it, or after a tap */
   const who = (e) => {
@@ -292,6 +301,16 @@ function wire() {
     if (pos) return regrid({ pos: pos.value, all: false });
     const by = e.target.closest("select[data-filter='gsort']");
     if (by) return regrid({ sort: by.value, dir: by.value === "name" ? "asc" : "desc" });
+    const list = e.target.closest("select[data-filter='tseason'], select[data-filter='twith'], select[data-filter='pseason'], select[data-filter='ppos'], select[data-filter='psort']");
+    if (list) {                                             /* Every Trade's and Every Pick's pickers (4.16.10.4.1, 4.16.11.4.1) */
+      const key = list.dataset.filter, v = list.value;
+      if (key === "tseason") Object.assign(page.tf, { season: v, all: false });
+      else if (key === "twith") Object.assign(page.tf, { with: v, all: false });
+      else if (key === "pseason") Object.assign(page.pf, { season: v, all: false });
+      else if (key === "ppos") Object.assign(page.pf, { pos: v, all: false });
+      else Object.assign(page.pf, { sort: v, dir: v === "name" ? "asc" : "desc" });
+      return draw();
+    }
     const sel = e.target.closest("select[data-filter='manager']");
     if (!sel) return;
     setParams({ manager: sel.value }, true);                /* the open tab is kept (4.16.3.1) */

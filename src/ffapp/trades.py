@@ -13,7 +13,9 @@ Every completed trade of a league, one *side* per Manager:
   trading on an asset from it, recursively (a package counts once per chain, in full in every chain).
 - **Result:** a side wins when its Initial beats every other side's by 0.5 or more; else even.
 - **Rankings:** per Manager, trades, W-L-Even, net Initial (own minus the mean of the other sides')
-  and net Full Chain; and six superlatives.
+  and net Full Chain, each with its rank among the Managers with a trade; and six superlatives.
+- **Partners:** per Manager, each Manager on another side of their trades: trades, W-L-Even and the
+  sum of the Manager's margins in them.
 - **Trees:** each side's later sides by node id, with ``gen`` (the longest path from the root) and
   the assets that led to each.
 """
@@ -119,6 +121,43 @@ def rankings(trades: list[dict], nodes: dict[str, dict]) -> list[dict]:
         r["net_initial"] = round(r["net_initial"], 2)
         r["net_chain"] = None if r["net_chain"] is None else round(r["net_chain"], 2)
     return rows
+
+
+def rank_rankings(rows: list[dict]) -> list[dict]:
+    """Add each row's ranks among the Managers with a trade (4.13.7.1): ``rank_initial``, ``rank_trades``,
+    ``rank_chain`` where the league has Full Chain WAR, and ``of``. 1 is the highest; equal values share."""
+    from ffapp.manager_report import rank_among
+
+    for key, name in (("net_initial", "rank_initial"), ("trades", "rank_trades"), ("net_chain", "rank_chain")):
+        ranks = rank_among({r["uid"]: r.get(key) for r in rows})
+        for r in rows:
+            if r["uid"] in ranks:
+                r[name] = ranks[r["uid"]]["rank"]
+    for r in rows:
+        r["of"] = len(rows)
+    return rows
+
+
+def partners(trades: list[dict], nodes: dict[str, dict]) -> dict[str, list[dict]]:
+    """Manager -> a row for each Manager on another side of their trades (4.13.10): the trades between them,
+    the Manager's record in them and the sum of the Manager's margins, most trades first, then net, then id.
+    A trade of three sides counts once under each of the two others."""
+    out: dict[str, dict[str, dict]] = {}
+    for tr in trades:
+        sides = [nodes[n] for n in tr["sides"]]
+        for sd in sides:
+            mine = out.setdefault(sd["uid"], {})
+            for other in sides:
+                if other is sd:
+                    continue
+                r = mine.setdefault(other["uid"], {"uid": other["uid"], "trades": 0, "won": 0, "lost": 0, "even": 0, "net": 0.0})
+                r["trades"] += 1
+                r[sd["result"]] += 1
+                r["net"] += sd["margin"]
+    for mine in out.values():
+        for r in mine.values():
+            r["net"] = round(r["net"], 2) + 0.0
+    return {uid: sorted(mine.values(), key=lambda r: (-r["trades"], -r["net"], r["uid"])) for uid, mine in out.items()}
 
 
 def superlatives(trades: list[dict], nodes: dict[str, dict]) -> dict:
@@ -346,7 +385,8 @@ def trades_export(store: Store, config, league_key: str) -> dict:
         "seasons": sorted({t["season"] for t in trade_list}, reverse=True),
         "trades": trade_list,
         "nodes": {n: {k: v for k, v in node.items() if k != "order"} for n, node in nodes.items()},
-        "rankings": rankings(trade_list, nodes),
+        "rankings": rank_rankings(rankings(trade_list, nodes)),
+        "partners": partners(trade_list, nodes),
         "superlatives": superlatives(trade_list, nodes),
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "avatar": m.avatar, "logo": m.logo, "current": m.current,
                          "roster_id": m.roster_by_season.get(m.last) if m.current else None} for u, m in managers.items()},

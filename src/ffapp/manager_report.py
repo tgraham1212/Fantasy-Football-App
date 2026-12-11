@@ -1,11 +1,13 @@
-"""The club page's two league comparisons (manager-history 4.5.14 and 4.5.15; Calculations.txt, section 19).
+"""The club page's league comparisons (manager-history 4.5.14 to 4.5.16; Calculations.txt, section 19).
 
 - ``lineup_comparison``: the best lineup each roster can start, as points per game above replacement at
   each position, with the league average and a rank.
 - ``set_report``: the report card, nine measures of a Manager ranked among the current Managers.
+- ``set_against``: the ten Players who scored most against each Manager (4.5.16), turned around from the
+  Player files.
 
-Both read figures the build has already worked out (the positions file, the Manager file's blocks, the
-trade rankings); neither changes how any of them is calculated.
+All read figures the build has already worked out (the positions file, the Manager file's blocks, the
+trade rankings, the Player files); none changes how any of them is calculated.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from ffapp.league import FLEX_ELIGIBLE
 
 LINEUP_MIN_GAMES = 3          # owner decision 2026-12-08 (option Z): no one-game fluke fills a slot
 FLEX = "FLEX"                 # every flex slot is shown as one FLEX row
+AGAINST_LIMIT = 10            # 4.5.16: the ten Players who scored most against a Manager
 
 # key -> True when a higher value is better (manager-history 4.5.15.1)
 REPORT_MEASURES = (
@@ -128,4 +131,33 @@ def set_report(body: dict, trades: dict | None) -> None:
         m["report"] = [ms[key] for key, _ in REPORT_MEASURES]
 
 
-__all__ = ["FLEX", "LINEUP_MIN_GAMES", "REPORT_MEASURES", "best_lineup", "eligible", "lineup_comparison", "measures_of", "rank_among", "set_report"]
+def scored_most_against(profiles: dict[str, dict], limit: int = AGAINST_LIMIT) -> dict[str, list[dict]]:
+    """Manager -> the ``limit`` Players with the most points in starts against them (4.5.16), turned around from
+    the Player files' own ``against`` rows so the two sides agree: starts, points (0.1), the mean difference
+    from his usual game, the Manager's record in those games and his highest game. Ordered by points, then
+    fewer starts, then name (4.5.16.1)."""
+    out: dict[str, list[dict]] = {}
+    for pid, body in profiles.items():
+        for rec in body.get("against") or []:
+            games = rec.get("games") or []
+            if not games:
+                continue
+            top = max(games, key=lambda g: (g["pts"], g["s"], g["w"]))
+            out.setdefault(str(rec["m"]), []).append({
+                "player_id": str(pid), "name": body.get("name"), "position": body.get("position"),
+                "starts": len(games), "points": round(sum(g["pts"] for g in games), 1), "usual": rec.get("usual"),
+                "won": sum(1 for g in games if g["res"] == "L"), "lost": sum(1 for g in games if g["res"] == "W"),
+                "tied": sum(1 for g in games if g["res"] == "T"),
+                "top": {"points": round(top["pts"], 1), "week": top["w"], "season": top["s"]},
+            })
+    return {uid: sorted(rows, key=lambda r: (-r["points"], r["starts"], str(r["name"]), r["player_id"]))[:limit] for uid, rows in out.items()}
+
+
+def set_against(body: dict, profiles: dict | None) -> None:
+    """Add ``against`` to every Manager of a Manager file's body (4.5.16). Runs after the Player profiles."""
+    lists = scored_most_against((profiles or {}).get("files") or {})
+    for m in body.get("managers") or []:
+        m["against"] = lists.get(str(m["user_id"]), [])
+
+
+__all__ = ["FLEX", "LINEUP_MIN_GAMES", "REPORT_MEASURES", "best_lineup", "eligible", "lineup_comparison", "measures_of", "rank_among", "scored_most_against", "set_against", "set_report"]

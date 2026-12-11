@@ -98,6 +98,7 @@ def account_id(account: str, league: str = "dynasty") -> str:
     return next(m["user_id"] for m in managers if m.get("sleeper_name") == account)
 CLUB_MANAGER = "780972667925991424"    # the club page of the layout check: a dynasty Manager with titles, a rival, IR and taxi slots
 RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: a former Manager (the Record Book's Manager filter; the grey club page)
+NO_TRADES_ID = "698579722984046592"  # a former dynasty Manager who made no trade: the Trades tab's tiles and one line
 TRADE = "878107333237170176"           # Trades tab: the Sep 21, 2022 dynasty trade (the longest tree)
 TRADE_UID = "785995674914312192"       # alwaysflexin, whose side of it has the tree
 REDRAFT_TRADE = "891498445729611776"   # a redraft trade: the panel has no Tree view
@@ -212,6 +213,11 @@ VIEWS = {
     "next-manager-h2h": View("next-manager-h2h", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=h2h", _managers()),
     "next-manager-players": View("next-manager-players", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=players", _managers()),
     "next-manager-records": View("next-manager-records", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=records", _managers()),
+    "next-manager-trades": View("next-manager-trades", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=trades", _managers()),
+    "next-manager-drafts": View("next-manager-drafts", f"next/managers.html?league={LEAGUE}&manager={CLUB_MANAGER}&tab=drafts", _managers()),
+    "next-manager-former-trades": View("next-manager-former-trades", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}&tab=trades", _managers()),
+    "next-manager-former-drafts": View("next-manager-former-drafts", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}&tab=drafts", _managers()),
+    "next-manager-no-trades": View("next-manager-no-trades", f"next/managers.html?league={LEAGUE}&manager={NO_TRADES_ID}&tab=trades", _managers()),
     "next-manager-former-players": View("next-manager-former-players", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}&tab=players", _managers()),
     "next-manager-former-records": View("next-manager-former-records", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}&tab=records", _managers()),
     "next-manager-former": View("next-manager-former", f"next/managers.html?league={LEAGUE}&manager={RETIRED_ID}", _managers()),
@@ -275,7 +281,8 @@ NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-pl
               "next-player", "next-player-log", "next-player-defence", "next-player-unknown",
               "next-player-journey", "next-player-against", "next-player-compare",
               "next-manager", "next-manager-h2h", "next-manager-former", "next-manager-unknown",
-              "next-manager-players", "next-manager-records", "next-manager-former-players", "next-manager-former-records")
+              "next-manager-players", "next-manager-records", "next-manager-former-players", "next-manager-former-records",
+              "next-manager-trades", "next-manager-drafts", "next-manager-former-trades", "next-manager-former-drafts", "next-manager-no-trades")
 
 
 def _bench_group(page, relay, ctx):
@@ -814,6 +821,18 @@ CONTROLS: tuple[Control, ...] = (
     Control("next manager grid scroll box", "next-manager-players", ".gp-box"),
     Control("next manager grid rows on a phone", "next-manager-players", "summary.gp-sum"),
     Control("next manager grid show all", "next-manager-players", "button[data-gall]"),
+    Control("next manager Scored Most Against explanation", "next-manager-h2h", "[data-card='against'] button.tx-help"),
+    Control("next manager trade Season and With pickers", "next-manager-trades", ".mx-filters select[data-filter]"),
+    Control("next manager trade rows", "next-manager-trades", "a.mx-row"),
+    Control("next manager best and worst trade rows", "next-manager-trades", "a.mx-top"),
+    Control("next manager trades show all", "next-manager-trades", "button[data-tall]"),
+    Control("next manager trades tab links", "next-manager-trades", ".mg-tabs a.px-tab"),
+    Control("next manager pick Season, Position and Sort pickers", "next-manager-drafts", ".md-filters select[data-filter]"),
+    Control("next manager pick headings", "next-manager-drafts", "button[data-psort]"),
+    Control("next manager picks scroll box", "next-manager-drafts", ".md-box"),
+    Control("next manager class strip", "next-manager-drafts", "ul.md-classes"),
+    Control("next manager picks show all", "next-manager-drafts", "button[data-pall]"),
+    Control("next manager Every Pick explanation", "next-manager-drafts", ".mg-main button.tx-help"),
     Control("next manager records explanations", "next-manager-records", ".mg-main button.tx-help"),
     Control("next manager record week links", "next-manager-records", "a.rc-rec"),
     Control("next Manager name links", "next-season", "a.mg-link"),

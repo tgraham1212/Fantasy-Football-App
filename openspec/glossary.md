@@ -46,10 +46,14 @@ Style is APA, with title case for titles and headings.
 - **Legend:** the highest club tier: at least three seasons with a Manager, three of them elite (two in redraft).
 - **Icon:** the second club tier: two great seasons with a Manager, or a long stay as a solid Player.
 - **Favorite:** the third club tier: a long stay with roster WAR above zero, two seasons with one of them elite, or one season with a major honour.
-- **Club page:** a Manager's own page on the Managers tab of `/next/`: a top bar in the Manager's colour and the tabs Overview, Head to Head, Players and Records.
+- **Club page:** a Manager's own page on the Managers tab of `/next/`: a top bar in the Manager's colour and the tabs Overview, Head to Head, Players, Records, Trades and Drafts.
 - **Wall:** the Managers tab's landing view: a card for each current Manager in standings order, and former Managers below in grey.
 - **Best Lineup on Paper:** the lineup a Manager can start today, as points per game above replacement at each position: the league's lineup slots filled with the roster's highest points-per-game Players, leaving out injured reserve, the taxi squad and Players with fewer than 3 games this season.
 - **Report card:** nine measures of a Manager, each ranked among the current Managers, on the club page's Records tab under the heading Against the League.
+- **Scored Most Against:** the ten Players with the most points in starts against a Manager in Meaningful Games, on the club page's Head to Head tab.
+- **Usual game:** a Player's points per game that season. The Against Usual column of Scored Most Against is his points in a game less his usual game, averaged over his starts against one Manager; above zero means he beat it.
+- **Trade partner:** a Manager on another side of one of a Manager's trades.
+- **Still moving:** the mark on a draft class whose grading window is open, so its figures will change.
 - **All-play win rate:** a Manager's share of wins if every team had played every other team each week.
 - **Small sample:** a head-to-head pairing with fewer than 5 games; it is shown muted and cannot make a rival, a favourite opponent or a toughest opponent.
 - **Rival:** the Manager set as a rival in the league configuration, or else the nemesis: the opponent with the worst head-to-head record over at least 5 games.

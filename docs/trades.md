@@ -69,7 +69,10 @@ No new record: the trade values are derived from these at every export.
    full in every other chain.
 4. **Results, rankings and trees (Calc 28).** A side wins when its Initial beats every other side's
    by 0.5 WAR or more; otherwise the trade is even. Managers are ranked by net Initial (their sides'
-   Initial minus the mean of the other sides'), with net Full Chain beside it. Six superlatives name
+   Initial minus the mean of the other sides'), with net Full Chain beside it; each row carries its
+   rank by net Initial, by net Full Chain (dynasty) and by number of trades, among the Managers with a
+   trade. Each Manager's trade partners are listed with the trades between them, the Manager's record
+   and the sum of the Manager's margins. Six superlatives name
    the most lopsided trade, the largest blockbuster, the longest tree, the biggest Full Chain, the
    most one-sided partners and the most frequent partners. Each side's tree lists its later sides in
    generations (the longest path from the root).
@@ -80,13 +83,14 @@ Redraft rosters reset each season, so redraft trades have no chains or trees.
 
 | Output | Path | Tier |
 |---|---|---|
-| The trades file (Calc 28): trades newest first, each side by node with its assets, values, result and tree; rankings, superlatives and Managers | `site/data/<league>/trades.json` | Rebuilt (derived data, deployed with the site) |
+| The trades file (Calc 28): trades newest first, each side by node with its assets, values, result and tree; rankings with ranks, trade partners, superlatives and Managers | `site/data/<league>/trades.json` | Rebuilt (derived data, deployed with the site) |
 
 ## 5. Where It Shows
 
 | Page | What it shows | Reads |
 |---|---|---|
 | League: Trades | Rankings, the default (superlatives and the Managers table; a row opens that Manager's trades with each trade's net Initial and net Full Chain WAR), and History (Season and Manager filters; newest first, or by most Initial or Full Chain WAR); a trade's panel with its sides and asset cards, and the Tree view: group boxes from 768 px, an indented list that opens one "Traded for" at a time below that | `site/data/<league>/trades.json` |
+| Managers: a club page's Trades tab at `/next/` ([manager-club-page.md](manager-club-page.md)) | One Manager's tiles with ranks, Trade Partners, Best Trades, Worst Trades and Every Trade, each row a link to the trade's page on History | `site/data/<league>/trades.json` |
 | History: Trades at `/next/` ([next-site.md](next-site.md)) | Standout Trades (the superlatives), The Longest Tree, All Trades (Season and Manager filters; by date, Initial WAR, Full Chain WAR or tree length, either way), Trade Results (the Managers table); a trade's own page with its sides and asset cards, and the Tree view: cards joined by lines from 700 px, branches that open under their asset below that; How Trades Are Scored | `site/data/<league>/trades.json` |
 
 ## Keeping This Document Current

@@ -421,9 +421,6 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             from ffapp.manager_report import set_report
 
             set_report(managers, trades)   # the report card's trade net comes from the trade rankings (manager-history 4.5.15)
-            managers_path = out_dir / key / "managers.json"
-            write_json(managers_path, managers)
-            written.append(managers_path)
         draft_entry = None
         if store.seasons(key):
             from ffapp.draft import draft_export
@@ -450,7 +447,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
             roster_war_path = out_dir / key / "roster-war.json"
             write_json(roster_war_path, roster_war)
             written.append(roster_war_path)
-        players_entry = None
+        players_entry, profiles = None, None
         if war:
             from ffapp.players_hub import hub_export
 
@@ -477,6 +474,13 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                     write_json(names_path, profiles["names"], compact=True)
                     written.append(names_path)
                     players_entry["profiles"] = {"names": f"{key}/players/names.json", "count": len(profiles["names"])}
+        if managers:
+            from ffapp.manager_report import set_against
+
+            set_against(managers, profiles)   # written after the Player profiles, whose records it turns around (manager-history 4.5.16)
+            managers_path = out_dir / key / "managers.json"
+            write_json(managers_path, managers)
+            written.append(managers_path)
         preseason_entry = None
         if store.seasons(key):
             from ffapp.preseason import preseason_export

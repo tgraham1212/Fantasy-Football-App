@@ -662,10 +662,24 @@ Formula:
     rank            = 1 + the number of Managers with a strictly better value; equal values
                       share the rank and are marked tied; "of" = Managers with a value
     The Manager file is written after the trades file, whose rankings give the trade net.
+  scored most against (every Manager, current and former; manager_report.scored_most_against),
+    turned around from the Player files' record against each Manager (section 35), so the two
+    sides hold the same figures:
+    per Player who started a Meaningful Game against the Manager:
+    starts          = his counted games against the Manager
+    points          = sum(game points), to 0.1
+    vs usual        = the Player file's mean difference from his usual game (section 35)
+    won, lost, tied = the Manager's results in those games (a loss for his team is a win for the Manager)
+    top             = his highest game: points (0.1), week and season; the later game if level
+    the list        = the ten rows with the most points; then fewer starts; then Player name
+    Example: 8 starts for 20.1 + 15.5 + 9.9 + 22.0 + 18.2 + 11.0 + 14.0 + 18.0 = 128.7 points,
+    his team winning 5: the row reads 8 starts, 128.7, the Manager 3-5, top 22.0
+    The Manager file is written after the Player files for this reason.
 In plain English:
   The lineup comparison asks how strong a lineup each Manager can start today, position by
   position, against the rest of the league. The report card puts nine figures the build has
   already worked out side by side and ranks each Manager against the others.
+  Scored most against names the ten Players who have done the most damage to a Manager.
   Everything on a manager's page is worked out here once: where they finished each year,
   what they won, how they did against each other manager, their best and worst games
   ranked against the whole league's history, how lucky the schedule was, who their rival
@@ -1023,6 +1037,9 @@ Formula:
     Manager whose roster made it: picks; mean d over graded picks (0.1); mean gap and total gap
     (0.01); total window WAR; best pick (highest gap); counts of steals, reaches, hits, busts and
     unlucky picks. Listed by mean gap, highest first.
+  rank over all drafts (on each all-drafts row): 1 + the number of Managers with a strictly
+    higher total gap, equal totals sharing the rank; "of" = the Managers with a graded pick.
+    Example: sixteen Managers, eleven with a higher total: rank 12 of 16
 In plain English:
   Every pick gets two grades. On draft day, was the Player taken well before or well after where
   the wider market (ADP) took him? A steal went at least a round later than his ADP in redraft,
@@ -1256,6 +1273,17 @@ Formula:
     size); most one-sided partners = over pairs of Managers with 3 or more trades together, the
     largest |sum of (one's Initial - the other's)|; most frequent partners = the most trades
     together (then the smaller net)
+  Manager ranks (written on each rankings row): by net Initial, by net Full Chain (dynasty only)
+    and by number of trades; rank = 1 + the number of Managers with a strictly higher value, equal
+    values sharing the rank; "of" = the Managers with a trade
+    Example: two Managers with 31 trades each and four Managers with more: both rank 5
+  Trade partners (per Manager, one row for each Manager on another side of their trades):
+    trades = the trades they share; won, lost, even = the Manager's results in them;
+    net = sum(the Manager's margin in each), to 0.01, where margin = own Initial - the best other
+    side's Initial. A trade of three sides counts once under each of the two other Managers.
+    Rows are ordered by trades (most first), then net, then Manager id.
+    Example: margins of +2.00 (won), -0.50 (lost) and +0.20 (even) with one Manager:
+    3 trades, 1-1-1, net +1.70
 In plain English:
   Every trade is valued by what each side's new assets did for the team that got them, while they
   were on it. Picks count as the Player they became, or by their pick value until they are used.
@@ -1794,6 +1822,8 @@ Formula:
                     20.0 in a season he averaged 24.0: d = +8.0 and -4.0, vs usual = +2.0
   record          wins, losses and ties of the team he played for in those games
   small sample    fewer than 3 counted games against a Manager
+  turned around   the same games listed by Manager, the ten Players with the most points
+                    against each: section 19, "scored most against"
 In plain English:
   The journey lists everything the league's records say happened to a Player, oldest first.
   The weekly rosters are then used as a second opinion: every stretch on a roster must start

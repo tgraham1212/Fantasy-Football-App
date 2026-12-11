@@ -344,3 +344,49 @@ def test_report_card_without_a_value():
     for key in ("playoff_wins", "playoffs", "elo"):
         assert card(0, key)["value"] is None and card(0, key)["rank"] is None and card(1, key)["of"] == 11, key
 
+
+
+# -- the Players who scored most against a Manager (manager-history 4.5.16, 4.5.16.1) ---------------------------------
+
+from ffapp.manager_report import scored_most_against  # noqa: E402
+from ffapp.player_journey import against_of  # noqa: E402
+
+
+def _starts(opp, points, results, season="2024", first_week=1):
+    return [{"s": season, "w": first_week + i, "pts": pts, "for": "me", "res": res} for i, (pts, res) in enumerate(zip(points, results))]
+
+
+def _profile(pid, name, record, ppg, position="WR"):
+    return {"id": pid, "name": name, "position": position, "against": against_of(record, ppg)}
+
+
+def test_scored_most_against():
+    """4.5.16: eight starts for 128.7 points, the Manager 3-5; the row agrees with the Player's own file; fewer than ten."""
+    eight = _starts("M", [20.1, 15.5, 9.9, 22.0, 18.2, 11.0, 14.0, 18.0], "LLLWWWWW")     # his team won 5: the Manager won 3
+    files = {"p1": _profile("p1", "Ace Able", {"M": eight, "N": _starts("N", [30.0], "W")}, {"2024": 15.0})}
+    for i in range(2, 7):
+        files[f"p{i}"] = _profile(f"p{i}", f"Player {i}", {"M": _starts("M", [10.0 * i], "W")}, {"2024": 12.0}, "RB")
+    out = scored_most_against(files)
+    row = out["M"][0]
+    assert (row["player_id"], row["name"], row["position"], row["starts"], row["points"], row["won"], row["lost"], row["tied"]) == ("p1", "Ace Able", "WR", 8, 128.7, 3, 5, 0)
+    assert row["top"] == {"points": 22.0, "week": 4, "season": "2024"}
+    mine = next(r for r in files["p1"]["against"] if r["m"] == "M")
+    assert row["usual"] == mine["usual"] == round((128.7 - 8 * 15.0) / 8, 1), "the same mean difference as his own file"
+    assert row["starts"] == len(mine["games"]) and row["points"] == round(sum(g["pts"] for g in mine["games"]), 1)
+    assert len(out["M"]) == 6, "six Players only: six rows"
+    assert [r["player_id"] for r in out["N"]] == ["p1"]
+    many = {f"q{i}": _profile(f"q{i}", f"Q {i:02d}", {"M": _starts("M", [float(i)], "L")}, {"2024": 5.0}) for i in range(1, 15)}
+    assert len(scored_most_against(many)["M"]) == 10 and scored_most_against(many)["M"][0]["points"] == 14.0
+
+
+def test_scored_most_against_order():
+    """4.5.16.1: points, then fewer starts, then name."""
+    files = {
+        "a": _profile("a", "Zed Six", {"M": _starts("M", [16.1, 16.0, 16.0, 16.0, 16.0, 16.0], "WWWWWW")}, {"2024": 10.0}),
+        "b": _profile("b", "Yan Five", {"M": _starts("M", [20.1, 19.0, 19.0, 19.0, 19.0], "WWWWW")}, {"2024": 10.0}),
+        "c": _profile("c", "Abe Five", {"M": _starts("M", [20.1, 19.0, 19.0, 19.0, 19.0], "LLLLL")}, {"2024": 10.0}),
+        "d": _profile("d", "Top Dog", {"M": _starts("M", [50.0, 50.0], "WW")}, {"2024": 10.0}),
+    }
+    rows = scored_most_against(files)["M"]
+    assert [r["points"] for r in rows] == [100.0, 96.1, 96.1, 96.1]
+    assert [r["name"] for r in rows] == ["Top Dog", "Abe Five", "Yan Five", "Zed Six"], "5 starts before 6; then by name"

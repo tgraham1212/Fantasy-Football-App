@@ -26,3 +26,6 @@ data/refresh/
 
 # Third-party pages and files fetched by hand for pick values (rookie-adp-fetch); never committed
 .cache/
+
+# Local layout check runs: shard logs and the times file (tools/layout_run.py)
+.layout-runs/

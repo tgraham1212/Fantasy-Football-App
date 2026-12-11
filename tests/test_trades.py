@@ -15,7 +15,7 @@ from ffapp.draft import round_slot_war, slot_history, slot_war
 from ffapp.managers import managers_for_league, move_player_info, roster_owners, roster_weeks, weekly_war, windows
 from ffapp.moves import league_moves
 from ffapp.store import Store
-from ffapp.trades import asset_line, full_chain, rankings, side_result, superlatives, trades_export, tree_of
+from ffapp.trades import asset_line, full_chain, partners, rank_rankings, rankings, side_result, superlatives, trades_export, tree_of
 
 DATA = Store("data")
 SEP21 = "878107333237170176"                 # Sep 21, 2022: alwaysflexin and MattCyg
@@ -221,6 +221,46 @@ def test_manager_rankings(dynasty):
     assert sum(r["trades"] for r in real) == sum(len(t["sides"]) for t in dynasty["trades"])
     assert [r["net_initial"] for r in real] == sorted((r["net_initial"] for r in real), reverse=True)
     assert abs(sum(r["net_initial"] for r in real)) < 0.5
+
+
+def test_manager_trade_ranks(dynasty, redraft):
+    """4.13.7.1: ranks by net Initial, net Full Chain and trade count among the Managers with a trade; ties share."""
+    rows = [{"uid": f"u{i}", "trades": 40 - 2 * i, "net_initial": 15.0 - i, "net_chain": float(i)} for i in range(15)]
+    rows[4]["trades"] = rows[5]["trades"] = 31            # four Managers have made more than these two
+    rank_rankings(rows)
+    assert (rows[0]["rank_initial"], rows[0]["of"]) == (1, 15) and rows[14]["rank_initial"] == 15
+    assert rows[4]["rank_trades"] == rows[5]["rank_trades"] == 5 and rows[6]["rank_trades"] == 7
+    assert rows[14]["rank_chain"] == 1 and rows[0]["rank_chain"] == 15
+    none = [{"uid": "a", "trades": 2, "net_initial": 1.0, "net_chain": None}, {"uid": "b", "trades": 1, "net_initial": -1.0, "net_chain": None}]
+    rank_rankings(none)
+    assert all("rank_chain" not in r for r in none) and [r["rank_initial"] for r in none] == [1, 2]
+    assert all("rank_chain" not in r for r in redraft["rankings"]), "redraft has no Full Chain WAR"
+    real = dynasty["rankings"]
+    assert {r["of"] for r in real} == {len(real)} and min(r["rank_initial"] for r in real) == 1
+    assert [r["rank_initial"] for r in real] == sorted(r["rank_initial"] for r in real), "the rows are in net Initial order"
+    assert all(r["rank_chain"] == 1 + sum(1 for o in real if o["net_chain"] > r["net_chain"]) for r in real)
+
+
+def test_trade_partners(dynasty):
+    """4.13.10: each Manager on another side, with the trades between them, the record and the sum of the margins."""
+    node = lambda uid, margin, result: {"uid": uid, "margin": margin, "result": result}   # noqa: E731
+    nodes = {"1a": node("A", 2.0, "won"), "1b": node("B", -2.0, "lost"), "2a": node("A", -0.5, "lost"), "2b": node("B", 0.5, "won"),
+             "3a": node("A", 0.2, "even"), "3b": node("B", -0.2, "even"),
+             "4a": node("A", 1.0, "won"), "4c": node("C", -1.0, "lost"), "4d": node("D", -3.0, "lost")}
+    trades = [{"sides": ["1a", "1b"]}, {"sides": ["2a", "2b"]}, {"sides": ["3a", "3b"]}, {"sides": ["4a", "4c", "4d"]}]
+    out = partners(trades, nodes)
+    assert out["A"][0] == {"uid": "B", "trades": 3, "won": 1, "lost": 1, "even": 1, "net": 1.7}
+    assert {r["uid"]: (r["trades"], r["won"], r["net"]) for r in out["A"][1:]} == {"C": (1, 1, 1.0), "D": (1, 1, 1.0)}, "a three-sided trade counts once under each other Manager"
+    assert out["B"] == [{"uid": "A", "trades": 3, "won": 1, "lost": 1, "even": 1, "net": -1.7}]
+    assert [r["uid"] for r in out["D"]] == ["A", "C"] and out["D"][0]["net"] == -3.0
+    real = dynasty["partners"]
+    assert set(real) == {r["uid"] for r in dynasty["rankings"]}
+    for r in dynasty["rankings"]:
+        mine = [n for n in dynasty["nodes"].values() if n["uid"] == r["uid"]]
+        sides = {t["tx"]: len(t["sides"]) for t in dynasty["trades"]}
+        assert sum(p["trades"] for p in real[r["uid"]]) == sum(sides[n["tx"]] - 1 for n in mine)
+        assert abs(sum(p["net"] for p in real[r["uid"]]) - sum(n["margin"] * (sides[n["tx"]] - 1) for n in mine)) < 0.05
+        assert [p["trades"] for p in real[r["uid"]]] == sorted((p["trades"] for p in real[r["uid"]]), reverse=True)
 
 
 def test_superlatives(dynasty, redraft):

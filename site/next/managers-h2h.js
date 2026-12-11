@@ -1,4 +1,4 @@
-/* The club page's Head to Head tab (manager-club-page 4.16.5 to 4.16.5.3; board R7-H2H).
+/* The club page's Head to Head tab (manager-club-page 4.16.5 to 4.16.5.4.1; boards R7-H2H and R16-ManagerTabs).
 
    One row for every Manager ever met, ordered by points difference; cards for the rival, the favourite
    and toughest opponents and the most played. A pairing with fewer than MIN_GAMES games is marked a small
@@ -6,10 +6,16 @@
    file's, whose nemesis rule needs the same number of games (manager-history 4.5.7.1).
 
    At 700 px and wider the rows are a table. Below it each row shows the opponent, the record and the
-   difference, and opens to the playoff record and the last meeting (4.16.6). */
+   difference, and opens to the playoff record and the last meeting (4.16.6).
+
+   Under the table, Scored Most Against (4.16.5.4): the Manager file's ten Players with the most points in
+   starts against this Manager (manager-history 4.5.16), a table when wide and rows of two lines on a phone.
+   Points per game is the points over the starts; every other figure is the file's. */
 
 import { escapeHtml } from "./week-util.js?v=__BUILD__";
-import { managerHtml } from "./names.js?v=__BUILD__";
+import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
+import { helpHtml } from "./help.js?v=__BUILD__";
+import { pillHtml } from "./players-awards.js?v=__BUILD__";
 import { T, DASH } from "./managers-text.js?v=__BUILD__";
 import { signed } from "./managers-overview.js?v=__BUILD__";
 
@@ -102,9 +108,36 @@ function titlesHtml(ctx) {
     </dl><p class="mg-note">${escapeHtml(T.need(MIN_GAMES))}</p></section>`;
 }
 
+/* -- Scored Most Against (4.16.5.4, 4.16.5.4.1) ------------------------------------------------------------------ */
+
+const againstRec = (r) => `${r.won}–${r.lost}${r.tied ? `–${r.tied}` : ""}`;
+
+export function againstHtml(ctx) {
+  const rows = ctx.me.against || [];
+  const top = Math.max(...rows.map((r) => r.points), 0);
+  const title = `<div class="px-top"><h2 class="mg-h">${escapeHtml(T.against2)}</h2><span class="mg-note">${escapeHtml(T.againstNote)}</span></div>`;
+  if (!rows.length) return `<section class="mg-card ma-card" data-card="against">${title}<p class="px-none">${escapeHtml(T.againstNone)}</p></section>`;
+  const ppg = (r) => f1(r.points / r.starts);
+  /* above his usual game hurt this Manager: the worse colour (design.md, risk "Against Usual colour") */
+  const usual = (r) => (r.usual == null ? DASH : signed(r.usual, 1));
+  const hurt = (r) => (r.usual == null || Math.abs(r.usual) < 0.05 ? "" : r.usual > 0 ? "is-down" : "is-up");
+  if (ctx.phone) {
+    const items = rows.map((r) => `<li class="ma-item" data-aplayer="${escapeHtml(r.player_id)}">${pillHtml(r.position)}<span class="ma-who">${nameHtml(r.name, r.position, "nm ma-name", r.player_id)}
+        <span class="ma-sub">${escapeHtml(T.agLine(r.starts, ppg(r), ctx.me.name, againstRec(r)))}</span></span><strong class="ma-pts" data-apoints>${f1(r.points)}</strong></li>`).join("");
+    return `<section class="mg-card ma-card" data-card="against">${title}<ol class="ma-list">${items}</ol></section>`;
+  }
+  const body = rows.map((r) => `<tr class="ma-row" data-aplayer="${escapeHtml(r.player_id)}"><td class="ma-c-pos">${pillHtml(r.position)}</td><th scope="row" class="ma-c-name">${nameHtml(r.name, r.position, "nm ma-name", r.player_id)}</th>
+      <td class="ma-c-n" data-astarts>${r.starts}</td><td class="ma-c-bar"><span class="ma-pt"><span class="ma-bar" aria-hidden="true"><i style="width:${(top ? (r.points / top) * 100 : 0).toFixed(1)}%"></i></span><strong class="ma-pts" data-apoints>${f1(r.points)}</strong></span></td><td class="ma-c-n" data-appg>${ppg(r)}</td><td class="ma-c-n ma-c-usual ${hurt(r)}" data-ausual>${escapeHtml(usual(r))}</td>
+      <td class="ma-c-n ma-c-rec" data-arec>${againstRec(r)}</td><td class="ma-c-top" data-atop>${escapeHtml(T.agTop(f1(r.top.points), r.top.week, r.top.season))}</td></tr>`).join("");
+  return `<section class="mg-card ma-card" data-card="against">${title}<table class="ma-table"><thead><tr><th scope="col" class="ma-c-pos"><span class="visually-hidden">${escapeHtml(T.ag.pos)}</span></th>
+      <th scope="col" class="ma-c-name">${escapeHtml(T.ag.player)}</th><th scope="col" class="ma-c-n">${escapeHtml(T.ag.starts)}</th><th scope="col" class="ma-c-bar">${escapeHtml(T.ag.points)}</th>
+      <th scope="col" class="ma-c-n">${escapeHtml(T.ag.ppg)}</th><th scope="col" class="ma-c-n ma-c-usual">${helpHtml("ma-help-usual", T.ag.usual, T.ag.usual, T.agUsualHelp)}</th>
+      <th scope="col" class="ma-c-n ma-c-rec">${escapeHtml(T.ag.record(ctx.me.name))}</th><th scope="col" class="ma-c-top">${escapeHtml(T.ag.top)}</th></tr></thead><tbody>${body}</tbody></table></section>`;
+}
+
 export function h2hHtml(ctx) {
   const rows = rowsOf(ctx.me);
   const top = rows.length ? Math.max(...rows.map((r) => Math.abs(diffOf(r)))) : 0;
   const table = !rows.length ? `<p class="px-none">${escapeHtml(T.noGames)}</p>` : ctx.phone ? listHtml(ctx, rows, top) : tableHtml(ctx, rows, top);
-  return `<div class="mh-side">${rivalHtml(ctx)}${titlesHtml(ctx)}</div><section class="mg-card mh-card" data-card="h2h">${table}</section>`;
+  return `<div class="mh-side">${rivalHtml(ctx)}${titlesHtml(ctx)}</div><section class="mg-card mh-card" data-card="h2h">${table}</section>${againstHtml(ctx)}`;
 }
