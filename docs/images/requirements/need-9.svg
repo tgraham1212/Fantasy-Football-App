@@ -1915,7 +1915,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="34768" y="7634">show as a bar from a centre line, blue to the</text>
 <text class="rtext" x="34768" y="7648">right when he raised his Manager&#x27;s win</text>
 <text class="rtext" x="34768" y="7662">probability and red to the left when he…</text>
-<text class="spec" x="34768" y="7681">week-page · proposed</text>
+<text class="spec" x="34768" y="7681">week-page</text>
 <path class="trace" d="M34890.0,7570 V4976 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="35070" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="35070.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
@@ -1929,102 +1929,102 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="35380" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="35380.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="35510.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="35510.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.3</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
-<text class="rtext" x="35388" y="7620">The page SHALL show the game list beside the</text>
-<text class="rtext" x="35388" y="7634">open game at 1000 px and wider, with a</text>
-<text class="rtext" x="35388" y="7648">finished week&#x27;s list as one row of result</text>
-<text class="rtext" x="35388" y="7662">cards above the open game, and the list or …</text>
+<text x="35510.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.4.1</tspan><tspan class="rname" dx="6">Pulsing dot</tspan></text>
+<text class="rtext" x="35388" y="7620">The dot of the playing tag SHALL pulse in a</text>
+<text class="rtext" x="35388" y="7634">cycle of 1 second (+/-0.2), and hold still for</text>
+<text class="rtext" x="35388" y="7648">a visitor whose device asks for reduced</text>
+<text class="rtext" x="35388" y="7662">motion.</text>
 <text class="spec" x="35388" y="7681">week-page</text>
-<path class="trace" d="M35510.0,7570 V4301 H460.0 V4288" marker-end="url(#openg)"/>
+<path class="trace" d="M35510.0,7570 V2961 H770.0 V2948" marker-end="url(#openg)"/>
 <rect class="ext" x="35690" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="35690.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="35820.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="35820.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.4.1</tspan><tspan class="rname" dx="6">Live badge</tspan></text>
-<text class="rtext" x="35698" y="7620">The page title SHALL carry the Live badge</text>
-<text class="rtext" x="35698" y="7634">while the shown week is the current week and</text>
-<text class="rtext" x="35698" y="7648">the rule of 9.9.9 marks it Live.</text>
+<text x="35820.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.6</tspan><tspan class="rname" dx="6">Score shading</tspan></text>
+<text class="rtext" x="35698" y="7620">In the game view, each starter, bench and taxi</text>
+<text class="rtext" x="35698" y="7634">Player&#x27;s score SHALL have a green shade while</text>
+<text class="rtext" x="35698" y="7648">his game is in progress and a neutral shade</text>
+<text class="rtext" x="35698" y="7662">once it is over, and a dash with no shade…</text>
 <text class="spec" x="35698" y="7681">week-page</text>
-<path class="trace" d="M35820.0,7570 V6450 H770.0 V6432" marker-end="url(#openg)"/>
+<path class="trace" d="M35820.0,7570 V3770 H460.0 V3752" marker-end="url(#openg)"/>
 <rect class="ext" x="36000" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="36000.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="36130.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="36130.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.6</tspan><tspan class="rname" dx="6">Playoff weeks</tspan></text>
-<text class="rtext" x="36008" y="7620">In a playoff week the game list SHALL group</text>
-<text class="rtext" x="36008" y="7634">the games under Playoffs, Toilet bowl and</text>
-<text class="rtext" x="36008" y="7648">Consolation, as the league&#x27;s brackets have</text>
-<text class="rtext" x="36008" y="7662">them, with a card for each team on a bye.</text>
+<text x="36130.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.8.1</tspan><tspan class="rname" dx="6">Forecast and final lines</tspan></text>
+<text class="rtext" x="36008" y="7620">On the game view&#x27;s chart, each Forecast SHALL</text>
+<text class="rtext" x="36008" y="7634">be a dashed line and each final or settled</text>
+<text class="rtext" x="36008" y="7648">score a solid line, in the Manager&#x27;s colour,</text>
+<text class="rtext" x="36008" y="7662">with the Manager&#x27;s name and the value on th…</text>
 <text class="spec" x="36008" y="7681">week-page</text>
-<path class="trace" d="M36130.0,7570 V6038 H1080.0 V6030" marker-end="url(#openg)"/>
+<path class="trace" d="M36130.0,7570 V5100 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="36310" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="36310.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="36440.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="36440.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.6.1</tspan><tspan class="rname" dx="6">Playoff bracket</tspan></text>
-<text class="rtext" x="36318" y="7620">In a playoff week the Week page SHALL draw the</text>
-<text class="rtext" x="36318" y="7634">championship bracket by round, each team with</text>
-<text class="rtext" x="36318" y="7648">its seed and either its final score once the</text>
-<text class="rtext" x="36318" y="7662">game is played or its Forecast to reach tha…</text>
+<text x="36440.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.3</tspan><tspan class="rname" dx="6">Layout by width</tspan></text>
+<text class="rtext" x="36318" y="7620">The page SHALL show the game list beside the</text>
+<text class="rtext" x="36318" y="7634">open game at 1000 px and wider, with a</text>
+<text class="rtext" x="36318" y="7648">finished week&#x27;s list as one row of result</text>
+<text class="rtext" x="36318" y="7662">cards above the open game, and the list or …</text>
 <text class="spec" x="36318" y="7681">week-page</text>
-<path class="trace" d="M36440.0,7570 V6043 H1080.0 V6030" marker-end="url(#openg)"/>
+<path class="trace" d="M36440.0,7570 V4301 H460.0 V4288" marker-end="url(#openg)"/>
 <rect class="ext" x="36620" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="36620.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="36750.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="36750.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.6.1.6</tspan><tspan class="rname" dx="6">Third place and toilet bowl m…</tspan></text>
-<text class="rtext" x="36628" y="7620">The bracket SHALL mark the 3rd place game&#x27;s</text>
-<text class="rtext" x="36628" y="7634">winner in bronze and, in a toilet-bowl league,</text>
-<text class="rtext" x="36628" y="7648">the toilet bowl final&#x27;s lower scorer as the</text>
-<text class="rtext" x="36628" y="7662">toilet bowl winner.</text>
+<text x="36750.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.4.1</tspan><tspan class="rname" dx="6">Live badge</tspan></text>
+<text class="rtext" x="36628" y="7620">The page title SHALL carry the Live badge</text>
+<text class="rtext" x="36628" y="7634">while the shown week is the current week and</text>
+<text class="rtext" x="36628" y="7648">the rule of 9.9.9 marks it Live.</text>
 <text class="spec" x="36628" y="7681">week-page</text>
-<path class="trace" d="M36750.0,7570 V4976 H770.0 V4958" marker-end="url(#openg)"/>
+<path class="trace" d="M36750.0,7570 V6450 H770.0 V6432" marker-end="url(#openg)"/>
 <rect class="ext" x="36930" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="36930.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="37060.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="37060.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.7.2</tspan><tspan class="rname" dx="6">Award cards</tspan></text>
-<text class="rtext" x="36938" y="7620">Each award SHALL show its name, its value</text>
-<text class="rtext" x="36938" y="7634">(with the Player&#x27;s name for Best Player and</text>
-<text class="rtext" x="36938" y="7648">Costliest Player) and its Manager in the</text>
-<text class="rtext" x="36938" y="7662">Manager&#x27;s colour, with a League record tag …</text>
+<text x="37060.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.6</tspan><tspan class="rname" dx="6">Playoff weeks</tspan></text>
+<text class="rtext" x="36938" y="7620">In a playoff week the game list SHALL group</text>
+<text class="rtext" x="36938" y="7634">the games under Playoffs, Toilet bowl and</text>
+<text class="rtext" x="36938" y="7648">Consolation, as the league&#x27;s brackets have</text>
+<text class="rtext" x="36938" y="7662">them, with a card for each team on a bye.</text>
 <text class="spec" x="36938" y="7681">week-page</text>
-<path class="trace" d="M37060.0,7570 V5100 H770.0 V5092" marker-end="url(#openg)"/>
+<path class="trace" d="M37060.0,7570 V6038 H1080.0 V6030" marker-end="url(#openg)"/>
 <rect class="ext" x="37240" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="37240.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="37370.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="37370.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.7.3</tspan><tspan class="rname" dx="6">Forecast movement chart</tspan></text>
-<text class="rtext" x="37248" y="7620">In a regular-season week the recap SHALL draw</text>
-<text class="rtext" x="37248" y="7634">each Manager&#x27;s Playoff Forecast before and</text>
-<text class="rtext" x="37248" y="7648">after the week as a grey and a white dot</text>
-<text class="rtext" x="37248" y="7662">joined by a line, blue for a rise and red f…</text>
+<text x="37370.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.6.1</tspan><tspan class="rname" dx="6">Playoff bracket</tspan></text>
+<text class="rtext" x="37248" y="7620">In a playoff week the Week page SHALL draw the</text>
+<text class="rtext" x="37248" y="7634">championship bracket by round, each team with</text>
+<text class="rtext" x="37248" y="7648">its seed and either its final score once the</text>
+<text class="rtext" x="37248" y="7662">game is played or its Forecast to reach tha…</text>
 <text class="spec" x="37248" y="7681">week-page</text>
-<path class="trace" d="M37370.0,7570 V6311 H770.0 V6298" marker-end="url(#openg)"/>
+<path class="trace" d="M37370.0,7570 V6043 H1080.0 V6030" marker-end="url(#openg)"/>
 <rect class="ext" x="37550" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="37550.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="37680.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="37680.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.4.1</tspan><tspan class="rname" dx="6">Pulsing dot</tspan></text>
-<text class="rtext" x="37558" y="7620">The dot of the playing tag SHALL pulse in a</text>
-<text class="rtext" x="37558" y="7634">cycle of 1 second (+/-0.2), and hold still for</text>
-<text class="rtext" x="37558" y="7648">a visitor whose device asks for reduced</text>
-<text class="rtext" x="37558" y="7662">motion.</text>
-<text class="spec" x="37558" y="7681">week-page · proposed</text>
-<path class="trace" d="M37680.0,7570 V2966 H770.0 V2948" marker-end="url(#openg)"/>
+<text x="37680.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.6.1.6</tspan><tspan class="rname" dx="6">Third place and toilet bowl m…</tspan></text>
+<text class="rtext" x="37558" y="7620">The bracket SHALL mark the 3rd place game&#x27;s</text>
+<text class="rtext" x="37558" y="7634">winner in bronze and, in a toilet-bowl league,</text>
+<text class="rtext" x="37558" y="7648">the toilet bowl final&#x27;s lower scorer as the</text>
+<text class="rtext" x="37558" y="7662">toilet bowl winner.</text>
+<text class="spec" x="37558" y="7681">week-page</text>
+<path class="trace" d="M37680.0,7570 V4976 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="37860" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="37860.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="37990.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="37990.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.6</tspan><tspan class="rname" dx="6">Score shading</tspan></text>
-<text class="rtext" x="37868" y="7620">In the game view, each starter, bench and taxi</text>
-<text class="rtext" x="37868" y="7634">Player&#x27;s score SHALL have a green shade while</text>
-<text class="rtext" x="37868" y="7648">his game is in progress and a neutral shade</text>
-<text class="rtext" x="37868" y="7662">once it is over, and a dash with no shade…</text>
-<text class="spec" x="37868" y="7681">week-page · proposed</text>
-<path class="trace" d="M37990.0,7570 V3760 H460.0 V3752" marker-end="url(#openg)"/>
+<text x="37990.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.7.2</tspan><tspan class="rname" dx="6">Award cards</tspan></text>
+<text class="rtext" x="37868" y="7620">Each award SHALL show its name, its value</text>
+<text class="rtext" x="37868" y="7634">(with the Player&#x27;s name for Best Player and</text>
+<text class="rtext" x="37868" y="7648">Costliest Player) and its Manager in the</text>
+<text class="rtext" x="37868" y="7662">Manager&#x27;s colour, with a League record tag …</text>
+<text class="spec" x="37868" y="7681">week-page</text>
+<path class="trace" d="M37990.0,7570 V5100 H770.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="38170" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="38170.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="38300.0" y="7583" text-anchor="middle">«requirement»</text>
-<text x="38300.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.8.1</tspan><tspan class="rname" dx="6">Forecast and final lines</tspan></text>
-<text class="rtext" x="38178" y="7620">On the game view&#x27;s chart, each Forecast SHALL</text>
-<text class="rtext" x="38178" y="7634">be a dashed line and each final or settled</text>
-<text class="rtext" x="38178" y="7648">score a solid line, in the Manager&#x27;s colour,</text>
-<text class="rtext" x="38178" y="7662">with the Manager&#x27;s name and the value on th…</text>
-<text class="spec" x="38178" y="7681">week-page · proposed</text>
-<path class="trace" d="M38300.0,7570 V5105 H770.0 V5092" marker-end="url(#openg)"/>
+<text x="38300.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.7.3</tspan><tspan class="rname" dx="6">Forecast movement chart</tspan></text>
+<text class="rtext" x="38178" y="7620">In a regular-season week the recap SHALL draw</text>
+<text class="rtext" x="38178" y="7634">each Manager&#x27;s Playoff Forecast before and</text>
+<text class="rtext" x="38178" y="7648">after the week as a grey and a white dot</text>
+<text class="rtext" x="38178" y="7662">joined by a line, blue for a rise and red f…</text>
+<text class="spec" x="38178" y="7681">week-page</text>
+<path class="trace" d="M38300.0,7570 V6311 H770.0 V6298" marker-end="url(#openg)"/>
 <rect class="ext" x="38480" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="38480.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="38610.0" y="7583" text-anchor="middle">«requirement»</text>
@@ -2033,7 +2033,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="38488" y="7634">SHALL show the two Managers&#x27; colours meeting</text>
 <text class="rtext" x="38488" y="7648">at the win probability, with a knot where they</text>
 <text class="rtext" x="38488" y="7662">meet, a mark at 50%, and each Manager&#x27;s nam…</text>
-<text class="spec" x="38488" y="7681">week-page · proposed</text>
+<text class="spec" x="38488" y="7681">week-page</text>
 <path class="trace" d="M38610.0,7570 V5110 H770.0 V5092" marker-end="url(#openg)"/>
 <path class="derive" d="M40,7788 H86" marker-end="url(#open)"/><text class="lg" x="96" y="7792">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,7788 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="7792">«trace»: extra parent</text>

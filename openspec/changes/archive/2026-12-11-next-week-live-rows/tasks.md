@@ -30,7 +30,7 @@
 - [x] 5.4 Add the "Final" tag for a live week, off in a finished week, with a copy ID; add `test_final_tag_in_a_live_week_only` (2.12.2.5); verify it passes
 - [x] 5.5 Shade scores by status (green, neutral, dash) for starters, bench and taxi; add `test_scores_shaded_by_game_status` (2.12.2.6); verify it passes
 - [x] 5.6 Put the Projection under every score in one element, bench and taxi showing points and Projection together, "Out" unchanged; add `test_projection_under_every_score` (2.12.2.7); update `test_benches_side_by_side`, `test_lineups_side_by_side` and `test_ruled_out_player_shows_out` where the markup moved (2.12.2.2, 2.12.2.3); verify all pass
-- [ ] 5.7 Verify the text fit, overlap and name standard tests of the Week page pass at 360, 390, 414, 440, 768, 1000 and 1280 px with the new rows
+- [x] 5.7 Verify the text fit, overlap and name standard tests of the Week page pass at 360, 390, 414, 440, 768, 1000 and 1280 px with the new rows
 
 ## 6. Chart
 

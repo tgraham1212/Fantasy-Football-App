@@ -480,6 +480,17 @@ Below 560 px wide, a replacement fill SHALL read "Free agent" on one line.
 - **WHEN** a lineup has a replacement fill on a 360 px phone
 - **THEN** the row reads "Free agent" and fits on one line
 
+### Requirement: 2.1.16.4 Ruled-out Player
+A Player row that carries the out mark, for a game that has not kicked off, SHALL show "Out" in place of the projection.
+
+**Rationale:** The classic page reads the same week files; both pages say the same thing.
+**Traces to:** 2.1.16; 2.11.4
+**Verified by:** Test: `tests/layout/test_games_page.py::test_ruled_out_player_shows_out`
+
+#### Scenario: Starter ruled out
+- **WHEN** a starter's row carries the out mark before his kickoff
+- **THEN** the row reads "Out" in the points column and holds no projection
+
 ### Requirement: 2.1.17 Full lineups while games are on
 In states L1, L2 and P1, in both views, each team SHALL show its full lineup in place of the key players, with no Full Lineup control.
 
@@ -575,3 +586,14 @@ The export SHALL succeed without game data, leaving the Games sub-tab to say tha
 #### Scenario: No games yet
 - **WHEN** the export runs on a store without game data
 - **THEN** the site builds and the Games sub-tab says games are not yet available
+
+### Requirement: 2.2.3 Kickoff ranges in the live week file
+Each game of the live week's file SHALL carry its kickoff score ranges from the pre-kickoff baseline, in the order of the game's teams.
+
+**Rationale:** The pages read the file, not the baseline; a finished week's file already carries the ranges of the Forecast of record.
+**Traces to:** 2.2; 2.9.5.2
+**Verified by:** Test: `tests/test_games_export.py::test_live_week_carries_the_kickoff_ranges`
+
+#### Scenario: Live game
+- **WHEN** the live week's file is written
+- **THEN** each game carries the kickoff ranges beside its live ranges, and a week that has not started carries none

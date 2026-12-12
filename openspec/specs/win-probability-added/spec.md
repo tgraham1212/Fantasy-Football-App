@@ -60,6 +60,17 @@ A Player whose game is in progress SHALL use his projected final, his points so 
 - **WHEN** two starters have the same projected final, one finished and one at half time
 - **THEN** the one at half time has the smaller win probability added, with more uncertainty left
 
+### Requirement: 2.9.3.1 Defence in progress
+A defence whose game is in progress SHALL use, as its score, its points so far plus the share left times its projection less the points-allowed credit of 1.1.12.5.2.
+
+**Rationale:** Measured 2026-12-11, dynasty week 13: twelve defences showed a mean of +10.6 percentage points at kickoff with nothing played.
+**Traces to:** 2.9.3; 1.1.12.5.2
+**Verified by:** Test: `tests/test_wpa.py::test_defence_at_kickoff_adds_nothing`
+
+#### Scenario: Kickoff
+- **WHEN** a defence projected for 7.0 has just kicked off with 10.0 points and the opponent on 0
+- **THEN** its win probability added is 0 within 0.001
+
 ### Requirement: 2.9.4 Not kicked off
 Only Players whose games have kicked off SHALL have a win probability added.
 
@@ -90,6 +101,17 @@ For a week finished before the Forecast log existed, win probability added SHALL
 #### Scenario: Early 2026 week
 - **WHEN** week 6 of 2026 finished before the log existed
 - **THEN** its starters' win probability added uses the as-of-week-5 margin and their stored week-6 projections
+
+### Requirement: 2.9.5.2 Baseline keeps the kickoff ranges
+The pre-kickoff baseline of a live week SHALL keep each game's kickoff score ranges beside its margin.
+
+**Rationale:** The ranges come from the same provisional Forecast as the margin and were thrown away; the Week page shows them once starters finish (2.12.2.8).
+**Traces to:** 2.9.5
+**Verified by:** Test: `tests/test_wpa.py::test_live_baseline_keeps_the_kickoff_ranges`
+
+#### Scenario: Live week
+- **WHEN** the baseline of a live week is built
+- **THEN** each game holds the two teams' score ranges of the provisional pre-kickoff Forecast, in the game's team order
 
 ### Requirement: 2.9.6 Stored with the record
 Each Forecast of record SHALL carry the margin's mean and spread and each starter's win probability added.
