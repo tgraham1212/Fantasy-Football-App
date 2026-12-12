@@ -32,6 +32,20 @@ WIDE_FONT = "* { font-family: Verdana, 'DejaVu Sans', sans-serif !important; let
 ENGINES = ("chromium", "webkit", "firefox")
 OTHER_ENGINE_WIDTHS = (440, 1280)  # two widths keep the other engines' share small; the 20-minute budget (9.4.3.2) comes from the shards
 
+# Each layout test gets at most this long (pytest-timeout, the browser extras). The slowest, the two whole-site
+# accessibility tests, take about 8 minutes; a test stuck in a stalled browser (deploy run 89's shard 2,
+# 2026-12-12, sat silent for the whole 30-minute step) then fails with its name and stack in the log, and the
+# shard's other tests still run.
+TEST_TIMEOUT = 900
+
+
+def pytest_collection_modifyitems(config, items):
+    if not config.pluginmanager.hasplugin("timeout"):
+        return
+    for item in items:
+        if "layout" in item.path.parts and not item.get_closest_marker("timeout"):
+            item.add_marker(pytest.mark.timeout(TEST_TIMEOUT))
+
 
 def engine_cases(widths=WIDTHS, other_widths=OTHER_ENGINE_WIDTHS):
     """(engine, width) pairs: Chromium at every width, WebKit and Firefox at a subset."""

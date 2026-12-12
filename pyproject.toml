@@ -21,6 +21,7 @@ dev = [
 # The browser layout check (tests/layout); it drives the installed Chrome, no browser download.
 browser = [
     "playwright>=1.45",
+    "pytest-timeout>=2.3",   # a stuck layout test fails after 15 minutes (tests/layout/conftest.py)
 ]
 
 [project.scripts]
