@@ -16,7 +16,7 @@ import { renderGame } from "./week-game.js?v=__BUILD__";
 import { renderRecap } from "./week-recap.js?v=__BUILD__";
 import { renderBracket } from "./week-bracket.js?v=__BUILD__";
 import { fitNames, managerHtml, nameHtml } from "./names.js?v=__BUILD__";
-import { GROUP, groupName, biggestSwing, chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, wpaText } from "./week-util.js?v=__BUILD__";
+import { biggestSwing, chipsHtml, escapeHtml, fmt, GROUP, groupName, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, winBarHtml, wpaText } from "./week-util.js?v=__BUILD__";
 
 const WIDE = window.matchMedia("(min-width: 1000px)");
 
@@ -56,7 +56,6 @@ function cardHtml(game, ctx) {
       <span class="proj" title="${/*copy:NX-53*/"Forecast final score"}">${pre ? "" : fmt(t.mean)}</span>
       <strong class="score${leads ? "" : " is-trail"}">${fmt(s)}</strong>`;
   }).join("");
-  const pct = lead === a ? pa : 100 - pa;
   const winner = kind === "final" && game.winner != null ? game.teams.find((t) => t.roster_id === game.winner) : null;
   if (winner) {   // a finished week's result card: the margin and the winner's kickoff win probability (board R4-WeekFinal)
     const margin = Math.abs(a.actual - b.actual);
@@ -65,7 +64,7 @@ function cardHtml(game, ctx) {
   }
   const swingLine = swing ? `<span class="swing">${nameHtml(swing.name, swing.position, "nm", swing.player_id)} ${wpaText(swing.wpa)}</span>`
     : game.projected ? `<span class="swing">${/*copy:NX-84*/`This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts`}</span>` : "";
-  const foot = `<span class="winbar" style="--a:${pa}%"></span><span class="pct">${pct}% ${escapeHtml(lead.display_name)}</span>`;
+  const foot = winBarHtml(game, teamOf);
   return cardShell(game, ctx, rows, foot, `${chipsHtml(game, kind)}${swingLine}`);
 }
 

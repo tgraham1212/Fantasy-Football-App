@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37590 7828" width="37590" height="7828">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38830 7828" width="38830" height="7828">
 <style>
 text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bg { fill: #ffffff; }
@@ -33,7 +33,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 .bt { fill: #4f9a5c; } .bi { fill: #4f7cc0; } .ba { fill: #8a6fc0; } .bd { fill: #2fa3a3; } .bgp { fill: #c0392b; } .bempty { fill: #e4e2dc; }
 </style>
 <defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#2b2f36" stroke-width="1.4"/></marker><marker id="openg" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#8a8880" stroke-width="1.4"/></marker><marker id="openv" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#4f9a5c" stroke-width="1.4"/></marker><marker id="openr" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker></defs>
-<rect class="bg" width="37590" height="7828"/>
+<rect class="bg" width="38830" height="7828"/>
 <text class="title" x="40" y="44">Requirements Diagram: Need 9, Usable by Every Manager</text>
 <text class="sub" x="40" y="66">54 requirements derived from need 9 · drawn from the specs by tools/requirements_diagram.py · level = number of dots in the ID</text>
 <text class="col" x="40" y="132">NEED · LEVEL 0</text>
@@ -1915,7 +1915,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="34768" y="7634">show as a bar from a centre line, blue to the</text>
 <text class="rtext" x="34768" y="7648">right when he raised his Manager&#x27;s win</text>
 <text class="rtext" x="34768" y="7662">probability and red to the left when he…</text>
-<text class="spec" x="34768" y="7681">week-page</text>
+<text class="spec" x="34768" y="7681">week-page · proposed</text>
 <path class="trace" d="M34890.0,7570 V4976 H770.0 V4958" marker-end="url(#openg)"/>
 <rect class="ext" x="35070" y="7570" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="35070.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
@@ -1995,6 +1995,46 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="37248" y="7662">joined by a line, blue for a rise and red f…</text>
 <text class="spec" x="37248" y="7681">week-page</text>
 <path class="trace" d="M37370.0,7570 V6311 H770.0 V6298" marker-end="url(#openg)"/>
+<rect class="ext" x="37550" y="7570" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="37550.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="37680.0" y="7583" text-anchor="middle">«requirement»</text>
+<text x="37680.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.4.1</tspan><tspan class="rname" dx="6">Pulsing dot</tspan></text>
+<text class="rtext" x="37558" y="7620">The dot of the playing tag SHALL pulse in a</text>
+<text class="rtext" x="37558" y="7634">cycle of 1 second (+/-0.2), and hold still for</text>
+<text class="rtext" x="37558" y="7648">a visitor whose device asks for reduced</text>
+<text class="rtext" x="37558" y="7662">motion.</text>
+<text class="spec" x="37558" y="7681">week-page · proposed</text>
+<path class="trace" d="M37680.0,7570 V2966 H770.0 V2948" marker-end="url(#openg)"/>
+<rect class="ext" x="37860" y="7570" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="37860.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="37990.0" y="7583" text-anchor="middle">«requirement»</text>
+<text x="37990.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.6</tspan><tspan class="rname" dx="6">Score shading</tspan></text>
+<text class="rtext" x="37868" y="7620">In the game view, each starter, bench and taxi</text>
+<text class="rtext" x="37868" y="7634">Player&#x27;s score SHALL have a green shade while</text>
+<text class="rtext" x="37868" y="7648">his game is in progress and a neutral shade</text>
+<text class="rtext" x="37868" y="7662">once it is over, and a dash with no shade…</text>
+<text class="spec" x="37868" y="7681">week-page · proposed</text>
+<path class="trace" d="M37990.0,7570 V3760 H460.0 V3752" marker-end="url(#openg)"/>
+<rect class="ext" x="38170" y="7570" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="38170.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="38300.0" y="7583" text-anchor="middle">«requirement»</text>
+<text x="38300.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.2.8.1</tspan><tspan class="rname" dx="6">Forecast and final lines</tspan></text>
+<text class="rtext" x="38178" y="7620">On the game view&#x27;s chart, each Forecast SHALL</text>
+<text class="rtext" x="38178" y="7634">be a dashed line and each final or settled</text>
+<text class="rtext" x="38178" y="7648">score a solid line, in the Manager&#x27;s colour,</text>
+<text class="rtext" x="38178" y="7662">with the Manager&#x27;s name and the value on th…</text>
+<text class="spec" x="38178" y="7681">week-page · proposed</text>
+<path class="trace" d="M38300.0,7570 V5105 H770.0 V5092" marker-end="url(#openg)"/>
+<rect class="ext" x="38480" y="7570" width="260" height="118" rx="3"/>
+<rect class="exthdr" x="38480.7" y="7570.7" width="258.6" height="34" rx="2.5"/>
+<text class="ster" x="38610.0" y="7583" text-anchor="middle">«requirement»</text>
+<text x="38610.0" y="7598" text-anchor="middle"><tspan class="rid">2.12.8</tspan><tspan class="rname" dx="6">Tug of war win bar</tspan></text>
+<text class="rtext" x="38488" y="7620">The win bar of each game card and game view</text>
+<text class="rtext" x="38488" y="7634">SHALL show the two Managers&#x27; colours meeting</text>
+<text class="rtext" x="38488" y="7648">at the win probability, with a knot where they</text>
+<text class="rtext" x="38488" y="7662">meet, a mark at 50%, and each Manager&#x27;s nam…</text>
+<text class="spec" x="38488" y="7681">week-page · proposed</text>
+<path class="trace" d="M38610.0,7570 V5110 H770.0 V5092" marker-end="url(#openg)"/>
 <path class="derive" d="M40,7788 H86" marker-end="url(#open)"/><text class="lg" x="96" y="7792">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,7788 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="7792">«trace»: extra parent</text>
 <path class="verify" d="M680,7788 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="7792">«verify»: test, inspection or analysis</text>

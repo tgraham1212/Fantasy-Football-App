@@ -20,6 +20,9 @@ LEAGUE = "dynasty"
 TEMPLATE_WEEK = 10          # a finished week: both views, statuses and win probability added
 FIXTURE_WEEK = 11
 KICKOFF = "2026-11-22T18:00:00+00:00"
+PLAYING_CLOCK = "Q2 7:41"   # the clock of every starter in progress
+BENCH_CLOCK = "Q3 4:12"     # the clock of the bench Player in progress (week-files 2.11.5)
+KICKOFF_STATES = ("scoring", "bench_only", "paused", *GAMES_OVER)   # cards whose live week file carries kickoff ranges (games-page 2.2.3)
 
 # what each state must look like on the page (the CARD_LOOK table in site/games.js)
 EXPECT = {
@@ -49,6 +52,9 @@ def _upcoming(team: dict) -> None:
     for r in _rows(team):
         r.update(status=None, points=None, clock=None, wpa=None, kickoff=KICKOFF if r.get("player_id") else None)
         r.pop("benched", None)
+    for r in team.get("bench") or []:
+        r.update(status=None, points=None, kickoff=KICKOFF)
+        r.pop("clock", None)
     team.update(points_so_far=None, to_play=None, actual=None, lineup_choices=None)
 
 
@@ -58,7 +64,7 @@ def _in_play(team: dict, played: int, playing: int) -> None:
         if i < played:
             r.update(status="final", clock=None, kickoff=None)
         elif i < played + playing:
-            r.update(status="in_progress", clock="Q2 7:41", kickoff=None, points=round(float(r.get("points") or 0) / 2, 2))
+            r.update(status="in_progress", clock=PLAYING_CLOCK, kickoff=None, points=round(float(r.get("points") or 0) / 2, 2))
         else:
             r.update(status=None, points=None, clock=None, wpa=None, kickoff=KICKOFF if r.get("player_id") else None)
     by_slot = {(r["slot"], r.get("player_id")): r for r in team["lineup"]}
@@ -66,6 +72,13 @@ def _in_play(team: dict, played: int, playing: int) -> None:
         twin = next((r for (slot, pid), r in by_slot.items() if pid and pid == k.get("player_id")), None)
         if twin:
             k.update({f: twin[f] for f in ("status", "points", "clock", "kickoff", "wpa")})
+    for i, r in enumerate(r for r in (team.get("bench") or []) if r.get("group") == "bench"):
+        if i == 0:      # the first bench Player has finished, the second is playing, the rest are still to play
+            r.update(status="final", kickoff=None)
+        elif i == 1:
+            r.update(status="in_progress", clock=BENCH_CLOCK, kickoff=None, points=round(float(r.get("points") or 0) / 2, 2))
+        else:
+            r.update(status=None, points=None, kickoff=KICKOFF)
     team["points_so_far"] = round(sum(float(r["points"] or 0) for r in team["lineup"] if r["status"]), 2)
     team["to_play"] = sum(1 for r in team["lineup"] if not r["status"])
     team["actual"] = None
@@ -82,6 +95,16 @@ def projection_keys(lineup: list[dict]) -> list[dict]:
     raw = [[r["slot"], r.get("player_id"), r["position"], float(r.get("projected") or 0)] for r in lineup]
     picked = key_players(raw)
     return [copy.deepcopy(lineup[next(i for i, x in enumerate(raw) if x is p)]) for p in picked]
+
+
+def _spikes(hist: dict, scores: list[float]) -> dict:
+    """Live ranges once both scores are settled: every simulated final lands in one bin."""
+    n = len(hist["shares"][0])
+    shares = []
+    for score in scores:
+        i = min(max(int((float(score) - hist["start"]) // hist["width"]), 0), n - 1)
+        shares.append([1000 if j == i else 0 for j in range(n)])
+    return {**hist, "shares": shares}
 
 
 def _card(base: dict, state: str) -> dict:
@@ -118,6 +141,10 @@ def _card(base: dict, state: str) -> dict:
             g["leader"] = a["roster_id"] if (a["points_so_far"] or 0) > (b["points_so_far"] or 0) else b["roster_id"]
     g["teams"] = g["views"][g["default_view"]]["teams"]
     g["hist"] = g["views"][g["default_view"]]["hist"]
+    if state in KICKOFF_STATES:
+        g["kickoff_hist"] = copy.deepcopy(base["hist"])   # the template's ranges of record stand in for the baseline's
+        if state in GAMES_OVER:   # both scores settled: the live ranges are two spikes
+            g["hist"] = _spikes(base["hist"], [t.get("points_so_far") or 0 for t in g["teams"]])
     g["key"] = f"{g['key']}-{state}"
     return g
 
@@ -207,4 +234,4 @@ def open_next_states(page, week: dict | None = None) -> dict:
     return week
 
 
-__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "ruled_out", "scoreboard"]
+__all__ = ["BENCH_CLOCK", "DOC_NAMES", "EXPECT", "KICKOFF_STATES", "PLAYING_CLOCK", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "ruled_out", "scoreboard"]

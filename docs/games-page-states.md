@@ -123,6 +123,15 @@ The current week's file also carries `nfl`: the NFL scoreboard it was built with
 in `src/ffapp/games_export.py`). Finished and later weeks have none. The Games page ignores it. The
 redesign at `/next/` marks a week Live from it ([next-site.md](next-site.md)).
 
+## Kickoff Ranges and the Bench Clock in the Live Week
+
+While a week is live, each game of its file also carries `kickoff_hist`: the score ranges of the pre-kickoff
+baseline (`live_baseline()` in `src/ffapp/games.py`, the same provisional Forecast that win probability added
+is measured from), in the order of the game's teams. A bench row of a Player whose game is in progress carries
+`clock`, the quarter and clock, as starter rows do. The Games page ignores both. The Week page at `/next/`
+draws the kickoff ranges once both starting lineups are finished and shows the clock on bench and taxi rows
+([next-site.md](next-site.md)).
+
 ## Gallery
 
 Each image is the state's card from the fixture week (a real finished week edited per state). Redraw them

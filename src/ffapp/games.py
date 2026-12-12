@@ -338,10 +338,12 @@ def record_wpa(record: dict, data: SeasonData, week: int, projections: dict[str,
 
 def live_baseline(store: Store, config: Config, league_key: str, data: SeasonData, week: int, log_by_key: dict, noise: NoiseModel, drift) -> dict:
     """Pre-kickoff margins for the live week's real games: the managers' current starters, each at his last
-    logged projection before kickoff (players not yet locked: their latest projection)."""
+    logged projection before kickoff (players not yet locked: their latest projection). Each game also keeps
+    its kickoff score ranges (``hist``, in the order of ``teams``) for the Week page (2.9.5.2)."""
     provisional = record_from_log(store, config, league_key, data, week, log_by_key, noise, drift)
     return {g["key"]: {"margin_mean": g["margin_mean"], "margin_sd": g["margin_sd"],
-                       "lineups": {str(t["roster_id"]): t["lineup"] for t in g["teams"]}} for g in provisional["games"]}
+                       "lineups": {str(t["roster_id"]): t["lineup"] for t in g["teams"]},
+                       "teams": [t["roster_id"] for t in g["teams"]], "hist": g["hist"]} for g in provisional["games"]}
 
 
 def live_wpa(forecast: dict, baseline: dict, noise: NoiseModel) -> None:

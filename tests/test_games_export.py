@@ -326,3 +326,46 @@ def test_rows_carry_the_out_mark(seeded_store, dynasty_config, tmp_path):
     team = team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)
     marked = [r for r in team["bench"] + team["lineup"] if r.get("out")]
     assert [r["player_id"] for r in marked] == [pid] and marked[0]["projected"] == 0.0 and marked[0] in team["bench"]
+
+
+def test_bench_rows_carry_the_game_clock(seeded_store, dynasty_config, tmp_path):
+    """2.11.5: a bench row of a Player whose game is in progress carries the quarter and clock; others carry none."""
+    from tests.test_games import WEEK
+
+    prepare(seeded_store, dynasty_config)
+    rid, bench, _ = roster_setup(seeded_store)
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    before = team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK), rid)
+    assert before["bench"] and all("clock" not in r for r in before["bench"])
+    nfl = seeded_store.read_nfl_week("2026", WEEK)
+    for g in nfl["games"]:
+        g.update(state="in_progress", quarter=3, clock=252.0)
+    seeded_store.write_nfl_week("2026", WEEK, nfl)
+    live = team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK), rid)
+    playing = [r for r in live["bench"] if r["status"] == "in_progress"]
+    assert playing and all(r["clock"] == "Q3 4:12" for r in playing)
+    assert all("clock" not in r for r in live["bench"] if r["status"] != "in_progress")
+
+
+def test_live_week_carries_the_kickoff_ranges(seeded_store, dynasty_config, tmp_path):
+    """2.2.3: each game of the live week's file carries the baseline's kickoff ranges in its own team order;
+    a week that has not started carries none."""
+    from tests.test_games import WEEK
+
+    prepare(seeded_store, dynasty_config)
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    plain = export_week(seeded_store, dynasty_config, tmp_path, WEEK)
+    assert all("kickoff_hist" not in g for g in plain["games"])  # no baseline yet: nothing has kicked off
+    stored = seeded_store.read_games("dynasty", "2026", WEEK)
+    first, second = plain["games"][0], plain["games"][1]
+    order = lambda g: [t["roster_id"] for t in g["teams"]]
+    hist = {"start": 40.0, "width": 2.0, "shares": [[1, 2, 3], [3, 2, 1]]}
+    stored["baseline"] = {first["key"]: {"margin_mean": 1.0, "margin_sd": 20.0, "lineups": {}, "teams": order(first), "hist": hist},
+                          second["key"]: {"margin_mean": 1.0, "margin_sd": 20.0, "lineups": {}, "teams": order(second)[::-1], "hist": hist}}
+    seeded_store.write_games("dynasty", "2026", WEEK, stored)
+    live = {g["key"]: g for g in export_week(seeded_store, dynasty_config, tmp_path, WEEK)["games"]}
+    assert live[first["key"]]["kickoff_hist"] == hist
+    assert live[second["key"]]["kickoff_hist"]["shares"] == [[3, 2, 1], [1, 2, 3]]  # turned to the game's team order
+    assert all("kickoff_hist" not in g for k, g in live.items() if k not in (first["key"], second["key"]))
+    later = export_week(seeded_store, dynasty_config, tmp_path, WEEK + 2)
+    assert all("kickoff_hist" not in g for g in later["games"])

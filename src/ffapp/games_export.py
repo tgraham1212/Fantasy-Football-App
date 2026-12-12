@@ -16,7 +16,7 @@ from ffapp.config import Config
 from ffapp.games import game_key, roster_groups, season_weeks
 from ffapp.injuries import not_playing
 from ffapp.league import resolve_settings
-from ffapp.live import player_team
+from ffapp.live import clock_label, player_team
 from ffapp.odds import completed_weeks, current_season
 from ffapp.schedule import Schedule
 from ffapp.scoring import record_points
@@ -235,6 +235,9 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                         row["points"] = round(float(points[pid]), 2)
                     if status == "scheduled":
                         row["kickoff"] = kickoff(pid)
+                    if status == "in_progress":  # the quarter and clock, as the starter rows carry (week-files 2.11.5)
+                        team = player_team(pid, projections.get(pid), crosswalk)
+                        row["clock"] = clock_label(schedule.game_for(week, team) if team else None)
                 else:
                     row["kickoff"] = kickoff(pid)
                 out.append(row)
@@ -300,6 +303,11 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                 pts = [(t.get("points_so_far") if t.get("points_so_far") is not None else t.get("actual"), t["roster_id"]) for t in views[default]["teams"]]
                 if all(p is not None for p, _ in pts) and pts[0][0] != pts[1][0]:
                     leader = max(pts)[1]
+            kickoff_hist = None
+            base = (stored.get("baseline") or {}).get(g["key"]) if kind == "current" else None
+            if base and base.get("hist"):  # the kickoff score ranges, in this game's team order (games-page 2.2.3)
+                same = [int(r) for r in base.get("teams") or []] == [int(t["roster_id"]) for t in views[default]["teams"]]
+                kickoff_hist = base["hist"] if same else {**base["hist"], "shares": list(reversed(base["hist"]["shares"]))}
             games.append(
                 {
                     "key": g["key"],
@@ -316,6 +324,7 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                     "default_view": default,
                     "views": views,
                     "hist": views[default]["hist"],
+                    **({"kickoff_hist": kickoff_hist} if kickoff_hist else {}),
                     "teams": views[default]["teams"],
                 }
             )

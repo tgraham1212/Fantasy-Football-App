@@ -225,6 +225,7 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     # the club page (manager-club-page 4.16.4.5.1, 4.16.3.2): injured reserve and taxi slots, the tabs not built yet
     ("worse-1", "slot-ir"), ("gold", "slot-tx"), ("neutral", "page"),
     ("gold", "heat-b1"), ("gold", "heat-w1"),  # the club page's Class by Class: "Still moving" on a tinted class (4.16.11.2.1)
+    ("ink", "live-wash"), ("live", "live-wash"),  # the Week page: a playing Player's score and his clock tag (2.12.2.6, 2.12.2.4)
 )
 NEXT_EXEMPT = {
     "rule": "decorative dividers and chip outlines next to text",

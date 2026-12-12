@@ -80,6 +80,7 @@
 
   /* Live: green, used for nothing else */
   --live: oklch(.80 .17 145);
+  --live-wash: oklch(.31 .07 145);    /* behind a score or tag of a Player who is playing (week-page 2.12.2.6): the Live hue, dark */
 
   /* Manager colours (9.9.5): six hues, each light and deep, no blue or red; slot per Manager in
      config/leagues.yaml (colours), exported as each team's "colour". Lightness .695 and .535 keep all

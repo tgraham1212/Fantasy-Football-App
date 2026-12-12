@@ -122,3 +122,17 @@ def test_defence_at_kickoff_adds_nothing():
     half = forecast(["DEF", "KC", "DEF", 7.0, "in_progress", 6.0, "Q2 0:00", 0.5, 4.0])
     live_wpa(half, base, GaussianNoise(5.0))
     assert half["games"][0]["teams"][0]["wpa"]["KC"] == win_probability_added(2.0, 25.0, 7.0, 6.0 + 0.5 * (7.0 - 4.0), 5.0, share=0.5)
+
+
+def test_live_baseline_keeps_the_kickoff_ranges(monkeypatch):
+    """2.9.5.2: the live week's baseline keeps each game's kickoff score ranges beside its margin, in the
+    order of its teams."""
+    from ffapp import games
+
+    hist = {"start": 40.0, "width": 2.0, "shares": [[1, 2, 3], [3, 2, 1]]}
+    provisional = {"games": [{"key": "1-2", "margin_mean": 2.0, "margin_sd": 25.0, "hist": hist,
+                              "teams": [{"roster_id": 1, "lineup": [["QB", "a1", "QB", 19.0]]}, {"roster_id": 2, "lineup": [["QB", "b1", "QB", 18.0]]}]}]}
+    monkeypatch.setattr(games, "record_from_log", lambda *args, **kwargs: provisional)
+    base = games.live_baseline(None, None, "dynasty", None, 10, {}, GaussianNoise(7.0), None)
+    assert base["1-2"]["hist"] == hist and base["1-2"]["teams"] == [1, 2]
+    assert base["1-2"]["margin_mean"] == 2.0 and base["1-2"]["lineups"] == {"1": [["QB", "a1", "QB", 19.0]], "2": [["QB", "b1", "QB", 18.0]]}

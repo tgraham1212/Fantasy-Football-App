@@ -114,7 +114,7 @@ Nothing is re-run; a side with fewer than 200 runs is left empty.
 | Slate Forecasts: the Forecast after each slate of games goes final | `data/odds/<league>/<season>/slates_NN.json` | Record |
 | Game Forecasts (Calc 10): win probability, projected scores and the score spread per game; a log frozen at kickoff; each team's IR and taxi Players, recorded while the week is current; the Forecast of record per final week | `data/games/` (log, roster groups and record) and `data/games-derived/` (the rest) | Record, and rebuilt |
 | Lineup views (Calc 11): the model's best lineup against the starters used, and lineup choices in points against the roster's highest Projections. A finished week whose views are still the live week's is rebuilt from its record on the next run (`live_views` in `src/ffapp/games.py`) | `data/games-derived/` | Rebuilt |
-| Win probability added (Calc 13): how far each player's score moved the team's win probability | `data/games-derived/` | Rebuilt |
+| Win probability added (Calc 13): how far each player's score moved the team's win probability. During the live week it is measured from a pre-kickoff baseline (`live_baseline` in `src/ffapp/games.py`), which keeps each game's margin, lineups and kickoff score ranges; the ranges go to the live week's file for the Week page's chart | `data/games-derived/` | Rebuilt |
 | The live bundle: the hot run's current-week Forecast and game cards | Cloudflare KV, through the refresh relay | Rebuilt |
 | Calibration (Calc 18): every finished season replayed through the same simulation | `data/calibration/report.json` and `report.md` | Record, run on demand (`python -m ffapp calibrate`) |
 

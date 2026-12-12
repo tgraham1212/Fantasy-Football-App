@@ -6,12 +6,15 @@ from __future__ import annotations
 
 import copy
 import json
+import math
+from decimal import ROUND_HALF_UP, Decimal
 
 import pytest
 
 from tests.layout.conftest import engine_cases
 from tests.layout.controls import FINAL_WEEK, LEAGUE, NEXT_GAME, SITE_DATA
-from tests.layout.game_states import FIXTURE_WEEK, STATES, fixture_week, open_next_states, ruled_out, scoreboard
+from ffapp.card_states import GAMES_OVER
+from tests.layout.game_states import BENCH_CLOCK, FIXTURE_WEEK, PLAYING_CLOCK, STATES, fixture_week, open_next_states, ruled_out, scoreboard
 from tests.layout.test_layout import open_view
 
 WIDE = 1280
@@ -41,6 +44,16 @@ def open_states(open_page, width: int = WIDE, week: dict | None = None):
     return page
 
 
+def js_round(v: float) -> int:
+    """Math.round as the pages use it: a half goes up (Python's round sends 6.5 to 6)."""
+    return math.floor(v + 0.5)
+
+
+def one(v: float) -> str:
+    """Number.toFixed(1) as the pages use it: the float's exact value, a half going up (Python's format sends 124.25 to 124.2)."""
+    return str(Decimal(v).quantize(Decimal("0.1"), rounding=ROUND_HALF_UP))
+
+
 def card_keys(page) -> list[str]:
     return page.eval_on_selector_all("#game-list a.game-card", "els => els.map((e) => e.dataset.key)")
 
@@ -59,11 +72,11 @@ def test_week_lists_every_game(open_page):
     cards = page.eval_on_selector_all("#game-list a.game-card", """els => els.map((e) => ({
       names: [...e.querySelectorAll('.mgr')].map((n) => n.textContent.trim()),
       scores: [...e.querySelectorAll('.score')].map((n) => n.textContent.trim()),
-      pct: e.querySelector('.pct').textContent.trim() }))""")
+      pct: e.querySelector('.tug-end').textContent.trim() }))""")
     assert len(cards) == len(payload["games"]), cards
     expected = {frozenset(t["display_name"] for t in g["teams"]) for g in payload["games"]}
     assert {frozenset(c["names"]) for c in cards} == expected
-    assert all(len(c["scores"]) == 2 and all(c["scores"]) and c["pct"].split("%")[0].isdigit() for c in cards), cards
+    assert all(len(c["scores"]) == 2 and all(c["scores"]) and c["pct"].rstrip("%").split()[-1].isdigit() for c in cards), cards
 
 
 def test_games_sorted_closest_first(open_page):
@@ -94,7 +107,7 @@ def test_card_parts(open_page):
       ticks: [...e.querySelectorAll('.tick')].map((t) => getComputedStyle(t).backgroundColor),
       dots: [...e.querySelectorAll('.dots')].map((d) => [d.children.length, d.querySelectorAll('.is-played').length]),
       proj: [...e.querySelectorAll('.proj')].map((p) => p.textContent.trim()),
-      bar: !!e.querySelector('.winbar'), swing: (e.querySelector('.swing') || {}).textContent || '' })""")
+      bar: !!e.querySelector('.tug .tug-knot'), swing: (e.querySelector('.swing') || {}).textContent || '' })""")
     assert len(info["ticks"]) == 2 and info["ticks"][0] != info["ticks"][1], info
     for t, (n, played) in zip(game["teams"], info["dots"]):
         assert n == len(t["lineup"]) and played == sum(r["status"] in ("in_progress", "final") for r in t["lineup"]), info
@@ -141,24 +154,32 @@ def test_lineups_side_by_side(open_page):
 
 def test_wpa_bars_share_one_scale(open_page):
     """2.12.2.1.1: bars run from a centre line, blue right for a Player who helped, red left for one who
-    hurt, full length at 40 points either way."""
+    hurt, full length at 15 points either way, the number against the centre line on the side opposite
+    the bar; in the bar column at 1280 px and inside the name cell at 390 px."""
     game = _game(FINAL_WEEK, NEXT_GAME)
-    page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
-    bars = page.eval_on_selector_all("#game-view .lineups .lu-row .lu-wpa .wpa-track", """els => els.map((t) => {
-      const f = t.querySelector('.wpa-fill'), w = t.getBoundingClientRect().width;
-      return f ? { share: f.getBoundingClientRect().width / (w / 2), up: f.classList.contains('is-up'),
-                   colour: getComputedStyle(f).backgroundColor } : null; })""")
     wpas = [r.get("wpa") for i in range(len(game["teams"][0]["lineup"])) for r in (game["teams"][0]["lineup"][i], game["teams"][1]["lineup"][i])]
-    assert len(bars) == len(wpas), (len(bars), len(wpas))
-    colours = set()
-    for bar, wpa in zip(bars, wpas):
-        if wpa is None:
-            assert bar is None
-            continue
-        assert bar["up"] == (wpa >= 0), (bar, wpa)
-        assert bar["share"] == pytest.approx(max(min(abs(wpa) / 0.4, 1), 0.0), abs=0.03) or abs(wpa) < 0.01, (bar, wpa)
-        colours.add((bar["up"], bar["colour"]))
-    assert len({c for up, c in colours if up}) <= 1 and len({c for up, c in colours if not up}) <= 1, colours
+    for width, where in ((WIDE, ".lu-wpa"), (390, ".cell")):
+        page, relay, ctx = open_view(open_page, "next-week-game", width)
+        bars = page.eval_on_selector_all(f"#game-view .lineups .lu-row {where} .wpa-track", """els => els.map((t) => {
+          const f = t.querySelector('.wpa-fill'), v = t.querySelector('.wpa-val'), box = t.getBoundingClientRect(), mid = box.left + box.width / 2;
+          if (!f) return null;
+          const vb = v.getBoundingClientRect();
+          return { share: f.getBoundingClientRect().width / (box.width / 2), up: f.classList.contains('is-up'),
+                   colour: getComputedStyle(f).backgroundColor, text: v.textContent.trim(),
+                   side: vb.right <= mid + 0.5 ? 'left' : vb.left >= mid - 0.5 ? 'right' : 'across', gap: Math.min(Math.abs(vb.right - mid), Math.abs(vb.left - mid)),
+                   inside: vb.left >= box.left - 0.5 && vb.right <= box.right + 0.5 }; })""")
+        assert len(bars) == len(wpas), (width, len(bars), len(wpas))
+        colours = set()
+        for bar, wpa in zip(bars, wpas):
+            if wpa is None:
+                assert bar is None
+                continue
+            assert bar["up"] == (wpa >= 0), (bar, wpa)
+            assert bar["share"] == pytest.approx(min(abs(wpa) / 0.15, 1), abs=0.04), (width, bar, wpa)
+            assert bar["text"] == f"{'+' if wpa >= 0 else '−'}{js_round(abs(wpa) * 100)}", (bar, wpa)
+            assert bar["side"] == ("left" if wpa >= 0 else "right") and bar["gap"] <= 8 and bar["inside"], (width, bar, wpa)
+            colours.add((bar["up"], bar["colour"]))
+        assert len({c for up, c in colours if up}) == 1 and len({c for up, c in colours if not up}) == 1, colours
 
 
 def test_benches_side_by_side(open_page):
@@ -181,6 +202,14 @@ def test_benches_side_by_side(open_page):
             assert not page.eval_on_selector("details.b-group[data-group$=':taxi']", "d => d.open")
         sides = page.eval_on_selector("details.b-group[data-group$=':ir'] .b-row", "r => [...r.querySelectorAll('.b-name')].map((n) => n.classList.contains('is-left') ? 'L' : 'R')")
         assert sides in (["L", "R"], ["L"], ["R"]), sides
+    # each Player with the week's points and his Projection together
+    shown = dict(page.eval_on_selector_all("#game-view details.b-group[data-group$=':bench'] .b-name", """els => els.map((n) => {
+      const nm = n.querySelector('.nm'), sc = n.classList.contains('is-left') ? n.nextElementSibling : n.previousElementSibling;
+      return [nm.dataset.full || nm.textContent.trim(), [sc.querySelector('.lu-pts').textContent.trim(), (sc.querySelector('.lu-proj') || {}).textContent || '']]; })"""))
+    both = [r for t in (a, b) for r in t["bench"] if r["group"] == "bench" and r["points"] is not None and r["projected"] is not None]
+    assert both, "the finished week should hold a bench Player with points and a Projection"
+    for r in both:
+        assert shown[r["name"]] == [one(r["points"]), f"Proj {one(r['projected'])}"], (r["name"], shown[r["name"]])
 
 
 def test_ir_not_recorded_note(open_page):
@@ -394,13 +423,249 @@ def test_ruled_out_player_shows_out(open_page):
         page.goto(f"{page.url}&game={card['key']}")
         page.wait_for_selector("#game-view .lineups .lu-row")
         page.wait_for_timeout(300)
-        cells = page.eval_on_selector_all("#game-view .lineups .lu-row:not(.lu-heads):not(.lu-total) .cell.is-left", """els => els.map((c) => {
-          const n = c.querySelector('.nm'); return [n ? (n.dataset.full || n.textContent.trim()) : '', c.querySelector('.cell-meta').textContent.trim()]; })""")
-        mine = [meta for name, meta in cells if name == starter["name"]]
-        assert mine and mine[0].split(" · ")[0] == "Out" and not any(ch.isdigit() for ch in mine[0].split(" · ")[0]), (width, mine)
-        others = [meta for name, meta in cells if name and name != starter["name"]]
-        assert others and all(meta.startswith("Proj ") for meta in others), (width, others)
+        cells = page.eval_on_selector_all("#game-view .lineups .lu-row:not(.lu-heads):not(.lu-total)", """els => els.map((r) => {
+          const n = r.querySelector('.cell.is-left .nm'), p = r.querySelector('.lu-score.is-left .lu-proj');
+          return [n ? (n.dataset.full || n.textContent.trim()) : '', p ? p.textContent.trim() : '']; })""")
+        mine = [proj for name, proj in cells if name == starter["name"]]
+        assert mine == ["Out"], (width, mine)
+        others = [proj for name, proj in cells if name and name != starter["name"]]
+        assert others and all(proj.startswith("Proj ") for proj in others), (width, others)
         bench = page.eval_on_selector_all("#game-view .b-row", """els => els.flatMap((r) => [...r.querySelectorAll('.b-name')].map((n) => {
           const nm = n.querySelector('.nm'); const v = n.classList.contains('is-left') ? n.nextElementSibling : n.previousElementSibling;
-          return [nm ? (nm.dataset.full || nm.textContent.trim()) : '', v ? v.textContent.trim() : '']; }))""")
+          const p = v && v.querySelector('.lu-proj');
+          return [nm ? (nm.dataset.full || nm.textContent.trim()) : '', p ? p.textContent.trim() : '']; }))""")
         assert [v for name, v in bench if name == benched["name"]] == ["Out"], (width, bench[:6])
+
+
+# -- live rows: the win bar, tags, shaded scores, Projections and the chart (next-week-live-rows) --------
+
+def state_card(week: dict, state: str) -> dict:
+    return next(g for g in week["games"] if g["state"] == state)
+
+
+def open_state_game(open_page, week: dict, state: str, width: int = WIDE):
+    card = state_card(week, state)
+    page = open_states(open_page, width, week)
+    page.goto(f"{page.url}&game={card['key']}")
+    page.wait_for_selector("#game-view .lineups .lu-row")
+    page.wait_for_timeout(400)
+    return page, card
+
+
+TUG_JS = """(e) => { const bar = e.querySelector('.tug-bar').getBoundingClientRect(), box = (s) => e.querySelector(s).getBoundingClientRect();
+  const centre = (s) => (box(s).left + box(s).width / 2 - bar.left) / bar.width;
+  return { a: box('.tug-a').width / bar.width, knot: centre('.tug-knot'), mid: centre('.tug-mid'),
+           fills: ['.tug-a', '.tug-b'].map((s) => getComputedStyle(e.querySelector(s)).backgroundColor),
+           ends: [...e.querySelectorAll('.tug-end')].map((n) => n.textContent.trim()) }; }"""
+
+
+def test_win_bar_is_a_tug_of_war(open_page):
+    """2.12.8: on the game card and the game view, the two Managers' colours meet at the win probability,
+    with a knot there, a mark at 50% and each Manager's name and percentage at its end; a finished game
+    stands at its kickoff win probability."""
+    week = fixture_week()
+    page, card = open_state_game(open_page, week, "scoring")
+    a, b = card["teams"]
+    pa = round(a["win_prob"] * 100)
+    ends = [f"{a['display_name']} {pa}%", f"{100 - pa}% {b['display_name']}"]
+    ticks = page.eval_on_selector_all(f"a.game-card[data-key='{card['key']}'] .tick", "els => els.map((t) => getComputedStyle(t).backgroundColor)")
+    for where in (f"a.game-card[data-key='{card['key']}'] .tug", "#game-view .scoreboard .tug"):
+        bar = page.eval_on_selector(where, TUG_JS)
+        assert bar["a"] == pytest.approx(pa / 100, abs=0.03) and bar["knot"] == pytest.approx(pa / 100, abs=0.03), (where, bar)
+        assert bar["mid"] == pytest.approx(0.5, abs=0.01) and bar["ends"] == ends and bar["fills"] == ticks, (where, bar, ticks)
+    game = _game(FINAL_WEEK, NEXT_GAME)
+    page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
+    kick = round(game["teams"][0]["win_prob"] * 100)
+    bar = page.eval_on_selector("#game-view .scoreboard .tug", TUG_JS)
+    assert bar["ends"] == [f"{game['teams'][0]['display_name']} {kick}%", f"{100 - kick}% {game['teams'][1]['display_name']}"], bar
+    assert bar["knot"] == pytest.approx(min(max(kick / 100, 0.01), 0.99), abs=0.03), bar
+
+
+ROWS_JS = """els => els.flatMap((r) => [...r.querySelectorAll(%s)].map((c) => {
+  const left = c.classList.contains('is-left'), nm = c.querySelector('.nm'), tag = c.querySelector('.ptag');
+  const sc = %s, pts = sc && sc.querySelector('.lu-pts'), proj = sc && sc.querySelector('.lu-proj');
+  const pb = pts && pts.getBoundingClientRect(), jb = proj && proj.getBoundingClientRect(), sb = sc && sc.getBoundingClientRect();
+  return { name: nm ? (nm.dataset.full || nm.textContent.trim()) : '', tag: tag ? tag.textContent.trim() : '', live: !!(tag && tag.classList.contains('is-live')),
+           dot: !!(tag && tag.querySelector('.playing')), pts: pts ? pts.textContent.trim() : null, cls: pts ? [...pts.classList].filter((k) => k.startsWith('st-'))[0] : null,
+           bg: pts ? getComputedStyle(pts).backgroundColor : null, proj: proj ? proj.textContent.trim() : '',
+           under: !!(pb && jb && jb.top >= pb.bottom - 1 && jb.left >= sb.left - 1 && jb.right <= sb.right + 1),
+           look: proj ? getComputedStyle(proj).fontSize + ' ' + getComputedStyle(proj).color : '' }; }))"""
+STARTER_ROWS = ("#game-view .lineups .lu-row:not(.lu-heads):not(.lu-total)", ROWS_JS % ("'.cell'", "r.querySelector('.lu-score.is-' + (left ? 'left' : 'right'))"))
+BENCH_ROWS = ("#game-view .b-row", ROWS_JS % ("'.b-name'", "(left ? c.nextElementSibling : c.previousElementSibling)"))
+
+
+def shown_rows(page) -> tuple[dict, dict]:
+    """Every starter and bench Player of the open game as the page shows him, by name."""
+    page.eval_on_selector_all("#game-view details.b-group", "els => els.forEach((d) => { d.open = true; })")
+    page.wait_for_timeout(200)
+    return ({r["name"]: r for r in page.eval_on_selector_all(*STARTER_ROWS) if r["name"]},
+            {r["name"]: r for r in page.eval_on_selector_all(*BENCH_ROWS) if r["name"]})
+
+
+def data_rows(card: dict) -> tuple[list[dict], list[dict]]:
+    return ([r for t in card["teams"] for r in t["lineup"] if r.get("player_id")], [r for t in card["teams"] for r in t.get("bench") or []])
+
+
+def test_playing_tag_shows_the_clock(open_page):
+    """2.12.2.4: in a live week, each starter, bench and taxi Player whose game is in progress carries a tag
+    with a dot and the quarter and clock of his game."""
+    week = fixture_week()
+    for width in (WIDE, 390):
+        page, card = open_state_game(open_page, week, "scoring", width)
+        starters, bench = shown_rows(page)
+        lineup, benched = data_rows(card)
+        playing = [r for r in lineup if r["status"] == "in_progress"]
+        assert playing and [r for r in benched if r["status"] == "in_progress"]
+        for r in playing:
+            assert starters[r["name"]]["tag"] == PLAYING_CLOCK and starters[r["name"]]["live"] and starters[r["name"]]["dot"], (width, starters[r["name"]])
+        for r in benched:
+            row = bench[r["name"]]
+            assert (row["tag"] == BENCH_CLOCK and row["live"] and row["dot"]) == (r["status"] == "in_progress"), (width, row)
+        assert not any(row["live"] for name, row in starters.items() if name not in {r["name"] for r in playing}), width
+
+
+def test_playing_dot_pulses_unless_reduced_motion(browser, base_url):
+    """2.12.2.4.1: the dot pulses in a cycle of 1 second, and holds still for a visitor who asked for reduced motion."""
+    week = fixture_week()
+    card = state_card(week, "scoring")
+    for motion, name in (("no-preference", "playing-pulse"), ("reduce", "none")):
+        ctx = browser.new_context(viewport={"width": WIDE, "height": 860}, reduced_motion=motion)
+        page = ctx.new_page()
+        page.goto(f"{base_url}/next/week.html?league={LEAGUE}")
+        page.wait_for_load_state("networkidle")
+        open_next_states(page, week)
+        page.goto(f"{page.url}&game={card['key']}")
+        page.wait_for_selector("#game-view .ptag.is-live .playing")
+        dots = page.eval_on_selector_all("#game-view .ptag.is-live .playing", "els => els.map((d) => [getComputedStyle(d).animationName, getComputedStyle(d).animationDuration, getComputedStyle(d).animationIterationCount])")
+        assert dots and all(d[0] == name for d in dots), (motion, dots)
+        if motion == "no-preference":
+            assert all(0.8 <= float(d[1].rstrip("s")) <= 1.2 and d[2] == "infinite" for d in dots), dots
+        ctx.close()
+
+
+def test_final_tag_in_a_live_week_only(open_page):
+    """2.12.2.5: in a live week each Player whose game is over carries "Final"; a finished week shows no tags."""
+    week = fixture_week()
+    page, card = open_state_game(open_page, week, "scoring")
+    starters, bench = shown_rows(page)
+    lineup, benched = data_rows(card)
+    assert [r for r in lineup if r["status"] == "final"] and [r for r in benched if r["status"] == "final"]
+    for r in lineup:
+        assert (starters[r["name"]]["tag"] == "Final") == (r["status"] == "final"), starters[r["name"]]
+    for r in benched:
+        assert (bench[r["name"]]["tag"] == "Final") == (r["status"] == "final"), bench[r["name"]]
+    page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
+    assert page.locator("#game-view .lu-row .lu-pts").count() and page.locator("#game-view .ptag").count() == 0
+
+
+def test_scores_shaded_by_game_status(open_page):
+    """2.12.2.6: a score has a green shade while the Player's game is in progress and a neutral shade once
+    it is over, and is a dash with no shade before it; starters, bench and taxi."""
+    week = fixture_week()
+    page, card = open_state_game(open_page, week, "scoring")
+    starters, bench = shown_rows(page)
+    lineup, benched = data_rows(card)
+    seen: dict[str, set] = {"st-playing": set(), "st-final": set(), "st-ahead": set()}
+    for rows, shown in ((lineup, starters), (benched, bench)):
+        for r in rows:
+            row = shown[r["name"]]
+            want = "st-ahead" if r["points"] is None else {"in_progress": "st-playing", "final": "st-final"}.get(r["status"], "st-ahead")
+            assert row["cls"] == want, (r["name"], r["status"], row)
+            assert (row["pts"] == "–") == (r["points"] is None), row
+            seen[want].add(row["bg"])
+    assert all(len(v) == 1 for v in seen.values()), seen
+    playing, final, ahead = (next(iter(seen[k])) for k in ("st-playing", "st-final", "st-ahead"))
+    assert ahead == "rgba(0, 0, 0, 0)" and len({playing, final, ahead}) == 3, seen
+    wash = page.evaluate("""() => { const d = document.createElement('i'); d.style.background = 'var(--live-wash)'; document.body.append(d);
+      const c = getComputedStyle(d).backgroundColor; d.remove(); return c; }""")
+    assert playing == wash, (playing, wash)
+
+
+def test_projection_under_every_score(open_page):
+    """2.12.2.7: the pregame Projection shows under every score, in the same place and style whether the
+    Player's game is ahead, in progress or over; starters, bench and taxi, at 1280 and 390 px."""
+    week = fixture_week()
+    for width in (WIDE, 390):
+        page, card = open_state_game(open_page, week, "scoring", width)
+        starters, bench = shown_rows(page)
+        lineup, benched = data_rows(card)
+        looks = {}
+        for rows, shown in ((lineup, starters), (benched, bench)):
+            for r in rows:
+                if r.get("projected") is None:
+                    continue
+                row = shown[r["name"]]
+                assert row["proj"] == f"Proj {one(r['projected'])}" and row["under"], (width, r["name"], row)
+                looks.setdefault(r["status"] or "ahead", set()).add(row["look"])
+        assert set(looks) == {"ahead", "in_progress", "final"} and len(set().union(*looks.values())) == 1, (width, looks)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+
+
+CHART_JS = """(svg) => { const box = svg.getBoundingClientRect();
+  const lines = (sel) => [...svg.querySelectorAll(sel)].map((l) => ({ x: (l.getBoundingClientRect().left + l.getBoundingClientRect().width / 2 - box.left) / box.width, stroke: getComputedStyle(l).stroke }));
+  const areas = [...svg.querySelectorAll('path')].map((p) => p.getBoundingClientRect().width / box.width);
+  return { dashed: lines('g[stroke-dasharray] line'), solid: lines('g[stroke-width="3"] line'), widest: Math.max(0, ...areas),
+           labels: [...svg.querySelectorAll('text')].map((t) => t.textContent.trim()) }; }"""
+KICKOFF_TITLE = "How the result compares with what was expected"
+LIVE_TITLE = "Where the final scores could land"
+
+
+def chart_of(page) -> dict:
+    page.wait_for_selector("#game-view .ranges-chart svg")
+    chart = page.eval_on_selector("#game-view .ranges-chart svg", CHART_JS)
+    chart["title"] = page.inner_text("#h-ranges").strip()
+    chart["key"] = page.eval_on_selector_all("#game-view .ranges-key span", "els => els.map((e) => e.textContent.trim())")
+    return chart
+
+
+def test_chart_shows_kickoff_ranges_once_starters_finish(open_page):
+    """2.12.2.8: once both starting lineups of a live game are finished (O1, O2, O3) the chart shows the
+    kickoff score ranges with both scores marked; before that it shows the ranges of likely final scores,
+    as does a file without kickoff ranges."""
+    week = fixture_week()
+    for state in GAMES_OVER:
+        page, card = open_state_game(open_page, week, state)
+        chart = chart_of(page)
+        assert chart["title"] == KICKOFF_TITLE and chart["widest"] > 0.5, (state, chart["title"], chart["widest"])   # ranges, not two spikes
+        assert len(chart["solid"]) == 2 and len(chart["dashed"]) == 2, (state, chart)
+        assert chart["key"] == ["Forecast at kickoff", "Score, unofficial"], (state, chart["key"])
+    page, card = open_state_game(open_page, week, "scoring")
+    chart = chart_of(page)
+    assert chart["title"] == LIVE_TITLE and not chart["solid"] and chart["key"] == ["Forecast"], chart
+    older = copy.deepcopy(week)
+    state_card(older, "starters_done").pop("kickoff_hist")
+    page, card = open_state_game(open_page, older, "starters_done")
+    chart = chart_of(page)
+    assert chart["title"] == LIVE_TITLE and len(chart["solid"]) == 2 and not chart["dashed"], chart
+
+
+def test_chart_lines_dashed_forecast_solid_final(open_page):
+    """2.12.2.8.1: each Forecast is a dashed line and each final or settled score a solid line, in the
+    Manager's colour, with the Manager's name and the value on the line."""
+    week = fixture_week()
+
+    def check(page, teams, forecasts, scores, where):
+        chart = chart_of(page)
+        ticks = page.eval_on_selector_all("#game-view .scoreboard .sb-name .tick", "els => els.map((t) => getComputedStyle(t).backgroundColor)")
+        assert [d["stroke"] for d in chart["dashed"]] == ticks[:len(chart["dashed"])] and len(chart["dashed"]) == len(forecasts), (where, chart["dashed"], ticks)
+        assert [d["stroke"] for d in chart["solid"]] == (ticks if scores else []), (where, chart["solid"], ticks)
+        for t, v in zip(teams, forecasts):
+            assert f"{t['display_name']} {one(v)}" in chart["labels"], (where, chart["labels"])
+        for t, v in zip(teams, scores):
+            assert f"{t['display_name']} {one(v)}" in chart["labels"], (where, chart["labels"])
+        if scores:   # each solid line stands at its score: the higher score further right
+            xs = [d["x"] for d in chart["solid"]]
+            assert (xs[0] < xs[1]) == (scores[0] < scores[1]) or scores[0] == scores[1], (where, xs, scores)
+        return chart
+
+    for state in ("scheduled", "scoring"):
+        page, card = open_state_game(open_page, week, state)
+        check(page, card["teams"], [t["mean"] for t in card["teams"]], [], state)
+    page, card = open_state_game(open_page, week, "starters_done")
+    chart = chart_of(page)
+    assert all(f"{t['display_name']} {one(t['points_so_far'])}" in chart["labels"] for t in card["teams"]), chart["labels"]
+    assert len(chart["dashed"]) == 2 and len(chart["solid"]) == 2 and len(chart["labels"]) >= 4, chart
+    game = _game(FINAL_WEEK, NEXT_GAME)
+    page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
+    chart = check(page, game["teams"], [t["mean"] for t in game["teams"]], [t["actual"] for t in game["teams"]], "finished")
+    assert chart["key"] == ["Forecast at kickoff", "Final score"], chart["key"]

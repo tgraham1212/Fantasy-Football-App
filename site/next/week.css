@@ -54,7 +54,23 @@
 .score { font-family: var(--font-display); font-size: 22px; text-align: right; font-variant-numeric: tabular-nums; }
 .score.is-trail { color: var(--ink-2); }
 .card-foot { display: flex; align-items: center; gap: var(--space-2); }
-.winbar { display: block; flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--better-2) var(--a), var(--worse-2) var(--a)); }
+/* the tug of war win bar (2.12.8): two Manager colours meeting at --a, a knot there, a mark at 50% */
+.tug { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
+.tug-bar { position: relative; display: flex; gap: 2px; height: 8px; }
+.tug-a, .tug-b { display: block; height: 100%; border-radius: 4px; min-width: 0; }
+.tug-a { flex: 0 0 calc(var(--a) - 1px); }
+.tug-b { flex: 1 1 0; }
+.tug-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink-2); }
+.tug-knot {
+  position: absolute; top: 50%; left: clamp(6px, var(--a), calc(100% - 6px)); width: 12px; height: 12px; margin: -6px 0 0 -6px;
+  border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--card);
+}
+.tug-ends { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.tug-end { min-width: 0; overflow-wrap: anywhere; }
+.tug-end:last-child { text-align: right; }
+.tug.sb-bar .tug-bar { height: 12px; }
+.tug.sb-bar .tug-a, .tug.sb-bar .tug-b { border-radius: 6px; }
+.tug.sb-bar .tug-knot { width: 16px; height: 16px; margin: -8px 0 0 -8px; }
 .pct { font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 12px; color: var(--muted); }
 .card-meta:empty { display: none; }
@@ -92,7 +108,7 @@
 .sb-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .sb-pct { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; }
 .sb-note { font-size: 11px; color: var(--muted); }
-.sb-bar { grid-column: 1 / -1; flex: none; }
+.sb-bar { grid-column: 1 / -1; flex: none; margin-top: 4px; }
 
 .panel { padding: var(--space-3); border-radius: var(--radius-card); background: var(--card); min-width: 0; }
 .panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--space-3); margin-bottom: var(--space-2); }
@@ -101,8 +117,8 @@
 
 /* starters: name cell | points | slot | points | name cell, the right side mirrored */
 .lu-row {
-  display: grid; grid-template-columns: minmax(0, 1fr) 40px 38px 40px minmax(0, 1fr); align-items: center; gap: 0 6px;
-  min-height: 58px; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: minmax(0, 1fr) 50px 38px 50px minmax(0, 1fr); align-items: center; gap: 0 5px;
+  min-height: 62px; padding: 4px 0; border-top: 1px solid var(--rule);
 }
 .lu-heads { min-height: 32px; border-top: 0; font-size: 13px; font-weight: 700; }
 .lu-heads .cell { flex-direction: row; align-items: center; gap: 6px; }
@@ -115,13 +131,30 @@
 .nm { min-width: 0; white-space: nowrap; }
 .nm.is-wrap { white-space: normal; overflow-wrap: normal; }
 .nm.is-empty { color: var(--muted); }
-.playing { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
+/* a Player's tag: a pulsing dot with the quarter and clock while he plays (2.12.2.4), "Final" once he has
+   finished in a live week (2.12.2.5) */
+.ptag { display: inline-flex; align-items: center; gap: 5px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cell > .ptag { align-self: flex-start; }
+.cell.is-right > .ptag { align-self: flex-end; }
+.ptag.is-live { background: var(--live-wash); color: var(--live); }
+.ptag.is-final { color: var(--muted); box-shadow: inset 0 0 0 1px var(--rule); }
+.playing { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--live); animation: playing-pulse 1s ease-in-out infinite; }
+@keyframes playing-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .playing { animation: none; } }   /* a still dot (2.12.2.4.1) */
 .cell-meta { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lu-wpa { display: none; }
 .lu-wpa.is-right .wpa { flex-direction: row-reverse; }
-.lu-pts { font-size: 15px; font-variant-numeric: tabular-nums; }
-.lu-pts.is-left { text-align: right; }
+/* a score shaded by the Player's game: green while he plays, neutral once he has finished, a dash before
+   (2.12.2.6), with his pregame Projection under it in every state (2.12.2.7) */
+.lu-score { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.lu-pts { min-width: 44px; padding: 2px 3px; border-radius: 6px; box-shadow: inset 0 0 0 1px transparent; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+.lu-pts.st-playing { background: var(--live-wash); box-shadow: inset 0 0 0 1px var(--live); }
+.lu-pts.st-final { background: var(--raised); }
+.lu-pts.st-ahead { color: var(--muted); font-weight: 400; }
+.lu-proj { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lu-proj.is-out { color: var(--ink); font-weight: 700; }   /* a Player ruled out: "Out" where his Projection would stand (2.12.2.3) */
 .lu-total .lu-pts { color: var(--ink); }
+.b-pts { font-size: 13.5px; }
 .slot, .pill {
   justify-self: center; padding: 2px 0; border-radius: 6px; text-align: center;
   font-size: 11px; font-weight: 700; background: var(--pos); color: var(--ink-on-light);
@@ -129,11 +162,15 @@
 .slot { width: 36px; }
 .pill { flex: none; width: 32px; }
 
-.wpa { display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.cell.is-right .wpa { flex-direction: row-reverse; }
-.wpa-track { position: relative; display: block; width: 64px; height: 6px; }
-.wpa-axis { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--rule); }
-.wpa-fill { position: absolute; top: 1px; height: 4px; border-radius: 2px; }
+/* win probability added (2.12.2.1.1): a bar from the centre line, the number against the line on the other side */
+.wpa { display: flex; align-items: center; font-size: 12px; font-variant-numeric: tabular-nums; }
+.wpa-track { position: relative; display: block; width: 96px; height: 16px; }
+.wpa-axis { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--muted); }
+.wpa-fill { position: absolute; top: 3px; height: 10px; border-radius: 3px; }
+.wpa-val { position: absolute; top: 0; line-height: 16px; font-weight: 700; }
+.cell .wpa.is-none { display: none; }   /* in the name cell (below 1200 px) a Player with no number shows no bar */
+.wpa-val.is-up { right: calc(50% + 5px); color: var(--better-2); }
+.wpa-val.is-down { left: calc(50% + 5px); color: var(--worse-2); }
 .wpa-fill.is-up { left: 50%; background: var(--better-2); }
 .wpa-fill.is-down { right: 50%; background: var(--worse-2); }
 .wpa-key { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
@@ -151,14 +188,13 @@
 .b-label { font-weight: 700; }
 .b-count { font-size: 13px; color: var(--muted); }
 .b-totals { margin-left: auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.b-row { display: grid; grid-template-columns: minmax(0, 1fr) 34px 4px 34px minmax(0, 1fr); align-items: center; gap: 0 4px; min-height: 34px; }
+.b-row { display: grid; grid-template-columns: minmax(0, 1fr) 50px 4px 50px minmax(0, 1fr); align-items: center; gap: 0 4px; min-height: 44px; padding: 3px 0; }
 .b-name { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; }
+.b-who { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex: 0 1 auto; min-width: 0; }
+.b-who .nm { max-width: 100%; }
+.b-name.is-right .b-who { align-items: flex-end; text-align: right; }
 .b-name .pill { width: 28px; font-size: 10.5px; }
 .b-name.is-right { flex-direction: row-reverse; }
-.b-val { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.b-val.is-left { text-align: right; }
-.b-val.is-proj { color: var(--muted); }
-.cell-meta .is-out { font-weight: 700; }   /* a Player ruled out: "Out" where his Projection would stand (2.12.2.3) */
 .b-note { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
 
 .lc-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }
@@ -168,7 +204,11 @@
 .lc-val.is-better { color: var(--better-1); }
 .lc-val.is-worse { color: var(--worse-1); }
 
-.ranges-chart { min-height: 170px; }
+.ranges-chart { min-height: 190px; }
+/* the chart's key: a dashed line is a Forecast, a solid line a score (2.12.2.8.1) */
+.ranges-key { display: flex; flex-wrap: wrap; gap: 4px var(--space-4); margin-top: 4px; font-size: 12px; color: var(--muted); }
+.ranges-key span { display: inline-flex; align-items: center; gap: 6px; }
+.ranges-key line { stroke: var(--ink-2); }
 
 @media (min-width: 1000px) {
   .game-nav { display: none; }
@@ -181,8 +221,10 @@
 }
 /* the bars move to the centre columns once the game pane has room for them (about 620 px) */
 @media (min-width: 1200px) {
-  .wpa-track { width: 120px; }
-  .lu-row { grid-template-columns: minmax(0, 1fr) 150px 48px 42px 48px 150px minmax(0, 1fr); gap: 0 10px; }
+  .wpa-track { width: 130px; }
+  .lu-row { grid-template-columns: minmax(0, 1fr) 140px 58px 42px 58px 140px minmax(0, 1fr); gap: 0 10px; }
+  .lu-proj { font-size: 11.5px; }
+  .b-row { grid-template-columns: minmax(0, 1fr) 58px 42px 58px minmax(0, 1fr); gap: 0 10px; }
   .lu-wpa { display: flex; justify-content: center; }
   .cell .wpa { display: none; }
   .cell-name { font-size: 15px; }

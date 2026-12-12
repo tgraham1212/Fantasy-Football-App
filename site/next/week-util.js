@@ -92,6 +92,18 @@ export function chipsHtml(game, kind) {
   return out.join("");
 }
 
+/* The tug of war win bar (2.12.8): the two Managers' colours meeting at the first team's win probability,
+   a knot where they meet, a mark at 50%, and each Manager's name and percentage at its end. Two Managers
+   can hold alike colours (9.9.5), so the names at the ends carry who is who. */
+export function winBarHtml(game, teamOf, cls = "") {
+  const [a, b] = game.teams;
+  const pa = Math.round(a.win_prob * 100);
+  return `<span class="tug${cls ? ` ${cls}` : ""}" style="--a:${pa}%" data-pct="${pa}">
+    <span class="tug-bar"><i class="tug-a" style="background:${teamColour(teamOf, a.roster_id)}"></i><i class="tug-b" style="background:${teamColour(teamOf, b.roster_id)}"></i><i class="tug-mid"></i><i class="tug-knot"></i></span>
+    <span class="tug-ends"><span class="tug-end">${/*copy:NX-1574*/`${escapeHtml(a.display_name)} ${pa}%`}</span><span class="tug-end">${/*copy:NX-1575*/`${100 - pa}% ${escapeHtml(b.display_name)}`}</span></span>
+  </span>`;
+}
+
 /* The Sleeper user id of the Manager holding a roster, or null. */
 export function teamUser(teamOf, rid) {
   const rec = teamOf(rid);

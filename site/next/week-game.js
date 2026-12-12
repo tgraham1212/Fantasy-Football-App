@@ -1,14 +1,17 @@
 /* One game in full for the Week tab at /next/ (week-page 2.12.2, docs/next-site.md): the scoreboard,
    both lineups side by side slot by slot (2.12.2.1) with win probability added bars (2.12.2.1.1),
    both benches side by side (2.12.2.2), each team's lineup choices and the range of likely final
-   scores (Observable Plot, the shared chart style 9.9.8). */
+   scores (Observable Plot, the shared chart style 9.9.8). Every Player row, starter or bench, carries a
+   tag while he plays and once he has finished (2.12.2.4, 2.12.2.5), a score shaded by that status
+   (2.12.2.6) and his pregame Projection under it (2.12.2.7). */
 
 import { gridMark, plotDefaults, token } from "./charts.js?v=__BUILD__";
 import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
-import { chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, wpaText } from "./week-util.js?v=__BUILD__";
+import { chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, winBarHtml, wpaText } from "./week-util.js?v=__BUILD__";
 
 const SLOT_LABEL = { FLEX: "FLX", SUPER_FLEX: "SF", REC_FLEX: "RWT", WRRB_FLEX: "W/R", IDP_FLEX: "IDP" };
-const WPA_FULL = 0.4; // a bar reaches full length at 40 points of win probability either way
+const WPA_FULL = 0.15; // a bar reaches full length at 15 points of win probability either way (2.12.2.1.1)
+const STARTERS_DONE = new Set(["starters_done", "starters_done_bench_playing", "all_done"]); // card states O1, O2, O3
 const GROUPS = [
   ["bench", /*copy:NX-58*/"Bench"],
   ["ir", /*copy:NX-59*/"IR"],
@@ -47,33 +50,56 @@ function scoreboard(game, ctx) {
     ${side(a, "left")}
     <div class="sb-mid"><strong class="sb-pct">${pa}%</strong><span class="sb-note">${note}</span></div>
     ${side(b, "right")}
-    <span class="winbar sb-bar" style="--a:${pa}%"></span>
+    ${winBarHtml(game, teamOf, "sb-bar")}
   </div>`;
 }
 
 /* -- starters side by side ---------------------------------------------------------------------------- */
 
+/* The bar runs from the centre line toward the side he moved the game; the number sits against the
+   centre line on the other side (2.12.2.1.1). */
 export function wpaBar(wpa) {
-  if (wpa == null) return `<span class="wpa"><span class="wpa-track"><i class="wpa-axis"></i></span></span>`;
+  if (wpa == null) return `<span class="wpa is-none"><span class="wpa-track"><i class="wpa-axis"></i></span></span>`;
   const half = Math.min(Math.abs(wpa) / WPA_FULL, 1) * 50;
   const dir = wpa >= 0 ? "up" : "down";
-  return `<span class="wpa"><span class="wpa-track"><i class="wpa-axis"></i><i class="wpa-fill is-${dir}" style="width:${half.toFixed(1)}%"></i></span><span class="wpa-val">${wpaText(wpa)}</span></span>`;
+  return `<span class="wpa"><span class="wpa-track"><i class="wpa-axis"></i><i class="wpa-fill is-${dir}" style="width:${half.toFixed(1)}%"></i><span class="wpa-val is-${dir}">${wpaText(wpa)}</span></span></span>`;
 }
 
 const OUT = /*copy:NX-1573*/"Out";
 const isOut = (r) => Boolean(r && r.out) && !r.status && r.points == null;
 
+/* -- one Player's status, tag, score and Projection (starters, bench and taxi alike) ------------------- */
+
+const statusOf = (r) => (r.status === "in_progress" ? "playing" : r.status === "final" ? "final" : "ahead");
+
+/* Playing: a pulsing dot with the quarter and clock (2.12.2.4). Finished: "Final", in a live week only,
+   since in a finished week every Player is final (2.12.2.5). */
+function tagHtml(r, ctx) {
+  const st = statusOf(r);
+  if (st === "playing" && !ctx.done) {
+    return `<span class="ptag is-live"><span class="playing" role="img" aria-label="${/*copy:NX-68*/"Playing now"}"></span>${escapeHtml(r.clock || /*copy:NX-1576*/"Live")}</span>`;
+  }
+  if (st === "final" && !ctx.done) return `<span class="ptag is-final">${/*copy:NX-1577*/"Final"}</span>`;
+  return "";
+}
+
+/* The score, shaded green while he plays and neutral once he has finished, a dash before (2.12.2.6), with
+   the pregame Projection under it in every state (2.12.2.7), or "Out" for a Player ruled out (2.12.2.3). */
+function scoreHtml(r, align, cls = "") {
+  if (!r) return "<span></span>";
+  const st = r.points == null ? "ahead" : statusOf(r);
+  const pts = r.points == null ? "&#8211;" : fmt(r.points);
+  const under = isOut(r) ? `<span class="lu-proj is-out">${OUT}</span>`
+    : r.projected == null ? "" : `<span class="lu-proj">${/*copy:NX-1578*/`Proj ${fmt(r.projected)}`}</span>`;
+  return `<span class="lu-score is-${align}"><strong class="lu-pts${cls ? ` ${cls}` : ` is-${align}`} st-${st}">${pts}</strong>${under}</span>`;
+}
+
 function starterCell(r, align, ctx) {
-  const final = ctx.kind === "final";
-  const playing = !final && r.status === "in_progress";
-  // a Player ruled out (his Projection withdrawn) reads "Out" in place of a Projection until his kickoff (2.12.2.3)
-  const meta = [isOut(r) ? `<span class="is-out">${OUT}</span>` : `Proj ${fmt(r.projected)}`];
-  if (!r.status && r.kickoff) meta.push(escapeHtml(kickoffText(r.kickoff)));
   const name = r.player_id ? nameHtml(r.name, r.position, "nm", r.player_id) : `<span class="nm is-empty">${escapeHtml(r.name)}</span>`;
-  const dot = playing ? `<span class="playing" role="img" aria-label="${/*copy:NX-68*/"Playing now"}"></span>` : "";
+  const line = tagHtml(r, ctx) || (!r.status && r.kickoff && !isOut(r) ? `<span class="cell-meta">${escapeHtml(kickoffText(r.kickoff))}</span>` : "");
   return `<span class="cell is-${align}">
-    <span class="cell-name">${name}${dot}</span>
-    <span class="cell-meta">${meta.join(" &#183; ")}</span>
+    <span class="cell-name">${name}</span>
+    ${line}
     ${wpaBar(r.wpa)}
   </span>`;
 }
@@ -83,21 +109,20 @@ function starters(game, ctx) {
   const rows = (a.lineup || []).map((ra, i) => {
     const rb = (b.lineup || [])[i] || {};
     const slot = SLOT_LABEL[ra.slot] || ra.slot || ra.position || "";
-    const pts = (r) => (r.points == null ? "&#8211;" : fmt(r.points));
     return `<div class="lu-row">
       ${starterCell(ra, "left", ctx)}
       <span class="lu-wpa is-left">${wpaBar(ra.wpa)}</span>
-      <strong class="lu-pts is-left">${pts(ra)}</strong>
+      ${scoreHtml(ra, "left")}
       <span class="slot ${posClass(ra.slot === "FLEX" ? "flex" : ra.position)}">${escapeHtml(slot)}</span>
-      <strong class="lu-pts is-right">${pts(rb)}</strong>
+      ${rb.slot ? scoreHtml(rb, "right") : "<span></span>"}
       <span class="lu-wpa is-right">${rb.slot ? wpaBar(rb.wpa) : ""}</span>
       ${rb.slot ? starterCell(rb, "right", ctx) : "<span></span>"}
     </div>`;
   }).join("");
   const pre = isPreKickoff(game);
   const total = pre ? "" : `<div class="lu-row lu-total">
-      <span class="cell is-left">${TOTAL}</span><span class="lu-wpa"></span><strong class="lu-pts is-left">${fmt(scoreOf(a, game, ctx.kind))}</strong>
-      <span></span><strong class="lu-pts is-right">${fmt(scoreOf(b, game, ctx.kind))}</strong><span class="lu-wpa"></span><span class="cell is-right">${TOTAL}</span>
+      <span class="cell is-left">${TOTAL}</span><span class="lu-wpa"></span><span class="lu-score is-left"><strong class="lu-pts">${fmt(scoreOf(a, game, ctx.kind))}</strong></span>
+      <span></span><span class="lu-score is-right"><strong class="lu-pts">${fmt(scoreOf(b, game, ctx.kind))}</strong></span><span class="lu-wpa"></span><span class="cell is-right">${TOTAL}</span>
     </div>`;
   const key = `<span class="wpa-key">${/*copy:NX-70*/"Win probability added"}<svg width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><rect x="2" y="2" width="18" height="6" rx="2" class="k-down"></rect><rect x="24" y="2" width="18" height="6" rx="2" class="k-up"></rect></svg></span>`;
   return `<section class="panel lineups" aria-labelledby="h-starters">
@@ -112,12 +137,8 @@ function starters(game, ctx) {
 
 function benchCell(r, align, ctx) {
   if (!r) return "<span></span><span></span>";
-  let value = "";
-  if (r.points != null) value = fmt(r.points);
-  else if (isOut(r)) value = OUT;
-  else if (r.projected != null) value = fmt(r.projected);
-  const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span>${nameHtml(r.name, r.position, "nm", r.player_id)}</span>`;
-  const val = `<span class="b-val is-${align}${r.points == null ? " is-proj" : ""}">${value}</span>`;
+  const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span><span class="b-who">${nameHtml(r.name, r.position, "nm", r.player_id)}${tagHtml(r, ctx)}</span></span>`;
+  const val = scoreHtml(r, align, "b-pts");
   return align === "left" ? nm + val : val + nm;
 }
 
@@ -164,10 +185,37 @@ function lineupChoices(game, ctx) {
 
 /* -- score ranges -------------------------------------------------------------------------------------- */
 
+/* The mean of one team's score range, for the kickoff Forecast of a live game whose starters are done. */
+function rangeMean(hist, i) {
+  const shares = hist.shares[i] || [];
+  const total = shares.reduce((a, v) => a + v, 0);
+  return total ? shares.reduce((a, v, j) => a + v * (hist.start + hist.width * (j + 0.5)), 0) / total : null;
+}
+
+/* Labels of one row: centred on their lines, turned away from each other when they would collide, and
+   kept inside the frame. */
+function labelMarks(items, dy, toPx, width) {
+  const sorted = [...items].sort((a, b) => a.v - b.v);
+  const close = sorted.length === 2 && Math.abs(toPx(sorted[1].v) - toPx(sorted[0].v)) < LABEL_GAP;
+  return sorted.map((d, i) => {
+    const px = toPx(d.v);
+    const anchor = close ? (i === 0 ? "end" : "start") : px < LABEL_GAP / 2 ? "start" : px > width - LABEL_GAP / 2 ? "end" : "middle";
+    return Plot.text([d], { x: "v", text: "label", fill: "t", frameAnchor: "top", textAnchor: anchor, dx: anchor === "end" ? -5 : anchor === "start" ? 5 : 0, dy, fontWeight: 700 });
+  });
+}
+
+const LABEL_GAP = 104; // px: two labels of a row nearer than this turn away from each other
+const DASH = "5 4";    // a Forecast line (2.12.2.8.1)
+
+/* The ranges of likely final scores, or, once both starting lineups are finished and in a finished week,
+   the kickoff ranges (2.12.2.8). Each Forecast is a dashed line and each settled or final score a solid
+   line, in the Manager's colour with his name and the value on it (2.12.2.8.1). */
 function drawRanges(box, game, ctx) {
-  const hist = game.hist;
-  if (!box || !hist || !hist.shares || typeof Plot === "undefined") return false;
+  if (!box || !game.hist || !game.hist.shares || typeof Plot === "undefined") return false;
   const final = ctx.kind === "final" || game.state === "final";
+  const settled = final || STARTERS_DONE.has(game.state);
+  const atKickoff = final || (settled && Boolean(game.kickoff_hist));   // the chart shows the kickoff ranges
+  const hist = settled && !final && game.kickoff_hist ? game.kickoff_hist : game.hist;
   const rows = [];
   game.teams.forEach((t, i) => (hist.shares[i] || []).forEach((s, j) => rows.push({ x: hist.start + hist.width * (j + 0.5), y: s, t: t.display_name })));
   const colours = game.teams.map((t) => {
@@ -175,18 +223,28 @@ function drawRanges(box, game, ctx) {
     return token(rec && rec.colour ? `mgr-${rec.colour}` : "mgr-former");
   });
   const names = game.teams.map((t) => t.display_name);
-  const marks = game.teams.map((t) => (final ? t.actual : t.mean));
+  const line = (v, i) => ({ v, t: names[i], label: `${names[i]} ${fmt(v)}` });
+  // a live game whose starters are done but whose file has no kickoff ranges (an older bundle) shows its scores only
+  const forecasts = settled && !atKickoff ? [] : game.teams.map((t, i) => line(final || !atKickoff ? t.mean : rangeMean(hist, i), i)).filter((d) => d.v != null);
+  const scores = settled ? game.teams.map((t, i) => line(scoreOf(t, game, ctx.kind), i)).filter((d) => d.v != null) : [];
   const width = Math.max(box.clientWidth, 280);
+  const lo = Math.min(hist.start, ...forecasts.map((d) => d.v), ...scores.map((d) => d.v));
+  const hi = Math.max(hist.start + hist.width * (hist.shares[0] || []).length, ...forecasts.map((d) => d.v), ...scores.map((d) => d.v));
+  const toPx = (v) => 8 + ((v - lo) / (hi - lo || 1)) * (width - 16);
+  const twoRows = scores.length && forecasts.length;
   const chart = Plot.plot(plotDefaults({
-    width, height: 170, marginLeft: 8, marginRight: 8,
-    x: { label: null, tickFormat: (d) => String(d) },
+    width, height: twoRows ? 206 : 190, marginLeft: 8, marginRight: 8, marginTop: twoRows ? 40 : 24,
+    x: { label: null, domain: [lo, hi], tickFormat: (d) => String(d) },
     y: { axis: null },
     color: { domain: names, range: colours },
     marks: [
       gridMark("x"),
       Plot.areaY(rows, { x: "x", y1: 0, y2: "y", fill: "t", fillOpacity: 0.28, curve: "basis" }),
-      Plot.lineY(rows, { x: "x", y: "y", stroke: "t", strokeWidth: 1.5, curve: "basis", strokeDasharray: (d) => (d.t === names[1] ? "4 3" : null) }),
-      Plot.ruleX(marks.map((v, i) => ({ v, t: names[i] })), { x: "v", stroke: token("ink-2"), strokeWidth: 1.5, strokeDasharray: (d) => (d.t === names[1] ? "3 3" : null) }),
+      Plot.lineY(rows, { x: "x", y: "y", stroke: "t", strokeWidth: 1.5, curve: "basis" }),
+      Plot.ruleX(forecasts, { x: "v", stroke: "t", strokeWidth: 2, strokeDasharray: DASH }),
+      Plot.ruleX(scores, { x: "v", stroke: "t", strokeWidth: 3 }),
+      ...labelMarks(forecasts, -10, toPx, width),
+      ...labelMarks(scores, twoRows ? -26 : -10, toPx, width),
     ],
   }));
   // Plot labels its inner groups ("x-axis tick", ...); a plain <g> may not carry aria-label (axe
@@ -196,9 +254,15 @@ function drawRanges(box, game, ctx) {
     el.removeAttribute("aria-description");
   }
   chart.setAttribute("role", "img");
-  chart.setAttribute("aria-label", final ? /*copy:NX-76*/`Score ranges at kickoff, with the final scores ${fmt(marks[0])} and ${fmt(marks[1])} marked`
+  const marks = (scores.length ? scores : forecasts).map((d) => d.v);
+  chart.setAttribute("aria-label", atKickoff ? /*copy:NX-76*/`Score ranges at kickoff, with the final scores ${fmt(marks[0])} and ${fmt(marks[1])} marked`
     : /*copy:NX-77*/`Likely final scores, ${names[0]} near ${fmt(marks[0])} and ${names[1]} near ${fmt(marks[1])}`);
-  box.replaceChildren(chart);
+  const sample = (dash, w) => `<svg width="26" height="8" viewBox="0 0 26 8" aria-hidden="true"><line x1="0" x2="26" y1="4" y2="4" stroke-width="${w}"${dash ? ` stroke-dasharray="${DASH}"` : ""}></line></svg>`;
+  const key = document.createElement("div");
+  key.className = "ranges-key";
+  key.innerHTML = (forecasts.length ? `<span>${sample(true, 2)}${atKickoff ? /*copy:NX-1579*/"Forecast at kickoff" : /*copy:NX-1580*/"Forecast"}</span>` : "")
+    + (scores.length ? `<span>${sample(false, 3)}${final ? /*copy:NX-1581*/"Final score" : /*copy:NX-1582*/"Score, unofficial"}</span>` : "");
+  box.replaceChildren(chart, key);
   return true;
 }
 
@@ -214,11 +278,13 @@ export function renderGame(container, game, ctx) {
     <span class="game-pos">${step(ctx.prevHref, "prev", /*copy:NX-79*/"Previous game")}<span>${/*copy:NX-80*/`Game ${ctx.index + 1} of ${ctx.total}`}</span>${step(ctx.nextHref, "next", /*copy:NX-81*/"Next game")}</span>
   </div>`;
   const chips = chipsHtml(game, ctx.kind);
-  const title = final ? /*copy:NX-82*/"How the result compares with what was expected" : /*copy:NX-83*/"Where the final scores could land";
+  const settled = final || (STARTERS_DONE.has(game.state) && Boolean(game.kickoff_hist));   // the chart shows the kickoff ranges (2.12.2.8)
+  const title = settled ? /*copy:NX-82*/"How the result compares with what was expected" : /*copy:NX-83*/"Where the final scores could land";
+  const rowCtx = { ...ctx, done: final };   // a finished week carries no tags (2.12.2.5)
   container.innerHTML = `${nav}
     <div class="game-head" tabindex="-1">${scoreboard(game, ctx)}${chips ? `<div class="game-chips">${chips}</div>` : ""}</div>
-    ${starters(game, ctx)}
-    ${benches(game, ctx)}
+    ${starters(game, rowCtx)}
+    ${benches(game, rowCtx)}
     ${lineupChoices(game, ctx)}
     <section class="panel ranges" aria-labelledby="h-ranges"><div class="panel-head"><h3 id="h-ranges" class="panel-title">${title}</h3></div><div class="ranges-chart"></div></section>`;
   const box = container.querySelector(".ranges-chart");
