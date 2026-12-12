@@ -47,6 +47,15 @@ const sizeText = (bio) => {
 const expOf = (me) => (me.bio.rookie_season ? Math.max(1, Number(me.current) - Number(me.bio.rookie_season) + 1) : null);
 export const slotText = (slot) => (slot == null ? null : T.slots[slot] || String(slot));
 export const honourText = (h) => T.honourOf(h.season, T.honours[h.kind] || h.kind);
+/* The Summary card's honours (3.9.5): one entry for each honour, its seasons together in two digits
+   ("'21, '24 Championship MVP"), the entries in the order of the first season each was won. */
+export function honourGroups(honours) {
+  const groups = new Map();
+  honours.forEach((h) => { if (!groups.has(h.kind)) groups.set(h.kind, []); groups.get(h.kind).push(String(h.season)); });
+  return [...groups].map(([kind, seasons]) => ({ kind, seasons: [...new Set(seasons)].sort() }))
+    .map((g, i) => ({ ...g, i })).sort((a, b) => a.seasons[0].localeCompare(b.seasons[0]) || a.i - b.i)
+    .map((g) => T.honourYears(g.seasons.map((s) => `'${s.slice(-2)}`).join(", "), T.honours[g.kind] || g.kind));
+}
 
 function nowText(me) {
   const slot = me.now.slot;
@@ -165,7 +174,7 @@ export function summaryHtml(ctx) {
     [T.s.rank, escapeHtml(T.rankOf(S.rank, S.of))], [T.s.posRank, escapeHtml(`${me.position}${S.pos_rank}`)],
     [T.s.mvp, S.mvp ? escapeHtml(T.mvpOf(S.mvp.rank, f2(S.mvp.score))) : DASH], [T.s.career, escapeHtml(f2(me.career_war))], [T.s.draft, or(grade, escapeHtml)],
   ];
-  const chips = mine.length ? `<ul class="pf-chips">${mine.map((h) => `<li class="pf-chip">${escapeHtml(honourText(h))}</li>`).join("")}</ul>` : `<p class="pf-note">${escapeHtml(T.noHonours)}</p>`;
+  const chips = mine.length ? `<ul class="pf-chips">${honourGroups(mine).map((text) => `<li class="pf-chip">${escapeHtml(text)}</li>`).join("")}</ul>` : `<p class="pf-note">${escapeHtml(T.noHonours)}</p>`;
   return `<article class="pf-card pf-c-summary" data-card="summary">${head(escapeHtml(T.summary))}<dl class="pf-dl is-big">${rows.map(([k, v]) => kv(k, v)).join("")}</dl>
     <h3 class="pf-group">${escapeHtml(T.honoursHead)}</h3>${chips}<h3 class="pf-group">${escapeHtml(T.sentenceHead)}</h3><p class="pf-sentence">${escapeHtml(sentenceText(ctx))}</p></article>`;
 }

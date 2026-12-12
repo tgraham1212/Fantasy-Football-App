@@ -107,6 +107,14 @@ def longest_journey(league: str = "redraft") -> str:
     return max(_every(league), key=lambda b: len(b["journey"]))["id"]
 
 
+def most_of_one_honour(league: str = LEAGUE) -> str:
+    """The Player who won one honour in the most seasons: the widest chip in the Summary card (3.9.5)."""
+    def most(body: dict) -> int:
+        kinds = [h["kind"] for h in body["honours"]]
+        return max((kinds.count(k) for k in set(kinds)), default=0)
+    return max(_every(league), key=most)["id"]
+
+
 def retired(group: tuple[str, ...], league: str = LEAGUE) -> str:
     """A Player of the positions whose file ends before the league's current season."""
     current = hub_index(league)["current"]

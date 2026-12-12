@@ -65,7 +65,7 @@ Calc 34, except the journey and the record against Managers (Calc 35):
 - **Rating percentiles:** against the Players at his position with 6 or more weeks played that season. 100 is the best. A Player with fewer than 6 weeks keeps his values and has no percentile.
 - **Tiers:** Elite from the 90th percentile, Strong from the 70th, Average from the 40th, Weak from the 15th, Poor below.
 - **NFL numbers:** a list for each position (volume, efficiency, role), against the Players at his position with 6 or more games. A rate on too few tries is left blank.
-- **Health:** one of five states a week (played, played while listed, out, injured reserve, bye or no game) from the injury reports and the games he played.
+- **Health:** one of five states a week (played, played while listed, out, injured reserve, bye or did not play) from the injury reports and the games he played.
 - **Season rows:** one row for each Manager whose roster held him and one for his games as a free agent. They add up to his season.
 - **Game lines:** one line a week. The regular season comes from the WAR record; the league's playoff weeks are added from the stored matchups and stat lines.
 - **Season leads:** the measures in which he had the best value of the Players at his position with 6 or more weeks played: the highest points, points per game, WAR and stat columns, or the lowest interceptions thrown and points allowed. The Stats card draws them in blue and bold.
@@ -92,7 +92,7 @@ Each league's `players` entry in `site/data/index.json` gains `profiles` with th
 | Top bar | Photo, name, position, NFL team, age, size, season of experience, Manager and Team Name, this week's status and slot, a medal for each honour, Find a Player |
 | Personal Details | Twelve rows; a detail the data lacks shows a dash |
 | Fantasy Ratings | Points per game, floor, ceiling, consistency, WAR, WPA and weeks played, each with its value, percentile bar and tier in words |
-| Summary | Season WAR, ranks, MVP race, career WAR, draft grade, honours, In a Sentence |
+| Summary | Season WAR, ranks, MVP race, career WAR, draft grade, one entry for each honour with the seasons he won it ("'21, '24 Championship MVP"), In a Sentence |
 | Percentile Rankings | His position's NFL numbers with their percentiles |
 | Status and Health | Current status, games missed, weeks on injured reserve, and one square a week for every season |
 | Stats | Seasons (a row for each Manager and for free agent weeks, a Season total row when there are several, season leads in blue) and Games (his last three) |

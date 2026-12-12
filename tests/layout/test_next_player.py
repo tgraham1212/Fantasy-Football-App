@@ -15,14 +15,14 @@ import pytest
 
 from tests.layout.conftest import engine_cases
 from tests.layout.controls import LEAGUE
-from tests.layout.player_states import (defence, few_games, id_of, injured_quarterback, install_player, longest_journey, names, never_started, profile, running_back,
+from tests.layout.player_states import (defence, few_games, id_of, injured_quarterback, install_player, longest_journey, most_of_one_honour, names, never_started, profile, running_back,
                                         two_managers)
 from tests.layout.players_states import hub, hub_index, name_of
 from tests.layout.textfit import assert_clear, assert_inside, assert_whole, measure
 
 WIDE, PHONE = 1280, 390
 TIER_WORDS = {"elite": "Elite", "strong": "Strong", "average": "Average", "weak": "Weak", "poor": "Poor"}
-STATE_WORDS = {"play": "Played", "q": "Played while listed", "out": "Out", "ir": "Injured reserve", "": "Bye or no game"}
+STATE_WORDS = {"play": "Played", "q": "Played while listed", "out": "Out", "ir": "Injured reserve", "": "Bye or didn't play"}
 
 
 def open_player(open_page, pid: str, query: str = "", width: int = WIDE, state: str = "now", wide: bool = False, league: str = LEAGUE, edit=None):
@@ -283,8 +283,19 @@ def test_summary_card(open_page):
     assert rows[f"{current()} WAR"] == f"{mine['war']:.2f}" and rows["Rank, all Players"].endswith(f" of {len(players)}") and rows["Rank, all Players"].startswith(str(rank))
     assert rows["Rank at the position"] == f"{me['position']}{pos_rank}" and rows["Career WAR"] == f"{me['career_war']:.2f}"
     assert f"score {s['mvp']['score']:.2f}" in rows["MVP race"] and rows["Draft grade"] in ("Hit", "Bust", "Unlucky", "–")
-    page = open_player(open_page, pid)
-    assert len(texts(page, ".pf-chip")) == len(me["honours"]) and all(c[:4].isdigit() for c in texts(page, ".pf-chip"))
+    # one chip for each honour, its seasons together in two digits, in the order of the first season each was won
+    most = profile(most_of_one_honour())
+    won: dict = {}
+    for h in most["honours"]:
+        won.setdefault(h["kind"], []).append(h["season"])
+    assert max(len(v) for v in won.values()) >= 2, "no Player in the stored data has won one honour twice"
+    chips = texts(open_player(open_page, most["id"]), ".pf-chip")
+    order = sorted(won, key=lambda k: (min(won[k]), list(won).index(k)))
+    assert len(chips) == len(won) < len(most["honours"])
+    for chip, kind in zip(chips, order):
+        years = ", ".join(f"'{s[-2:]}" for s in sorted(set(won[kind])))
+        assert chip.startswith(f"{years} ") and not chip[len(years) + 1].isdigit(), (chip, kind)
+    assert len(set(chips)) == len(chips)
 
 
 def test_in_a_sentence(open_page):
@@ -351,7 +362,7 @@ def test_status_and_health(open_page):
     for s, v in states.items():
         got = page.eval_on_selector_all(f"[data-hrow='{s}'] .pf-sq", "els => els.map((e) => [...e.classList].find((c) => c.startsWith('is-')).slice(3))")
         assert got == [x or "none" for x in v], s
-    assert texts(page, ".pf-hkey li") == ["Played", "Played while listed", "Out", "Injured reserve", "Bye or no game"]
+    assert texts(page, ".pf-hkey li") == ["Played", "Played while listed", "Out", "Injured reserve", "Bye or didn't play"]
 
 
 def test_health_squares_named(open_page):
@@ -534,7 +545,7 @@ def test_game_log_week_not_played(open_page):
     me = profile(pid)
     season = next(s for s, v in sorted(me["seasons"].items()) if any(line["state"] == "ir" for line in v["log"]) or any(line["state"] == "out" for line in v["log"]))
     page = open_player(open_page, pid, f"&tab=log&season={season}")
-    words = {"out": "Out", "ir": "Injured reserve", "": "Bye or no game on record"}
+    words = {"out": "Out", "ir": "Injured reserve", "": "Bye or didn't play"}
     for line in me["seasons"][season]["log"]:
         row = page.locator(f"[data-table='log'] tr[data-week='{line['w']}']")
         if line["state"] in ("play", "q"):
@@ -597,7 +608,7 @@ def test_profile_text_fit(open_page, engine, width):
     """3.9.12: at every standard width, with the stored data for four Players and with the longest stored values and
     the wider font, no text leaves its card (3.8.13), touches other text (3.8.13.1) or is cut off (3.8.13.2)."""
     cases = [(running_back(), "now", ""), (running_back(), "now", "&tab=log"), (injured_quarterback(), "now", ""), (defence(), "now", ""), (few_games(), "now", ""),
-             (running_back(), "longest", ""), (running_back(), "longest", "&tab=log")]
+             (most_of_one_honour(), "now", ""), (most_of_one_honour(), "longest", ""), (running_back(), "longest", ""), (running_back(), "longest", "&tab=log")]
     for pid, state, query in cases:
         page = open_player(open_page, pid, query, width, state, wide=state == "longest")
         if width < 700:                                                     # everything a tap can open is measured open

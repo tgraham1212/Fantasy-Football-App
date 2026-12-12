@@ -30,6 +30,7 @@ export const T = {
     all_rookie: /*copy:NX-907*/"All-Rookie Team", championship_mvp: /*copy:NX-908*/"Championship MVP", semi_final_mvp: /*copy:NX-909*/"Semi-Finals MVP",
   },
   honourOf: (season, name) => /*copy:NX-910*/`${season} ${name}`,
+  honourYears: (years, name) => /*copy:NX-1572*/`${years} ${name}`,
   medalsLabel: /*copy:NX-911*/"Honours",
 
   /* Personal Details (3.9.3) */
@@ -121,7 +122,7 @@ export const T = {
   h: { status: /*copy:NX-1034*/"Health status", missed: (season) => /*copy:NX-1035*/`Games missed, ${season}`, missedAll: /*copy:NX-1036*/"Games missed, all seasons",
     ir: /*copy:NX-1037*/"Weeks on injured reserve", q: /*copy:NX-1038*/"Weeks played while listed" },
   missedOf: (n, of) => /*copy:NX-1039*/`${n} of ${of}`,
-  states: { play: /*copy:NX-1040*/"Played", q: /*copy:NX-1041*/"Played while listed", out: /*copy:NX-1042*/"Out", ir: /*copy:NX-1043*/"Injured reserve", "": /*copy:NX-1044*/"Bye or no game" },
+  states: { play: /*copy:NX-1040*/"Played", q: /*copy:NX-1041*/"Played while listed", out: /*copy:NX-1042*/"Out", ir: /*copy:NX-1043*/"Injured reserve", "": /*copy:NX-1044*/"Bye or didn't play" },
   square: (season, week, state) => /*copy:NX-1045*/`${season}, Week ${week}: ${state}`,
   healthRow: (season) => /*copy:NX-1046*/`${season} weeks. Left and right arrow keys step through them.`,
   healthHint: /*copy:NX-1047*/"Pick a square to see the week.",
@@ -155,7 +156,7 @@ export const T = {
   playoffTag: /*copy:NX-1099*/"Playoffs",
   noPlayoffs: /*copy:NX-1100*/"The league's playoffs have not started this season.",
   noWeeks: /*copy:NX-1101*/"No weeks to show.",
-  notPlayed: { out: /*copy:NX-1102*/"Out", ir: /*copy:NX-1103*/"Injured reserve", "": /*copy:NX-1104*/"Bye or no game on record" },
+  notPlayed: { out: /*copy:NX-1102*/"Out", ir: /*copy:NX-1103*/"Injured reserve", "": /*copy:NX-1104*/"Bye or didn't play" },
   photoOf: (name) => /*copy:NX-1105*/`Photo of ${name}`,
 
   /* League Journey (3.9.14). A Manager's name arrives as HTML already made safe. */
