@@ -25,6 +25,7 @@ class Starter:
     share: float = 1.0  # share of the game still to play: 1 before kickoff, 0 when final
     status: str | None = None  # live week only: "final" or "in_progress" for a locked starter
     clock: str | None = None  # live week only: e.g. "Q3 4:12"
+    credit: float = 0.0  # a defence in progress: the points-allowed credit now on the board (1.1.12.5.2)
 
 
 def best_lineup(slots: list[str], candidates: list[Candidate]) -> list[Starter]:

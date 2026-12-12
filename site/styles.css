@@ -688,6 +688,7 @@ table.war.full thead th[aria-sort] { background: var(--ink); }
 .team-players li .pname { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
 .team-players li .pname .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .team-players li .pts.scored { color: var(--ink); font-weight: 700; }
+.team-players li .pts.is-out { font-weight: 700; }   /* ruled out: no projection to show (2.1.16.4) */
 .team-players .st { flex: none; font-size: 0.72rem; font-weight: 700; }
 .team-players .st-live { color: var(--good); display: inline-flex; align-items: center; gap: 3px; }
 .team-players .aside.kick.st-live { color: var(--good); }   /* the clock of a game in progress, in the kickoff column */

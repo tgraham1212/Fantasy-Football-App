@@ -173,12 +173,12 @@ TEXT:
 · forecast, happens in ${Math.round((g.frequency || 0) * 100)}% of simulations
 
 [GAME-11] generated text
-WHERE: site/games.js line 422 (generated)
+WHERE: site/games.js line 423 (generated)
 TEXT:
 First-round bye · #${b.seed} seed in the ${where}
 
 [GAME-12] generated text
-WHERE: site/games.js line 473 (generated)
+WHERE: site/games.js line 474 (generated)
 TEXT:
 No games stored for this week.
 
@@ -196,6 +196,11 @@ forecasted
 WHERE: site/games.js line 45 (generated)
 TEXT:
 Sleeper has not scored this week yet, so the result is not official
+
+[GAME-16] generated text
+WHERE: site/games.js line 330 (generated)
+TEXT:
+Out
 
 
 ##############################################################################
@@ -2263,7 +2268,7 @@ TEXT:
 to win
 
 [NX-68] generated text
-WHERE: site/next/week-game.js line 69 (generated)
+WHERE: site/next/week-game.js line 73 (generated)
 TEXT:
 Playing now
 
@@ -2273,72 +2278,72 @@ TEXT:
 Total
 
 [NX-70] generated text
-WHERE: site/next/week-game.js line 98 (generated)
+WHERE: site/next/week-game.js line 102 (generated)
 TEXT:
 Win probability added
 
 [NX-71] generated text
-WHERE: site/next/week-game.js line 100 (generated)
+WHERE: site/next/week-game.js line 104 (generated)
 TEXT:
 Starters
 
 [NX-72] generated text
-WHERE: site/next/week-game.js line 133 (generated)
+WHERE: site/next/week-game.js line 138 (generated)
 TEXT:
 IR was not recorded for ${escapeHtml(t.display_name)} in week ${escapeHtml(ctx.week)}.
 
 [NX-73] generated text
-WHERE: site/next/week-game.js line 142 (generated)
+WHERE: site/next/week-game.js line 147 (generated)
 TEXT:
 Benches
 
 [NX-74] generated text
-WHERE: site/next/week-game.js line 154 (generated)
+WHERE: site/next/week-game.js line 159 (generated)
 TEXT:
 Lineup choices
 
 [NX-75] generated text
-WHERE: site/next/week-game.js line 155 (generated)
+WHERE: site/next/week-game.js line 160 (generated)
 TEXT:
 Points against starting the highest Sleeper Projections on the roster
 
 [NX-76] generated text
-WHERE: site/next/week-game.js line 194 (generated)
+WHERE: site/next/week-game.js line 199 (generated)
 TEXT:
 Score ranges at kickoff, with the final scores ${fmt(marks[0])} and ${fmt(marks[1])} marked
 
 [NX-77] generated text
-WHERE: site/next/week-game.js line 195 (generated)
+WHERE: site/next/week-game.js line 200 (generated)
 TEXT:
 Likely final scores, ${names[0]} near ${fmt(marks[0])} and ${names[1]} near ${fmt(marks[1])}
 
 [NX-78] generated text
-WHERE: site/next/week-game.js line 208 (generated)
+WHERE: site/next/week-game.js line 213 (generated)
 TEXT:
 All games
 
 [NX-79] generated text
-WHERE: site/next/week-game.js line 209 (generated)
+WHERE: site/next/week-game.js line 214 (generated)
 TEXT:
 Previous game
 
 [NX-80] generated text
-WHERE: site/next/week-game.js line 209 (generated)
+WHERE: site/next/week-game.js line 214 (generated)
 TEXT:
 Game ${ctx.index + 1} of ${ctx.total}
 
 [NX-81] generated text
-WHERE: site/next/week-game.js line 209 (generated)
+WHERE: site/next/week-game.js line 214 (generated)
 TEXT:
 Next game
 
 [NX-82] generated text
-WHERE: site/next/week-game.js line 212 (generated)
+WHERE: site/next/week-game.js line 217 (generated)
 TEXT:
 How the result compares with what was expected
 
 [NX-83] generated text
-WHERE: site/next/week-game.js line 212 (generated)
+WHERE: site/next/week-game.js line 217 (generated)
 TEXT:
 Where the final scores could land
 
@@ -9606,6 +9611,11 @@ No other graded pick.
 WHERE: site/next/player-text.js line 33 (generated)
 TEXT:
 ${years} ${name}
+
+[NX-1573] generated text
+WHERE: site/next/week-game.js line 63 (generated)
+TEXT:
+Out
 
 
 ##############################################################################

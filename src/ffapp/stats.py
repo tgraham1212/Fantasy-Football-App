@@ -17,6 +17,7 @@ from ffapp.projections import (
     RefreshReport,
     UpsertResult,
     changed_beyond_time,
+    clear_played_marks,
     is_projection,
     seasons_in_scope,
     to_record,
@@ -98,6 +99,9 @@ def refresh_season(client: SleeperClient, store: Store, season: str, weeks=SEASO
     for week, rows in fetched.items():
         result = upsert_week(store, season, week, rows)
         report.results.append(result)
+        cleared = clear_played_marks(store, season, week)  # a withdrawn Projection of a Player who played (6.3.6.3)
+        if cleared:
+            log.info("stats %s week %02d: cleared %d withdrawn marks of Players who played", season, week, cleared)
         log.info(
             "stats %s week %02d: +%d ~%d =%d (not played %d)%s",
             season, week, result.added, result.updated, result.unchanged, result.dropped,

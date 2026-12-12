@@ -139,7 +139,9 @@ def record_lineup(
     scoring: dict[str, float],
     crosswalk: dict[str, dict],
 ) -> list[list]:
-    """``[slot, player_id, position, projected]`` for the starters the manager actually used."""
+    """``[slot, player_id, position, projected]`` for the starters the manager actually used: each at his last
+    logged projection before kickoff, and at 0 when his Projection has since been marked withdrawn (he was
+    ruled out; game-predictions 2.5.4), whatever the log held."""
     rid = int(row["roster_id"])
     starters = [str(p) for p in (row.get("starters") or [])]
     out = []
@@ -150,7 +152,9 @@ def record_lineup(
             continue
         logged = last_unlocked(log_entries, rid, pid)
         record = projections.get(pid)
-        if logged is not False and logged is not None:
+        if record is not None and record.get("withdrawn_at"):
+            projected = 0.0
+        elif logged is not False and logged is not None:
             projected = float(logged)
         elif record is not None:
             projected = record_points(record, scoring)
@@ -354,7 +358,8 @@ def live_wpa(forecast: dict, baseline: dict, noise: NoiseModel) -> None:
                     continue
                 pid, position, current_proj, status, points, _clock, share = row[1], row[2], row[3], row[4], row[5], row[6], row[7]
                 projected = float(base_rows[pid][3]) if pid in base_rows else float(current_proj)
-                score = float(points) + float(share) * projected  # in progress: projected final
+                credit = float(row[8]) if len(row) > 8 else 0.0  # a defence's points-allowed credit, already in his points
+                score = float(points) + float(share) * (projected - credit)  # in progress: projected final (2.9.3, 2.9.3.1)
                 starters.append((pid, position, projected, score, float(share)))
             team["wpa"] = team_wpa(side, base["margin_mean"], base["margin_sd"], starters, noise)
 

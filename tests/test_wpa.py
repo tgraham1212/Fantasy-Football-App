@@ -105,3 +105,20 @@ def test_finished_week_actual_view_has_every_starters_wpa(seeded_store, dynasty_
                 assert pid in t["wpa"], f"starter {pid} of roster {t['roster_id']} has no WPA"
                 checked += 1
     assert checked >= 6 * 2 * 5
+
+
+def test_defence_at_kickoff_adds_nothing():
+    """2.9.3.1: a defence that has just kicked off, 10 points on the board for 0 allowed, has added nothing."""
+    def forecast(row):
+        return {"games": [{"key": "1-2", "teams": [{"roster_id": 1, "lineup": [row]}, {"roster_id": 2, "lineup": []}]}]}
+
+    base = {"1-2": {"margin_mean": 2.0, "margin_sd": 25.0, "lineups": {"1": [["DEF", "KC", "DEF", 7.0]], "2": []}}}
+    kickoff = forecast(["DEF", "KC", "DEF", 7.0, "in_progress", 10.0, "Q1 15:00", 1.0, 10.0])
+    live_wpa(kickoff, base, GaussianNoise(5.0))
+    assert abs(kickoff["games"][0]["teams"][0]["wpa"]["KC"]) <= 0.001
+    old = forecast(["DEF", "KC", "DEF", 7.0, "in_progress", 10.0, "Q1 15:00", 1.0])         # no credit carried: the old bump
+    live_wpa(old, base, GaussianNoise(5.0))
+    assert old["games"][0]["teams"][0]["wpa"]["KC"] > 0.1
+    half = forecast(["DEF", "KC", "DEF", 7.0, "in_progress", 6.0, "Q2 0:00", 0.5, 4.0])
+    live_wpa(half, base, GaussianNoise(5.0))
+    assert half["games"][0]["teams"][0]["wpa"]["KC"] == win_probability_added(2.0, 25.0, 7.0, 6.0 + 0.5 * (7.0 - 4.0), 5.0, share=0.5)

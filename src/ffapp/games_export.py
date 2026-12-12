@@ -85,9 +85,11 @@ def named(
     points: dict[str, float] | None = None,
     wpa: dict[str, float] | None = None,
     kickoffs: dict[str, str] | None = None,
+    out_ids: frozenset[str] | set[str] = frozenset(),
 ) -> list[dict]:
     """Display rows. Status: a live-locked row carries its own (final / in_progress with clock); every
-    player of a finished week is final with his Sleeper points; others are scheduled with a kickoff."""
+    player of a finished week is final with his Sleeper points; others are scheduled with a kickoff.
+    A Player in ``out_ids`` (his Projection is marked withdrawn: he was ruled out) carries ``out`` (week-files 2.11.4)."""
     out = []
     for r in rows:
         pid = r[1]
@@ -104,6 +106,8 @@ def named(
             row["kickoff"] = kickoffs.get(pid)
         if pid and wpa and pid in wpa:
             row["wpa"] = wpa[pid]
+        if pid and pid in out_ids:
+            row["out"] = True
         out.append(row)
     return out
 
@@ -154,6 +158,7 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
         kind = "final" if final else "current" if week == as_of + 1 else "upcoming"
         names = player_names(store, season, week)
         projections = store.read_projections(season, week)
+        out_ids = frozenset(pid for pid, rec in projections.items() if rec.get("withdrawn_at"))  # ruled out (6.3.6)
         scoring = resolve_settings(config, league_key, data.league, week)
         week_rows = {int(r["roster_id"]): [str(p) for p in (r.get("players") or [])] for r in data.matchups.get(week, [])}
         week_points = {int(r["roster_id"]): {str(k): float(v or 0.0) for k, v in (r.get("players_points") or {}).items()} for r in data.matchups.get(week, [])}
@@ -219,6 +224,8 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                        "position": (rec or {}).get("position") or (crosswalk.get(pid) or {}).get("position"),
                        "projected": round(record_points(rec, scoring), 2) if rec else None,
                        "points": None, "status": None, "kickoff": None}
+                if pid in out_ids:
+                    row["out"] = True
                 if final:
                     row.update(status="final", points=round(float(points.get(pid, 0.0)), 2))
                 elif kind == "current":
@@ -241,12 +248,12 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
             out = not_playing(store, season, week, roster, projections, scoring, teams_of)
             owner = owners.get(rid, {})
             wpa = t.get("wpa") if view == "actual" else None
-            rows = named(t["lineup"], names, final=final, points=week_points.get(rid), wpa=wpa, kickoffs=kickoff_of)
+            rows = named(t["lineup"], names, final=final, points=week_points.get(rid), wpa=wpa, kickoffs=kickoff_of, out_ids=out_ids)
             if state in IMPACT_STATES:
                 # finished games: the starters who swung the result most; the Model view shows the full lineup
                 keys = impact_ranked([r for r in rows if r["player_id"]]) if view == "actual" else []
             else:
-                keys = named(key_players(t["lineup"]), names, final=final, points=week_points.get(rid), wpa=wpa, kickoffs=kickoff_of)
+                keys = named(key_players(t["lineup"]), names, final=final, points=week_points.get(rid), wpa=wpa, kickoffs=kickoff_of, out_ids=out_ids)
             if view == "model" and played:
                 started = starters_of.get(rid, set())
                 for row in rows + keys:

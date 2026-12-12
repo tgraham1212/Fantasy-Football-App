@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import pytest
 
 from ffapp.lineup import Starter
+from ffapp.forecast import lineup_rows
 from ffapp.live import LiveContext, clock_label, live_lineup, live_week
 from ffapp.noise import GaussianNoise
 from ffapp.odds import lineup_from_projections, run_as_of, simulate_league
@@ -186,3 +187,27 @@ def test_live_forecast_rows_and_log_keep_pre_kickoff_projections(seeded_store, d
     for t in live_teams:
         locked_ids = {row[1] for row in t["lineup"] if len(row) == 8 and row[1]}
         assert set(t["wpa"]) == locked_ids
+
+
+def test_defence_in_progress_carries_its_points_allowed_credit(tmp_path):
+    """1.1.12.5.2: a defence in progress carries the credit for the opponent's score so far, from the league's
+    scoring settings; a defence that is final or has not kicked off carries none."""
+    from ffapp.live import defence_credit
+
+    scoring = {"pts_allow_0": 10.0, "pts_allow_1_6": 7.0, "pts_allow_7_13": 4.0, "pts_allow_14_20": 1.0, "pts_allow_35p": -4.0, "sack": 1.0}
+    live = {"home": "KC", "away": "BUF", "state": "in_progress", "quarter": 2, "clock": 0.0, "home_score": 10, "away_score": 0}
+    assert defence_credit("KC", live, scoring) == 10.0                       # Buffalo has not scored on Kansas City
+    assert defence_credit("BUF", live, scoring) == 4.0                       # Kansas City has 10: the 7 to 13 bracket
+    assert defence_credit("KC", {**live, "away_score": 38}, scoring) == -4.0
+    assert defence_credit("KC", {**live, "state": "final"}, scoring) == 0.0
+    assert defence_credit("KC", {**live, "state": "scheduled"}, scoring) == 0.0
+    assert defence_credit("KC", {k: v for k, v in live.items() if not k.endswith("_score")}, scoring) == 0.0
+    assert defence_credit("KC", live, {"pts_allow_0": 5.0}) == 5.0           # another league's value
+    # through the lineup: the defence's row carries the credit, the quarterback's does not
+    store = Store(tmp_path)
+    store.write_nfl_week("2026", 11, {"games": [live | {"kickoff_utc": "2026-11-22T18:00:00+00:00"}], "byes": []})
+    projections = {"KC": {"position": "DEF", "team": "KC", "stats": {"sack": 7.0}}, "qb": {"position": "QB", "team": "BUF", "stats": {"sack": 20.0}}}
+    row = {"roster_id": 1, "starters": ["qb", "KC"], "players_points": {"qb": 9.0, "KC": 12.0}}
+    lineup = live_lineup(row, ["QB", "DEF"], ["qb", "KC"], projections, scoring, Schedule(store, "2026"), 11, utc(2026, 11, 22, 19, 30), {}, None)
+    assert [(s.player_id, s.status, s.fixed, s.credit) for s in lineup] == [("qb", "in_progress", 9.0, 0.0), ("KC", "in_progress", 12.0, 10.0)]
+    assert lineup_rows(lineup)[0][4:] == ["in_progress", 9.0, "Q2 0:00", 0.5] and lineup_rows(lineup)[1][4:] == ["in_progress", 12.0, "Q2 0:00", 0.5, 10.0]

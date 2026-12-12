@@ -37,6 +37,11 @@ Player statuses (Out, Doubtful, IR) are fetched too, but they are not a simulati
 Out is benched in the simulation only once the Projection drops (Calc 3). The statuses drive the Games
 cards' "Not playing" list instead.
 
+Sleeper does not lower a ruled-out player's Projection: it removes the points total from his row. The
+refresh keeps his stored Projection and marks it withdrawn, and a withdrawn Projection counts as 0
+everywhere (Calc 2), so the model benches him and the pages show "Out" before his kickoff. The mark is
+cleared if Sleeper returns a total, or if his stats show that he played.
+
 ## 2. Where It Is Stored
 
 Everything is under `data/`. Records are committed only when they change. Rebuilt files are carried
@@ -74,12 +79,16 @@ Each simulating run does these steps in order.
    playoff size stops the run with an error naming the league, season and size
    (`src/ffapp/odds.py`, `build_inputs`), so no wrong Forecast is published.
 6. **Live adjustment (Calc 12).** During a week, a player whose game has started scores the points so far
-   plus the Projection for the time left, with the spread shrinking as the game runs out. The Forecast
+   plus the Projection for the time left, with the spread shrinking as the game runs out. A defence
+   starts with the league's points for 0 points allowed already on the board, so that credit, read from
+   the league's scoring settings for the opponent's score so far, comes out of its Projection for the
+   time left. The Forecast
    fills the slots still to play with the model's best pick. The game card's Actual view is simulated
    separately from the starters each Manager set, with no model picks or free-agent fills (Calc 11,
    `src/ffapp/views.py`).
 
-Once a week is final, its record holds every starter's win probability added (Calc 13). Views
+Once a week is final, its record holds every starter's win probability added (Calc 13). A starter whose
+Projection was withdrawn counts as 0 in the record, whatever the forecast log held for him. Views
 carried over from the live week by the build cache hold it only for the starters locked at the last live
 refresh. The next run therefore rebuilds them from the record, so every finished week shows it for every
 starter.

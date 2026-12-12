@@ -5,12 +5,18 @@ where a record keeps the raw projected stat line plus the player's position,
 name, NFL team, opponent, source company and the source's last-modified time.
 Only players with real projections (a ``pts_*`` total in their stats) are kept;
 Sleeper returns a row for every player on a roster, most carrying only ADP.
+
+Sleeper removes the total from a Player's row when he is ruled out. A stored Projection whose row
+comes back without a total is kept and marked ``withdrawn_at`` (player-projections 6.3.6); a marked
+Projection counts as 0 points (``scoring.record_points``). The mark is cleared when a total comes
+back, or when the Player's stats show a game played that week.
 """
 
 from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 
 from ffapp.scoring import PRECOMPUTED_KEYS
 from ffapp.sleeper import SleeperClient, SleeperError
@@ -67,11 +73,39 @@ def to_record(row: dict) -> dict:
     }
 
 
+WITHDRAWN = "withdrawn_at"
+
+
 def changed_beyond_time(old: dict, new: dict) -> bool:
     """True when ``new`` differs from ``old`` in more than Sleeper's ``last_modified`` time, which
-    Sleeper bumps without changing values (a touched record is not a new record)."""
-    strip = lambda r: {k: v for k, v in r.items() if k != "last_modified"}
+    Sleeper bumps without changing values (a touched record is not a new record). The withdrawn
+    mark is ours, not Sleeper's, and is left out of the comparison."""
+    strip = lambda r: {k: v for k, v in r.items() if k not in ("last_modified", WITHDRAWN)}
     return strip(old) != strip(new)
+
+
+def is_withdrawn(record: dict | None) -> bool:
+    """True for a stored Projection whose points total the source has withdrawn (6.3.6)."""
+    return bool(record and record.get(WITHDRAWN))
+
+
+def played_ids(stats: dict[str, dict]) -> set[str]:
+    """The Players of a stored stats week who recorded a game."""
+    return {str(pid) for pid, rec in stats.items() if ((rec or {}).get("stats") or {}).get("gp")}
+
+
+def clear_played_marks(store: Store, season: str, week: int) -> int:
+    """Clear the withdrawn mark of every Player who recorded a game that week (6.3.6.3); returns how many."""
+    stored = store.read_projections(season, week)
+    played = played_ids(store.read_stats(season, week))
+    wrong = [pid for pid, rec in stored.items() if is_withdrawn(rec) and pid in played]
+    if not wrong:
+        return 0
+    merged = dict(stored)
+    for pid in wrong:
+        merged[pid] = {k: v for k, v in stored[pid].items() if k != WITHDRAWN}
+    store.write_projections(season, week, merged)
+    return len(wrong)
 
 
 @dataclass
@@ -82,6 +116,8 @@ class UpsertResult:
     updated: int = 0
     unchanged: int = 0
     dropped: int = 0
+    withdrawn: int = 0
+    restored: int = 0
     written: bool = False
 
     @property
@@ -89,10 +125,13 @@ class UpsertResult:
         return self.added + self.updated + self.unchanged
 
 
-def upsert_week(store: Store, season: str, week: int, rows: list[dict], *, future: bool = False) -> UpsertResult:
+def upsert_week(store: Store, season: str, week: int, rows: list[dict], *, future: bool = False, now: datetime | None = None) -> UpsertResult:
     """Merge one week's rows into the store, keeping only the newest version per player.
 
-    - rows without a points projection are dropped
+    - rows without a points projection are dropped; when a Projection is stored for such a row's
+      Player it is kept and marked withdrawn with the refresh time ``now``, unless his stats show
+      a game played that week (6.3.6, 6.3.6.3)
+    - a row with a points total clears the mark, whether or not its values changed (6.3.6.2)
     - a stored record is replaced only when the incoming ``last_modified`` is newer and a value
       other than ``last_modified`` changed
     - players already stored but absent from ``rows`` are kept
@@ -102,9 +141,11 @@ def upsert_week(store: Store, season: str, week: int, rows: list[dict], *, futur
     """
     result = UpsertResult(season=str(season), week=int(week))
     incoming: dict[str, dict] = {}
+    without_total: set[str] = set()
     for row in rows:
         if not is_projection(row):
             result.dropped += 1
+            without_total.add(str(row["player_id"]))
             continue
         incoming[str(row["player_id"])] = to_record(row)
     if not incoming:
@@ -120,10 +161,22 @@ def upsert_week(store: Store, season: str, week: int, rows: list[dict], *, futur
         elif record["last_modified"] > int(existing.get("last_modified") or 0) and changed_beyond_time(existing, record):
             merged[player_id] = record
             result.updated += 1
+            result.restored += is_withdrawn(existing)
+        elif is_withdrawn(existing):
+            merged[player_id] = {k: v for k, v in existing.items() if k != WITHDRAWN}
+            result.restored += 1
         else:
             result.unchanged += 1
+    to_mark = [pid for pid in sorted(without_total - set(incoming)) if pid in stored and not is_withdrawn(stored[pid])]
+    if to_mark:
+        played = played_ids(store.read_stats(season, week))
+        stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        for pid in to_mark:
+            if pid not in played:
+                merged[pid] = {**stored[pid], WITHDRAWN: stamp}
+                result.withdrawn += 1
     promote = not future and bool(merged) and not store.projections_path(season, week).exists()
-    if result.added or result.updated or promote:
+    if result.added or result.updated or result.withdrawn or result.restored or promote:
         store.write_projections(season, week, merged, future=future)
         result.written = True
     return result
@@ -173,8 +226,8 @@ def refresh_season(client: SleeperClient, store: Store, season: str, weeks=REGUL
         result = upsert_week(store, season, week, rows, future=current is not None and week > current)
         report.results.append(result)
         log.info(
-            "projections %s week %02d: +%d ~%d =%d (dropped %d)%s",
-            season, week, result.added, result.updated, result.unchanged, result.dropped,
+            "projections %s week %02d: +%d ~%d =%d (dropped %d, withdrawn %d, restored %d)%s",
+            season, week, result.added, result.updated, result.unchanged, result.dropped, result.withdrawn, result.restored,
             "" if result.written else " unchanged",
         )
     return report

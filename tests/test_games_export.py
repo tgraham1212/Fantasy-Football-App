@@ -306,3 +306,23 @@ def test_redraft_has_no_taxi_group(seeded_store, dynasty_config, tmp_path):
         assert all(r["group"] != "taxi" for g in payload["games"] for t in g["teams"] for r in t["bench"])
     groups = {r["player_id"]: r["group"] for r in team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)["bench"]}
     assert groups[bench[1]] == "bench" and groups[bench[0]] == "ir"
+
+
+def test_rows_carry_the_out_mark(seeded_store, dynasty_config, tmp_path):
+    """2.11.4: a starter row and a bench row of a Player whose Projection is marked withdrawn carry the out mark."""
+    from ffapp.games_export import named
+    from tests.test_games import WEEK
+
+    rows = named([["WR", "a", "WR", 0.0], ["WR", "b", "WR", 9.0], ["TE", None, "TE", 4.1]], {"a": "Ruled Out", "b": "Fit"}, out_ids={"a"})
+    assert [r.get("out") for r in rows] == [True, None, None] and rows[0]["projected"] == 0.0
+    prepare(seeded_store, dynasty_config)
+    rid, bench, _ = roster_setup(seeded_store)
+    week = WEEK + 2
+    stored = seeded_store.read_projections("2026", week)
+    pid = next(p for p in bench if p in stored)
+    stored[pid] = {**stored[pid], "withdrawn_at": "2026-12-05T21:30:00Z"}
+    seeded_store.write_projections("2026", week, stored)
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    team = team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)
+    marked = [r for r in team["bench"] + team["lineup"] if r.get("out")]
+    assert [r["player_id"] for r in marked] == [pid] and marked[0]["projected"] == 0.0 and marked[0] in team["bench"]

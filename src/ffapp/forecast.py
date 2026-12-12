@@ -44,6 +44,7 @@ def histogram(*samples: np.ndarray) -> dict:
 
 LINEUP_FIELDS = ("slot", "player_id", "position", "projected")  # player_id None = replacement-level free agent
 LIVE_FIELDS = ("status", "points", "clock", "share")  # appended for a starter locked in the live week
+# a defence in progress with a points-allowed credit carries it as a ninth value (live-scoring 1.1.12.5.2)
 
 
 def lineup_rows(lineup: list[Starter]) -> list[list]:
@@ -54,6 +55,8 @@ def lineup_rows(lineup: list[Starter]) -> list[list]:
         row = [s.slot, None if s.player_id.startswith("FA:") else s.player_id, s.position, round(float(s.projected), 1)]
         if s.status:
             row += [s.status, round(float(s.fixed), 2), s.clock, round(float(s.share), 4)]
+            if s.credit:
+                row.append(round(float(s.credit), 2))
         rows.append(row)
     return rows
 

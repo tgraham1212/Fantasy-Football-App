@@ -1,12 +1,15 @@
 import copy
 import hashlib
+from datetime import datetime, timezone
 
 import pytest
 
 from ffapp.projections import (
     ProjectionsError,
+    clear_played_marks,
     fetch_week,
     is_projection,
+    is_withdrawn,
     refresh_projections,
     refresh_season,
     upsert_week,
@@ -90,6 +93,73 @@ def test_upsert_drops_adp_only_rows_and_stores_records(tmp_path):
     for key in ("position", "team", "opponent", "date", "company", "last_modified"):
         assert record[key] is not None, key
     assert record["date"] == PROJECTED[0]["date"]
+
+
+# -- withdrawn Projections (6.3.6): Sleeper removes the total of a Player who is ruled out ------------------
+
+SATURDAY = datetime(2025, 9, 6, 21, 30, tzinfo=timezone.utc)
+
+
+def _without_total(row: dict, later: int = 1000) -> dict:
+    """The row as Sleeper returns it for a Player ruled out: the ADP keys stay, the points totals go."""
+    out = copy.deepcopy(row)
+    out["stats"] = {"adp_dd_ppr": 1000.0}
+    out["last_modified"] = int(row.get("last_modified") or 0) + later
+    return out
+
+
+def test_row_without_a_total_marks_the_stored_projection(tmp_path):
+    """6.3.6: the stored Projection is kept and marked withdrawn with the time of the refresh."""
+    store = Store(tmp_path)
+    upsert_week(store, "2025", 1, ROWS)
+    pid = str(PROJECTED[0]["player_id"])
+    before = store.read_projections("2025", 1)[pid]
+    rows = [_without_total(r) if str(r["player_id"]) == pid else r for r in ROWS]
+    result = upsert_week(store, "2025", 1, rows, now=SATURDAY)
+    after = store.read_projections("2025", 1)
+    assert result.withdrawn == 1 and result.written and len(after) == len(PROJECTED)
+    assert after[pid] == {**before, "withdrawn_at": "2025-09-06T21:30:00Z"} and is_withdrawn(after[pid])
+    assert sum(is_withdrawn(r) for r in after.values()) == 1
+    # a Player never stored gets no record, and the same answer a second time writes nothing
+    path = store.projections_path("2025", 1)
+    stamp = digest(path)
+    again = upsert_week(store, "2025", 1, rows, now=datetime(2025, 9, 7, 12, 0, tzinfo=timezone.utc))
+    assert again.withdrawn == 0 and not again.written and digest(path) == stamp
+
+
+def test_total_returned_again_clears_the_mark(tmp_path):
+    """6.3.6.2: a total coming back is stored and the mark is cleared, with new values or the same ones."""
+    store = Store(tmp_path)
+    upsert_week(store, "2025", 1, ROWS)
+    first, second = PROJECTED[0], PROJECTED[1]
+    rows = [_without_total(r) if r is first or r is second else r for r in ROWS]
+    assert upsert_week(store, "2025", 1, rows, now=SATURDAY).withdrawn == 2
+    back = copy.deepcopy(first)
+    back["stats"] = {**first["stats"], "pts_half_ppr": 7.2}
+    back["last_modified"] = int(first["last_modified"]) + 5000
+    result = upsert_week(store, "2025", 1, [back if r is first else r for r in ROWS], now=SATURDAY)
+    after = store.read_projections("2025", 1)
+    assert result.restored == 2 and result.written and not any(is_withdrawn(r) for r in after.values())
+    assert after[str(first["player_id"])]["stats"]["pts_half_ppr"] == 7.2
+    assert after[str(second["player_id"])]["stats"] == second["stats"]          # the same values: only the mark went
+
+
+def test_mark_cleared_for_a_player_who_played(tmp_path):
+    """6.3.6.3: a withdrawn mark on a Player with a game played that week is cleared when his stats are stored,
+    and a later refresh does not mark him again."""
+    store = Store(tmp_path)
+    upsert_week(store, "2025", 1, ROWS)
+    played, sat = str(PROJECTED[0]["player_id"]), str(PROJECTED[1]["player_id"])
+    rows = [_without_total(r) if str(r["player_id"]) in (played, sat) else r for r in ROWS]
+    upsert_week(store, "2025", 1, rows, now=SATURDAY)
+    store.write_stats("2025", 1, {played: {"player_id": played, "stats": {"gp": 1.0, "pts_half_ppr": 4.0}}})
+    assert clear_played_marks(store, "2025", 1) == 1
+    after = store.read_projections("2025", 1)
+    assert not is_withdrawn(after[played]) and is_withdrawn(after[sat])
+    assert after[played]["stats"] == PROJECTED[0]["stats"]
+    assert clear_played_marks(store, "2025", 1) == 0
+    again = upsert_week(store, "2025", 1, rows, now=SATURDAY)
+    assert again.withdrawn == 0 and not again.written and not is_withdrawn(store.read_projections("2025", 1)[played])
 
 
 def test_record_without_a_date_still_loads(tmp_path):

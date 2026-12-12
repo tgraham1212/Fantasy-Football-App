@@ -26,7 +26,7 @@ STYLE = """
 # Each box: (title, Calculations.txt reference or "", stored path or "", lines, rebuilt?).
 SOURCES = [
     ("Sleeper: League Data", "", "", ["Rosters, lineups, matchups, schedule,", "playoff brackets, scoring settings,", "transactions"], False),
-    ("Sleeper: Projections", "", "", ["Each player's expected stat line for a", "week (Rotowire via Sleeper)"], False),
+    ("Sleeper: Projections", "", "", ["Each player's expected stat line for a", "week (Rotowire via Sleeper); a total", "withdrawn for a ruled-out player = 0"], False),
     ("Sleeper: Stats", "", "", ["Every player's actual stat line;", "corrections replace the old line"], False),
     ("ESPN Scoreboard", "", "", ["NFL kickoffs, quarter and clock,", "final scores"], False),
     ("config/leagues.yaml", "", "", ["Runs per Forecast (10,000), scoring", "overrides, replacement settings"], False),
@@ -48,7 +48,7 @@ CALCS = [
     ("Best Lineup + Floor", "Calc 5", "", ["Best projected starters; an empty", "slot is worth replacement level"], False),
     ("Roster Drift", "Calc 6", "", ["Shrinks each team's edge and adds", "spread the further ahead a week is"], False),
     ("Season Simulation", "Calc 7, 8", "", ["The rest of the season 10,000 times:", "score = projection + drawn miss;", "standings, playoff and losers brackets"], False),
-    ("Live Adjustment", "Calc 12", "", ["In a game: points so far + projection", "for the time left, spread shrinking"], False),
+    ("Live Adjustment", "Calc 12", "", ["In a game: points so far + projection", "for the time left, spread shrinking;", "a defence less its points-allowed credit"], False),
 ]
 
 OUTPUTS = [

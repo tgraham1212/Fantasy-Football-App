@@ -122,6 +122,29 @@ def _card(base: dict, state: str) -> dict:
     return g
 
 
+OUT_STATE = "scheduled"     # the card whose first team holds a starter and a bench Player who were ruled out
+
+
+def _rule_out(card: dict) -> None:
+    """Mark the first team's first starter and first bench Player as ruled out (week-files 2.11.4): the out
+    mark, a Projection of 0 and no points, as the build writes them before kickoff."""
+    for view in card["views"].values():
+        team = view["teams"][0]
+        pid = next(r["player_id"] for r in team["lineup"] if r.get("player_id"))
+        for r in _rows(team):
+            if r.get("player_id") == pid:
+                r.update(out=True, projected=0.0)
+        if team.get("bench"):
+            team["bench"][0].update(out=True, projected=0.0, points=None, status=None, kickoff=KICKOFF)
+
+
+def ruled_out(week: dict) -> tuple[dict, dict, dict]:
+    """The fixture's card with the ruled-out Players, with its starter row and its bench row."""
+    card = next(g for g in week["games"] if g["state"] == OUT_STATE)
+    team = card["views"][card["default_view"]]["teams"][0]
+    return card, next(r for r in team["lineup"] if r.get("out")), next(r for r in team["bench"] if r.get("out"))
+
+
 def fixture_week() -> dict:
     """A current, live week whose cards are one per state, in ``STATES`` order."""
     W = template()
@@ -129,6 +152,12 @@ def fixture_week() -> dict:
     out = copy.deepcopy(W)
     out.update(week=FIXTURE_WEEK, label=f"Week {FIXTURE_WEEK}", kind="current", live=True, playoffs=False, byes=[], source="forecast",
                games=[_card(games[i % len(games)], s) for i, s in enumerate(STATES)])
+    for g in out["games"]:                                  # the fixture decides who is ruled out, not the stored week
+        for view in g["views"].values():
+            for team in view["teams"]:
+                for r in _rows(team) + (team.get("bench") or []):
+                    r.pop("out", None)
+    _rule_out(next(g for g in out["games"] if g["state"] == OUT_STATE))
     out["nfl"] = scoreboard("in_progress")
     return out
 
@@ -178,4 +207,4 @@ def open_next_states(page, week: dict | None = None) -> dict:
     return week
 
 
-__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "scoreboard"]
+__all__ = ["DOC_NAMES", "EXPECT", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "ruled_out", "scoreboard"]

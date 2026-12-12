@@ -15,8 +15,8 @@ from dataclasses import dataclass
 from datetime import datetime
 
 from ffapp.lineup import Starter
-from ffapp.schedule import Schedule, share_left
-from ffapp.scoring import record_points
+from ffapp.schedule import Schedule, share_left, team as team_code
+from ffapp.scoring import points_allowed_credit, record_points
 from ffapp.store import SeasonData, Store
 
 EMPTY = ("0", "", "None")
@@ -61,6 +61,19 @@ def clock_label(game: dict | None) -> str | None:
     return f"{label} {minutes}:{seconds:02d}"
 
 
+def defence_credit(nfl_team: str | None, game: dict | None, scoring: dict[str, float]) -> float:
+    """The points-allowed credit a defence holds while its game is in progress, for the opponent's score so far
+    on the stored scoreboard; 0 before kickoff, once final, or without a score (live-scoring 1.1.12.5.2).
+
+    Sleeper credits a defence the league's value for 0 points allowed at kickoff and lowers it as points are
+    allowed, so that credit is already in its points so far and is taken out of the projection for the time left."""
+    if not game or not nfl_team or game.get("state") != "in_progress":
+        return 0.0
+    side = "home" if team_code(nfl_team) == game.get("home") else "away" if team_code(nfl_team) == game.get("away") else None
+    allowed = game.get("away_score" if side == "home" else "home_score") if side else None
+    return 0.0 if allowed is None else points_allowed_credit(float(allowed), scoring)
+
+
 def live_lineup(
     row: dict,
     slots: list[str],
@@ -99,7 +112,9 @@ def live_lineup(
         share = share_left(game)
         status = "final" if share == 0.0 and (game or {}).get("state") != "in_progress" else "in_progress"
         projected = record_points(record, scoring) if record else 0.0
-        locked[i] = Starter(slot, pid, position, projected, fixed=points.get(pid, 0.0), share=share, status=status, clock=clock_label(game))
+        credit = defence_credit(player_team(pid, record, crosswalk), game, scoring) if position == "DEF" and status == "in_progress" else 0.0
+        locked[i] = Starter(slot, pid, position, projected, fixed=points.get(pid, 0.0), share=share, status=status, clock=clock_label(game),
+                            credit=credit)
     if open_lineup is None:
         return [locked[i] if i in locked else _set_starter(slot, starters[i] if i < len(starters) else "0", projections, scoring, crosswalk)
                 for i, slot in enumerate(slots)]

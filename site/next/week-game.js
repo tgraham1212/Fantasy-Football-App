@@ -60,10 +60,14 @@ export function wpaBar(wpa) {
   return `<span class="wpa"><span class="wpa-track"><i class="wpa-axis"></i><i class="wpa-fill is-${dir}" style="width:${half.toFixed(1)}%"></i></span><span class="wpa-val">${wpaText(wpa)}</span></span>`;
 }
 
+const OUT = /*copy:NX-1573*/"Out";
+const isOut = (r) => Boolean(r && r.out) && !r.status && r.points == null;
+
 function starterCell(r, align, ctx) {
   const final = ctx.kind === "final";
   const playing = !final && r.status === "in_progress";
-  const meta = [`Proj ${fmt(r.projected)}`];
+  // a Player ruled out (his Projection withdrawn) reads "Out" in place of a Projection until his kickoff (2.12.2.3)
+  const meta = [isOut(r) ? `<span class="is-out">${OUT}</span>` : `Proj ${fmt(r.projected)}`];
   if (!r.status && r.kickoff) meta.push(escapeHtml(kickoffText(r.kickoff)));
   const name = r.player_id ? nameHtml(r.name, r.position, "nm", r.player_id) : `<span class="nm is-empty">${escapeHtml(r.name)}</span>`;
   const dot = playing ? `<span class="playing" role="img" aria-label="${/*copy:NX-68*/"Playing now"}"></span>` : "";
@@ -110,6 +114,7 @@ function benchCell(r, align, ctx) {
   if (!r) return "<span></span><span></span>";
   let value = "";
   if (r.points != null) value = fmt(r.points);
+  else if (isOut(r)) value = OUT;
   else if (r.projected != null) value = fmt(r.projected);
   const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span>${nameHtml(r.name, r.position, "nm", r.player_id)}</span>`;
   const val = `<span class="b-val is-${align}${r.points == null ? " is-proj" : ""}">${value}</span>`;

@@ -83,6 +83,9 @@ starters.
   and Actual views never changes a card's state.
 - **No game means finished.** A player on bye, or an empty starter slot, can never score, so he counts as
   finished from the start of the week. A player ruled out counts as finished only when his team's game is over.
+- **A ruled-out player reads "Out".** When Sleeper withdraws a player's points total (Calc 2), his starter and
+  bench rows in the week file carry `out`, and until his kickoff the row shows "Out" in place of a projection.
+  The mark changes no card's state.
 - **Postponed and cancelled games.** A postponed game keeps its players unfinished until it is played; a
   cancelled one finishes them with 0 points (ESPN reports it as over).
 - **A week is past only when Sleeper scores it.** Until then a finished game is unofficial (O1 to O3), though it

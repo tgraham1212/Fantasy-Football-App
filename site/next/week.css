@@ -158,6 +158,7 @@
 .b-val { font-size: 12.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .b-val.is-left { text-align: right; }
 .b-val.is-proj { color: var(--muted); }
+.cell-meta .is-out { font-weight: 700; }   /* a Player ruled out: "Out" where his Projection would stand (2.12.2.3) */
 .b-note { margin: 4px 0 8px; font-size: 13px; color: var(--muted); }
 
 .lc-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; padding: 0; list-style: none; }

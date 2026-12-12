@@ -60,3 +60,18 @@ def test_full_lineup_opens_both_teams_together(open_page):
     details.nth(1).locator("summary").click()
     page.wait_for_timeout(200)
     assert not details.nth(0).evaluate("d => d.open") and not details.nth(1).evaluate("d => d.open"), "both lineups close"
+
+
+def test_ruled_out_player_shows_out(open_page):
+    """2.1.16.4: a Player row with the out mark, before his kickoff, reads "Out" in the points column."""
+    from tests.layout.game_states import OUT_STATE, fixture_week, ruled_out
+
+    _, starter, _ = ruled_out(fixture_week())
+    page, _, _ = open_view(open_page, "games-states", 1280)
+    rows = page.eval_on_selector_all(f".game-card[data-state='{OUT_STATE}'] .team-players li", """els => els.map((li) => {
+      const n = li.querySelector('.nm'); const p = li.querySelector('.pts');
+      return [n ? (n.title || n.dataset.full || n.textContent.trim()) : '', p ? p.textContent.trim() : '', p ? p.classList.contains('is-out') : false]; })""")
+    mine = [r for r in rows if starter["name"] in r[0] or r[0] in starter["name"] and r[0]]
+    assert mine and all(r[1] == "Out" and r[2] for r in mine), rows[:12]
+    others = [r for r in rows if r not in mine and r[1]]
+    assert others and all(r[1] != "Out" for r in others)

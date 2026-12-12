@@ -138,6 +138,27 @@ def test_record_from_log_once_the_week_is_final(seeded_store, dynasty_config):
     assert seeded_store.read_games("dynasty", "2026", WEEK)["record"] == record
 
 
+def test_record_counts_a_withdrawn_starter_as_zero():
+    """2.5.4: a starter whose Projection is marked withdrawn counts as 0 in the record in place of his logged
+    projection, and his win probability added is measured against 0."""
+    from ffapp.games import team_wpa
+
+    scoring = {"rec": 0.5, "rec_yd": 0.1, "rec_td": 6.0}
+    stats = {"rec": 6.0, "rec_yd": 82.0, "rec_td": 0.4}                      # 13.6 points
+    row = {"roster_id": 3, "starters": ["out", "fit"]}
+    log = [{"time": "2026-11-26T12:00:00+00:00", "teams": [3, 4], "players": {"3": {"out": [13.6, False], "fit": [9.0, False]}}}]
+    stored = {"out": {"position": "WR", "stats": stats}, "fit": {"position": "WR", "stats": stats}}
+    assert record_lineup(row, ["WR", "WR"], log, stored, scoring, {}) == [["WR", "out", "WR", 13.6], ["WR", "fit", "WR", 9.0]]
+    stored["out"]["withdrawn_at"] = "2026-11-28T21:30:00Z"
+    lineup = record_lineup(row, ["WR", "WR"], log, stored, scoring, {})
+    assert lineup == [["WR", "out", "WR", 0.0], ["WR", "fit", "WR", 9.0]]
+    # he scored 0 against a projection of 0: nothing gained or lost but the removal of his own spread
+    noise = GaussianNoise()
+    against_zero = team_wpa(1, 0.0, 30.0, [("out", "WR", 0.0, 0.0, 0.0)], noise)["out"]
+    against_old = team_wpa(1, 0.0, 30.0, [("out", "WR", 13.6, 0.0, 0.0)], noise)["out"]
+    assert abs(against_zero) < 0.01 and against_old < -0.1
+
+
 def final_week_ten(store, config):
     """Week 10 logged on Thursday, then played (week 9's matchups copied in) and scored."""
     prepare(store, config)

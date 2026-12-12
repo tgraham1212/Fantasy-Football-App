@@ -11,7 +11,7 @@ import pytest
 
 from tests.layout.conftest import engine_cases
 from tests.layout.controls import FINAL_WEEK, LEAGUE, NEXT_GAME, SITE_DATA
-from tests.layout.game_states import FIXTURE_WEEK, STATES, fixture_week, open_next_states, scoreboard
+from tests.layout.game_states import FIXTURE_WEEK, STATES, fixture_week, open_next_states, ruled_out, scoreboard
 from tests.layout.test_layout import open_view
 
 WIDE = 1280
@@ -382,3 +382,25 @@ def test_playoff_week_groups(open_page):
     if any(g["bracket"] == "losers" for g in payload["games"]):
         assert ("Toilet bowl" if payload["toilet_bowl"] else "Consolation") in heads, heads
     assert page.locator("#game-list .bye-card").count() == len(payload["byes"])
+
+
+def test_ruled_out_player_shows_out(open_page):
+    """2.12.2.3: before his kickoff, a starter or bench Player with the out mark reads "Out" where his Projection
+    would stand; the other rows keep their Projections."""
+    week = fixture_week()
+    card, starter, benched = ruled_out(week)
+    for width in (WIDE, 390):
+        page = open_states(open_page, width, week)
+        page.goto(f"{page.url}&game={card['key']}")
+        page.wait_for_selector("#game-view .lineups .lu-row")
+        page.wait_for_timeout(300)
+        cells = page.eval_on_selector_all("#game-view .lineups .lu-row:not(.lu-heads):not(.lu-total) .cell.is-left", """els => els.map((c) => {
+          const n = c.querySelector('.nm'); return [n ? (n.dataset.full || n.textContent.trim()) : '', c.querySelector('.cell-meta').textContent.trim()]; })""")
+        mine = [meta for name, meta in cells if name == starter["name"]]
+        assert mine and mine[0].split(" · ")[0] == "Out" and not any(ch.isdigit() for ch in mine[0].split(" · ")[0]), (width, mine)
+        others = [meta for name, meta in cells if name and name != starter["name"]]
+        assert others and all(meta.startswith("Proj ") for meta in others), (width, others)
+        bench = page.eval_on_selector_all("#game-view .b-row", """els => els.flatMap((r) => [...r.querySelectorAll('.b-name')].map((n) => {
+          const nm = n.querySelector('.nm'); const v = n.classList.contains('is-left') ? n.nextElementSibling : n.previousElementSibling;
+          return [nm ? (nm.dataset.full || nm.textContent.trim()) : '', v ? v.textContent.trim() : '']; }))""")
+        assert [v for name, v in bench if name == benched["name"]] == ["Out"], (width, bench[:6])

@@ -58,12 +58,14 @@ class SimResult:
 
 
 def starter_score(starter: Starter, noise: NoiseModel, rng: np.random.Generator, runs: int) -> np.ndarray:
-    """``fixed + share * (projected + bias) + sqrt(share) * (residual - bias)``.
+    """``fixed + share * (projected - credit + bias) + sqrt(share) * (residual - bias)``.
 
     Before kickoff (fixed 0, share 1) this is exactly ``projected + residual``. A final starter
     (share 0) scores his points with no noise; in progress, the projection and the projections'
     bias scale with the time left and the scatter around them with its square root. A final
     starter draws nothing from the random stream, so the other starters' draws do not shift.
+    ``credit`` is a defence's points-allowed credit now on the board (0 for everyone else): it is already
+    in ``fixed``, so it comes out of the projection for the time left (live-scoring 1.1.12.5.2).
     """
     if starter.share >= 1.0 and starter.fixed == 0.0:
         return starter.projected + noise.sample(starter.position, starter.projected, rng, runs)
@@ -72,7 +74,7 @@ def starter_score(starter: Starter, noise: NoiseModel, rng: np.random.Generator,
     residual = noise.sample(starter.position, starter.projected, rng, runs)
     bias = noise.bias(starter.position, starter.projected)
     share = float(starter.share)
-    return starter.fixed + share * (starter.projected + bias) + np.sqrt(share) * (residual - bias)
+    return starter.fixed + share * (starter.projected - starter.credit + bias) + np.sqrt(share) * (residual - bias)
 
 
 def simulate(inputs: SimInputs, noise: NoiseModel, *, runs: int = 10_000, seed: int = 0,

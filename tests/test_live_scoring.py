@@ -42,3 +42,17 @@ def test_bias_scales_with_time_left_and_scatter_with_its_square_root():
     scores = starter_score(Starter("WR", "a", "WR", 10.0, fixed=5.0, share=0.25), pools, np.random.default_rng(2), 100_000)
     assert scores.mean() == pytest.approx(5.0 + 0.25 * (10.0 + 4.0), abs=0.02)
     assert scores.std() == pytest.approx(0.5 * math.sqrt(8 / 3), rel=0.03)
+
+
+def test_defence_credit_at_kickoff_and_half_time():
+    """1.1.12.5.2: the points-allowed credit on the board comes out of the projection for the time left."""
+    noise, runs = GaussianNoise(5.0), 200_000
+    kickoff = starter_score(Starter("DEF", "KC", "DEF", 7.0, fixed=10.0, share=1.0, status="in_progress", credit=10.0), noise, np.random.default_rng(3), runs)
+    assert kickoff.mean() == pytest.approx(7.0, abs=0.05)                     # 10 on the board and the whole game left: his projection
+    assert kickoff.std() == pytest.approx(5.0, rel=0.02)
+    half = starter_score(Starter("DEF", "KC", "DEF", 7.0, fixed=6.0, share=0.5, status="in_progress", credit=4.0), noise, np.random.default_rng(4), runs)
+    assert half.mean() == pytest.approx(6.0 + 0.5 * (7.0 - 4.0), abs=0.05)    # 7.5
+    without = starter_score(Starter("DEF", "KC", "DEF", 7.0, fixed=10.0, share=1.0, status="in_progress"), noise, np.random.default_rng(3), runs)
+    assert without.mean() == pytest.approx(17.0, abs=0.05)                    # the fault this requirement removes
+    final = starter_score(Starter("DEF", "KC", "DEF", 7.0, fixed=3.0, share=0.0, status="final"), noise, np.random.default_rng(5), 10)
+    assert set(final) == {3.0}

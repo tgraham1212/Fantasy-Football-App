@@ -327,6 +327,7 @@ function playerName(r) {
 function playerLine(r, label, aside, look) {
   const scored = r.points != null;
   const value = scored ? `<span class="pts scored" title="Projected ${Number(r.projected).toFixed(1)}">${Number(r.points).toFixed(1)}</span>`
+    : r.out && !r.status ? `<span class="pts is-out">${/*copy:GAME-16*/"Out"}</span>`   // ruled out: no projection to show (2.1.16.4)
     : `<span class="pts">${Number(r.projected).toFixed(1)}</span>`;
   const cls = [r.replacement ? "fill" : "", r.status ? `is-${r.status}` : ""].filter(Boolean).join(" ");
   return `<li${cls ? ` class="${cls}"` : ""}><span class="pos">${escapeHtml(label)}</span><span class="pname"><span class="nm"${r.replacement ? "" : nameAttrs(r.name, r.position)}>${playerName(r)}</span>${statusTag(r, look)}</span>${value}${aside ? wpaTag(r) + kickTag(r) : ""}</li>`;

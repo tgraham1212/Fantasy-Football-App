@@ -86,11 +86,28 @@ Depends on:    none
 Formula:
   No arithmetic; records are stored as raw stat lines and scored by section 1.
   A player "played" a week when his stat row carries a computed points total.
+  withdrawn = Sleeper returns the player's row for the week without a points total while a
+              projection is stored for him. The stored record is kept and marked
+              withdrawn_at (the refresh time, UTC).
+  projected points of a withdrawn record = 0 (section 1 is not applied)
+  The mark is cleared when (a) Sleeper returns a total again, or (b) the player's stored
+  stats for the week show a game played (gp > 0); a player with a game played is not marked.
 In plain English:
   Projections are Sleeper's expectations before a week; stats are what happened. Both are
   stored unscored, so one copy serves both leagues. Played weeks are kept forever and only
-  replaced when Sleeper publishes a corrected version.
+  replaced when Sleeper publishes a corrected version. When a player is ruled out, Sleeper
+  removes his points total; from then on he counts as 0 everywhere a projection is read
+  (lineups, forecasts, the forecast of record, win probability added, replacement picks)
+  and the pages show "Out" before his kickoff. His last total stays in the record.
 Assumptions and decisions:
+  - A withdrawn total means "ruled out". Measured 2026-12-11 over 2026 weeks 10 to 14:
+    343 stored projections had been withdrawn; 325 of those players (95%) did not play,
+    and the 18 who played are restored by rule (b).
+  - Sleeper shows withdrawals only for recent weeks: its answers for 2021 to 2025 and for
+    2026 weeks 1 to 9 match the store exactly, so those weeks carry no marks and are not
+    corrected (no evidence exists).
+  - The preseason forecast reads the week-1 stat line itself and ignores the mark: it wants
+    the player's healthy per-game value, not his week-1 availability.
   - Projections are the model's only view of a player before kickoff. Calibration notes
     that Sleeper serves only the final version of past projections, which may include
     game-day updates, so replayed forecasts are slightly sharper than live ones were.
@@ -350,13 +367,18 @@ Assumptions and decisions:
 ================================================================
 Code:          src/ffapp/live.py, src/ffapp/simulate.py
 Data sources:  Sleeper's lineups and per-player points for the week, the stored schedule
-               with each game's quarter and clock.
-Depends on:    4, 5, 7
+               with each game's quarter, clock and score, the league's scoring settings.
+Depends on:    1, 4, 5, 7
 Formula:
   share = the share of a player's 60-minute game still to play (1 before kickoff, 0 when
           final, in overtime or without a clock)
   bias  = the mean miss of the residual pool he draws from
-  locked starter's score = fixed + share * (projected + bias) + sqrt(share) * (residual - bias)
+  credit = for a defence in progress, the league's points-allowed value for the opponent's
+           score so far (pts_allow_0, _1_6, _7_13, _14_20, _21_27, _28_34, _35p; a value the
+           league does not set counts as 0); 0 for every other player and for a defence
+           that is final or has not kicked off
+  locked starter's score = fixed + share * (projected - credit + bias)
+                           + sqrt(share) * (residual - bias)
   where fixed = his points so far
 In plain English:
   During a week, a player who has started scores his points so far plus his projection for
@@ -369,6 +391,15 @@ Assumptions and decisions:
     (about 71% of a full game's spread at half time). Chosen over Sleeper's live projection
     by the owner.
   - Injuries and benchings during a game are not visible until it is final.
+  - A defence starts with the credit for 0 points allowed already in its points (10 in both
+    of this repo's leagues) and loses it as points are allowed, so the credit on the board
+    comes out of the projection for the time left. At kickoff the expected final is the
+    projection; at the final whistle it is the actual score. Before this rule a defence's
+    expected final at kickoff was its projection plus 10.
+  - The credit is read from each league's stored scoring settings, never a fixed number.
+  - The opponent's score is the stored scoreboard's. Sleeper's own count of points allowed
+    can differ by a few points during a game, which can put the credit one bracket off for
+    part of a game; the final value is always the actual score.
 
 
 ================================================================
@@ -385,8 +416,11 @@ Formula:
   after  = Phi((margin + score - projected) / after_spread)
   after_spread = sqrt(spread^2 - player_sd^2 * (1 - share))
   WPA = after - before
-  A player in progress uses score = so far + share * projection and keeps share of his
-  variance.
+  A player in progress uses score = so far + share * (projection - credit) and keeps share
+  of his variance; credit is section 12's points-allowed credit (0 unless he is a defence
+  in progress).
+  A starter whose projection is marked withdrawn (section 2) has projected = 0, in the
+  forecast of record as well, whatever the forecast log held for him.
 In plain English:
   How much a player's score moved his team's chance of winning, compared with his
   projection, with everyone else still at their projections.
@@ -395,6 +429,9 @@ Assumptions and decisions:
   - Weeks before the log existed use the pre-week forecast's margin and stored projections.
   - During the live week WPA is measured on the live forecast, whose locked starters are the
     same as the actual view's; only the slots still to play differ, so the gap is small.
+  - A defence at kickoff adds nothing. Measured 2026-12-11 on dynasty week 13 before the
+    credit: the twelve starting defences showed a mean of +10.6 percentage points at kickoff
+    (largest +13.3) against a median finished-starter swing of 4.6.
 
 
 ================================================================
