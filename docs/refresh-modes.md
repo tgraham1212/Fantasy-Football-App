@@ -79,7 +79,9 @@ the site in Live.
 3. **Restore inputs:** the job checks out `main` and restores the latest cold run's build cache: ratings,
    replacement levels, WAR, future-week projections and the exported site. If the cache is missing, it
    rebuilds them offline from the committed records (about 20 seconds more).
-4. **Live data:** current-week matchups and the NFL scoreboard.
+4. **Live data:** current-week matchups, the NFL scoreboard and the week's Player stats from Sleeper
+   (`sync_week_stats()` in `src/ffapp/hot.py`, one call), so the Week page's stat lines move with the
+   scores. The stats go to the run's scratch copy of `data/`; the cold run stores them in git.
 5. **Simulate and cards:** the live week's forecast (10,000 runs) and this week's game cards, for both
    leagues.
 6. **One KV write:** one bundle holding, per league, the forecast file and this week's game cards as the
@@ -211,6 +213,7 @@ builds it, after fetching new data.
 |---|---|
 | The Worker's clock stops | GitHub's own daily schedule still starts the 11:00 UTC cold run, so the site is never more than a day old |
 | A hot run fails | The previous bundle stays. The next minute's clock starts another hot run |
+| Sleeper's stats cannot be read in a hot run | The run carries on with the stats the last cold run stored and notes it in its log; scores and Forecasts are not affected, stat lines are up to 15 minutes old |
 | A cold run fails | Nothing is committed or deployed. The previous site and build cache stay; the next cold run tries again |
 | The bundle is older than the static files | The page ignores it |
 | KV's daily write limit is reached | Hot runs stop writing until the limit resets at 00:00 UTC; cold runs carry on |

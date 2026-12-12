@@ -116,6 +116,26 @@ no record:
 A group the league's roster settings do not allow is never listed, so the redraft league has no taxi
 group (`week_groups()` in `src/ffapp/games_export.py`).
 
+## Stat Lines and the Live Projection
+
+Two more fields serve the Week page at `/next/`; the current Games page ignores both.
+
+- **`stats`** on a starter, bench or taxi row whose game is in progress or final, in the current week and
+  in finished weeks: a list of `[stat, amount]` pairs from the week's stored stats
+  (`data/stats/<season>/week_NN.json`), built by `stat_line()` in `src/ffapp/stat_lines.py`. It holds only
+  the stats the league scores, only non-zero amounts, no bonuses, in one fixed order. For a defence the
+  points-allowed brackets become one `pts_allow` item with the real number, 0 included. A row without
+  stats has no `stats` field.
+- **`live_projected`** on a starter row whose game is in progress: his points so far plus his pregame
+  Projection for the share of his game left, less a defence's credit (Calc 12). Rows before kickoff and
+  rows that are final have no such field.
+
+`tests/test_stat_lines.py` checks on sample lines that a line times the league's scoring, plus the
+bonuses, equals the Player's points within 0.05. The same check ran once over weeks 1 to 13 of 2026 from
+the stored records (2026-12-11): 4,254 of 4,259 Player-weeks agreed. In the other five the stored stats
+and Sleeper's matchup points disagree, and seven more Player-weeks have points and no stat record, so
+the page shows Sleeper's points untouched and the line as stored.
+
 ## The Scoreboard in the Current Week
 
 The current week's file also carries `nfl`: the NFL scoreboard it was built with, with each game's

@@ -20,6 +20,7 @@ from ffapp.live import clock_label, player_team
 from ffapp.odds import completed_weeks, current_season
 from ffapp.schedule import Schedule
 from ffapp.scoring import record_points
+from ffapp.stat_lines import stat_line
 from ffapp.store import Store
 
 FLEX_KEY = ("RB", "WR", "TE")
@@ -86,10 +87,14 @@ def named(
     wpa: dict[str, float] | None = None,
     kickoffs: dict[str, str] | None = None,
     out_ids: frozenset[str] | set[str] = frozenset(),
+    line_of=None,
 ) -> list[dict]:
     """Display rows. Status: a live-locked row carries its own (final / in_progress with clock); every
     player of a finished week is final with his Sleeper points; others are scheduled with a kickoff.
-    A Player in ``out_ids`` (his Projection is marked withdrawn: he was ruled out) carries ``out`` (week-files 2.11.4)."""
+    A Player in ``out_ids`` (his Projection is marked withdrawn: he was ruled out) carries ``out`` (week-files 2.11.4).
+    A starter in progress carries ``live_projected``: his points so far plus the share of his game left times his
+    pregame Projection, a defence's less its points-allowed credit (2.11.7). With ``line_of`` (Player ID to stat
+    line), a Player in progress or final carries his line as ``stats`` (2.11.6)."""
     out = []
     for r in rows:
         pid = r[1]
@@ -100,6 +105,9 @@ def named(
                "status": None, "points": None, "clock": None, "kickoff": None, "wpa": None}
         if len(r) >= 8:
             row.update(status=r[4], points=r[5], clock=r[6])
+            if pid and r[4] == "in_progress":
+                credit = float(r[8]) if len(r) >= 9 else 0.0
+                row["live_projected"] = round(float(r[5]) + float(r[7]) * (float(r[3]) - credit), 2)
         elif final and pid:
             row.update(status="final", points=round(float((points or {}).get(pid, 0.0)), 2))
         elif pid and kickoffs:
@@ -108,6 +116,10 @@ def named(
             row["wpa"] = wpa[pid]
         if pid and pid in out_ids:
             row["out"] = True
+        if pid and line_of and row["status"] in ("in_progress", "final"):
+            line = line_of(pid)
+            if line:
+                row["stats"] = line
         out.append(row)
     return out
 
@@ -160,6 +172,12 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
         projections = store.read_projections(season, week)
         out_ids = frozenset(pid for pid, rec in projections.items() if rec.get("withdrawn_at"))  # ruled out (6.3.6)
         scoring = resolve_settings(config, league_key, data.league, week)
+        week_stats = store.read_stats(season, week) if kind != "upcoming" else {}
+
+        def line_of(pid: str, week_stats=week_stats, scoring=scoring) -> list[list]:
+            """The Player's stat line under this league's scoring (week-files 2.11.6)."""
+            return stat_line((week_stats.get(pid) or {}).get("stats"), scoring)
+
         week_rows = {int(r["roster_id"]): [str(p) for p in (r.get("players") or [])] for r in data.matchups.get(week, [])}
         week_points = {int(r["roster_id"]): {str(k): float(v or 0.0) for k, v in (r.get("players_points") or {}).items()} for r in data.matchups.get(week, [])}
         kickoff_of = {}
@@ -240,6 +258,8 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                         row["clock"] = clock_label(schedule.game_for(week, team) if team else None)
                 else:
                     row["kickoff"] = kickoff(pid)
+                if row["status"] in ("in_progress", "final") and line_of(pid):
+                    row["stats"] = line_of(pid)
                 out.append(row)
             out.sort(key=lambda r: (GROUP_ORDER[r["group"]], -(r["points"] if r["points"] is not None else r["projected"] or 0.0),
                                     POSITION_ORDER.get(r["position"] or "", 9), r["name"]))
@@ -251,7 +271,7 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
             out = not_playing(store, season, week, roster, projections, scoring, teams_of)
             owner = owners.get(rid, {})
             wpa = t.get("wpa") if view == "actual" else None
-            rows = named(t["lineup"], names, final=final, points=week_points.get(rid), wpa=wpa, kickoffs=kickoff_of, out_ids=out_ids)
+            rows = named(t["lineup"], names, final=final, points=week_points.get(rid), wpa=wpa, kickoffs=kickoff_of, out_ids=out_ids, line_of=line_of)
             if state in IMPACT_STATES:
                 # finished games: the starters who swung the result most; the Model view shows the full lineup
                 keys = impact_ranked([r for r in rows if r["player_id"]]) if view == "actual" else []

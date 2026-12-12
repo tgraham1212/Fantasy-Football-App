@@ -61,3 +61,48 @@ def test_hot_command_writes_the_bundle_and_its_meta(tmp_path, capsys):
     bundle = json.loads(out.read_text(encoding="utf-8"))
     meta = json.loads(base64.b64decode((tmp_path / "live.json.meta").read_text(encoding="ascii")))
     assert meta["h"] == bundle["hash"] and meta["t"] == bundle["generated_at"]
+
+
+NOW = datetime(2026, 11, 16, 20, tzinfo=timezone.utc)
+
+
+def week_ten_stats():
+    """The source's answer for the current week: the fixture's played rows, arriving after the cold run."""
+    rows = [dict(r, season="2026", week=10) for r in stats_for_2026()["stats/2026/1.json"]]
+    return {"stats/2026/10.json": rows}
+
+
+def played_rows(bundle):
+    week = bundle["files"]["dynasty/games/week_10.json"]
+    return [r for g in week["games"] for t in g["teams"] for r in t.get("lineup", []) + t.get("bench", []) if r.get("status") in ("in_progress", "final")]
+
+
+def test_hot_run_reads_the_weeks_stats(tmp_path):
+    """live-refresh 5.2.5: stats that reach the source after the last cold run are on the bundle's rows,
+    and the data folder stays as the cold run left it (5.2.1)."""
+    cfg = refreshed(tmp_path)  # the cold run stored no stats for week 10
+    before = tree_digest(tmp_path / "data")
+    stale = run_hot(client({**projections_for_2026(), **stats_for_2026()}), load_config(cfg), tmp_path / "data", runs=300, now=NOW)
+    assert played_rows(stale.bundle) and not any(r.get("stats") for r in played_rows(stale.bundle))
+    fresh = run_hot(client({**projections_for_2026(), **stats_for_2026(), **week_ten_stats()}), load_config(cfg), tmp_path / "data", runs=300, now=NOW)
+    with_lines = [r for r in played_rows(fresh.bundle) if r.get("stats")]
+    assert with_lines and all(isinstance(k, str) and amount != 0 or k == "pts_allow" for r in with_lines for k, amount in r["stats"])
+    assert any(note.startswith("stats    week 10:") and " added" in note for note in fresh.notes)
+    assert tree_digest(tmp_path / "data") == before, "the stats are read into the scratch copy only"
+
+
+def test_hot_run_survives_a_stats_failure(tmp_path):
+    """live-refresh 5.2.5.1: the stats source failing, or returning nothing, leaves the bundle written with
+    the stat lines of the stats last stored."""
+    cfg = refreshed(tmp_path)
+    for answer in (503, []):
+        result = run_hot(client({**projections_for_2026(), **stats_for_2026(), "stats/2026/10.json": answer}), load_config(cfg), tmp_path / "data", runs=300, now=NOW)
+        assert result.bundle["files"]["dynasty/games/week_10.json"]["games"] and result.bundle["hash"]
+        assert any("stat lines from the stats last stored" in note for note in result.notes)
+    # stats the cold run stored are still used when the hot run's own read fails
+    from ffapp.stats import upsert_week
+    from ffapp.store import Store
+
+    upsert_week(Store(tmp_path / "data"), "2026", 10, week_ten_stats()["stats/2026/10.json"])
+    result = run_hot(client({**projections_for_2026(), **stats_for_2026(), "stats/2026/10.json": 503}), load_config(cfg), tmp_path / "data", runs=300, now=NOW)
+    assert any(r.get("stats") for r in played_rows(result.bundle))

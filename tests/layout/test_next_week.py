@@ -14,7 +14,7 @@ import pytest
 from tests.layout.conftest import engine_cases
 from tests.layout.controls import FINAL_WEEK, LEAGUE, NEXT_GAME, SITE_DATA
 from ffapp.card_states import GAMES_OVER
-from tests.layout.game_states import BENCH_CLOCK, FIXTURE_WEEK, PLAYING_CLOCK, STATES, fixture_week, open_next_states, ruled_out, scoreboard
+from tests.layout.game_states import BENCH_CLOCK, EDGE_LINE, FIXTURE_WEEK, PLAYING_CLOCK, STATES, changed_week, fixture_week, open_next_states, ruled_out, scoreboard
 from tests.layout.test_layout import open_view
 
 WIDE = 1280
@@ -482,14 +482,20 @@ def test_win_bar_is_a_tug_of_war(open_page):
 
 
 ROWS_JS = """els => els.flatMap((r) => [...r.querySelectorAll(%s)].map((c) => {
-  const left = c.classList.contains('is-left'), nm = c.querySelector('.nm'), tag = c.querySelector('.ptag');
-  const sc = %s, pts = sc && sc.querySelector('.lu-pts'), proj = sc && sc.querySelector('.lu-proj');
+  const left = c.classList.contains('is-left'), nm = c.querySelector('.nm'), tag = c.querySelector('.ptag'), st = c.querySelector('.cell-stats');
+  const sc = %s, pts = sc && sc.querySelector('.lu-pts'), proj = sc && sc.querySelector('.lu-proj'), delta = sc && sc.querySelector('.lu-delta');
+  const flash = (e) => (e ? [...e.classList].filter((k) => k.startsWith('fl-'))[0] || '' : '');
   const pb = pts && pts.getBoundingClientRect(), jb = proj && proj.getBoundingClientRect(), sb = sc && sc.getBoundingClientRect();
   return { name: nm ? (nm.dataset.full || nm.textContent.trim()) : '', tag: tag ? tag.textContent.trim() : '', live: !!(tag && tag.classList.contains('is-live')),
            dot: !!(tag && tag.querySelector('.playing')), pts: pts ? pts.textContent.trim() : null, cls: pts ? [...pts.classList].filter((k) => k.startsWith('st-'))[0] : null,
            bg: pts ? getComputedStyle(pts).backgroundColor : null, proj: proj ? proj.textContent.trim() : '',
            under: !!(pb && jb && jb.top >= pb.bottom - 1 && jb.left >= sb.left - 1 && jb.right <= sb.right + 1),
-           look: proj ? getComputedStyle(proj).fontSize + ' ' + getComputedStyle(proj).color : '' }; }))"""
+           look: proj ? getComputedStyle(proj).fontSize + ' ' + getComputedStyle(proj).color + ' ' + getComputedStyle(proj).fontWeight : '',
+           stats: st ? st.textContent.trim() : '', meta: !!c.querySelector('.cell-meta'),
+           statsUnder: !!(st && nm && st.getBoundingClientRect().top >= nm.getBoundingClientRect().bottom - 1 && st.getBoundingClientRect().right <= c.getBoundingClientRect().right + 1 && st.getBoundingClientRect().left >= c.getBoundingClientRect().left - 1),
+           delta: delta ? delta.textContent.trim() : '', deltaCls: delta ? [...delta.classList].filter((k) => k.startsWith('is-'))[0] : '',
+           deltaUnder: !!(delta && jb && delta.getBoundingClientRect().top >= jb.bottom - 1 && delta.getBoundingClientRect().right <= sb.right + 1 && delta.getBoundingClientRect().left >= sb.left - 1),
+           flash: flash(pts), statsFlash: flash(st) }; }))"""
 STARTER_ROWS = ("#game-view .lineups .lu-row:not(.lu-heads):not(.lu-total)", ROWS_JS % ("'.cell'", "r.querySelector('.lu-score.is-' + (left ? 'left' : 'right'))"))
 BENCH_ROWS = ("#game-view .b-row", ROWS_JS % ("'.b-name'", "(left ? c.nextElementSibling : c.previousElementSibling)"))
 
@@ -581,21 +587,30 @@ def test_scores_shaded_by_game_status(open_page):
     assert playing == wash, (playing, wash)
 
 
+def shown_projection(r: dict) -> float:
+    """The Projection a row shows: the live one for a starter in progress, the pregame one otherwise (2.12.2.7)."""
+    return r["live_projected"] if r.get("status") == "in_progress" and r.get("live_projected") is not None else r["projected"]
+
+
 def test_projection_under_every_score(open_page):
-    """2.12.2.7: the pregame Projection shows under every score, in the same place and style whether the
-    Player's game is ahead, in progress or over; starters, bench and taxi, at 1280 and 390 px."""
+    """2.12.2.7: the Projection shows under every score, in the same place and style whether the Player's game
+    is ahead, in progress or over: the live Projection for a starter in progress, the pregame Projection for
+    every other row; starters, bench and taxi, at 1280 and 390 px."""
     week = fixture_week()
     for width in (WIDE, 390):
         page, card = open_state_game(open_page, week, "scoring", width)
         starters, bench = shown_rows(page)
         lineup, benched = data_rows(card)
         looks = {}
+        live = [r for r in lineup if r["status"] == "in_progress"]
+        assert live and all(r.get("live_projected") is not None and one(r["live_projected"]) != one(r["projected"]) for r in live)
+        assert [r for r in benched if r["status"] == "in_progress" and r.get("projected") is not None] and all("live_projected" not in r for r in benched)
         for rows, shown in ((lineup, starters), (benched, bench)):
             for r in rows:
                 if r.get("projected") is None:
                     continue
                 row = shown[r["name"]]
-                assert row["proj"] == f"Proj {one(r['projected'])}" and row["under"], (width, r["name"], row)
+                assert row["proj"] == f"Proj {one(shown_projection(r))}" and row["under"], (width, r["name"], row)
                 looks.setdefault(r["status"] or "ahead", set()).add(row["look"])
         assert set(looks) == {"ahead", "in_progress", "final"} and len(set().union(*looks.values())) == 1, (width, looks)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
@@ -669,3 +684,331 @@ def test_chart_lines_dashed_forecast_solid_final(open_page):
     page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
     chart = check(page, game["teams"], [t["mean"] for t in game["teams"]], [t["actual"] for t in game["teams"]], "finished")
     assert chart["key"] == ["Forecast at kickoff", "Final score"], chart["key"]
+
+
+# -- stat lines, the live Projection's change, the Live pill and the change highlight (next-week-live-stats) --
+
+# the page's labels for the stats the fixtures and the built weeks carry: [one, many]
+STAT_WORDS = {
+    "pass_yd": ["pass yd"], "pass_td": ["pass TD"], "pass_int": ["INT"], "pass_2pt": ["2-pt pass"],
+    "rush_yd": ["rush yd"], "rush_td": ["rush TD"], "rush_2pt": ["2-pt rush"],
+    "rec": ["rec"], "rec_yd": ["rec yd"], "rec_td": ["rec TD"], "rec_2pt": ["2-pt rec"],
+    "fum_lost": ["fumble lost", "fumbles lost"], "fum_rec_td": ["fumble TD"], "fgm_yds": ["FG yd"], "xpm": ["XP"],
+    "sack": ["sack", "sacks"], "int": ["INT"], "fum_rec": ["fumble rec"], "ff": ["forced fumble", "forced fumbles"],
+    "def_td": ["def TD"], "def_st_td": ["return TD"], "st_td": ["return TD"], "safe": ["safety", "safeties"],
+    "blk_kick": ["blocked kick", "blocked kicks"], "def_st_ff": ["ST forced fumble", "ST forced fumbles"], "def_st_fum_rec": ["ST fumble rec"],
+    "st_ff": ["ST forced fumble", "ST forced fumbles"], "st_fum_rec": ["ST fumble rec"], "pts_allow": ["pt allowed", "pts allowed"],
+}
+
+
+def line_text(stats: list | None) -> str:
+    """A stat line as the page words it: amount and label, a whole number or one decimal, a true minus sign."""
+    items = []
+    for key, amount in stats or []:
+        words = STAT_WORDS.get(key, [key])
+        number = str(abs(int(amount))) if float(amount) == int(amount) else one(abs(float(amount)))
+        items.append(f"{'−' if amount < 0 else ''}{number} {words[0] if amount == 1 else words[-1]}")
+    return ", ".join(items)
+
+
+def test_stat_line_under_the_name(open_page):
+    """2.12.2.9: each starter, bench and taxi Player whose row carries a stat line shows it under his name, each
+    stat as its amount and a short label in the row's order; a Player yet to play shows none and keeps his
+    kickoff time; live and finished weeks, at 1280 and 390 px."""
+    week = fixture_week()
+    assert line_text(EDGE_LINE) == "212 pass yd, 1 sack, 2 fumbles lost, 1 pt allowed, 40.5 kr_yd"  # one, many, a fraction, a stat without a label
+    assert line_text([["rush_yd", -4], ["sack", 2.5], ["pts_allow", 0]]) == "−4 rush yd, 2.5 sacks, 0 pts allowed"
+    for width in (WIDE, 390):
+        page, card = open_state_game(open_page, week, "scoring", width)
+        starters, bench = shown_rows(page)
+        lineup, benched = data_rows(card)
+        assert lineup[0]["stats"] == EDGE_LINE
+        with_line = 0
+        for rows, shown in ((lineup, starters), (benched, bench)):
+            for r in rows:
+                row = shown[r["name"]]
+                assert row["stats"] == line_text(r.get("stats")), (width, r["name"], row["stats"])
+                assert (r.get("status") in ("in_progress", "final")) == bool(r.get("stats")), r["name"]
+                if r.get("stats"):
+                    with_line += 1
+                    assert row["statsUnder"], (width, r["name"])
+        assert with_line >= 8, with_line  # starters and bench, in progress and finished
+        waiting = [r for r in lineup if not r["status"] and r.get("kickoff")]
+        assert waiting and all(starters[r["name"]]["meta"] and not starters[r["name"]]["stats"] for r in waiting)
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+    # a finished week: every Player who played and scored a stat shows his line
+    game = _game(FINAL_WEEK, NEXT_GAME)
+    for width in (WIDE, 390):
+        page, relay, ctx = open_view(open_page, "next-week-game", width)
+        starters, bench = shown_rows(page)
+        lineup, benched = data_rows(game)
+        assert sum(1 for r in lineup if r.get("stats")) >= 10 and any(r.get("stats") for r in benched)
+        for rows, shown in ((lineup, starters), (benched, bench)):
+            for r in rows:
+                assert shown[r["name"]]["stats"] == line_text(r.get("stats")), (width, r["name"], shown[r["name"]]["stats"])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+
+
+def test_live_projection_shows_its_change(open_page):
+    """2.12.2.7.1: beside a starter's live Projection, its change from his pregame Projection to one decimal
+    with an up mark when higher and a down mark when lower; nothing when the two show the same number, and
+    nothing on any other row."""
+    week = fixture_week()
+    card = state_card(week, "scoring")
+    cases = [(0.5, "up0.5", "is-up"), (-1.9, "down1.9", "is-down")]
+    for view in card["views"].values():
+        for team, (change, _, _) in zip(view["teams"], cases):
+            for r in team["lineup"] + team["key_players"]:
+                if r.get("status") == "in_progress":
+                    r["live_projected"] = round(r["projected"] + change, 2)
+    for width in (WIDE, 390):
+        page, card = open_state_game(open_page, week, "scoring", width)
+        starters, bench = shown_rows(page)
+        lineup, benched = data_rows(card)
+        for team, (change, text, cls) in zip(card["teams"], cases):
+            playing = [r for r in team["lineup"] if r["status"] == "in_progress"]
+            assert len(playing) == 1
+            row = starters[playing[0]["name"]]
+            assert row["proj"] == f"Proj {one(playing[0]['live_projected'])}", (width, row)
+            assert row["delta"].lstrip("▲▼") == text and row["deltaCls"] == cls and row["deltaUnder"], (width, row)
+        quiet = [starters[r["name"]] for r in lineup if r["status"] != "in_progress"] + list(bench.values())
+        assert quiet and not any(row["delta"] for row in quiet), width
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), width
+    level = copy.deepcopy(week)
+    for view in state_card(level, "scoring")["views"].values():
+        for team in view["teams"]:
+            for r in team["lineup"] + team["key_players"]:
+                if r.get("status") == "in_progress":
+                    r["live_projected"] = round(r["projected"] + 0.04, 2)   # shows the same number to one decimal
+    page, card = open_state_game(open_page, level, "scoring")
+    starters, _ = shown_rows(page)
+    assert not any(row["delta"] for row in starters.values())
+
+
+def test_scoreboard_live_pill(open_page):
+    """2.12.2.10: the game view's scoreboard carries a Live pill with the pulsing dot while the page is Live
+    and a starter of either team is in progress; not when only the bench plays, the starters are finished,
+    the scoreboard is stale or the week is finished."""
+    week = fixture_week()
+    page, card = open_state_game(open_page, week, "scoring")
+    pill = page.locator("#game-view .scoreboard .sb-live")
+    assert pill.count() == 1 and pill.inner_text().strip().lower() == "live" and pill.locator(".playing").count() == 1
+    assert page.eval_on_selector("#game-view .sb-live .playing", "d => getComputedStyle(d).animationName") == "playing-pulse"
+    for state in ("bench_only", "starters_done", "starters_done_bench_playing", "scheduled"):
+        page, card = open_state_game(open_page, week, state)
+        assert page.locator("#game-view .sb-live").count() == 0, state
+    stale = fixture_week()
+    stale["nfl"] = scoreboard("in_progress", minutes_ago=15)
+    page, card = open_state_game(open_page, stale, "scoring")
+    assert not page.locator("#week-live").is_visible() and page.locator("#game-view .sb-live").count() == 0
+    page, relay, ctx = open_view(open_page, "next-week-game", WIDE)
+    assert page.locator("#game-view .sb-live").count() == 0
+
+
+def open_live_game(open_page, week: dict, state: str, width: int = WIDE):
+    """The fixture's game in ``state`` open on the Week page, with the relay that will deliver updates."""
+    card = state_card(week, state)
+    page, relay = open_page(f"next/week.html?league={LEAGUE}", width)
+    open_next_states(page, week)
+    page.goto(f"{page.url}&game={card['key']}")
+    page.wait_for_selector("#game-view .lineups .lu-row")
+    page.wait_for_timeout(400)
+    return page, relay, card
+
+
+FLASHED_JS = """() => [...document.querySelectorAll('.fl-up, .fl-down')].filter((e) => e.getClientRects().length).map((e) => ({
+  key: e.dataset.flash, dir: e.classList.contains('fl-up') ? 'up' : 'down',
+  kind: e.classList.contains('lu-pts') ? 'box' : e.classList.contains('cell-stats') ? 'line' : e.classList.contains('sb-score') ? 'score' : e.classList.contains('score') ? 'card' : 'other',
+  name: getComputedStyle(e).animationName, seconds: parseFloat(getComputedStyle(e).animationDuration), count: getComputedStyle(e).animationIterationCount,
+  timing: getComputedStyle(e).animationTimingFunction }))"""
+
+# the colour of a highlighted element at a point of its 4 seconds, and the colour it has without the highlight
+COLOUR_AT_JS = """([sel, ms, prop]) => { const e = document.querySelector(sel), a = e.getAnimations()[0];
+  const c = document.createElement('canvas'); c.width = c.height = 1; const ctx = c.getContext('2d', { willReadFrequently: true });
+  const rgb = (v) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = '#000'; ctx.fillStyle = v; ctx.fillRect(0, 0, 1, 1); return [...ctx.getImageData(0, 0, 1, 1).data]; };
+  a.pause(); a.currentTime = ms; const during = rgb(getComputedStyle(e)[prop]); a.cancel(); const usual = rgb(getComputedStyle(e)[prop]);
+  const d = document.createElement('i'); document.body.append(d);
+  const token = (v) => { d.style.color = `var(${v})`; return rgb(getComputedStyle(d).color); };
+  const out = { during, usual, live: token('--live'), worse: token('--worse-2') }; d.remove(); return out; }"""
+
+
+def near(a: list, b: list) -> bool:
+    """Two colours as red, green, blue and alpha (0 to 255) are the same within a rounding step."""
+    return all(abs(x - y) <= 3 for x, y in zip(a, b))
+
+
+def playing_starter(card: dict, team: int) -> dict:
+    return next(r for r in card["teams"][team]["lineup"] if r["status"] == "in_progress")
+
+
+def the_update(week: dict) -> tuple[dict, dict]:
+    """A later copy of the fixture: in the scoring game the first team's playing starter catches a pass (+1.9)
+    and the second team's loses a fumble (-2.0), a bench Player of the first team gains 2.3, and a finished
+    starter of another game is corrected up by 2.0. Returns the copy and what moved."""
+    card, other = state_card(week, "scoring"), state_card(week, "bench_only")
+    up, down = playing_starter(card, 0), playing_starter(card, 1)
+    bench = next(r for r in card["teams"][0]["bench"] if r["status"] == "in_progress")
+    fixed = next(r for r in other["teams"][1]["lineup"] if r["status"] == "final")
+    later = changed_week(week, "scoring", [
+        {"team": 0, "player_id": up["player_id"], "points": 1.9, "stats": [["rec", 6], ["rec_yd", 86]]},
+        {"team": 1, "player_id": down["player_id"], "points": -2.0, "stats": [["rush_yd", 31], ["fum_lost", 1]]},
+        {"team": 0, "player_id": bench["player_id"], "points": 2.3, "stats": [["rec", 4], ["rec_yd", 49]]},
+    ], win_prob=round(card["teams"][0]["win_prob"] + 0.04, 4))
+    later = changed_week(later, "bench_only", [{"team": 1, "player_id": fixed["player_id"], "points": 2.0}])
+    k = card["key"]
+    rid = [t["roster_id"] for t in card["teams"]]
+    moved = {"key": k, "up": f"{k}:{rid[0]}:{up['player_id']}", "down": f"{k}:{rid[1]}:{down['player_id']}", "bench": f"{k}:{rid[0]}:{bench['player_id']}",
+             "team_up": f"t:{k}:{rid[0]}", "team_down": f"t:{k}:{rid[1]}", "card": f"t:{other['key']}:{other['teams'][1]['roster_id']}",
+             "up_points": one(round(up["points"] + 1.9, 2))}
+    return later, moved
+
+
+def wait_for_points(page, key: str, text: str) -> None:
+    page.wait_for_function("([k, v]) => { const e = document.querySelector(`#game-view .lu-pts[data-flash=\"p:${k}\"]`); return e && e.textContent.trim() === v; }",
+                           arg=[key, text], timeout=5000)
+
+
+def test_changed_numbers_are_highlighted(open_page):
+    """2.12.4.3: a live update highlights each changed Player's points, team score and total on the game view
+    and each changed score on the game cards, green when it rose and red when it fell, for 4 seconds, then
+    returns it to its usual look. 2.12.4.3.1: a stat line takes its Player's highlight when both changed.
+    2.12.4.3.4: the live Projection, the win probability, the clock and the win probability added bars take
+    their new values without a highlight."""
+    week = fixture_week()
+    later, moved = the_update(week)
+    page, relay, card = open_live_game(open_page, week, "scoring")
+    page.eval_on_selector_all("#game-view details.b-group", "els => els.forEach((d) => { d.open = true; })")
+    assert page.evaluate(FLASHED_JS) == []
+    relay.live = {"generated_at": later["generated_at"], "games": {}, "files": {f"{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json": later}}
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    wait_for_points(page, moved["up"], moved["up_points"])
+    flashed = page.evaluate(FLASHED_JS)
+    got = {(f["kind"], f["key"], f["dir"]) for f in flashed}
+    want = {("box", f"p:{moved['up']}", "up"), ("line", f"s:{moved['up']}", "up"), ("box", f"p:{moved['down']}", "down"), ("line", f"s:{moved['down']}", "down"),
+            ("box", f"p:{moved['bench']}", "up"), ("line", f"s:{moved['bench']}", "up"),
+            ("score", moved["team_up"], "up"), ("box", moved["team_up"], "up"), ("card", moved["team_up"], "up"),         # the scoreboard, the total, the game's card
+            ("score", moved["team_down"], "down"), ("box", moved["team_down"], "down"), ("card", moved["team_down"], "down"),
+            ("card", moved["card"], "up")}                                                                                # a game the visitor has not opened
+    assert got == want, (got - want, want - got)
+    for f in flashed:
+        assert 3.5 <= f["seconds"] <= 4.5 and f["count"] == "1", f
+        assert f["name"] == {"box": "flash-box-", "line": "flash-text-", "score": "flash-text-", "card": "flash-text-"}[f["kind"]] + f["dir"], f
+    # green when it rose, red when it fell, and back to the usual look at the end
+    for key, token, prop in ((f"p:{moved['up']}", "live", "backgroundColor"), (f"p:{moved['down']}", "worse", "backgroundColor"),
+                             (f"s:{moved['up']}", "live", "color"), (f"s:{moved['down']}", "worse", "color")):
+        sel = f'#game-view [data-flash="{key}"]'
+        start = page.evaluate(COLOUR_AT_JS, [sel, 200, prop])
+        assert near(start["during"], start[token]) and not near(start["usual"], start[token]), (key, start)
+    for sel, token in ((f'#game-view .sb-score[data-flash="{moved["team_up"]}"]', "live"), (f'#game-list .score[data-flash="{moved["card"]}"]', "live"),
+                       (f'#game-view .sb-score[data-flash="{moved["team_down"]}"]', "worse")):
+        start = page.evaluate(COLOUR_AT_JS, [sel, 200, "color"])
+        assert near(start["during"], start[token]) and not near(start["usual"], start[token]), (sel, start)
+    # a second update moves only the clock, the live Projection, a win probability added bar and the win probability
+    up = playing_starter(state_card(later, "scoring"), 0)
+    quiet = changed_week(later, "scoring", [{"team": 0, "player_id": up["player_id"], "clock": "Q3 1:30", "live_projected": round(up["live_projected"] - 0.3, 2)}],
+                         win_prob=round(state_card(later, "scoring")["teams"][0]["win_prob"] - 0.02, 4))
+    for view in state_card(quiet, "scoring")["views"].values():
+        for r in view["teams"][0]["lineup"] + view["teams"][0]["key_players"]:
+            if r.get("player_id") == up["player_id"]:
+                r["wpa"] = round((r.get("wpa") or 0) + 0.03, 4)
+    quiet["generated_at"] = "2099-01-02T00:00:00+00:00"
+    relay.live = {"generated_at": quiet["generated_at"], "games": {}, "files": {f"{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json": quiet}}
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    page.wait_for_function("() => [...document.querySelectorAll('#game-view .ptag.is-live')].some((e) => e.textContent.trim() === 'Q3 1:30')", timeout=5000)
+    starters, _ = shown_rows(page)
+    row = starters[up["name"]]
+    assert row["tag"] == "Q3 1:30" and row["proj"] == f"Proj {one(round(up['live_projected'] - 0.3, 2))}", row
+    assert page.eval_on_selector("#game-view .sb-pct", "e => e.textContent.trim()") == f"{js_round(state_card(quiet, 'scoring')['teams'][0]['win_prob'] * 100)}%"
+    assert page.evaluate(FLASHED_JS) == []
+
+
+def test_no_highlight_without_an_update(open_page):
+    """2.12.4.3.2: the highlight shows only for a change between the data on screen and a newer update of the
+    same week and league: not on the first load, a step to another game, a card opened from the list, an
+    update that changes no number, or another league."""
+    week = fixture_week()
+    page, relay, card = open_live_game(open_page, week, "scoring")
+    assert page.evaluate(FLASHED_JS) == [], "first load"
+    page.locator(f'#game-list a.game-card[data-key="{state_card(week, "all_done")["key"]}"]').click()
+    page.wait_for_function("(k) => !location.search.includes(k)", arg=card["key"])
+    page.wait_for_timeout(300)
+    assert page.evaluate(FLASHED_JS) == [], "a move to another game"
+    page.locator(f'#game-list a.game-card[data-key="{card["key"]}"]').click()
+    page.wait_for_function("(k) => location.search.includes(k)", arg=card["key"])
+    page.wait_for_timeout(300)
+    assert page.evaluate(FLASHED_JS) == [], "a card opened from the list"
+    same = copy.deepcopy(week)
+    same["generated_at"] = "2099-01-01T00:00:00+00:00"
+    relay.live = {"generated_at": same["generated_at"], "games": {}, "files": {f"{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json": same}}
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    page.wait_for_timeout(2500)   # the check and the redraw (2.12.4)
+    assert page.evaluate(FLASHED_JS) == [], "an update that changes no number"
+    # the same update with a number moved does highlight, so the checks above are not passing on a dead path
+    later, moved = the_update(week)
+    later["generated_at"] = "2099-01-02T00:00:00+00:00"
+    relay.live = {"generated_at": later["generated_at"], "games": {}, "files": {f"{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json": later}}
+    page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    wait_for_points(page, moved["up"], moved["up_points"])
+    assert page.evaluate(FLASHED_JS)
+    other = next(k for k in ("redraft", "dynasty") if k != LEAGUE)
+    page.goto(page.url.split("?")[0] + f"?league={other}")
+    page.wait_for_selector("body[data-week-ready]")
+    page.wait_for_timeout(400)
+    assert page.evaluate(FLASHED_JS) == [], "another league"
+
+
+def test_highlight_holds_still_for_reduced_motion(open_page):
+    """2.12.4.3.3: for a visitor who asked for reduced motion the highlight holds one colour for its 4 seconds
+    and returns in one step; without that setting it eases back."""
+    week = fixture_week()
+    later, moved = the_update(week)
+    sel = f'#game-view .lu-pts[data-flash="p:{moved["up"]}"]'
+    for motion in ("reduce", "no-preference"):
+        page, relay, card = open_live_game(open_page, week, "scoring")
+        page.emulate_media(reduced_motion=motion)
+        relay.live = {"generated_at": later["generated_at"], "games": {}, "files": {f"{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json": later}}
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        wait_for_points(page, moved["up"], moved["up_points"])
+        flashed = [f for f in page.evaluate(FLASHED_JS) if f["key"] == f"p:{moved['up']}"]
+        assert flashed and all(3.5 <= f["seconds"] <= 4.5 for f in flashed), flashed
+        late = page.evaluate(COLOUR_AT_JS, [sel, 3900, "backgroundColor"])
+        if motion == "reduce":
+            assert all(f["timing"].startswith("steps(1") for f in flashed), flashed
+            assert near(late["during"], late["live"]) and not near(late["usual"], late["live"]), late   # still the one colour just before the end
+        else:
+            assert not any(f["timing"].startswith("steps") for f in flashed), flashed
+            assert not near(late["during"], late["live"]), late                                     # eased most of the way back
+
+
+def test_win_bar_moves_on_an_update(open_page):
+    """2.12.8.1: when a live update changes a game's win probability, the knot and the segments of its bar
+    move to the new place over 0.7 seconds, and at once for a visitor who asked for reduced motion."""
+    week = fixture_week()
+    later, moved = the_update(week)
+    before, after = (js_round(state_card(w, "scoring")["teams"][0]["win_prob"] * 100) for w in (week, later))
+    assert after != before
+    bar = f'#game-view .tug.sb-bar[data-bar="{moved["key"]}"]'
+    place_js = """(s) => { const e = document.querySelector(s), b = e.querySelector('.tug-bar').getBoundingClientRect(), k = e.querySelector('.tug-knot').getBoundingClientRect();
+      return { knot: (k.left + k.width / 2 - b.left) / b.width * 100, pct: e.dataset.pct, a: e.querySelector('.tug-a').getBoundingClientRect().width / b.width * 100,
+               knotMove: getComputedStyle(e.querySelector('.tug-knot')).transitionDuration + ' ' + getComputedStyle(e.querySelector('.tug-knot')).transitionProperty,
+               segMove: getComputedStyle(e.querySelector('.tug-a')).transitionDuration + ' ' + getComputedStyle(e.querySelector('.tug-a')).transitionProperty,
+               running: e.querySelector('.tug-knot').getAnimations().length + e.querySelector('.tug-a').getAnimations().length }; }"""
+    for motion in ("no-preference", "reduce"):
+        page, relay, card = open_live_game(open_page, week, "scoring")
+        page.emulate_media(reduced_motion=motion)
+        start = page.evaluate(place_js, bar)
+        assert abs(start["knot"] - before) <= 1.5 and start["running"] == 0, start
+        relay.live = {"generated_at": later["generated_at"], "games": {}, "files": {f"{LEAGUE}/games/week_{FIXTURE_WEEK:02d}.json": later}}
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        wait_for_points(page, moved["up"], moved["up_points"])
+        now = page.evaluate(place_js, bar)
+        assert now["pct"] == str(after), now
+        if motion == "reduce":
+            assert now["running"] == 0 and abs(now["knot"] - after) <= 1.5, now          # at the new place at once
+        else:
+            for move in (now["knotMove"], now["segMove"]):
+                assert 0.5 <= float(move.split("s")[0]) <= 0.9, now
+            assert now["running"] >= 2, now                                              # the knot and the segment are travelling
+            page.wait_for_timeout(1100)
+            done = page.evaluate(place_js, bar)
+            assert done["running"] == 0 and abs(done["knot"] - after) <= 1.5 and abs(done["a"] - after) <= 2, done

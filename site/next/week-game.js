@@ -3,11 +3,13 @@
    both benches side by side (2.12.2.2), each team's lineup choices and the range of likely final
    scores (Observable Plot, the shared chart style 9.9.8). Every Player row, starter or bench, carries a
    tag while he plays and once he has finished (2.12.2.4, 2.12.2.5), a score shaded by that status
-   (2.12.2.6) and his pregame Projection under it (2.12.2.7). */
+   (2.12.2.6), his Projection under it (2.12.2.7: the live Projection with its change for a starter who is
+   playing, 2.12.2.7.1) and his stat line under his name (2.12.2.9). Elements whose numbers a live update can
+   change carry data-flash keys, which week.js highlights (2.12.4.3). */
 
 import { gridMark, plotDefaults, token } from "./charts.js?v=__BUILD__";
 import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
-import { chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, winBarHtml, wpaText } from "./week-util.js?v=__BUILD__";
+import { chipsHtml, escapeHtml, fmt, isPreKickoff, kickoffText, scoreOf, statLineItems, teamColour, teamUser, winBarHtml, wpaText } from "./week-util.js?v=__BUILD__";
 
 const SLOT_LABEL = { FLEX: "FLX", SUPER_FLEX: "SF", REC_FLEX: "RWT", WRRB_FLEX: "W/R", IDP_FLEX: "IDP" };
 const WPA_FULL = 0.15; // a bar reaches full length at 15 points of win probability either way (2.12.2.1.1)
@@ -40,15 +42,18 @@ function scoreboard(game, ctx) {
       <span class="sb-name">${tick(teamColour(teamOf, t.roster_id))}${managerHtml(t.display_name, teamUser(teamOf, t.roster_id))}</span>
       <span class="sb-team">${escapeHtml(t.team_name || "")}</span>
       <span class="sb-record">${[record, playoffs].filter(Boolean).join(", ")}</span>
-      <strong class="sb-score">${fmt(scoreOf(t, game, kind))}</strong>
+      <strong class="sb-score" data-flash="t:${escapeHtml(game.key)}:${t.roster_id}">${fmt(scoreOf(t, game, kind))}</strong>
       <span class="sb-sub">${sub}</span>
     </div>`;
   };
   const pa = Math.round(a.win_prob * 100);
   const note = final ? /*copy:NX-65*/"at kickoff" : pre ? /*copy:NX-66*/"Forecast" : /*copy:NX-67*/"to win";
+  // Live while the page is Live (9.9.9) and a starter of either team is playing (2.12.2.10)
+  const playing = ctx.live && !final && game.teams.some((t) => (t.lineup || []).some((r) => r.status === "in_progress"));
+  const pill = playing ? `<span class="sb-live"><span class="playing" aria-hidden="true"></span>${/*copy:NX-1627*/"Live"}</span>` : "";
   return `<div class="scoreboard">
     ${side(a, "left")}
-    <div class="sb-mid"><strong class="sb-pct">${pa}%</strong><span class="sb-note">${note}</span></div>
+    <div class="sb-mid">${pill}<strong class="sb-pct">${pa}%</strong><span class="sb-note">${note}</span></div>
     ${side(b, "right")}
     ${winBarHtml(game, teamOf, "sb-bar")}
   </div>`;
@@ -83,46 +88,70 @@ function tagHtml(r, ctx) {
   return "";
 }
 
+/* The change of a live Projection from the pregame one, to one decimal, with an up or down mark (2.12.2.7.1);
+   nothing when the two show the same number. */
+function deltaHtml(live, pregame) {
+  const d = Number(fmt(live)) - Number(fmt(pregame));
+  if (!d) return "";
+  const up = d > 0;
+  return `<span class="lu-delta is-${up ? "up" : "down"}"><span aria-hidden="true">${up ? "&#9650;" : "&#9660;"}</span><span class="visually-hidden">${up ? /*copy:NX-1628*/"up" : /*copy:NX-1629*/"down"}</span>${fmt(Math.abs(d))}</span>`;
+}
+
 /* The score, shaded green while he plays and neutral once he has finished, a dash before (2.12.2.6), with
-   the pregame Projection under it in every state (2.12.2.7), or "Out" for a Player ruled out (2.12.2.3). */
-function scoreHtml(r, align, cls = "") {
+   his Projection under it in every state (2.12.2.7): the live Projection and its change for a starter who is
+   playing, the pregame Projection otherwise, or "Out" for a Player ruled out (2.12.2.3). ``fk`` is the row's
+   key for the change highlight. */
+function scoreHtml(r, align, fk, cls = "") {
   if (!r) return "<span></span>";
   const st = r.points == null ? "ahead" : statusOf(r);
   const pts = r.points == null ? "&#8211;" : fmt(r.points);
+  const live = st === "playing" && r.live_projected != null;
   const under = isOut(r) ? `<span class="lu-proj is-out">${OUT}</span>`
-    : r.projected == null ? "" : `<span class="lu-proj">${/*copy:NX-1578*/`Proj ${fmt(r.projected)}`}</span>`;
-  return `<span class="lu-score is-${align}"><strong class="lu-pts${cls ? ` ${cls}` : ` is-${align}`} st-${st}">${pts}</strong>${under}</span>`;
+    : live ? `<span class="lu-proj is-live">${/*copy:NX-1630*/`Proj ${fmt(r.live_projected)}`}</span>${r.projected == null ? "" : deltaHtml(r.live_projected, r.projected)}`
+      : r.projected == null ? "" : `<span class="lu-proj">${/*copy:NX-1578*/`Proj ${fmt(r.projected)}`}</span>`;
+  const flash = r.player_id ? ` data-flash="p:${escapeHtml(fk)}:${escapeHtml(r.player_id)}"` : "";
+  return `<span class="lu-score is-${align}"><strong class="lu-pts${cls ? ` ${cls}` : ` is-${align}`} st-${st}"${flash}>${pts}</strong>${under}</span>`;
 }
 
-function starterCell(r, align, ctx) {
+/* The stat line under a Player's name: the stats that scored, as the week file lists them (2.12.2.9). */
+function statsHtml(r, fk) {
+  const items = statLineItems(r.stats);   // each item stays whole, so the line breaks after a comma
+  if (!items.length) return "";
+  const spans = items.map((item, i) => `<span class="stat-item">${escapeHtml(item)}${i < items.length - 1 ? "," : ""}</span>`).join(" ");
+  return `<span class="cell-stats" data-flash="s:${escapeHtml(fk)}:${escapeHtml(r.player_id)}">${spans}</span>`;
+}
+
+function starterCell(r, align, ctx, fk) {
   const name = r.player_id ? nameHtml(r.name, r.position, "nm", r.player_id) : `<span class="nm is-empty">${escapeHtml(r.name)}</span>`;
   const line = tagHtml(r, ctx) || (!r.status && r.kickoff && !isOut(r) ? `<span class="cell-meta">${escapeHtml(kickoffText(r.kickoff))}</span>` : "");
   return `<span class="cell is-${align}">
     <span class="cell-name">${name}</span>
     ${line}
+    ${r.player_id ? statsHtml(r, fk) : ""}
     ${wpaBar(r.wpa)}
   </span>`;
 }
 
 function starters(game, ctx) {
   const [a, b] = game.teams;
+  const ka = `${game.key}:${a.roster_id}`, kb = `${game.key}:${b.roster_id}`;
   const rows = (a.lineup || []).map((ra, i) => {
     const rb = (b.lineup || [])[i] || {};
     const slot = SLOT_LABEL[ra.slot] || ra.slot || ra.position || "";
     return `<div class="lu-row">
-      ${starterCell(ra, "left", ctx)}
+      ${starterCell(ra, "left", ctx, ka)}
       <span class="lu-wpa is-left">${wpaBar(ra.wpa)}</span>
-      ${scoreHtml(ra, "left")}
+      ${scoreHtml(ra, "left", ka)}
       <span class="slot ${posClass(ra.slot === "FLEX" ? "flex" : ra.position)}">${escapeHtml(slot)}</span>
-      ${rb.slot ? scoreHtml(rb, "right") : "<span></span>"}
+      ${rb.slot ? scoreHtml(rb, "right", kb) : "<span></span>"}
       <span class="lu-wpa is-right">${rb.slot ? wpaBar(rb.wpa) : ""}</span>
-      ${rb.slot ? starterCell(rb, "right", ctx) : "<span></span>"}
+      ${rb.slot ? starterCell(rb, "right", ctx, kb) : "<span></span>"}
     </div>`;
   }).join("");
   const pre = isPreKickoff(game);
   const total = pre ? "" : `<div class="lu-row lu-total">
-      <span class="cell is-left">${TOTAL}</span><span class="lu-wpa"></span><span class="lu-score is-left"><strong class="lu-pts">${fmt(scoreOf(a, game, ctx.kind))}</strong></span>
-      <span></span><span class="lu-score is-right"><strong class="lu-pts">${fmt(scoreOf(b, game, ctx.kind))}</strong></span><span class="lu-wpa"></span><span class="cell is-right">${TOTAL}</span>
+      <span class="cell is-left">${TOTAL}</span><span class="lu-wpa"></span><span class="lu-score is-left"><strong class="lu-pts" data-flash="t:${escapeHtml(ka)}">${fmt(scoreOf(a, game, ctx.kind))}</strong></span>
+      <span></span><span class="lu-score is-right"><strong class="lu-pts" data-flash="t:${escapeHtml(kb)}">${fmt(scoreOf(b, game, ctx.kind))}</strong></span><span class="lu-wpa"></span><span class="cell is-right">${TOTAL}</span>
     </div>`;
   const key = `<span class="wpa-key">${/*copy:NX-70*/"Win probability added"}<svg width="44" height="10" viewBox="0 0 44 10" aria-hidden="true"><rect x="2" y="2" width="18" height="6" rx="2" class="k-down"></rect><rect x="24" y="2" width="18" height="6" rx="2" class="k-up"></rect></svg></span>`;
   return `<section class="panel lineups" aria-labelledby="h-starters">
@@ -135,10 +164,10 @@ function starters(game, ctx) {
 
 /* -- benches side by side ----------------------------------------------------------------------------- */
 
-function benchCell(r, align, ctx) {
+function benchCell(r, align, ctx, fk) {
   if (!r) return "<span></span><span></span>";
-  const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span><span class="b-who">${nameHtml(r.name, r.position, "nm", r.player_id)}${tagHtml(r, ctx)}</span></span>`;
-  const val = scoreHtml(r, align, "b-pts");
+  const nm = `<span class="b-name is-${align}"><span class="pill ${posClass(r.position)}">${escapeHtml(r.position || "")}</span><span class="b-who">${nameHtml(r.name, r.position, "nm", r.player_id)}${tagHtml(r, ctx)}${statsHtml(r, fk)}</span></span>`;
+  const val = scoreHtml(r, align, fk, "b-pts");
   return align === "left" ? nm + val : val + nm;
 }
 
@@ -154,7 +183,7 @@ function benches(game, ctx) {
     const open = ctx.openGroups.has(id) || (key === "bench" && !ctx.openGroups.has(`${id}:closed`));
     const rows = [];
     for (let i = 0; i < Math.max(la.length, lb.length); i += 1) {
-      rows.push(`<div class="b-row">${benchCell(la[i], "left", ctx)}<span></span>${benchCell(lb[i], "right", ctx)}</div>`);
+      rows.push(`<div class="b-row">${benchCell(la[i], "left", ctx, `${game.key}:${a.roster_id}`)}<span></span>${benchCell(lb[i], "right", ctx, `${game.key}:${b.roster_id}`)}</div>`);
     }
     const notes = unknown.map((t) => `<p class="b-note">${/*copy:NX-72*/`IR was not recorded for ${escapeHtml(t.display_name)} in week ${escapeHtml(ctx.week)}.`}</p>`).join("");
     const sum = (list) => list.reduce((s, r) => s + (r.points || 0), 0);

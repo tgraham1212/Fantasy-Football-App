@@ -7,7 +7,9 @@
    draw again whenever newer data or a live bundle arrives, and the page redraws in place.
    A finished week adds its recap above the games (week-recap.js, 2.12.7) and, at 1000 px and wider,
    shows the list as a row of result cards above a full-width game (2.12.3). A playoff week adds the
-   bracket (week-bracket.js, 2.12.6.1). */
+   bracket (week-bracket.js, 2.12.6.1). When a redraw brings newer data of the week on screen, each number
+   that moved is highlighted for 4 seconds, green up and red down (2.12.4.3), and each win bar slides to its
+   new place (2.12.8.1). */
 
 import { onShell, withLeague } from "./shell.js?v=__BUILD__";
 import { fetchData } from "../data.js?v=__BUILD__";
@@ -16,7 +18,7 @@ import { renderGame } from "./week-game.js?v=__BUILD__";
 import { renderRecap } from "./week-recap.js?v=__BUILD__";
 import { renderBracket } from "./week-bracket.js?v=__BUILD__";
 import { fitNames, managerHtml, nameHtml } from "./names.js?v=__BUILD__";
-import { biggestSwing, chipsHtml, escapeHtml, fmt, GROUP, groupName, isPreKickoff, kickoffText, scoreOf, teamColour, teamUser, winBarHtml, wpaText } from "./week-util.js?v=__BUILD__";
+import { biggestSwing, changesBetween, chipsHtml, escapeHtml, fmt, GROUP, groupName, isPreKickoff, kickoffText, scoreOf, shownNumbers, teamColour, teamUser, winBarHtml, wpaText } from "./week-util.js?v=__BUILD__";
 
 const WIDE = window.matchMedia("(min-width: 1000px)");
 
@@ -28,7 +30,7 @@ export function orderGames(games) {
 const NO_GAMES = /*copy:NX-55*/"Games for this week are not available yet.";
 
 
-const page = { snap: null, payload: null, recap: null, playoffWeeks: null, openGroups: new Set(), drawn: false };
+const page = { snap: null, payload: null, recap: null, playoffWeeks: null, openGroups: new Set(), drawn: false, shown: null };
 
 /* -- the list ---------------------------------------------------------------------------------------- */
 
@@ -54,7 +56,7 @@ function cardHtml(game, ctx) {
       ${managerHtml(t.display_name, teamUser(teamOf, t.roster_id), `mgr${leads ? " is-lead" : ""}`)}
       ${showDots ? dots(t) : "<span></span>"}
       <span class="proj" title="${/*copy:NX-53*/"Forecast final score"}">${pre ? "" : fmt(t.mean)}</span>
-      <strong class="score${leads ? "" : " is-trail"}">${fmt(s)}</strong>`;
+      <strong class="score${leads ? "" : " is-trail"}" data-flash="t:${escapeHtml(game.key)}:${t.roster_id}">${fmt(s)}</strong>`;
   }).join("");
   const winner = kind === "final" && game.winner != null ? game.teams.find((t) => t.roster_id === game.winner) : null;
   if (winner) {   // a finished week's result card: the margin and the winner's kickoff win probability (board R4-WeekFinal)
@@ -134,11 +136,10 @@ function draw() {
   const kind = payload.kind;
   const ordered = orderGames(payload.games || []);
   const openKey = openKeyFrom(ordered);
-  const ctx = { payload, kind, teamOf, week: payload.week, openKey };
-
   document.getElementById("week-title").textContent = payload.label || `Week ${payload.week}`;
   const live$ = kind === "current" ? liveState(payload) : null;
   const isLive = Boolean(live$ && live$.live);   // the scoreboard rule (9.9.9, 2.12.4.1)
+  const ctx = { payload, kind, teamOf, week: payload.week, openKey, live: isLive };
   live.hidden = !isLive;
   live.innerHTML = isLive ? `<span class="live-dot" aria-hidden="true"></span>${/*copy:NX-56*/"Live"}` : "";
   // a stalled refresh (9.9.9.1): the time the scoreboard was last read, in place of Live
@@ -169,6 +170,7 @@ function draw() {
   const showGame = Boolean(new URLSearchParams(location.search).get("game")) && game;
   document.body.dataset.view = showGame ? "game" : "list";
   fitNames(view);
+  highlightChanges(snap, payload);
   if (page.drawn) {
     window.scrollTo(0, keepY);
     if (focusKey) {
@@ -178,6 +180,35 @@ function draw() {
   }
   page.drawn = true;
   document.body.dataset.weekReady = "1";
+}
+
+/* The change highlight (2.12.4.3). The numbers of the last drawn payload are kept; a redraw with a newer
+   payload of the same league and week marks each number that moved (green up, red down; CSS fades it over
+   4 seconds) and slides each win bar from its old place (2.12.8.1). The first draw, another week or league,
+   and a redraw of the same payload (a step between games, a resize) change no number, so nothing is marked
+   (2.12.4.3.2). */
+function highlightChanges(snap, payload) {
+  const id = `${snap.league.key}|${payload.week}`;
+  const numbers = shownNumbers(payload);
+  const before = page.shown;
+  page.shown = { id, payload, numbers };
+  if (!before || before.id !== id || before.payload === payload || payload.kind !== "current") return;
+  const changes = changesBetween(before.numbers, numbers);
+  if (!changes.size) return;
+  for (const el of document.querySelectorAll("[data-flash]")) {
+    const dir = changes.get(el.dataset.flash);
+    if (dir) el.classList.add(`fl-${dir}`);
+  }
+  const bars = [...document.querySelectorAll(".tug[data-bar]")].filter((el) => changes.has(`b:${el.dataset.bar}`));
+  for (const el of bars) {                                   // drawn at the old place without a move,
+    el.classList.add("is-placing");
+    el.style.setProperty("--a", `${changes.get(`b:${el.dataset.bar}`)}%`);
+  }
+  if (bars.length) void document.body.offsetWidth;
+  for (const el of bars) {                                   // then moved to the new one
+    el.classList.remove("is-placing");
+    el.style.setProperty("--a", `${el.dataset.pct}%`);
+  }
 }
 
 /* Managers by user id, for the recap and bracket (names and colours from the league export). */

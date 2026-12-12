@@ -22,6 +22,18 @@ FIXTURE_WEEK = 11
 KICKOFF = "2026-11-22T18:00:00+00:00"
 PLAYING_CLOCK = "Q2 7:41"   # the clock of every starter in progress
 BENCH_CLOCK = "Q3 4:12"     # the clock of the bench Player in progress (week-files 2.11.5)
+SHARE_LEFT = 0.6            # the share of his game left for every starter in progress (his live Projection, week-files 2.11.7)
+# stat lines for played rows the template week carries none for, by position (week-files 2.11.6)
+SAMPLE_LINES = {
+    "QB": [["pass_yd", 212], ["pass_td", 2], ["pass_int", 1], ["rush_yd", -4]],
+    "RB": [["rush_yd", 52], ["rush_td", 1], ["rec", 2], ["rec_yd", 21]],
+    "WR": [["rec", 5], ["rec_yd", 72], ["rec_td", 1]],
+    "TE": [["rec", 3], ["rec_yd", 41], ["fum_lost", 1]],
+    "K": [["fgm_yds", 112], ["xpm", 3]],
+    "DEF": [["sack", 2.5], ["int", 1], ["pts_allow", 0]],
+}
+# the first starter of the scoring card's first team: one sack, a fraction, a stat the page has no label for
+EDGE_LINE = [["pass_yd", 212], ["sack", 1], ["fum_lost", 2], ["pts_allow", 1], ["kr_yd", 40.5]]
 KICKOFF_STATES = ("scoring", "bench_only", "paused", *GAMES_OVER)   # cards whose live week file carries kickoff ranges (games-page 2.2.3)
 
 # what each state must look like on the page (the CARD_LOOK table in site/games.js)
@@ -46,6 +58,20 @@ def template() -> dict:
 
 def _rows(team: dict) -> list[dict]:
     return team["lineup"] + team["key_players"]
+
+
+def _line(r: dict) -> None:
+    """A played row carries a stat line (the template's own, or a sample for its position); a starter in
+    progress carries his live Projection; a row yet to play carries neither."""
+    played = r.get("status") in ("in_progress", "final") and r.get("player_id")
+    if played and not r.get("stats"):
+        r["stats"] = copy.deepcopy(SAMPLE_LINES.get(r.get("position") or "", SAMPLE_LINES["WR"]))
+    if not played:
+        r.pop("stats", None)
+    if r.get("status") == "in_progress" and "slot" in r and r.get("points") is not None:
+        r["live_projected"] = round(float(r["points"]) + SHARE_LEFT * float(r.get("projected") or 0), 2)
+    else:
+        r.pop("live_projected", None)
 
 
 def _upcoming(team: dict) -> None:
@@ -127,6 +153,16 @@ def _card(base: dict, state: str) -> dict:
                 t["key_players"] = impact_ranked([r for r in t["lineup"] if r.get("player_id")]) if name == "actual" else []
             elif EXPECT[state]["lineup"] == "key":
                 t["key_players"] = projection_keys(t["lineup"])
+    for v in views.values():
+        for t in v["teams"]:
+            for r in _rows(t) + (t.get("bench") or []):
+                _line(r)
+    if state == "scoring":
+        for v in views.values():
+            first = v["teams"][0]["lineup"][0]
+            for r in _rows(v["teams"][0]):
+                if r.get("player_id") == first.get("player_id"):
+                    r["stats"] = copy.deepcopy(EDGE_LINE)
     if state != "final":   # only past weeks before the projection log have a rebuilt Actual view
         for name, v in views.items():
             v["source"] = "log" if name == "actual" else "forecast"
@@ -197,6 +233,35 @@ def scoreboard(state: str, minutes_ago: float = 1.0) -> dict:
     return {"fetched_at": at.isoformat(timespec="seconds"), "games": games}
 
 
+def changed_week(week: dict, state: str, changes: list[dict], win_prob: float | None = None) -> dict:
+    """A later copy of the fixture, as a live update brings it: on the card in ``state``, each change names a
+    team (0 or 1), a Player by ``player_id`` among its starters or bench, and what moved (``points`` by a
+    delta, ``stats``, ``clock``, ``live_projected``). A starter's points move his team's score with them.
+    ``win_prob`` sets the first team's win probability."""
+    out = copy.deepcopy(week)
+    out["generated_at"] = "2099-01-01T00:00:00+00:00"
+    card = next(g for g in out["games"] if g["state"] == state)
+    for change in changes:
+        for view in card["views"].values():
+            team = view["teams"][change["team"]]
+            starter = False
+            for r in _rows(team) + (team.get("bench") or []):
+                if r.get("player_id") != change["player_id"]:
+                    continue
+                starter = starter or "slot" in r
+                if "points" in change:
+                    r["points"] = round(float(r["points"] or 0) + change["points"], 2)
+                for field in ("stats", "clock", "live_projected"):
+                    if field in change:
+                        r[field] = copy.deepcopy(change[field])
+            if starter and "points" in change and team.get("points_so_far") is not None:
+                team["points_so_far"] = round(float(team["points_so_far"]) + change["points"], 2)
+    if win_prob is not None:
+        for view in card["views"].values():
+            view["teams"][0]["win_prob"], view["teams"][1]["win_prob"] = win_prob, round(1 - win_prob, 4)
+    return out
+
+
 def fixture_index(season: str) -> dict:
     return {"season": season, "current": FIXTURE_WEEK, "weeks": [{"week": FIXTURE_WEEK, "label": f"Week {FIXTURE_WEEK}", "kind": "current", "file": f"week_{FIXTURE_WEEK:02d}.json"}]}
 
@@ -234,4 +299,4 @@ def open_next_states(page, week: dict | None = None) -> dict:
     return week
 
 
-__all__ = ["BENCH_CLOCK", "DOC_NAMES", "EXPECT", "KICKOFF_STATES", "PLAYING_CLOCK", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "ruled_out", "scoreboard"]
+__all__ = ["BENCH_CLOCK", "DOC_NAMES", "EDGE_LINE", "EXPECT", "KICKOFF_STATES", "PLAYING_CLOCK", "SHARE_LEFT", "changed_week", "LEAGUE", "STATES", "fixture_week", "install", "open_states", "open_next_states", "ruled_out", "scoreboard"]

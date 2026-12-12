@@ -226,6 +226,7 @@ NEXT_TEXT_ON_FILLS = (  # (text, fill)
     ("worse-1", "slot-ir"), ("gold", "slot-tx"), ("neutral", "page"),
     ("gold", "heat-b1"), ("gold", "heat-w1"),  # the club page's Class by Class: "Still moving" on a tinted class (4.16.11.2.1)
     ("ink", "live-wash"), ("live", "live-wash"),  # the Week page: a playing Player's score and his clock tag (2.12.2.6, 2.12.2.4)
+    ("ink-on-light", "live"), ("ink-on-light", "worse-2"),  # the Week page's change highlight: a points box filled green or red (2.12.4.3)
 )
 NEXT_EXEMPT = {
     "rule": "decorative dividers and chip outlines next to text",

@@ -2193,162 +2193,162 @@ TEXT:
 Toilet bowl
 
 [NX-53] generated text
-WHERE: site/next/week.js line 56 (generated)
+WHERE: site/next/week.js line 58 (generated)
 TEXT:
 Forecast final score
 
 [NX-54] generated text
-WHERE: site/next/week.js line 86 (generated)
+WHERE: site/next/week.js line 88 (generated)
 TEXT:
 Seed ${escapeHtml(bye.seed)}, on a bye
 
 [NX-55] generated text
-WHERE: site/next/week.js line 28 (generated)
+WHERE: site/next/week.js line 30 (generated)
 TEXT:
 Games for this week are not available yet.
 
 [NX-56] generated text
-WHERE: site/next/week.js line 143 (generated)
+WHERE: site/next/week.js line 144 (generated)
 TEXT:
 Live
 
 [NX-57] generated text
-WHERE: site/next/week.js line 146 (generated)
+WHERE: site/next/week.js line 147 (generated)
 TEXT:
 Updated ${kickoffText(dataAt)}
 
 [NX-58] generated text
-WHERE: site/next/week-game.js line 16 (generated)
+WHERE: site/next/week-game.js line 18 (generated)
 TEXT:
 Bench
 
 [NX-59] generated text
-WHERE: site/next/week-game.js line 17 (generated)
+WHERE: site/next/week-game.js line 19 (generated)
 TEXT:
 IR
 
 [NX-60] generated text
-WHERE: site/next/week-game.js line 18 (generated)
+WHERE: site/next/week-game.js line 20 (generated)
 TEXT:
 Taxi
 
 [NX-61] generated text
-WHERE: site/next/week-game.js line 35 (generated)
+WHERE: site/next/week-game.js line 37 (generated)
 TEXT:
 Playoffs ${Math.round(rec.playoffs * 100)}%
 
 [NX-62] generated text
-WHERE: site/next/week-game.js line 36 (generated)
+WHERE: site/next/week-game.js line 38 (generated)
 TEXT:
 Forecast ${fmt(t.mean)} at kickoff
 
 [NX-63] generated text
-WHERE: site/next/week-game.js line 37 (generated)
+WHERE: site/next/week-game.js line 39 (generated)
 TEXT:
 Forecast ${fmt(t.mean)}
 
 [NX-64] generated text
-WHERE: site/next/week-game.js line 38 (generated)
+WHERE: site/next/week-game.js line 40 (generated)
 TEXT:
 Forecast ${fmt(t.mean)}, ${t.to_play ?? 0} to play
 
 [NX-65] generated text
-WHERE: site/next/week-game.js line 48 (generated)
+WHERE: site/next/week-game.js line 50 (generated)
 TEXT:
 at kickoff
 
 [NX-66] generated text
-WHERE: site/next/week-game.js line 48 (generated)
+WHERE: site/next/week-game.js line 50 (generated)
 TEXT:
 Forecast
 
 [NX-67] generated text
-WHERE: site/next/week-game.js line 48 (generated)
+WHERE: site/next/week-game.js line 50 (generated)
 TEXT:
 to win
 
 [NX-68] generated text
-WHERE: site/next/week-game.js line 80 (generated)
+WHERE: site/next/week-game.js line 85 (generated)
 TEXT:
 Playing now
 
 [NX-69] generated text
-WHERE: site/next/week-game.js line 21 (generated)
+WHERE: site/next/week-game.js line 23 (generated)
 TEXT:
 Total
 
 [NX-70] generated text
-WHERE: site/next/week-game.js line 127 (generated)
+WHERE: site/next/week-game.js line 156 (generated)
 TEXT:
 Win probability added
 
 [NX-71] generated text
-WHERE: site/next/week-game.js line 129 (generated)
+WHERE: site/next/week-game.js line 158 (generated)
 TEXT:
 Starters
 
 [NX-72] generated text
-WHERE: site/next/week-game.js line 159 (generated)
+WHERE: site/next/week-game.js line 188 (generated)
 TEXT:
 IR was not recorded for ${escapeHtml(t.display_name)} in week ${escapeHtml(ctx.week)}.
 
 [NX-73] generated text
-WHERE: site/next/week-game.js line 168 (generated)
+WHERE: site/next/week-game.js line 197 (generated)
 TEXT:
 Benches
 
 [NX-74] generated text
-WHERE: site/next/week-game.js line 180 (generated)
+WHERE: site/next/week-game.js line 209 (generated)
 TEXT:
 Lineup choices
 
 [NX-75] generated text
-WHERE: site/next/week-game.js line 181 (generated)
+WHERE: site/next/week-game.js line 210 (generated)
 TEXT:
 Points against starting the highest Sleeper Projections on the roster
 
 [NX-76] generated text
-WHERE: site/next/week-game.js line 258 (generated)
+WHERE: site/next/week-game.js line 287 (generated)
 TEXT:
 Score ranges at kickoff, with the final scores ${fmt(marks[0])} and ${fmt(marks[1])} marked
 
 [NX-77] generated text
-WHERE: site/next/week-game.js line 259 (generated)
+WHERE: site/next/week-game.js line 288 (generated)
 TEXT:
 Likely final scores, ${names[0]} near ${fmt(marks[0])} and ${names[1]} near ${fmt(marks[1])}
 
 [NX-78] generated text
-WHERE: site/next/week-game.js line 277 (generated)
+WHERE: site/next/week-game.js line 306 (generated)
 TEXT:
 All games
 
 [NX-79] generated text
-WHERE: site/next/week-game.js line 278 (generated)
+WHERE: site/next/week-game.js line 307 (generated)
 TEXT:
 Previous game
 
 [NX-80] generated text
-WHERE: site/next/week-game.js line 278 (generated)
+WHERE: site/next/week-game.js line 307 (generated)
 TEXT:
 Game ${ctx.index + 1} of ${ctx.total}
 
 [NX-81] generated text
-WHERE: site/next/week-game.js line 278 (generated)
+WHERE: site/next/week-game.js line 307 (generated)
 TEXT:
 Next game
 
 [NX-82] generated text
-WHERE: site/next/week-game.js line 282 (generated)
+WHERE: site/next/week-game.js line 311 (generated)
 TEXT:
 How the result compares with what was expected
 
 [NX-83] generated text
-WHERE: site/next/week-game.js line 282 (generated)
+WHERE: site/next/week-game.js line 311 (generated)
 TEXT:
 Where the final scores could land
 
 [NX-84] generated text
-WHERE: site/next/week.js line 66 (generated)
+WHERE: site/next/week.js line 68 (generated)
 TEXT:
 This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts
 
@@ -2888,7 +2888,7 @@ TEXT:
 Lost
 
 [NX-200] generated text
-WHERE: site/next/week.js line 62 (generated)
+WHERE: site/next/week.js line 64 (generated)
 TEXT:
 By ${fmt(margin)}, ${Math.round(winner.win_prob * 100)}% at kickoff
 
@@ -9613,7 +9613,7 @@ TEXT:
 ${years} ${name}
 
 [NX-1573] generated text
-WHERE: site/next/week-game.js line 68 (generated)
+WHERE: site/next/week-game.js line 73 (generated)
 TEXT:
 Out
 
@@ -9628,39 +9628,279 @@ TEXT:
 ${100 - pa}% ${escapeHtml(b.display_name)}
 
 [NX-1576] generated text
-WHERE: site/next/week-game.js line 80 (generated)
+WHERE: site/next/week-game.js line 85 (generated)
 TEXT:
 Live
 
 [NX-1577] generated text
-WHERE: site/next/week-game.js line 82 (generated)
+WHERE: site/next/week-game.js line 87 (generated)
 TEXT:
 Final
 
 [NX-1578] generated text
-WHERE: site/next/week-game.js line 93 (generated)
+WHERE: site/next/week-game.js line 111 (generated)
 TEXT:
 Proj ${fmt(r.projected)}
 
 [NX-1579] generated text
-WHERE: site/next/week-game.js line 263 (generated)
+WHERE: site/next/week-game.js line 292 (generated)
 TEXT:
 Forecast at kickoff
 
 [NX-1580] generated text
-WHERE: site/next/week-game.js line 263 (generated)
+WHERE: site/next/week-game.js line 292 (generated)
 TEXT:
 Forecast
 
 [NX-1581] generated text
-WHERE: site/next/week-game.js line 264 (generated)
+WHERE: site/next/week-game.js line 293 (generated)
 TEXT:
 Final score
 
 [NX-1582] generated text
-WHERE: site/next/week-game.js line 264 (generated)
+WHERE: site/next/week-game.js line 293 (generated)
 TEXT:
 Score, unofficial
+
+[NX-1583] generated text
+WHERE: site/next/week-util.js line 124 (generated)
+TEXT:
+pass yd
+
+[NX-1584] generated text
+WHERE: site/next/week-util.js line 124 (generated)
+TEXT:
+pass TD
+
+[NX-1585] generated text
+WHERE: site/next/week-util.js line 124 (generated)
+TEXT:
+INT
+
+[NX-1586] generated text
+WHERE: site/next/week-util.js line 124 (generated)
+TEXT:
+2-pt pass
+
+[NX-1587] generated text
+WHERE: site/next/week-util.js line 125 (generated)
+TEXT:
+rush yd
+
+[NX-1588] generated text
+WHERE: site/next/week-util.js line 125 (generated)
+TEXT:
+rush TD
+
+[NX-1589] generated text
+WHERE: site/next/week-util.js line 125 (generated)
+TEXT:
+2-pt rush
+
+[NX-1590] generated text
+WHERE: site/next/week-util.js line 126 (generated)
+TEXT:
+rec
+
+[NX-1591] generated text
+WHERE: site/next/week-util.js line 126 (generated)
+TEXT:
+rec yd
+
+[NX-1592] generated text
+WHERE: site/next/week-util.js line 126 (generated)
+TEXT:
+rec TD
+
+[NX-1593] generated text
+WHERE: site/next/week-util.js line 126 (generated)
+TEXT:
+2-pt rec
+
+[NX-1594] generated text
+WHERE: site/next/week-util.js line 127 (generated)
+TEXT:
+fumble lost
+
+[NX-1595] generated text
+WHERE: site/next/week-util.js line 127 (generated)
+TEXT:
+fumbles lost
+
+[NX-1596] generated text
+WHERE: site/next/week-util.js line 127 (generated)
+TEXT:
+fumble TD
+
+[NX-1597] generated text
+WHERE: site/next/week-util.js line 128 (generated)
+TEXT:
+FG under 20
+
+[NX-1598] generated text
+WHERE: site/next/week-util.js line 128 (generated)
+TEXT:
+FG 20 to 29
+
+[NX-1599] generated text
+WHERE: site/next/week-util.js line 128 (generated)
+TEXT:
+FG 30 to 39
+
+[NX-1600] generated text
+WHERE: site/next/week-util.js line 129 (generated)
+TEXT:
+FG 40 to 49
+
+[NX-1601] generated text
+WHERE: site/next/week-util.js line 129 (generated)
+TEXT:
+FG 50 or more
+
+[NX-1602] generated text
+WHERE: site/next/week-util.js line 129 (generated)
+TEXT:
+FG yd
+
+[NX-1603] generated text
+WHERE: site/next/week-util.js line 130 (generated)
+TEXT:
+FG missed
+
+[NX-1604] generated text
+WHERE: site/next/week-util.js line 130 (generated)
+TEXT:
+XP
+
+[NX-1605] generated text
+WHERE: site/next/week-util.js line 130 (generated)
+TEXT:
+XP missed
+
+[NX-1606] generated text
+WHERE: site/next/week-util.js line 131 (generated)
+TEXT:
+sack
+
+[NX-1607] generated text
+WHERE: site/next/week-util.js line 131 (generated)
+TEXT:
+sacks
+
+[NX-1608] generated text
+WHERE: site/next/week-util.js line 131 (generated)
+TEXT:
+INT
+
+[NX-1609] generated text
+WHERE: site/next/week-util.js line 132 (generated)
+TEXT:
+fumble rec
+
+[NX-1610] generated text
+WHERE: site/next/week-util.js line 132 (generated)
+TEXT:
+forced fumble
+
+[NX-1611] generated text
+WHERE: site/next/week-util.js line 132 (generated)
+TEXT:
+forced fumbles
+
+[NX-1612] generated text
+WHERE: site/next/week-util.js line 133 (generated)
+TEXT:
+def TD
+
+[NX-1613] generated text
+WHERE: site/next/week-util.js line 133 (generated)
+TEXT:
+return TD
+
+[NX-1614] generated text
+WHERE: site/next/week-util.js line 133 (generated)
+TEXT:
+return TD
+
+[NX-1615] generated text
+WHERE: site/next/week-util.js line 134 (generated)
+TEXT:
+safety
+
+[NX-1616] generated text
+WHERE: site/next/week-util.js line 134 (generated)
+TEXT:
+safeties
+
+[NX-1617] generated text
+WHERE: site/next/week-util.js line 134 (generated)
+TEXT:
+blocked kick
+
+[NX-1618] generated text
+WHERE: site/next/week-util.js line 134 (generated)
+TEXT:
+blocked kicks
+
+[NX-1619] generated text
+WHERE: site/next/week-util.js line 135 (generated)
+TEXT:
+ST forced fumble
+
+[NX-1620] generated text
+WHERE: site/next/week-util.js line 135 (generated)
+TEXT:
+ST forced fumbles
+
+[NX-1621] generated text
+WHERE: site/next/week-util.js line 135 (generated)
+TEXT:
+ST fumble rec
+
+[NX-1622] generated text
+WHERE: site/next/week-util.js line 136 (generated)
+TEXT:
+ST forced fumble
+
+[NX-1623] generated text
+WHERE: site/next/week-util.js line 136 (generated)
+TEXT:
+ST forced fumbles
+
+[NX-1624] generated text
+WHERE: site/next/week-util.js line 136 (generated)
+TEXT:
+ST fumble rec
+
+[NX-1625] generated text
+WHERE: site/next/week-util.js line 137 (generated)
+TEXT:
+pt allowed
+
+[NX-1626] generated text
+WHERE: site/next/week-util.js line 137 (generated)
+TEXT:
+pts allowed
+
+[NX-1627] generated text
+WHERE: site/next/week-game.js line 53 (generated)
+TEXT:
+Live
+
+[NX-1628] generated text
+WHERE: site/next/week-game.js line 97 (generated)
+TEXT:
+up
+
+[NX-1629] generated text
+WHERE: site/next/week-game.js line 97 (generated)
+TEXT:
+down
+
+[NX-1630] generated text
+WHERE: site/next/week-game.js line 110 (generated)
+TEXT:
+Proj ${fmt(r.live_projected)}
 
 
 ##############################################################################

@@ -369,3 +369,59 @@ def test_live_week_carries_the_kickoff_ranges(seeded_store, dynasty_config, tmp_
     assert all("kickoff_hist" not in g for k, g in live.items() if k not in (first["key"], second["key"]))
     later = export_week(seeded_store, dynasty_config, tmp_path, WEEK + 2)
     assert all("kickoff_hist" not in g for g in later["games"])
+
+
+def test_rows_carry_the_stat_line(seeded_store, dynasty_config, tmp_path):
+    """2.11.6: a starter or bench row of a Player whose game is in progress or over carries his stat line,
+    the league's scoring stats only; a Player yet to play carries none."""
+    from tests.test_games import WEEK
+
+    prepare(seeded_store, dynasty_config)
+    rid, bench, row = roster_setup(seeded_store)
+    starter = str(next(p for p in row["starters"] if str(p) not in ("0", "")))
+    line = {"rush_yd": 52.0, "rec": 2.0, "rec_yd": 21.0, "rec_td": 1.0, "rush_att": 14.0, "off_snp": 40.0, "bonus_rush_yd_100": 0.0}
+    for week in (WEEK, WEEK + 2):
+        seeded_store.write_stats("2026", week, {starter: {"player_id": starter, "stats": line}, bench[2]: {"player_id": bench[2], "stats": {"rec": 3.0, "rec_yd": 31.0, "rec_tgt": 6.0}},
+                                                bench[3]: {"player_id": bench[3], "stats": {"off_snp": 12.0}}})
+    update_games(seeded_store, dynasty_config, "dynasty", now=THURSDAY)
+    # before any kickoff, and in a later week: no row carries a line
+    for week in (WEEK, WEEK + 2):
+        team = team_of(export_week(seeded_store, dynasty_config, tmp_path, week), rid)
+        assert all("stats" not in r for r in team["lineup"] + team["bench"])
+    # games under way: a bench Player in progress carries his line
+    nfl = seeded_store.read_nfl_week("2026", WEEK)
+    for g in nfl["games"]:
+        g["state"] = "in_progress"
+    seeded_store.write_nfl_week("2026", WEEK, nfl)
+    data = seeded_store.read_season("dynasty", "2026")
+    data.matchups[WEEK] = data.matchups[AS_OF]
+    seeded_store.write_season("dynasty", data)
+    live = {r["player_id"]: r for r in team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK), rid)["bench"]}
+    if live[bench[2]]["status"] == "in_progress":
+        assert live[bench[2]]["stats"] == [["rec", 3], ["rec_yd", 31]]
+    assert "stats" not in live[bench[3]]  # nothing that scores: no line
+    # the week played and scored: starters and bench carry their lines
+    played_week_ten(seeded_store, dynasty_config)
+    team = team_of(export_week(seeded_store, dynasty_config, tmp_path, WEEK), rid)
+    rows = {r["player_id"]: r for r in team["lineup"] + team["bench"]}
+    assert rows[starter]["stats"] == [["rush_yd", 52], ["rec", 2], ["rec_yd", 21], ["rec_td", 1]]
+    assert rows[bench[2]]["stats"] == [["rec", 3], ["rec_yd", 31]]
+    assert "stats" not in rows[bench[3]]
+    assert all("stats" not in r for pid, r in rows.items() if pid not in (starter, bench[2]))  # no stat record: no line
+
+
+def test_starter_in_progress_carries_the_live_projection():
+    """2.11.7: points so far plus the share of the game left times the pregame Projection, a defence's less its
+    points-allowed credit; a finished or waiting starter carries none."""
+    from ffapp.games_export import named
+
+    rows = [["RB", "1", "RB", 19.4, "in_progress", 14.3, "Q3 0:00", 0.5],
+            ["DEF", "GB", "DEF", 9.2, "in_progress", 8.0, "Q3 0:00", 0.5, 4.0],
+            ["WR", "2", "WR", 15.2, "final", 25.2, None, 0.0],
+            ["TE", "3", "TE", 12.3],
+            ["QB", "4", "QB", 20.61, "in_progress", 3.14, "Q1 7:30", 0.875]]
+    out = {r["player_id"]: r for r in named(rows, {}, kickoffs={"3": "2026-11-22T21:25:00Z"})}
+    assert out["1"]["live_projected"] == 24.0
+    assert out["GB"]["live_projected"] == 10.6
+    assert out["4"]["live_projected"] == round(3.14 + 0.875 * 20.61, 2)
+    assert "live_projected" not in out["2"] and "live_projected" not in out["3"]

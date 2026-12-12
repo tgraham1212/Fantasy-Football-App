@@ -82,7 +82,9 @@ Each simulating run does these steps in order.
    plus the Projection for the time left, with the spread shrinking as the game runs out. A defence
    starts with the league's points for 0 points allowed already on the board, so that credit, read from
    the league's scoring settings for the opponent's score so far, comes out of its Projection for the
-   time left. The Forecast
+   time left. The Week page at `/next/` shows that same sum for a starter who is playing as his live
+   Projection (`live_projected`, `src/ffapp/games_export.py`): points so far plus the Projection for the
+   time left, without the pool's mean miss the Forecast adds. The Forecast
    fills the slots still to play with the model's best pick. The game card's Actual view is simulated
    separately from the starters each Manager set, with no model picks or free-agent fills (Calc 11,
    `src/ffapp/views.py`).

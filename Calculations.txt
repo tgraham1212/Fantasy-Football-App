@@ -380,6 +380,8 @@ Formula:
   locked starter's score = fixed + share * (projected - credit + bias)
                            + sqrt(share) * (residual - bias)
   where fixed = his points so far
+  live Projection shown on the Week page = fixed + share * (projected - credit),
+                           for a starter whose game is in progress, to 2 decimals
 In plain English:
   During a week, a player who has started scores his points so far plus his projection for
   the time left, with the uncertainty shrinking as his game runs out. Open slots keep the
@@ -391,6 +393,10 @@ Assumptions and decisions:
     (about 71% of a full game's spread at half time). Chosen over Sleeper's live projection
     by the owner.
   - Injuries and benchings during a game are not visible until it is final.
+  - The live Projection on the Week page is the middle of that sum without the bias: the
+    Forecast's mean also adds the error pool's mean miss for the time left, so the two can
+    differ by a fraction of a point. It is labelled a Projection because it is Sleeper's
+    Projection scaled to the time left, not a simulation result (owner, 2026-12-11).
   - A defence starts with the credit for 0 points allowed already in its points (10 in both
     of this repo's leagues) and loses it as points are allowed, so the credit on the board
     comes out of the projection for the time left. At kickoff the expected final is the

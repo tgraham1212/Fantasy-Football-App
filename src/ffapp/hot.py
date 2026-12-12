@@ -72,6 +72,23 @@ def sync_current_week(client: SleeperClient, store: Store, config: Config, week:
     return notes
 
 
+def sync_week_stats(client: SleeperClient, store: Store, season: str, week: int) -> str:
+    """Read this week's stat lines into the scratch store, so the bundle's stat lines are as fresh as its
+    scores (live-refresh 5.2.5). A failed or empty read is not fatal: the run carries on with the stats
+    the last cold run stored (5.2.5.1). Returns the line for the run's notes."""
+    from ffapp.projections import ProjectionsError
+    from ffapp.stats import fetch_week, upsert_week
+
+    try:
+        rows = fetch_week(client, season, week)
+    except (SleeperError, ProjectionsError) as exc:
+        return f"stats    week {week} not read ({exc}): stat lines from the stats last stored"
+    result = upsert_week(store, season, week, rows)
+    if not (result.added or result.updated or result.unchanged):
+        return f"stats    week {week} returned no played rows: stat lines from the stats last stored"
+    return f"stats    week {week}: {result.added} added, {result.updated} updated, {result.unchanged} unchanged"
+
+
 def game_states(store: Store, season: str, week: int) -> dict[str, str]:
     games = (store.read_nfl_week(season, week) or {}).get("games") or []
     return {f"{season}-{week:02d}-{g['away']}@{g['home']}": g.get("state") or "scheduled" for g in games}
@@ -159,6 +176,7 @@ def run_hot(client: SleeperClient, config: Config, data_root: Path, *, runs: int
             notes = sync_current_week(client, store, config, week)
         except SleeperError as exc:
             raise HotError(f"sync: {exc}") from exc
+        notes.append(sync_week_stats(client, store, season, week))
         report = refresh_schedule(client, store)
         if not report.ok:
             raise HotError("scoreboard: " + "; ".join(report.errors))

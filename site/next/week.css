@@ -58,13 +58,15 @@
 .tug { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
 .tug-bar { position: relative; display: flex; gap: 2px; height: 8px; }
 .tug-a, .tug-b { display: block; height: 100%; border-radius: 4px; min-width: 0; }
-.tug-a { flex: 0 0 calc(var(--a) - 1px); }
+.tug-a { flex: 0 0 calc(var(--a) - 1px); transition: flex-basis .7s ease; }   /* the bar moves on a live update (2.12.8.1) */
 .tug-b { flex: 1 1 0; }
 .tug-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--ink-2); }
 .tug-knot {
   position: absolute; top: 50%; left: clamp(6px, var(--a), calc(100% - 6px)); width: 12px; height: 12px; margin: -6px 0 0 -6px;
-  border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--card);
+  border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 2px var(--card); transition: left .7s ease;
 }
+.tug.is-placing .tug-a, .tug.is-placing .tug-knot { transition: none; }   /* set at the old place first, without a move */
+@media (prefers-reduced-motion: reduce) { .tug-a, .tug-knot { transition: none; } }
 .tug-ends { display: flex; justify-content: space-between; gap: var(--space-2); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .tug-end { min-width: 0; overflow-wrap: anywhere; }
 .tug-end:last-child { text-align: right; }
@@ -108,6 +110,8 @@
 .sb-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
 .sb-pct { font-family: var(--font-display); font-size: 22px; font-variant-numeric: tabular-nums; }
 .sb-note { font-size: 11px; color: var(--muted); }
+/* Live on the scoreboard while a starter of the game plays (2.12.2.10): the playing tag's look */
+.sb-live { display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; margin-bottom: 2px; border-radius: 999px; background: var(--live-wash); color: var(--live); font-size: 11px; font-weight: 700; line-height: 18px; letter-spacing: .04em; text-transform: uppercase; }
 .sb-bar { grid-column: 1 / -1; flex: none; margin-top: 4px; }
 
 .panel { padding: var(--space-3); border-radius: var(--radius-card); background: var(--card); min-width: 0; }
@@ -142,6 +146,9 @@
 @keyframes playing-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
 @media (prefers-reduced-motion: reduce) { .playing { animation: none; } }   /* a still dot (2.12.2.4.1) */
 .cell-meta { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* a Player's stat line under his name (2.12.2.9): the stats that scored, wrapping inside his cell */
+.cell-stats { max-width: 100%; font-size: 11.5px; line-height: 1.3; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.cell-stats .stat-item { display: inline-block; }
 .lu-wpa { display: none; }
 .lu-wpa.is-right .wpa { flex-direction: row-reverse; }
 /* a score shaded by the Player's game: green while he plays, neutral once he has finished, a dash before
@@ -153,6 +160,34 @@
 .lu-pts.st-ahead { color: var(--muted); font-weight: 400; }
 .lu-proj { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lu-proj.is-out { color: var(--ink); font-weight: 700; }   /* a Player ruled out: "Out" where his Projection would stand (2.12.2.3) */
+/* its change from the pregame Projection, on its own line so the score column keeps its width (2.12.2.7.1) */
+.lu-delta { display: inline-flex; align-items: center; gap: 2px; font-size: 10.5px; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lu-delta.is-up { color: var(--better-2); }
+.lu-delta.is-down { color: var(--worse-2); }
+.lu-delta [aria-hidden] { font-size: 8px; }
+
+/* The change highlight (2.12.4.3): a number a live update moved starts in green (up) or red (down) and eases
+   back to its usual look over --flash-time. A points box fills solid; a stat line, a team score and a card
+   score change text colour. Reduced motion: the colour holds, then returns in one step (2.12.4.3.3). */
+.week-main { --flash-time: 4s; }
+.lu-pts.fl-up, .lu-pts.fl-down, .cell-stats.fl-up, .cell-stats.fl-down, .sb-score.fl-up, .sb-score.fl-down, .game-card .score.fl-up, .game-card .score.fl-down {
+  animation-duration: var(--flash-time, 4s); animation-timing-function: ease-out; animation-iteration-count: 1;
+}
+.lu-pts.fl-up { animation-name: flash-box-up; }
+.lu-pts.fl-down { animation-name: flash-box-down; }
+.cell-stats.fl-up, .sb-score.fl-up, .game-card .score.fl-up { animation-name: flash-text-up; }
+.cell-stats.fl-down, .sb-score.fl-down, .game-card .score.fl-down { animation-name: flash-text-down; }
+@keyframes flash-box-up { 0%, 35% { background-color: var(--live); box-shadow: inset 0 0 0 1px var(--live); color: var(--ink-on-light); } }
+@keyframes flash-box-down { 0%, 35% { background-color: var(--worse-2); box-shadow: inset 0 0 0 1px var(--worse-2); color: var(--ink-on-light); } }
+@keyframes flash-text-up { 0%, 35% { color: var(--live); } }
+@keyframes flash-text-down { 0%, 35% { color: var(--worse-2); } }
+/* shell.css stops every animation for reduced motion; the highlight is a colour that holds, so it is let through as one step */
+@media (prefers-reduced-motion: reduce) {
+  .lu-pts.fl-up { animation: flash-box-up var(--flash-time, 4s) steps(1, end) 1 !important; }
+  .lu-pts.fl-down { animation: flash-box-down var(--flash-time, 4s) steps(1, end) 1 !important; }
+  .cell-stats.fl-up, .sb-score.fl-up, .game-card .score.fl-up { animation: flash-text-up var(--flash-time, 4s) steps(1, end) 1 !important; }
+  .cell-stats.fl-down, .sb-score.fl-down, .game-card .score.fl-down { animation: flash-text-down var(--flash-time, 4s) steps(1, end) 1 !important; }
+}
 .lu-total .lu-pts { color: var(--ink); }
 .b-pts { font-size: 13.5px; }
 .slot, .pill {

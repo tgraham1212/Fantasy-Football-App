@@ -98,7 +98,7 @@ export function chipsHtml(game, kind) {
 export function winBarHtml(game, teamOf, cls = "") {
   const [a, b] = game.teams;
   const pa = Math.round(a.win_prob * 100);
-  return `<span class="tug${cls ? ` ${cls}` : ""}" style="--a:${pa}%" data-pct="${pa}">
+  return `<span class="tug${cls ? ` ${cls}` : ""}" style="--a:${pa}%" data-pct="${pa}" data-bar="${escapeHtml(game.key)}">
     <span class="tug-bar"><i class="tug-a" style="background:${teamColour(teamOf, a.roster_id)}"></i><i class="tug-b" style="background:${teamColour(teamOf, b.roster_id)}"></i><i class="tug-mid"></i><i class="tug-knot"></i></span>
     <span class="tug-ends"><span class="tug-end">${/*copy:NX-1574*/`${escapeHtml(a.display_name)} ${pa}%`}</span><span class="tug-end">${/*copy:NX-1575*/`${100 - pa}% ${escapeHtml(b.display_name)}`}</span></span>
   </span>`;
@@ -115,3 +115,81 @@ export function teamColour(teamOf, rid) {
   return rec && rec.colour ? `var(--mgr-${rec.colour})` : "var(--mgr-former)";
 }
 
+
+/* -- stat lines (week-page 2.12.2.9) ------------------------------------------------------------------- */
+
+/* A short label for each stat a league can score: [one, many] where the word changes with the amount. A key
+   without a label here shows by its own name, so a new scoring setting never hides a stat. */
+const STAT_LABELS = {
+  pass_yd: [/*copy:NX-1583*/"pass yd"], pass_td: [/*copy:NX-1584*/"pass TD"], pass_int: [/*copy:NX-1585*/"INT"], pass_2pt: [/*copy:NX-1586*/"2-pt pass"],
+  rush_yd: [/*copy:NX-1587*/"rush yd"], rush_td: [/*copy:NX-1588*/"rush TD"], rush_2pt: [/*copy:NX-1589*/"2-pt rush"],
+  rec: [/*copy:NX-1590*/"rec"], rec_yd: [/*copy:NX-1591*/"rec yd"], rec_td: [/*copy:NX-1592*/"rec TD"], rec_2pt: [/*copy:NX-1593*/"2-pt rec"],
+  fum_lost: [/*copy:NX-1594*/"fumble lost", /*copy:NX-1595*/"fumbles lost"], fum_rec_td: [/*copy:NX-1596*/"fumble TD"],
+  fgm_0_19: [/*copy:NX-1597*/"FG under 20"], fgm_20_29: [/*copy:NX-1598*/"FG 20 to 29"], fgm_30_39: [/*copy:NX-1599*/"FG 30 to 39"],
+  fgm_40_49: [/*copy:NX-1600*/"FG 40 to 49"], fgm_50p: [/*copy:NX-1601*/"FG 50 or more"], fgm_yds: [/*copy:NX-1602*/"FG yd"],
+  fgmiss: [/*copy:NX-1603*/"FG missed"], xpm: [/*copy:NX-1604*/"XP"], xpmiss: [/*copy:NX-1605*/"XP missed"],
+  sack: [/*copy:NX-1606*/"sack", /*copy:NX-1607*/"sacks"], int: [/*copy:NX-1608*/"INT"],
+  fum_rec: [/*copy:NX-1609*/"fumble rec"], ff: [/*copy:NX-1610*/"forced fumble", /*copy:NX-1611*/"forced fumbles"],
+  def_td: [/*copy:NX-1612*/"def TD"], def_st_td: [/*copy:NX-1613*/"return TD"], st_td: [/*copy:NX-1614*/"return TD"],
+  safe: [/*copy:NX-1615*/"safety", /*copy:NX-1616*/"safeties"], blk_kick: [/*copy:NX-1617*/"blocked kick", /*copy:NX-1618*/"blocked kicks"],
+  def_st_ff: [/*copy:NX-1619*/"ST forced fumble", /*copy:NX-1620*/"ST forced fumbles"], def_st_fum_rec: [/*copy:NX-1621*/"ST fumble rec"],
+  st_ff: [/*copy:NX-1622*/"ST forced fumble", /*copy:NX-1623*/"ST forced fumbles"], st_fum_rec: [/*copy:NX-1624*/"ST fumble rec"],
+  pts_allow: [/*copy:NX-1625*/"pt allowed", /*copy:NX-1626*/"pts allowed"],
+};
+
+/* An amount as the stat line shows it: whole, or one decimal for a fraction (half a sack), a true minus sign. */
+const statAmount = (v) => {
+  const n = Number(v);
+  const text = Number.isInteger(n) ? String(Math.abs(n)) : Math.abs(n).toFixed(1);
+  return `${n < 0 ? "−" : ""}${text}`;
+};
+
+/* The items of a stat line, "52 rush yd" and so on, from a row's [key, amount] pairs in the row's order. */
+export function statLineItems(stats) {
+  return (stats || []).map(([key, amount]) => {
+    const words = STAT_LABELS[key] || [key];
+    return `${statAmount(amount)} ${Number(amount) === 1 ? words[0] : words[words.length - 1]}`;
+  });
+}
+
+/* "52 rush yd, 2 rec, 21 rec yd, 1 rec TD"; "" without any. */
+export const statLineText = (stats) => statLineItems(stats).join(", ");
+
+/* -- change highlight (week-page 2.12.4.3) ------------------------------------------------------------- */
+
+/* The numbers a week shows, by key: each Player's points (p:), his stat line (s:), each team's score (t:) and
+   each game's win probability (b:). The page compares two of these to see what a live update changed. */
+export function shownNumbers(payload) {
+  const out = new Map();
+  for (const game of payload.games || []) {
+    out.set(`b:${game.key}`, Math.round(game.teams[0].win_prob * 100));
+    for (const t of game.teams) {
+      const score = isPreKickoff(game) ? null : scoreOf(t, game, payload.kind);   // before kickoff the number is a Forecast, not a score
+      if (score != null) out.set(`t:${game.key}:${t.roster_id}`, Number(fmt(score)));
+      for (const r of [...(t.lineup || []), ...(t.bench || [])]) {
+        if (!r.player_id) continue;
+        if (r.points != null) out.set(`p:${game.key}:${t.roster_id}:${r.player_id}`, Number(fmt(r.points)));
+        out.set(`s:${game.key}:${t.roster_id}:${r.player_id}`, statLineText(r.stats));
+      }
+    }
+  }
+  return out;
+}
+
+/* What changed between two of those: key to "up" or "down" for points and scores; a stat line takes its
+   Player's direction when both moved (2.12.4.3.1); "b:" keys carry the win probability to move from (2.12.8.1). */
+export function changesBetween(before, after) {
+  const out = new Map();
+  for (const [key, now] of after) {
+    const was = before.get(key);
+    if (was === undefined || was === now) continue;
+    if (key.startsWith("p:") || key.startsWith("t:")) out.set(key, now > was ? "up" : "down");
+    else if (key.startsWith("b:")) out.set(key, was);
+  }
+  for (const [key, now] of after) {
+    if (!key.startsWith("s:") || before.get(key) === undefined || before.get(key) === now) continue;
+    const dir = out.get(`p:${key.slice(2)}`);
+    if (dir) out.set(key, dir);
+  }
+  return out;
+}
