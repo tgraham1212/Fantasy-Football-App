@@ -4,10 +4,10 @@ The code-push workflow deals tests/layout into 8 shards that run at the same tim
 tests/conftest.py; layout-checks 9.4.3.2). This tool starts shards the same way side by side here, one
 process each, so the whole check takes about as long as it does on GitHub and not the two hours of
 one test after another. Measured 2026-12-11 on 12 cores: one after another 118 minutes; 4 shards 33;
-6 shards 22, every test passing. Each shard has a temporary folder of its own and starts 15 seconds
+6 shards 22, every test passing; 6 shards 25 after the leaders strip (2026-12-12), so the default is now 7. Each shard has a temporary folder of its own and starts 15 seconds
 after the last.
 
-    python -X utf8 tools/layout_run.py                 the whole check, 6 shards, three browsers
+    python -X utf8 tools/layout_run.py                 the whole check, 7 shards, three browsers
     python -X utf8 tools/layout_run.py --changed       only the tests of the pages whose files changed
     python -X utf8 tools/layout_run.py --group managers    one page's tests, whatever changed
     python -X utf8 tools/layout_run.py --changed --quick   the same in Chromium only (while building)
@@ -210,7 +210,7 @@ def run(targets: list[str], keep: str, shards: int, quick: bool, label: str, not
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run the layout check as parallel shards and log the time.")
-    ap.add_argument("--shards", type=int, default=6, help="processes to run side by side (default 6: the fastest clean run on this machine, 22 minutes)")
+    ap.add_argument("--shards", type=int, default=7, help="processes to run side by side (default 7: 6 took 25 minutes once the leaders strip was on every page, 2026-12-12)")
     ap.add_argument("--changed", action="store_true", help="only the tests of the pages whose files changed")
     ap.add_argument("--since", help="with --changed: compare with this commit or branch, not the last commit")
     ap.add_argument("--group", action="append", choices=sorted(GROUPS), help="one page's tests (may be given more than once)")

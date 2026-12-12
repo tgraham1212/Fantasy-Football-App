@@ -177,7 +177,18 @@ def test_season_table(open_page):
             assert ahead.first.evaluate("e => getComputedStyle(e).borderTopStyle") == "dashed"
         heads = wide.eval_on_selector_all("#week-recap .st tr:first-child th", "els => els.map((e) => e.textContent.trim())")
         assert heads[1:-2] == [f"W{w}" for w in entry["weeks"]] and heads[-2:] == ["Record", "Points"]
-        assert wide.evaluate("(() => { const s = document.querySelector('.st-scroll'); return s.scrollWidth <= s.clientWidth + 1; })()"), "Record and Points stay in view at 1280 px"
+        # the weeks scroll inside the box; the Manager column and the Record and Points columns stay in view (2.12.7.5.1)
+        view = wide.evaluate("""() => {
+          const s = document.querySelector('#week-recap .st-scroll'); s.scrollLeft = s.scrollWidth;
+          const box = s.getBoundingClientRect(), row = s.querySelector('tr[data-user]');
+          const inside = (e) => { const r = e.getBoundingClientRect(); return r.left >= box.left - 1 && r.right <= box.right + 1; };
+          const rec = row.querySelector('td.st-rec').getBoundingClientRect(), pf = row.querySelector('td.st-pf').getBoundingClientRect();
+          return { scrolls: s.scrollWidth > s.clientWidth, left: s.scrollLeft, name: inside(row.querySelector('.st-name')),
+                   rec: inside(row.querySelector('td.st-rec')), pf: inside(row.querySelector('td.st-pf')),
+                   apart: Math.round(pf.left - rec.right), right: Math.round(box.right - pf.right) };
+        }""")
+        assert view["name"] and view["rec"] and view["pf"], view
+        assert 0 <= view["apart"] <= 4 and view["right"] <= 4, f"Record and Points sit together at the right edge (3 px cell spacing): {view}"
     playoff = open_week(open_page, 1280, PLAYOFF_WEEK)
     if playoff.locator("#week-recap .st").count():
         assert playoff.locator("#week-recap td.st-up").count() == 0
@@ -247,6 +258,51 @@ def test_second_bracket(open_page):
     heading = "Toilet bowl" if league_file().get("toilet_bowl") or week.get("toilet_bowl") else "Consolation"
     assert second.locator("h3").inner_text() == heading
     assert "99.5" in second.inner_text() and "88.0" in second.inner_text()
+
+
+def leaders_file(league: str = LEAGUE) -> dict:
+    return json.loads((SITE_DATA / league / "leaders.json").read_text(encoding="utf-8"))
+
+
+def test_top_players(open_page):
+    """2.12.7.6 and 2.12.7.6.1: the week's top 3 at each position of the leaders file, with points and the
+    Manager's name, Bench or Free agent; beside the season table at 1280 px, under it at 390 px."""
+    data = leaders_file("redraft")
+    rows = data["weeks"]["13"]
+    names = {str(t["user_id"]): t["display_name"] for t in league_file("redraft")["teams"] if t.get("user_id")}
+    wide = open_week(open_page, 1280, 13, league="redraft")
+    cards = wide.locator("#week-recap .tp-card")
+    assert [c.get_attribute("data-pos") for c in cards.all()] == ["QB", "RB", "WR", "TE", "K", "DEF"]
+    kinds = set()
+    for card in cards.all():
+        want = rows[card.get_attribute("data-pos")][:3]
+        got = card.locator(".tp-row")
+        assert got.count() == len(want) == 3
+        for i, e in enumerate(want):
+            row = got.nth(i)
+            kind, uid = e["where"]
+            kinds.add(kind)
+            assert row.get_attribute("data-pid") == e["pid"]
+            assert row.locator(".tp-nm").inner_text() == e["name"]
+            assert row.locator(".tp-pt").inner_text() == f"{e['pts']:.1f}"
+            by = row.locator(".tp-by").inner_text().split()
+            if kind == "fa":
+                assert by == ["Free", "agent"], by
+            else:
+                assert " ".join(by) == names[uid] + (" Bench" if kind == "bench" else ""), (by, e)
+    assert kinds == {"start", "bench", "fa"}, kinds
+    table, rail = box(wide, "#week-recap .season-table"), box(wide, "#week-recap .top-players")
+    assert rail["x"] >= table["x"] + table["width"] and abs(rail["y"] - table["y"]) <= 2, "beside the table"
+    assert 270 <= rail["width"] <= 290, rail
+    phone = open_week(open_page, 390, 13, league="redraft")
+    table, rail = box(phone, "#week-recap .season-table"), box(phone, "#week-recap .top-players")
+    assert rail["y"] >= table["y"] + table["height"], "under the table"
+    assert phone.evaluate("document.documentElement.scrollWidth") <= 390, "the page never scrolls sideways"
+    # no leaders file, no list: the recap draws without it
+    phone.route("**/leaders.json*", lambda route: route.abort())
+    phone.reload()
+    phone.wait_for_selector("#week-recap .st td.st-cell")
+    assert phone.locator("#week-recap .top-players").count() == 0
 
 
 def test_season_table_without_the_schedule_file(open_page):

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1604 572.0" width="1604" height="572.0" role="img" aria-labelledby="leaders-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<style>
+.grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
+.g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
+.gl { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; fill: #4c5058; }
+.gs { font-size: 11.5px; fill: #4c5058; }
+.st { fill: #ffffff; stroke: #2b2f36; stroke-width: 1.4; } .st.rebuilt { stroke-dasharray: 5 3; }
+.stt { font-weight: 700; font-size: 12.5px; fill: #14161a; } .sd { font-size: 11.5px; fill: #4c5058; }
+.ref { font-size: 10.5px; font-weight: 700; fill: #b4530b; font-family: ui-monospace, Consolas, monospace; }
+.path { font-size: 11px; fill: #2b2f36; font-family: ui-monospace, Consolas, monospace; }
+.e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
+.lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
+</style>
+<rect width="1604" height="572.0" fill="#ffffff"/>
+<title id="leaders-t">How the points leaders are made: their sources, where the data is stored, the positions, points and lists, the leaders file and where it shows</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE POINTS LEADERS ARE MADE</text>
+<rect x="24" y="64" width="250" height="380.0" rx="10" class="grp g1"/>
+<text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
+<text x="38" y="106" class="gs" text-anchor="start">Fetched by the cold and hot runs</text>
+<rect x="36" y="122" width="226" height="61.0" rx="8" class="st"/>
+<text x="48" y="142" class="stt" text-anchor="start">Sleeper: Stat Lines</text>
+<text x="252" y="142" class="ref" text-anchor="end">Calc 2</text>
+<text x="48" y="159.5" class="sd" text-anchor="start">Every NFL Player&#x27;s stats each week,</text>
+<text x="48" y="175.0" class="sd" text-anchor="start">free agents included</text>
+<rect x="36" y="195.0" width="226" height="61.0" rx="8" class="st"/>
+<text x="48" y="215.0" class="stt" text-anchor="start">Sleeper: League Data</text>
+<text x="48" y="232.5" class="sd" text-anchor="start">Scoring, lineup slots, matchups</text>
+<text x="48" y="248.0" class="sd" text-anchor="start">(starters and rosters), rosters</text>
+<rect x="36" y="268.0" width="226" height="61.0" rx="8" class="st"/>
+<text x="48" y="288.0" class="stt" text-anchor="start">NFL Scoreboard</text>
+<text x="48" y="305.5" class="sd" text-anchor="start">Whether the week&#x27;s first game</text>
+<text x="48" y="321.0" class="sd" text-anchor="start">has kicked off</text>
+<rect x="308" y="64" width="270" height="380.0" rx="10" class="grp g2"/>
+<text x="322" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
+<text x="322" y="106" class="gs" text-anchor="start">Records in git; rebuilt files in the build cache</text>
+<rect x="320" y="122" width="246" height="76.5" rx="8" class="st"/>
+<text x="332" y="142" class="stt" text-anchor="start">Stat Lines</text>
+<text x="556" y="142" class="ref" text-anchor="end">Calc 2</text>
+<text x="332" y="159.5" class="path" text-anchor="start">data/stats/&lt;season&gt;/</text>
+<text x="332" y="175.0" class="sd" text-anchor="start">week_NN.json: one line per Player</text>
+<text x="332" y="190.5" class="sd" text-anchor="start">who played</text>
+<rect x="320" y="210.5" width="246" height="76.5" rx="8" class="st"/>
+<text x="332" y="230.5" class="stt" text-anchor="start">League Data</text>
+<text x="332" y="248.0" class="path" text-anchor="start">data/leagues/</text>
+<text x="332" y="263.5" class="sd" text-anchor="start">league.json, rosters.json,</text>
+<text x="332" y="279.0" class="sd" text-anchor="start">matchups/week_NN.json</text>
+<rect x="320" y="299.0" width="246" height="76.5" rx="8" class="st"/>
+<text x="332" y="319.0" class="stt" text-anchor="start">Scoreboard</text>
+<text x="332" y="336.5" class="path" text-anchor="start">data/nfl/&lt;season&gt;/</text>
+<text x="332" y="352.0" class="sd" text-anchor="start">week_NN.json (a fresher copy in</text>
+<text x="332" y="367.5" class="sd" text-anchor="start">data/nfl-live/ during a hot run)</text>
+<rect x="612" y="64" width="290" height="380.0" rx="10" class="grp g3"/>
+<text x="626" y="88" class="gl" text-anchor="start">3. HOW IT IS CALCULATED</text>
+<text x="626" y="106" class="gs" text-anchor="start">In this order, every build</text>
+<rect x="624" y="122" width="266" height="61.0" rx="8" class="st"/>
+<text x="636" y="142" class="stt" text-anchor="start">Positions</text>
+<text x="880" y="142" class="ref" text-anchor="end">Calc 36</text>
+<text x="636" y="159.5" class="sd" text-anchor="start">The positions the starting slots</text>
+<text x="636" y="175.0" class="sd" text-anchor="start">can hold: QB RB WR TE K DEF order</text>
+<rect x="624" y="201.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="636" y="221.0" class="stt" text-anchor="start">Points</text>
+<text x="880" y="221.0" class="ref" text-anchor="end">Calc 36</text>
+<text x="636" y="238.5" class="sd" text-anchor="start">Every stat line x the league&#x27;s</text>
+<text x="636" y="254.0" class="sd" text-anchor="start">scoring that week (Calc 1)</text>
+<path d="M757.0 184.0 V198.0" class="e" marker-end="url(#a)"/>
+<rect x="624" y="280.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="636" y="300.0" class="stt" text-anchor="start">Lists</text>
+<text x="880" y="300.0" class="ref" text-anchor="end">Calc 36</text>
+<text x="636" y="317.5" class="sd" text-anchor="start">Week and season: the 5 highest per</text>
+<text x="636" y="333.0" class="sd" text-anchor="start">position, ties by name</text>
+<path d="M757.0 263.0 V277.0" class="e" marker-end="url(#a)"/>
+<rect x="624" y="359.0" width="266" height="61.0" rx="8" class="st"/>
+<text x="636" y="379.0" class="stt" text-anchor="start">Where Each Leader Was</text>
+<text x="880" y="379.0" class="ref" text-anchor="end">Calc 36</text>
+<text x="636" y="396.5" class="sd" text-anchor="start">Started, on a roster not started,</text>
+<text x="636" y="412.0" class="sd" text-anchor="start">or on no roster (free agent)</text>
+<path d="M757.0 342.0 V356.0" class="e" marker-end="url(#a)"/>
+<rect x="936" y="64" width="310" height="380.0" rx="10" class="grp g4"/>
+<text x="950" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
+<text x="950" y="106" class="gs" text-anchor="start">Derived data, deployed with the site</text>
+<rect x="948" y="122" width="286" height="76.5" rx="8" class="st rebuilt"/>
+<text x="960" y="142" class="stt" text-anchor="start">Leaders File</text>
+<text x="1224" y="142" class="ref" text-anchor="end">Calc 36</text>
+<text x="960" y="159.5" class="path" text-anchor="start">site/data/&lt;league&gt;/leaders.json</text>
+<text x="960" y="175.0" class="sd" text-anchor="start">Week lists, season lists, positions,</text>
+<text x="960" y="190.5" class="sd" text-anchor="start">current week, kicked off yet</text>
+<rect x="948" y="210.5" width="286" height="76.5" rx="8" class="st rebuilt"/>
+<text x="960" y="230.5" class="stt" text-anchor="start">Live Bundle</text>
+<text x="960" y="248.0" class="path" text-anchor="start">Cloudflare KV, one key</text>
+<text x="960" y="263.5" class="sd" text-anchor="start">Each hot run carries the file,</text>
+<text x="960" y="279.0" class="sd" text-anchor="start">so the lists follow the scores</text>
+<rect x="1280" y="64" width="300" height="380.0" rx="10" class="grp g5"/>
+<text x="1294" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
+<text x="1294" y="106" class="gs" text-anchor="start">fantasyfoosball.net/next/</text>
+<rect x="1292" y="122" width="276" height="76.5" rx="8" class="st"/>
+<text x="1304" y="142" class="stt" text-anchor="start">Leaders Strip, Every /next/ Page</text>
+<text x="1304" y="159.5" class="sd" text-anchor="start">At 1000 px and wider: the week&#x27;s</text>
+<text x="1304" y="175.0" class="sd" text-anchor="start">leaders scroll, turn to the season&#x27;s,</text>
+<text x="1304" y="190.5" class="sd" text-anchor="start">and back; pause; label switches</text>
+<rect x="1292" y="210.5" width="276" height="61.0" rx="8" class="st"/>
+<text x="1304" y="230.5" class="stt" text-anchor="start">Week Tab, Finished Weeks</text>
+<text x="1304" y="248.0" class="sd" text-anchor="start">The recap&#x27;s top 3 Players at each</text>
+<text x="1304" y="263.5" class="sd" text-anchor="start">position beside the season table</text>
+<path d="M277 254.0 H304" class="e" marker-end="url(#a)"/>
+<path d="M581 254.0 H608" class="e" marker-end="url(#a)"/>
+<path d="M905 254.0 H932" class="e" marker-end="url(#a)"/>
+<path d="M1249 254.0 H1276" class="e" marker-end="url(#a)"/>
+<rect x="26" y="463.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="474.0" class="lg" text-anchor="start">Record: committed to git, kept forever</text>
+<rect x="366" y="463.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="474.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
+<text x="1580" y="474.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
+<text x="24" y="500.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the leaders file after the week files</text>
+<text x="24" y="524.0" class="lg"><tspan class="lgn">Hot run:</tspan> rebuilds the file from the week&#x27;s fresh stat lines and puts it in the live bundle (docs/refresh-modes.md)</text>
+</svg>

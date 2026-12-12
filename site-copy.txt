@@ -1978,7 +1978,7 @@ TEXT:
 Home: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-02] page title
-WHERE: site/next/index.html line 19
+WHERE: site/next/index.html line 21
 TEXT:
 What Is Happening Now
 
@@ -1988,7 +1988,7 @@ TEXT:
 Week: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-05] page title
-WHERE: site/next/week.html line 21
+WHERE: site/next/week.html line 23
 TEXT:
 Week
 
@@ -2008,7 +2008,7 @@ TEXT:
 Players: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-14] page title
-WHERE: site/next/players.html line 17
+WHERE: site/next/players.html line 19
 TEXT:
 Players
 
@@ -2018,7 +2018,7 @@ TEXT:
 History: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-17] page title
-WHERE: site/next/history.html line 19
+WHERE: site/next/history.html line 21
 TEXT:
 History
 
@@ -2093,62 +2093,62 @@ TEXT:
 of ${regular}, then playoffs
 
 [NX-33] generated text
-WHERE: site/next/shell.js line 21 (generated)
+WHERE: site/next/shell.js line 22 (generated)
 TEXT:
 Home
 
 [NX-34] generated text
-WHERE: site/next/shell.js line 22 (generated)
+WHERE: site/next/shell.js line 23 (generated)
 TEXT:
 Week
 
 [NX-35] generated text
-WHERE: site/next/shell.js line 23 (generated)
+WHERE: site/next/shell.js line 24 (generated)
 TEXT:
 Season
 
 [NX-36] generated text
-WHERE: site/next/shell.js line 24 (generated)
+WHERE: site/next/shell.js line 25 (generated)
 TEXT:
 Managers
 
 [NX-37] generated text
-WHERE: site/next/shell.js line 25 (generated)
+WHERE: site/next/shell.js line 26 (generated)
 TEXT:
 Players
 
 [NX-38] generated text
-WHERE: site/next/shell.js line 26 (generated)
+WHERE: site/next/shell.js line 27 (generated)
 TEXT:
 History
 
 [NX-39] generated text
-WHERE: site/next/shell.js line 38 (generated)
+WHERE: site/next/shell.js line 39 (generated)
 TEXT:
 Dynasty
 
 [NX-40] generated text
-WHERE: site/next/shell.js line 38 (generated)
+WHERE: site/next/shell.js line 39 (generated)
 TEXT:
 Redraft
 
 [NX-41] generated text
-WHERE: site/next/shell.js line 84 (generated)
+WHERE: site/next/shell.js line 85 (generated)
 TEXT:
 Site
 
 [NX-42] generated text
-WHERE: site/next/shell.js line 85 (generated)
+WHERE: site/next/shell.js line 86 (generated)
 TEXT:
 League
 
 [NX-43] generated text
-WHERE: site/next/shell.js line 90 (generated)
+WHERE: site/next/shell.js line 91 (generated)
 TEXT:
 Tabs
 
 [NX-44] generated text
-WHERE: site/next/shell.js line 126 (generated)
+WHERE: site/next/shell.js line 128 (generated)
 TEXT:
 The data could not be loaded. Try again in a minute.
 
@@ -2733,47 +2733,47 @@ TEXT:
 The top Player of the week by ${pts(a.margin)}.
 
 [NX-161] generated text
-WHERE: site/next/week-recap.js line 49 (generated)
+WHERE: site/next/week-recap.js line 50 (generated)
 TEXT:
 How the Playoff Forecast moved
 
 [NX-162] generated text
-WHERE: site/next/week-recap.js line 112 (generated)
+WHERE: site/next/week-recap.js line 113 (generated)
 TEXT:
 The season through week ${recap.week}
 
 [NX-166] generated text
-WHERE: site/next/week-recap.js line 12 (generated)
+WHERE: site/next/week-recap.js line 13 (generated)
 TEXT:
 The recap for this week is being written. The results are below.
 
 [NX-167] generated text
-WHERE: site/next/week-recap.js line 89 (generated)
+WHERE: site/next/week-recap.js line 90 (generated)
 TEXT:
 Manager
 
 [NX-168] generated text
-WHERE: site/next/week-recap.js line 91 (generated)
+WHERE: site/next/week-recap.js line 92 (generated)
 TEXT:
 Record
 
 [NX-169] generated text
-WHERE: site/next/week-recap.js line 91 (generated)
+WHERE: site/next/week-recap.js line 92 (generated)
 TEXT:
 Points
 
 [NX-170] generated text
-WHERE: site/next/week-recap.js line 13 (generated)
+WHERE: site/next/week-recap.js line 14 (generated)
 TEXT:
 won
 
 [NX-171] generated text
-WHERE: site/next/week-recap.js line 13 (generated)
+WHERE: site/next/week-recap.js line 14 (generated)
 TEXT:
 lost
 
 [NX-172] generated text
-WHERE: site/next/week-recap.js line 13 (generated)
+WHERE: site/next/week-recap.js line 14 (generated)
 TEXT:
 tied
 
@@ -2853,37 +2853,37 @@ TEXT:
 ${pct(p)} to reach this round
 
 [NX-192] generated text
-WHERE: site/next/week-recap.js line 61 (generated)
+WHERE: site/next/week-recap.js line 62 (generated)
 TEXT:
 This season now holds ${n} of the league's weekly records.
 
 [NX-194] generated text
-WHERE: site/next/week-recap.js line 60 (generated)
+WHERE: site/next/week-recap.js line 61 (generated)
 TEXT:
 ${ctx.nameOf(fresh.user)}'s ${fmt(fresh.value)} is the ${(RECORD_TEXT[fresh.kind] || "").toLowerCase()} in league history.
 
 [NX-195] generated text
-WHERE: site/next/week-recap.js line 63 (generated)
+WHERE: site/next/week-recap.js line 64 (generated)
 TEXT:
 League record
 
 [NX-196] generated text
-WHERE: site/next/week-recap.js line 90 (generated)
+WHERE: site/next/week-recap.js line 91 (generated)
 TEXT:
 W${w}
 
 [NX-197] generated text
-WHERE: site/next/week-recap.js line 108 (generated)
+WHERE: site/next/week-recap.js line 109 (generated)
 TEXT:
 Shade: rank that week in points, most to fewest
 
 [NX-198] generated text
-WHERE: site/next/week-recap.js line 110 (generated)
+WHERE: site/next/week-recap.js line 111 (generated)
 TEXT:
 Won
 
 [NX-199] generated text
-WHERE: site/next/week-recap.js line 110 (generated)
+WHERE: site/next/week-recap.js line 111 (generated)
 TEXT:
 Lost
 
@@ -2893,12 +2893,12 @@ TEXT:
 By ${fmt(margin)}, ${Math.round(winner.win_prob * 100)}% at kickoff
 
 [NX-201] span
-WHERE: site/next/week.html line 23
+WHERE: site/next/week.html line 25
 TEXT:
 Final
 
 [NX-202] heading
-WHERE: site/next/week.html line 28
+WHERE: site/next/week.html line 30
 TEXT:
 The games
 
@@ -4188,7 +4188,7 @@ TEXT:
 a free agent
 
 [NX-481] generated text
-WHERE: site/next/week-recap.js line 65 (generated)
+WHERE: site/next/week-recap.js line 66 (generated)
 TEXT:
 Open the Record Book
 
@@ -4708,77 +4708,77 @@ TEXT:
 How Trades Are Scored: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-585] a
-WHERE: site/next/trades-scored.html line 18
+WHERE: site/next/trades-scored.html line 20
 TEXT:
 ‹ Trades
 
 [NX-586] page title
-WHERE: site/next/trades-scored.html line 19
+WHERE: site/next/trades-scored.html line 21
 TEXT:
 How Trades Are Scored
 
 [NX-587] paragraph
-WHERE: site/next/trades-scored.html line 20
+WHERE: site/next/trades-scored.html line 22
 TEXT:
 Every value is WAR (wins above replacement) for the team that got the asset, counted only while it was on that team.
 
 [NX-588] heading
-WHERE: site/next/trades-scored.html line 22
+WHERE: site/next/trades-scored.html line 24
 TEXT:
 Initial WAR
 
 [NX-589] paragraph
-WHERE: site/next/trades-scored.html line 23
+WHERE: site/next/trades-scored.html line 25
 TEXT:
 Initial WAR adds up what one side got in the trade: the WAR each Player earned from the trade until he left that roster, whether he was traded on, dropped or is still there.
 
 [NX-590] heading
-WHERE: site/next/trades-scored.html line 25
+WHERE: site/next/trades-scored.html line 27
 TEXT:
 Full Chain WAR
 
 [NX-591] paragraph
-WHERE: site/next/trades-scored.html line 26
+WHERE: site/next/trades-scored.html line 28
 TEXT:
 Full Chain WAR follows the assets further. It adds the Initial WAR of every later trade the Manager made with those assets, and with what those trades brought back, all the way down the tree.
 
 [NX-592] paragraph
-WHERE: site/next/trades-scored.html line 27
+WHERE: site/next/trades-scored.html line 29
 TEXT:
 Each later trade gets full credit from every tree that leads to it, so two trees can count the same Player. Redraft rosters reset each season, so the redraft league has no trees and no Full Chain WAR.
 
 [NX-593] heading
-WHERE: site/next/trades-scored.html line 29
+WHERE: site/next/trades-scored.html line 31
 TEXT:
 Won, Lost or Even
 
 [NX-594] paragraph
-WHERE: site/next/trades-scored.html line 30
+WHERE: site/next/trades-scored.html line 32
 TEXT:
 A side wins a trade when its Initial WAR beats every other side's by 0.5 WAR or more. A smaller gap is even. The amount on each chip is that side's Initial WAR.
 
 [NX-595] paragraph
-WHERE: site/next/trades-scored.html line 31
+WHERE: site/next/trades-scored.html line 33
 TEXT:
 A Manager's net totals in Trade Results are what they got minus the mean of what the other sides got, added over all their trades.
 
 [NX-596] heading
-WHERE: site/next/trades-scored.html line 33
+WHERE: site/next/trades-scored.html line 35
 TEXT:
 Picks
 
 [NX-597] paragraph
-WHERE: site/next/trades-scored.html line 34
+WHERE: site/next/trades-scored.html line 36
 TEXT:
 A pick kept to its draft counts as the Player taken with it. A pick traded on before its draft counts nothing for the side that passed it on; the page names the Player it became.
 
 [NX-598] paragraph
-WHERE: site/next/trades-scored.html line 35
+WHERE: site/next/trades-scored.html line 37
 TEXT:
 A pick not used yet counts its pick value: what picks in that round and third of the draft (early, middle or late) have been worth. Until the draft order is set, the third comes from the Forecast, so the value moves as the season does, and the trade is marked Still open. <a href="../pick-values.html">How Pick Values Work</a> explains the values.
 
 [NX-599] paragraph
-WHERE: site/next/trades-scored.html line 36
+WHERE: site/next/trades-scored.html line 38
 TEXT:
 A redraft pick not used yet counts the average slot WAR of its round.
 
@@ -5323,102 +5323,102 @@ TEXT:
 How Drafts Are Graded: Taco Tuesdays at Chris Carter's (Redesign)
 
 [NX-708] a
-WHERE: site/next/drafts-graded.html line 18
+WHERE: site/next/drafts-graded.html line 20
 TEXT:
 ‹ Drafts
 
 [NX-709] page title
-WHERE: site/next/drafts-graded.html line 19
+WHERE: site/next/drafts-graded.html line 21
 TEXT:
 How Drafts Are Graded
 
 [NX-710] paragraph
-WHERE: site/next/drafts-graded.html line 20
+WHERE: site/next/drafts-graded.html line 22
 TEXT:
 Every pick gets two grades: one for draft day and one for what the Player went on to do. Both show in the pick's cell, and the cell's shading follows whichever the draft has reached.
 
 [NX-711] heading
-WHERE: site/next/drafts-graded.html line 22
+WHERE: site/next/drafts-graded.html line 24
 TEXT:
 Steal and Reach
 
 [NX-712] paragraph
-WHERE: site/next/drafts-graded.html line 23
+WHERE: site/next/drafts-graded.html line 25
 TEXT:
 Draft day compares the pick with ADP, the wider market's order. In the redraft league a Steal went 12 or more picks later than the Player's ADP, and a Reach went 12 or more earlier. In a rookie draft the Players are ranked by ADP among that draft's Players, and the margin is 6 picks.
 
 [NX-713] paragraph
-WHERE: site/next/drafts-graded.html line 24
+WHERE: site/next/drafts-graded.html line 26
 TEXT:
 The best running back or wide receiver left at his position is never a Reach. Keepers and Players without an ADP get no draft-day grade.
 
 [NX-714] heading
-WHERE: site/next/drafts-graded.html line 26
+WHERE: site/next/drafts-graded.html line 28
 TEXT:
 The Grading Window
 
 [NX-715] paragraph
-WHERE: site/next/drafts-graded.html line 27
+WHERE: site/next/drafts-graded.html line 29
 TEXT:
 A redraft pick is judged on that season alone. A rookie pick is judged on his first three seasons. WAR counts on every roster, so a Player traded away still counts for the pick that took him.
 
 [NX-716] heading
-WHERE: site/next/drafts-graded.html line 29
+WHERE: site/next/drafts-graded.html line 31
 TEXT:
 Slot WAR (Redraft)
 
 [NX-717] paragraph
-WHERE: site/next/drafts-graded.html line 30
+WHERE: site/next/drafts-graded.html line 32
 TEXT:
 Slot WAR is what picks around that draft spot have averaged in this league: the mean WAR of the picks within six spots, across every finished draft, keepers left out. A first-round pick has a high bar to clear and a late pick a low one.
 
 [NX-718] heading
-WHERE: site/next/drafts-graded.html line 32
+WHERE: site/next/drafts-graded.html line 34
 TEXT:
 Expected WAR (Rookie Drafts)
 
 [NX-719] paragraph
-WHERE: site/next/drafts-graded.html line 33
+WHERE: site/next/drafts-graded.html line 35
 TEXT:
 Expected WAR is what picks in that round and third of the round (early, middle or late) have earned by the same point in their careers, from the classes behind the pick values. It builds up season by season, so the bar a pick has to clear rises with it. <a href="../pick-values.html">How Pick Values Work</a> explains where those figures come from.
 
 [NX-720] paragraph
-WHERE: site/next/drafts-graded.html line 34
+WHERE: site/next/drafts-graded.html line 36
 TEXT:
 Picks 1.01 to 1.04 share one expected line, as do the other thirds. Most groups after the first round expect less than zero WAR, so a late pick who only holds a roster spot grades about level.
 
 [NX-721] paragraph
-WHERE: site/next/drafts-graded.html line 35
+WHERE: site/next/drafts-graded.html line 37
 TEXT:
 While a season is in progress, slot WAR and expected WAR count that season by the share of its weeks played.
 
 [NX-722] heading
-WHERE: site/next/drafts-graded.html line 37
+WHERE: site/next/drafts-graded.html line 39
 TEXT:
 Hit, Bust and Unlucky
 
 [NX-723] paragraph
-WHERE: site/next/drafts-graded.html line 38
+WHERE: site/next/drafts-graded.html line 40
 TEXT:
 A redraft pick is a Hit at 0.75 WAR or more above its slot WAR and a Bust at 0.75 or more below. A rookie pick is a Hit at 1.0 WAR or more above expected and a Bust at 1.0 or more below. A rookie pick's grade can change until his third season ends.
 
 [NX-724] paragraph
-WHERE: site/next/drafts-graded.html line 39
+WHERE: site/next/drafts-graded.html line 41
 TEXT:
 A pick is Unlucky, not a Bust, when the Player missed more than half of his team's games while listed out, on injured reserve or unable to perform. A Hit stays a Hit.
 
 [NX-725] paragraph
-WHERE: site/next/drafts-graded.html line 40
+WHERE: site/next/drafts-graded.html line 42
 TEXT:
 The graph in a rookie pick's cell shows his WAR minus expected after each season, between the Hit line and the Bust line.
 
 [NX-726] heading
-WHERE: site/next/drafts-graded.html line 42
+WHERE: site/next/drafts-graded.html line 44
 TEXT:
 Careers and Draft Classes
 
 [NX-727] paragraph
-WHERE: site/next/drafts-graded.html line 43
+WHERE: site/next/drafts-graded.html line 45
 TEXT:
 After the window a rookie pick's career WAR goes on counting against expected WAR, for up to eight seasons. A draft class is the sum over its picks, which is how classes are ranked by year and by Manager. Each pick counts for the Manager who made it, traded picks included.
 
@@ -9913,9 +9913,74 @@ TEXT:
 Running total
 
 [NX-1633] generated text
-WHERE: site/next/week-recap.js line 103 (generated)
+WHERE: site/next/week-recap.js line 104 (generated)
 TEXT:
 plays
+
+[NX-1634] generated text
+WHERE: site/next/leaders.js line 24 (generated)
+TEXT:
+Points leaders
+
+[NX-1635] generated text
+WHERE: site/next/leaders.js line 25 (generated)
+TEXT:
+Week ${n} leaders
+
+[NX-1636] generated text
+WHERE: site/next/leaders.js line 26 (generated)
+TEXT:
+Season leaders
+
+[NX-1637] generated text
+WHERE: site/next/leaders.js line 27 (generated)
+TEXT:
+Show the season's leaders
+
+[NX-1638] generated text
+WHERE: site/next/leaders.js line 28 (generated)
+TEXT:
+Show the week's leaders
+
+[NX-1639] generated text
+WHERE: site/next/leaders.js line 29 (generated)
+TEXT:
+Pause the leaders strip
+
+[NX-1640] generated text
+WHERE: site/next/leaders.js line 30 (generated)
+TEXT:
+Play the leaders strip
+
+[NX-1641] generated text
+WHERE: site/next/leaders.js line 31 (generated)
+TEXT:
+Free agent
+
+[NX-1642] generated text
+WHERE: site/next/leaders.js line 32 (generated)
+TEXT:
+${name}, on the bench
+
+[NX-1643] generated text
+WHERE: site/next/leaders.js line 33 (generated)
+TEXT:
+points
+
+[NX-1644] generated text
+WHERE: site/next/week-recap.js line 136 (generated)
+TEXT:
+Top Players of week ${recap.week}
+
+[NX-1645] generated text
+WHERE: site/next/week-recap.js line 129 (generated)
+TEXT:
+Free agent
+
+[NX-1646] generated text
+WHERE: site/next/week-recap.js line 130 (generated)
+TEXT:
+Bench
 
 
 ##############################################################################

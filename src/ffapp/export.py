@@ -491,6 +491,15 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 write_json(preseason_path, preseason)
                 written.append(preseason_path)
                 preseason_entry = {"file": f"{key}/preseason.json"}
+        from ffapp.leaders import leaders_export
+
+        leaders_entry = None
+        leaders = leaders_export(store, config, key, current_week=(games_entry or {}).get("current"))
+        if leaders:   # league-leaders 6.4.3.1: also carried by the hot bundle (live-refresh 5.2.3.2)
+            leaders_path = out_dir / key / "leaders.json"
+            write_json(leaders_path, leaders, compact=True)
+            written.append(leaders_path)
+            leaders_entry = {"file": f"{key}/leaders.json"}
         index["leagues"].append(
             {
                 "key": key,
@@ -512,6 +521,7 @@ def export_site(store: Store, config: Config, out_dir: Path | str = DEFAULT_SITE
                 "trades": trades_entry,
                 "awards": awards_entry,
                 "players": players_entry,
+                "leaders": leaders_entry,
             }
         )
     index["refresh_url"] = config.site.refresh_url

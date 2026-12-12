@@ -80,6 +80,7 @@ def test_exported_schema(seeded_store, dynasty_config, tmp_path):
         "trades": None,
         "awards": None,
         "players": None,
+        "leaders": None,
     }
 
     payload = json.loads((out / "dynasty.json").read_text(encoding="utf-8"))

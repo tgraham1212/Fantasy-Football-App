@@ -3,7 +3,8 @@
    It points the shared data scripts one folder up (the redesign reads the same site/data/ files and
    live bundle as the current site, 9.9.2), reads the league and week from the address, and draws the
    header with the six tabs and the league switch (9.9.6, 9.9.6.2), the phone tab bar (9.9.6.1) and,
-   on Home and Week, the season timeline (9.9.7). New data and new site code arrive through the
+   on Home and Week, the season timeline (9.9.7), and at 1000 px and wider the leaders strip (9.9.12,
+   leaders.js). New data and new site code arrive through the
    current site's update check (site/updates.js), which also shows the new version note (9.9.2.1).
 
    Tab scripts build on it:
@@ -117,6 +118,7 @@ async function load(index) {
 }
 
 async function start() {
+  import("./leaders.js?v=__BUILD__");   // the leaders strip (9.9.12): it registers with onShell like a tab script
   try {
     const index = await fetchData("data/index.json");
     await load(index);

@@ -23,12 +23,24 @@ def test_hot_run_builds_one_bundle_and_leaves_data_unchanged(tmp_path):
     assert tree_digest(tmp_path / "data") == before, "the hot run works on a scratch copy"
     bundle = result.bundle
     assert bundle["generated_at"] == "2026-11-16T20:00:00+00:00" and bundle["week"] == 10 and bundle["season"] == "2026"
-    assert set(bundle["files"]) == {"dynasty.json", "dynasty/games/index.json", "dynasty/games/week_10.json"}
+    assert set(bundle["files"]) == {"dynasty.json", "dynasty/games/index.json", "dynasty/games/week_10.json", "dynasty/leaders.json"}
     assert bundle["files"]["dynasty.json"]["teams"], "the league forecast as the page reads it"
     assert bundle["files"]["dynasty/games/week_10.json"]["games"]
     assert bundle["games"] and all(k.startswith("2026-10-") and "@" in k for k in bundle["games"])
     assert set(bundle["games"].values()) <= {"scheduled", "in_progress", "final"}
     assert bundle["hash"] == content_hash(bundle)
+
+
+def test_bundle_carries_the_leaders(tmp_path):
+    """live-refresh 5.2.3.2: the bundle carries the league's leaders file, built from the week's stat lines."""
+    cfg = refreshed(tmp_path)
+    now = datetime(2026, 11, 16, 20, tzinfo=timezone.utc)
+    result = run_hot(client({**projections_for_2026(), **stats_for_2026()}), load_config(cfg), tmp_path / "data", runs=500, now=now)
+    leaders = result.bundle["files"]["dynasty/leaders.json"]
+    assert leaders["season"] == "2026" and leaders["current_week"] == 10
+    assert leaders["weeks"] and all(int(w) <= 10 for w in leaders["weeks"]), "the stored weeks' lists up to the current week"
+    assert leaders["season_top"]["QB"], "and the season's"
+    assert all(len(rows) <= 5 for rows in leaders["season_top"].values())
 
 
 def test_content_hash_ignores_times_and_meta_fits_the_relay():

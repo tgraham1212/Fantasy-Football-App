@@ -1,11 +1,12 @@
 /* The recap of a finished week on the Week tab (week-page 2.12.7, docs/next-site.md and docs/recap.md),
    laid out as canvas board R4-WeekFinal: the lead story and the six award cards beside how the Playoff
-   Forecast moved, the two stories, the record line, and the season table. The data is
+   Forecast moved, the two stories, the record line, and the season table with the week's top Players
+   beside it (2.12.7.6, from site/data/<league>/leaders.json). The data is
    site/data/<league>/recaps/week_NN.json; the words come from recap-text.js; colours only from tokens.css. */
 
 import { storyText, awardText, RECORD_TEXT } from "./recap-text.js?v=__BUILD__";
 import { escapeHtml, fmt } from "./week-util.js?v=__BUILD__";
-import { managerHtml } from "./names.js?v=__BUILD__";
+import { managerHtml, nameHtml } from "./names.js?v=__BUILD__";
 import { movementChart } from "./movement.js?v=__BUILD__";
 import { withLeague } from "./shell.js?v=__BUILD__";
 
@@ -88,7 +89,7 @@ function tableHtml(recap, ctx) {
   for (const r of entry.ranks || []) for (const c of r.cells || []) oppOf.set(`${r.user}|${c.week}`, c.opp);
   const head = `<tr><th scope="col" class="st-name"><span class="visually-hidden">${/*copy:NX-167*/"Manager"}</span></th>
     ${[...weeks, ...later].map((w) => `<th scope="col"${w === recap.week ? ' class="is-now"' : ""}>${/*copy:NX-196*/`W${w}`}</th>`).join("")}
-    <th scope="col">${/*copy:NX-168*/"Record"}</th><th scope="col">${/*copy:NX-169*/"Points"}</th></tr>`;
+    <th scope="col" class="st-rec">${/*copy:NX-168*/"Record"}</th><th scope="col" class="st-pf">${/*copy:NX-169*/"Points"}</th></tr>`;
   const body = rows.map((r) => {
     const byWeek = new Map(r.weeks.map((w) => [w.week, w]));
     const cells = weeks.map((wk) => {
@@ -114,7 +115,38 @@ function tableHtml(recap, ctx) {
   </section>`;
 }
 
-/* ctx: { names: {user: name}, colourOf(user), nameOf(user), playoffTeams } */
+/* The week's top 3 Players at each position of the league's leaders file (2.12.7.6), each with his points and
+   his Manager, tagged Bench when not started, or Free agent. Beside the table at 1000 px and wider, under it
+   below (2.12.7.6.1). Nothing is drawn without the leaders file or the week's lists. */
+function topsHtml(recap, ctx) {
+  const file = ctx.leaders;
+  const rows = file && String(file.season) === String(recap.season) ? (file.weeks || {})[String(recap.week)] : null;
+  if (!rows) return "";
+  const cards = (file.positions || []).filter((p) => (rows[p] || []).length).map((pos) => {
+    const list = rows[pos].slice(0, 3).map((r, i) => {
+      const [kind, uid] = r.where || ["fa", null];
+      const by = kind === "fa" || !uid
+        ? `<span class="tp-tag is-fa">${/*copy:NX-1645*/"Free agent"}</span>`
+        : `<span class="who"><span class="tick" style="background:${ctx.colourOf(uid)}"></span>${managerHtml(ctx.nameOf(uid), uid)}</span>${kind === "bench" ? `<span class="tp-tag">${/*copy:NX-1646*/"Bench"}</span>` : ""}`;
+      return `<li class="tp-row" data-pid="${escapeHtml(r.pid)}" data-where="${escapeHtml(kind)}"><span class="tp-rk">${i + 1}</span>${nameHtml(r.name, pos, "nm tp-nm", r.pid)}<span class="tp-pt">${fmt(r.pts)}</span><span class="tp-by">${by}</span></li>`;
+    }).join("");
+    return `<div class="tp-card" data-pos="${escapeHtml(pos)}"><span class="pill pos-${escapeHtml(pos.toLowerCase())}">${escapeHtml(pos)}</span><ol class="tp-list">${list}</ol></div>`;
+  }).join("");
+  return `<section class="top-players" aria-labelledby="tops-title">
+    <h3 id="tops-title" class="recap-h">${/*copy:NX-1644*/`Top Players of week ${recap.week}`}</h3>
+    <div class="tp-cards">${cards}</div>
+  </section>`;
+}
+
+/* The Record and Points columns hold to the right while the weeks scroll (2.12.7.5.1): Record sits as far
+   from the right edge as the Points column is wide. */
+function pinTotals(container) {
+  const table = container.querySelector(".st");
+  const pf = table && table.querySelector("td.st-pf");
+  if (pf) table.style.setProperty("--pf-w", `${pf.getBoundingClientRect().width + 3}px`);
+}
+
+/* ctx: { names: {user: name}, colourOf(user), nameOf(user), playoffTeams, schedule, leaders } */
 export function renderRecap(container, recap, ctx) {
   if (!recap) {
     container.innerHTML = `<p class="recap-pending">${BEING_WRITTEN}</p>`;
@@ -128,5 +160,7 @@ export function renderRecap(container, recap, ctx) {
     </div>
     <div class="recap-stories">${(recap.stories || []).map((s) => storyHtml(s, c, "story", "h3")).join("")}</div>
     ${recordLineHtml(recap, c)}
-    ${tableHtml(recap, c)}`;
+    <div class="recap-table-row">${tableHtml(recap, c)}${topsHtml(recap, c)}</div>`;
+  pinTotals(container);
+  if (document.fonts) document.fonts.ready.then(() => pinTotals(container));
 }

@@ -2,8 +2,8 @@
 
 The site's data refreshes in two kinds of run, and how often each one runs depends on one of three modes.
 
-- **Hot runs** keep what changes minute to minute current: this week's live scores, the live forecast and
-  this week's game cards. A hot run writes one bundle to Cloudflare KV and never commits or deploys anything.
+- **Hot runs** keep what changes minute to minute current: this week's live scores, the live forecast,
+  this week's game cards and the points leaders. A hot run writes one bundle to Cloudflare KV and never commits or deploys anything.
 - **Cold runs** keep the durable data: rosters, moves, stats, schedule, the game log and the records. A
   cold run rebuilds everything derived from them, commits only the records, and deploys the site only when
   something changed.
@@ -86,7 +86,8 @@ the site in Live.
    scores. The stats go to the run's scratch copy of `data/`; the cold run stores them in git.
 5. **Simulate and cards:** the live week's forecast (10,000 runs) and this week's game cards, for both
    leagues.
-6. **One KV write:** one bundle holding, per league, the forecast file and this week's game cards as the
+6. **One KV write:** one bundle holding, per league, the forecast file, this week's game cards and the
+   leaders file (each position's top Players this week and this season, [leaders.md](leaders.md)) as the
    page reads them, plus each game's status and the run's time. The relay skips the write when the
    content hash (`content_hash` in `src/ffapp/hot.py`) matches the stored bundle. The hash leaves out times
    but includes the run's 5-minute slot, so an unchanged bundle is still stored once every 5 minutes. That

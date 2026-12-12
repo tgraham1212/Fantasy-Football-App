@@ -30,7 +30,7 @@ export function orderGames(games) {
 const NO_GAMES = /*copy:NX-55*/"Games for this week are not available yet.";
 
 
-const page = { snap: null, payload: null, recap: null, schedule: null, playoffWeeks: null, openGroups: new Set(), drawn: false, shown: null };
+const page = { snap: null, payload: null, recap: null, schedule: null, leaders: null, playoffWeeks: null, openGroups: new Set(), drawn: false, shown: null };
 
 /* -- the list ---------------------------------------------------------------------------------------- */
 
@@ -229,7 +229,7 @@ function drawRecap(snap, payload) {
   box.hidden = payload.kind !== "final";
   if (box.hidden) { box.innerHTML = ""; return; }
   const schedule = page.recap ? (((page.schedule || {}).seasons || {})[String(page.recap.season)] || null) : null;
-  renderRecap(box, page.recap, { ...managers(snap), playoffTeams: snap.leagueData.playoff_teams || 0, schedule });
+  renderRecap(box, page.recap, { ...managers(snap), playoffTeams: snap.leagueData.playoff_teams || 0, schedule, leaders: page.leaders });
 }
 
 function drawBracket(snap, payload) {
@@ -252,6 +252,8 @@ async function load(snap) {
     ? await fetchData(`data/${key}/recaps/week_${pad(page.payload.week)}.json`).catch(() => null) : null;
   // the opponents of the weeks to come, for the recap's season table (2.12.7.5); the recap draws without it
   page.schedule = page.recap ? await fetchData(`data/${key}/schedule.json`).catch(() => null) : null;
+  // the week's top Players beside the table (2.12.7.6); the recap draws without them
+  page.leaders = page.recap && snap.league.leaders ? await fetchData(`data/${snap.league.leaders.file}`).catch(() => null) : null;
   page.playoffWeeks = null;
   if (page.payload && page.payload.playoffs) {
     const weeks = (snap.leagueData.playoff_weeks || []).map((w) => (snap.gamesIndex.weeks || []).find((e) => e.week === w)).filter(Boolean);

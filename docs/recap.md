@@ -75,7 +75,7 @@ After changing a source, a stored path, a calculation or where the recap shows, 
 | Page | What it shows | Reads |
 |---|---|---|
 | Recap check page (`/next/_recap-check.html?league=dynasty`), not linked | Every recap of the season as text, with every finding and its score | `site/data/<league>/recaps/`, the league export |
-| Week tab at `/next/`, finished weeks (`site/next/week-recap.js`) | The recap above the games: lead and awards beside the movement chart, stories, the record line and the season table | The same files and `recap-text.js` |
+| Week tab at `/next/`, finished weeks (`site/next/week-recap.js`) | The recap above the games: lead and awards beside the movement chart, stories, the record line, and the season table with the week's top Players beside it (under it below 1000 px); the table's Record and Points columns stay in view while its weeks scroll | The same files, `recap-text.js` and the leaders file (`site/data/<league>/leaders.json`, [leaders.md](leaders.md)) |
 | Home at `/next/` (planned in `next-home`) | A link to the latest recap | `recaps/index.json` |
 
 ## Keeping This Document Current

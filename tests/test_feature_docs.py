@@ -38,7 +38,7 @@ FEATURE_DOCS = {
                  "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js",
                  "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js",
                  "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js",
-                 "site/next/list.js", "site/next/help.js"),
+                 "site/next/list.js", "site/next/help.js", "site/next/leaders.js"),
     },
     "players-hub.md": {
         "diagram": "tools/players_hub_diagram.py",
@@ -69,6 +69,10 @@ FEATURE_DOCS = {
     "roster-war.md": {
         "diagram": "tools/roster_war_diagram.py",
         "code": ("src/ffapp/roster_war.py", "tools/club_tiers_analysis.py", "tests/test_roster_war.py"),
+    },
+    "leaders.md": {
+        "diagram": "tools/leaders_diagram.py",
+        "code": ("src/ffapp/leaders.py", "site/next/leaders.js", "site/next/leaders.css", "tests/test_leaders.py", "tests/layout/test_next_leaders.py"),
     },
     "recap.md": {
         "diagram": "tools/recap_diagram.py",

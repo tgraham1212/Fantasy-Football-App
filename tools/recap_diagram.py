@@ -49,7 +49,7 @@ OUTPUTS = [
 
 FEATURES = [
     ("Recap Check Page", ["next/_recap-check.html: every", "recap of the season as text"]),
-    ("Week Tab, Finished Weeks", ["The recap above the games:", "lead, awards, movement chart,", "stories, record line, season table"]),
+    ("Week Tab, Finished Weeks", ["The recap above the games:", "lead, awards, movement chart,", "stories, record line, season table", "with the week's top Players beside it", "(from the leaders file)"]),
     ("Later: Home", ["The latest recap on Home", "(next-home)"]),
 ]
 

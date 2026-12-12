@@ -65,7 +65,7 @@ HOT = [
     ("Restore inputs", ["The latest cold run's", "build cache (ratings,", "projections, WAR...)"]),
     ("Live data", ["Current-week matchups", "and the NFL scoreboard"]),
     ("Simulate + cards", ["Live week, 10,000 runs;", "this week's game cards"]),
-    ("One KV write", ["Bundle: forecasts, cards,", "game status, time"]),
+    ("One KV write", ["Bundle: forecasts, cards,", "leaders, game status, time"]),
 ]
 COLD = [
     ("Trigger", ["15 min, button, slate", "final, or daily"]),

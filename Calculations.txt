@@ -1890,3 +1890,43 @@ Assumptions and decisions:
     and stat lines. The two agree to the Game Log's rounding (0.05) except after a late stat
     correction (5 of 16,740 games, 2026-12-07) and in games where Sleeper credited a kicker or
     defence with points and no stat line is stored (27 games).
+
+
+================================================================
+36. LEADERS
+================================================================
+Code:          src/ffapp/leaders.py (called from export_site in src/ffapp/export.py; the hot run
+               carries the file in its bundle, src/ffapp/hot.py bundle_files); drawn by
+               site/next/leaders.js (strip) and site/next/week-recap.js (recap top Players)
+Data sources:  The season's stat lines (data/stats/<season>/week_NN.json, section 2), the league's
+               scoring in force each week (section 1), the week's matchups (starters and roster
+               Players) and the rosters, the NFL scoreboard for the current week. Exported as
+               site/data/<league>/leaders.json (derived data), rebuilt every cold and hot run.
+Depends on:    1, 2
+Formula:
+  positions       the positions the league's starting slots can hold, in the order QB, RB, WR,
+                    TE, K, DEF; FLEX opens RB, WR, TE; REC_FLEX WR, TE; WRRB_FLEX RB, WR;
+                    SUPER_FLEX QB, RB, WR, TE; bench, taxi and injured reserve open none
+  points          for every stored stat line at those positions, sum(stat x scoring value) under
+                    the league's scoring that week (section 1), free agents included
+  week list       per position, the 5 highest points that week, ties (to 0.01) by full name, then
+                    Player ID
+  season list     per position, the 5 highest sums over the season's stored weeks up to the
+                    current week, same tie rule
+  where           from that week's matchups: "start" when in the starting lineup, "bench" when on
+                    a Manager's roster but not started (taxi and injured reserve too), "fa" on no
+                    roster; the season list uses the latest stored week's matchups, or the rosters
+                    when no matchup is stored yet
+  started         any game in the current week's NFL scoreboard not in state "scheduled"
+In plain English:
+  Who scored most at each position, this week and this season, by the league's own scoring.
+  Every NFL Player counts, so a free agent who outscores everyone leads the list and the strip
+  marks that Player as on no roster. Example, redraft week 13 of 2026: the five best kickers were all free
+  agents (Trey Smack 18.1 first); the best rostered kicker, Will Reichard, scored 14.7, sixth.
+Assumptions and decisions:
+  - Five a list (owner, 2026-12-12); the recap shows the top three of the week's list.
+  - Every position the league can start, kickers only where it starts one (owner, 2026-12-12).
+  - Points are worked out from the stat lines, not taken from Sleeper's matchups, so free agents
+    get points too. Checked on 2026 week 13: every rostered leader and every rostered redraft
+    kicker agree with Sleeper's matchup points exactly (2026-12-12).
+  - A stat correction changes the lists at the next run; nothing is kept from earlier runs.

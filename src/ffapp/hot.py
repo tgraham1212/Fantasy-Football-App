@@ -95,7 +95,8 @@ def game_states(store: Store, season: str, week: int) -> dict[str, str]:
 
 
 def bundle_files(site_data: Path, league_keys) -> dict[str, dict]:
-    """Per league: the forecast file, the games index and the current week's game file."""
+    """Per league: the forecast file, the games index, the current week's game file and the leaders file
+    (live-refresh 5.2.3.2)."""
     index = read_json(site_data / "index.json")
     files: dict[str, dict] = {}
     for entry in index.get("leagues") or []:
@@ -110,6 +111,9 @@ def bundle_files(site_data: Path, league_keys) -> dict[str, dict]:
             if week:
                 rel = f"{Path(games['file']).parent.as_posix()}/{week['file']}"
                 files[rel] = read_json(site_data / rel)
+        leaders = entry.get("leaders")
+        if leaders and (site_data / leaders["file"]).exists():
+            files[leaders["file"]] = read_json(site_data / leaders["file"])
     return files
 
 

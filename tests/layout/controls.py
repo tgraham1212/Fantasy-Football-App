@@ -338,6 +338,14 @@ def focus_first(selector: str):
     return act
 
 
+def on_strip(act):
+    """A leaders strip action (next-site 9.9.12), done only where the strip is drawn (1000 px and wider)."""
+    def wrapped(page, relay, ctx):
+        if page.locator(".ld-strip").count():
+            act(page, relay, ctx)
+    return wrapped
+
+
 def blur_active(page, relay, ctx):
     page.evaluate("document.activeElement && document.activeElement.blur()")
     page.wait_for_timeout(200)
@@ -857,6 +865,13 @@ CONTROLS: tuple[Control, ...] = (
             (State("closed", _bench_group), State("opened", _bench_group)), grow=("main.main", ".game-view", ".benches"), below="self",
             # a shorter page can lower the scroll: the fixed tab bar and the sticky game list then sit elsewhere on the page
             regions=(".tab-bar", "#game-list")),
+    # the leaders strip on every /next/ page at 1000 px and wider (next-site 9.9.12): the list moves inside its window;
+    # below 1000 px there is no strip, so its states do nothing there and the page must still hold still
+    Control("next leaders label", "next-home", "button.ld-label",
+            (State("turned", on_strip(click("button.ld-label"))), State("turned back", on_strip(click("button.ld-label")))), regions=(".ld-strip",), self_moves=True),
+    Control("next leaders pause", "next-home", "button.ld-pause",
+            (State("paused", on_strip(click("button.ld-pause"))), State("playing", on_strip(click("button.ld-pause")))), regions=(".ld-strip",), self_moves=True),
+    Control("next leaders list", "next-home", "div.ld-win", (State("focused", on_strip(focus_first("div.ld-win"))),), regions=(".ld-strip",)),
 )
 
 
