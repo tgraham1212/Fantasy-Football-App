@@ -15,7 +15,7 @@ Each game card SHALL show both Managers in their colours, each with points so fa
 ### Requirement: 2.12.7.5 Season table
 The recap SHALL show every Manager's points in each regular-season week played through the recap's week, shaded by that week's rank from blue for the most to red for the fewest with a won or lost mark, the opponent's name in a dashed cell for each later regular-season week, and each Manager's record and points for.
 
-**Rationale:** The heat table reads well at a glance (owner, round 2). Owner 2026-12-12: an early week's table left most of its width blank; the Season page's Week by Week (1.6.6) fills it with the opponents to come.
+**Rationale:** Owner 2026-12-12: as on Season (1.6.6).
 **Traces to:** 2.12.7; 2.13.8; 4.10.2
 **Verified by:** Test: `tests/layout/test_next_week_final.py::test_season_table`
 

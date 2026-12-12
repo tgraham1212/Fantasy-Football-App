@@ -5,7 +5,7 @@
 ### Requirement: 4.14.9.3 All Trades list
 All Trades SHALL list every trade matching the filters, each row giving the week and season, the number of trades in its tree when more than 1, and for each side the Manager, the assets got, with a position pill on each Player, and that side's Initial WAR in blue when above zero and red when below.
 
-**Rationale:** Design Pass Mockup (owner 2026-12-12): the row reads as an exchange; the result moves to the balance between the sides (4.14.9.3.6). The Initial WAR comes from the trades file (4.13.6).
+**Rationale:** Design Pass Mockup (owner 2026-12-12); the result is in 4.14.9.3.6.
 **Traces to:** 4.14.9; 4.13.6
 **Verified by:** Test: `tests/layout/test_next_history_trades.py::test_all_trades_rows`
 
@@ -20,7 +20,7 @@ All Trades SHALL list every trade matching the filters, each row giving the week
 ### Requirement: 4.14.9.5.4 Trade page header
 The trade page SHALL head a two-sided trade with each Manager's name at his own end in type of 22 px or larger, his Initial WAR as the header's largest number, his Full Chain WAR beneath it and the result in words between the sides, above a link back to All Trades that keeps the filters and sort.
 
-**Rationale:** Design Pass Mockup (owner 2026-12-12): the header reads as a scoreboard. Board R8-TradeTree; the result comes from the trades file.
+**Rationale:** Design Pass Mockup (owner 2026-12-12): the header reads as a scoreboard.
 **Traces to:** 4.14.9.5; 4.13.6
 **Verified by:** Test: `tests/layout/test_next_history_trades.py::test_trade_page`
 
