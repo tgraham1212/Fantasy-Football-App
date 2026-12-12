@@ -2362,62 +2362,62 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="20190" y="16012" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20190.7" y="16012.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20320.0" y="16025" text-anchor="middle">«requirement»</text>
-<text x="20320.0" y="16040" text-anchor="middle"><tspan class="rid">2.13.1.2</tspan><tspan class="rname" dx="6">Forecast move finding</tspan></text>
-<text class="rtext" x="20198" y="16062">A regular-season week that changes a Manager&#x27;s</text>
-<text class="rtext" x="20198" y="16076">Playoff Forecast by at least 10 points SHALL</text>
-<text class="rtext" x="20198" y="16090">produce a Forecast move finding with the</text>
-<text class="rtext" x="20198" y="16104">before and after values, the season&#x27;s lowes…</text>
-<text class="spec" x="20198" y="16123">weekly-recap</text>
-<path class="trace" d="M20320.0,16012 V281 H150.0 V268" marker-end="url(#openg)"/>
+<text x="20320.0" y="16040" text-anchor="middle"><tspan class="rid">2.11.7</tspan><tspan class="rname" dx="6">Live Projection on starter ro…</tspan></text>
+<text class="rtext" x="20198" y="16062">Each starter row of a Player in progress SHALL</text>
+<text class="rtext" x="20198" y="16076">carry his live Projection, rounded to 0.01:</text>
+<text class="rtext" x="20198" y="16090">his points so far plus the share of his game</text>
+<text class="rtext" x="20198" y="16104">left times his pregame Projection, a defenc…</text>
+<text class="spec" x="20198" y="16123">week-files</text>
+<path class="trace" d="M20320.0,16012 V5239 H1390.0 V5226" marker-end="url(#openg)"/>
 <rect class="ext" x="20500" y="16012" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20500.7" y="16012.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20630.0" y="16025" text-anchor="middle">«requirement»</text>
-<text x="20630.0" y="16040" text-anchor="middle"><tspan class="rid">2.13.1.3</tspan><tspan class="rname" dx="6">Clinched or out finding</tspan></text>
-<text class="rtext" x="20508" y="16062">A Manager whose Playoff Forecast reaches 100%</text>
-<text class="rtext" x="20508" y="16076">or 0% for the first time that season SHALL</text>
-<text class="rtext" x="20508" y="16090">produce a clinched or out finding with a score</text>
-<text class="rtext" x="20508" y="16104">of 0.3.</text>
+<text x="20630.0" y="16040" text-anchor="middle"><tspan class="rid">2.13.1.2</tspan><tspan class="rname" dx="6">Forecast move finding</tspan></text>
+<text class="rtext" x="20508" y="16062">A regular-season week that changes a Manager&#x27;s</text>
+<text class="rtext" x="20508" y="16076">Playoff Forecast by at least 10 points SHALL</text>
+<text class="rtext" x="20508" y="16090">produce a Forecast move finding with the</text>
+<text class="rtext" x="20508" y="16104">before and after values, the season&#x27;s lowes…</text>
 <text class="spec" x="20508" y="16123">weekly-recap</text>
 <path class="trace" d="M20630.0,16012 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="20810" y="16012" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="20810.7" y="16012.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="20940.0" y="16025" text-anchor="middle">«requirement»</text>
-<text x="20940.0" y="16040" text-anchor="middle"><tspan class="rid">2.13.5</tspan><tspan class="rname" dx="6">Forecast movement</tspan></text>
-<text class="rtext" x="20818" y="16062">Each regular-season recap SHALL hold every</text>
-<text class="rtext" x="20818" y="16076">Manager&#x27;s Playoff Forecast before and after</text>
-<text class="rtext" x="20818" y="16090">the week.</text>
+<text x="20940.0" y="16040" text-anchor="middle"><tspan class="rid">2.13.1.3</tspan><tspan class="rname" dx="6">Clinched or out finding</tspan></text>
+<text class="rtext" x="20818" y="16062">A Manager whose Playoff Forecast reaches 100%</text>
+<text class="rtext" x="20818" y="16076">or 0% for the first time that season SHALL</text>
+<text class="rtext" x="20818" y="16090">produce a clinched or out finding with a score</text>
+<text class="rtext" x="20818" y="16104">of 0.3.</text>
 <text class="spec" x="20818" y="16123">weekly-recap</text>
 <path class="trace" d="M20940.0,16012 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="21120" y="16012" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21120.7" y="16012.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21250.0" y="16025" text-anchor="middle">«requirement»</text>
-<text x="21250.0" y="16040" text-anchor="middle"><tspan class="rid">2.9.3</tspan><tspan class="rname" dx="6">Player in progress</tspan></text>
-<text class="rtext" x="21128" y="16062">A Player whose game is in progress SHALL use</text>
-<text class="rtext" x="21128" y="16076">his projected final, his points so far plus</text>
-<text class="rtext" x="21128" y="16090">the share left times his projection, keeping</text>
-<text class="rtext" x="21128" y="16104">the remaining share of his spread.</text>
-<text class="spec" x="21128" y="16123">win-probability-added</text>
-<path class="trace" d="M21250.0,16012 V5105 H1080.0 V5092" marker-end="url(#openg)"/>
+<text x="21250.0" y="16040" text-anchor="middle"><tspan class="rid">2.13.5</tspan><tspan class="rname" dx="6">Forecast movement</tspan></text>
+<text class="rtext" x="21128" y="16062">Each regular-season recap SHALL hold every</text>
+<text class="rtext" x="21128" y="16076">Manager&#x27;s Playoff Forecast before and after</text>
+<text class="rtext" x="21128" y="16090">the week.</text>
+<text class="spec" x="21128" y="16123">weekly-recap</text>
+<path class="trace" d="M21250.0,16012 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="21430" y="16012" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21430.7" y="16012.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21560.0" y="16025" text-anchor="middle">«requirement»</text>
-<text x="21560.0" y="16040" text-anchor="middle"><tspan class="rid">2.9.3.1</tspan><tspan class="rname" dx="6">Defence in progress</tspan></text>
-<text class="rtext" x="21438" y="16062">A defence whose game is in progress SHALL use,</text>
-<text class="rtext" x="21438" y="16076">as its score, its points so far plus the share</text>
-<text class="rtext" x="21438" y="16090">left times its projection less the points-</text>
-<text class="rtext" x="21438" y="16104">allowed credit of 1.1.12.5.2.</text>
+<text x="21560.0" y="16040" text-anchor="middle"><tspan class="rid">2.9.3</tspan><tspan class="rname" dx="6">Player in progress</tspan></text>
+<text class="rtext" x="21438" y="16062">A Player whose game is in progress SHALL use</text>
+<text class="rtext" x="21438" y="16076">his projected final, his points so far plus</text>
+<text class="rtext" x="21438" y="16090">the share left times his projection, keeping</text>
+<text class="rtext" x="21438" y="16104">the remaining share of his spread.</text>
 <text class="spec" x="21438" y="16123">win-probability-added</text>
-<path class="trace" d="M21560.0,16012 V5378 H1390.0 V5360" marker-end="url(#openg)"/>
+<path class="trace" d="M21560.0,16012 V5110 H1080.0 V5092" marker-end="url(#openg)"/>
 <rect class="ext" x="21740" y="16012" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="21740.7" y="16012.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="21870.0" y="16025" text-anchor="middle">«requirement»</text>
-<text x="21870.0" y="16040" text-anchor="middle"><tspan class="rid">2.11.7</tspan><tspan class="rname" dx="6">Live Projection on starter ro…</tspan></text>
-<text class="rtext" x="21748" y="16062">Each starter row of a Player in progress SHALL</text>
-<text class="rtext" x="21748" y="16076">carry his live Projection, rounded to 0.01:</text>
-<text class="rtext" x="21748" y="16090">his points so far plus the share of his game</text>
-<text class="rtext" x="21748" y="16104">left times his pregame Projection, a defenc…</text>
-<text class="spec" x="21748" y="16123">week-files · proposed</text>
-<path class="trace" d="M21870.0,16012 V5234 H1390.0 V5226" marker-end="url(#openg)"/>
+<text x="21870.0" y="16040" text-anchor="middle"><tspan class="rid">2.9.3.1</tspan><tspan class="rname" dx="6">Defence in progress</tspan></text>
+<text class="rtext" x="21748" y="16062">A defence whose game is in progress SHALL use,</text>
+<text class="rtext" x="21748" y="16076">as its score, its points so far plus the share</text>
+<text class="rtext" x="21748" y="16090">left times its projection less the points-</text>
+<text class="rtext" x="21748" y="16104">allowed credit of 1.1.12.5.2.</text>
+<text class="spec" x="21748" y="16123">win-probability-added</text>
+<path class="trace" d="M21870.0,16012 V5368 H1390.0 V5360" marker-end="url(#openg)"/>
 <path class="derive" d="M40,16230 H86" marker-end="url(#open)"/><text class="lg" x="96" y="16234">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,16230 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="16234">«trace»: extra parent</text>
 <path class="verify" d="M680,16230 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="16234">«verify»: test, inspection or analysis</text>
