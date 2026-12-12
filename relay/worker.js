@@ -35,6 +35,7 @@ export const COOLDOWN_MINUTES = 5; // between button presses
 export const EVERY_MINUTES = 15; // hot runs in Quiet; cold runs in Quiet and Live
 export const STALE_HOURS = 6; // a game not seen final this long after kickoff counts as final
 export const SLATE_HOURS = 8; // a slate that kicked off longer ago than this no longer gets its run
+export const STUCK_MINUTES = 20; // a hot run still queued or running this long after it was created is stuck (its job stops at 10)
 export const WRITE_CAP = 950; // hot bundle writes per UTC day (the free plan allows 1,000 KV writes)
 export const BUNDLE_TTL_DAYS = 7;
 const API = "https://api.github.com";
@@ -86,6 +87,10 @@ async function recentRuns(gh, env, workflow) {
 }
 
 const anyActive = (runs) => runs.some((r) => ACTIVE.has(r.status));
+/* Hot runs only: a run GitHub left queued or running past STUCK_MINUTES no longer counts, so one stuck
+   run cannot hold every later hot run back (run 4183 did, 2026-12-07 to 2026-12-12). */
+const hotActive = (runs, nowMs) =>
+  runs.some((r) => ACTIVE.has(r.status) && nowMs - (Date.parse(r.created_at) || nowMs) < STUCK_MINUTES * MINUTE);
 const lastCreated = (runs) => runs.reduce((ms, r) => Math.max(ms, Date.parse(r.created_at) || 0), 0);
 
 async function dispatch(gh, env, workflow, inputs) {
@@ -153,7 +158,7 @@ export async function tick(env, fetchImpl, nowMs) {
   const gh = github(env, fetchImpl);
 
   const hotRuns = await recentRuns(gh, env, hotWorkflow(env));
-  const hotBusy = anyActive(hotRuns) || nowMs - memory.hot < MINUTE;
+  const hotBusy = hotActive(hotRuns, nowMs) || nowMs - memory.hot < MINUTE;
   const capped = meta && meta.day === utcDay(nowMs) && meta.n >= WRITE_CAP;
   const hotDue = m === "live" || nowMs - Math.max(lastCreated(hotRuns), memory.hot) >= EVERY_MINUTES * MINUTE;
   if (capped) did.push("hot capped");
@@ -201,7 +206,7 @@ export async function buttonStatus(env, fetchImpl, nowMs, includeMemory = true) 
   if (left > 0) return { ...out, minutes: Math.ceil(left / MINUTE), reason: "cooldown" };
   const gh = github(env, fetchImpl);
   const runs = await recentRuns(gh, env, m === "offseason" ? coldWorkflow(env) : hotWorkflow(env));
-  if (anyActive(runs)) return { ...out, minutes: 1, reason: "running" };
+  if (m === "offseason" ? anyActive(runs) : hotActive(runs, nowMs)) return { ...out, minutes: 1, reason: "running" };
   return { ...out, available: true };
 }
 

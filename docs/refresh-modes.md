@@ -74,7 +74,9 @@ the site in Live.
 ## One Hot Run
 
 1. **Clock:** each minute, the Worker works out the mode and whether a hot run is due.
-2. **Already running?** If a hot run is queued or in progress, it skips this minute. Otherwise it starts
+2. **Already running?** If a hot run is queued or in progress, it skips this minute. A run still queued or
+   in progress 20 minutes after it was created counts as stuck and is passed over (`STUCK_MINUTES` in
+   `relay/worker.js`; a hot job stops itself at 10 minutes). Otherwise it starts
    `hot.yml`.
 3. **Restore inputs:** the job checks out `main` and restores the latest cold run's build cache: ratings,
    replacement levels, WAR, future-week projections and the exported site. If the cache is missing, it
@@ -212,6 +214,7 @@ builds it, after fetching new data.
 | Failure | What happens |
 |---|---|
 | The Worker's clock stops | GitHub's own daily schedule still starts the 11:00 UTC cold run, so the site is never more than a day old |
+| A hot run sticks in GitHub's queue | After 20 minutes the Worker passes it over and starts the next hot run |
 | A hot run fails | The previous bundle stays. The next minute's clock starts another hot run |
 | Sleeper's stats cannot be read in a hot run | The run carries on with the stats the last cold run stored and notes it in its log; scores and Forecasts are not affected, stat lines are up to 15 minutes old |
 | A cold run fails | Nothing is committed or deployed. The previous site and build cache stay; the next cold run tries again |

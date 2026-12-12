@@ -55,6 +55,10 @@ def test_live_cadence(results):
     check(results, "live: no second hot run while one is queued or running, and none twice in a minute")
 
 
+def test_stuck_hot_run_is_passed_over(results):
+    check(results, "live: a hot run stuck queued for 20 minutes or more no longer holds the next one back")
+
+
 def test_quiet_cadence(results):
     check(results, "quiet: hot and cold runs every 15 minutes")
 

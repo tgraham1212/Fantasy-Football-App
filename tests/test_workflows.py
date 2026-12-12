@@ -25,7 +25,7 @@ def text(step):
 def test_hot_run_never_commits_pushes_or_deploys():
     wf = load("hot.yml")
     assert wf["permissions"] == {"contents": "read"}
-    assert wf["concurrency"]["group"] == "hot"
+    assert wf["concurrency"]["group"] == "hot-run"  # its own group, apart from the cold run and the deploy
     for step in steps("hot.yml", "hot"):
         body = text(step)
         assert "git commit" not in body and "git push" not in body and "pages" not in body, step

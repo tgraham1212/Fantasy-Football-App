@@ -76,6 +76,17 @@ In Live, a hot run SHALL start each minute when none is queued or running, and a
 - **WHEN** a hot run finishes 70 seconds after it started during Live
 - **THEN** the next minute's clock starts another hot run
 
+### Requirement: 5.1.3.1 Stuck hot run
+A hot run still queued or running 20 minutes after it was created SHALL count as finished when the Worker decides whether to start the next hot run.
+
+**Rationale:** Run 4183 stayed queued on GitHub from 2026-12-07 to 2026-12-12 and held back every hot run; a hot job stops itself at 10 minutes.
+**Traces to:** 5.1.3
+**Verified by:** Test: `tests/test_relay.py::test_stuck_hot_run_is_passed_over`
+
+#### Scenario: Run queued for five days
+- **WHEN** the newest hot run has been queued for 20 minutes or more during Live
+- **THEN** the next minute's clock starts another hot run
+
 ### Requirement: 5.1.4 Quiet cadence
 In Quiet, hot and cold runs SHALL each start every 15 minutes.
 

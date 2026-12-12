@@ -10,9 +10,10 @@ on:
 permissions:
   contents: read
 
-# Its own group: never waits behind a cold run or a code deploy.
+# Its own group: never waits behind a cold run or a code deploy. Renamed from "hot" on 2026-12-12,
+# when run 4183 sat queued in that group for five days and could not be cancelled.
 concurrency:
-  group: hot
+  group: hot-run
   cancel-in-progress: false
 
 jobs:

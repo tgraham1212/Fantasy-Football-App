@@ -110,6 +110,14 @@ test("live: no second hot run while one is queued or running, and none twice in 
   assert.deepEqual(idle.dispatched(), ["hot.yml"]);
 });
 
+test("live: a hot run stuck queued for 20 minutes or more no longer holds the next one back", async () => {
+  const waiting = fakeGitHub({ hot: [run(19, "queued")], cold: [run(3)] });
+  assert.deepEqual(await tick(env(), waiting.fetchImpl, NOW), ["mode live"]);
+  const stuck = fakeGitHub({ hot: [run(20, "queued"), run(36)], cold: [run(3)] });
+  assert.deepEqual(await tick(env(), stuck.fetchImpl, NOW), ["mode live", "hot"]);
+  assert.deepEqual(stuck.dispatched(), ["hot.yml"]);
+});
+
 test("quiet: hot and cold runs every 15 minutes", async () => {
   const before = kick(EARLY) - 120 * MIN;
   const recent = fakeGitHub({ hot: [{ created_at: new Date(before - 10 * MIN).toISOString(), status: "completed" }], cold: [{ created_at: new Date(before - 10 * MIN).toISOString(), status: "completed" }] });
@@ -128,11 +136,12 @@ test("off-season: the clock starts nothing", async () => {
 test("a final slate starts one cold run in slate mode, once", async () => {
   const at = kick(LATE) + 20 * MIN;
   const kv = fakeKV({ schedule: JSON.stringify(SUMMARY), live: bundleEntry({ "2026-11-NYJ@NE": "f", "2026-11-KC@BUF": "f", "2026-11-SF@SEA": "i" }) });
-  const gh = fakeGitHub({ hot: [run(0, "in_progress")], cold: [{ created_at: new Date(at - 5 * MIN).toISOString(), status: "in_progress" }] });
+  const hotNow = (ms) => ({ created_at: new Date(ms).toISOString(), status: "in_progress" }); // started this minute, so not stuck
+  const gh = fakeGitHub({ hot: [hotNow(at)], cold: [{ created_at: new Date(at - 5 * MIN).toISOString(), status: "in_progress" }] });
   assert.deepEqual(await tick(env(kv), gh.fetchImpl, at), ["mode live", `cold slate ${EARLY}`]);
   assert.deepEqual(JSON.parse(kv.store.get("slates").value), [EARLY]);
   resetMemory();
-  const later = fakeGitHub({ hot: [run(0, "in_progress")], cold: [{ created_at: new Date(at).toISOString(), status: "in_progress" }] });
+  const later = fakeGitHub({ hot: [hotNow(at + 2 * MIN)], cold: [{ created_at: new Date(at).toISOString(), status: "in_progress" }] });
   assert.deepEqual(await tick(env(kv), later.fetchImpl, at + 2 * MIN), ["mode live"]);
 });
 
