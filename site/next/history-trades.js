@@ -56,10 +56,42 @@ export function chipHtml(n) {
   return `<span class="tx-chip is-${escapeHtml(n.result || "even")}">${escapeHtml(word)} ${signed(n.initial)}</span>`;
 }
 
+/* The result between a two-sided trade's Managers (4.14.9.3.6, 4.14.9.5.4.1): who won and by how much, over
+   a bar that fills from its centre toward the winner in his colour, full at a margin of FULL_MARGIN WAR. */
+export const FULL_MARGIN = 8;
+export function balanceHtml(sides, ctx) {
+  const k = sides.findIndex((n) => n.result === "won");
+  const win = k < 0 ? null : sides[k];
+  const margin = win ? Math.abs(win.margin ?? 0) : 0;
+  const share = Math.min(1, margin / FULL_MARGIN);
+  const words = win ? TR.wonBy(ctx.nameOf(win.uid), margin.toFixed(2)) : TR.even;
+  const fill = win ? `<i class="tb-fill" style="background:${ctx.colourOf(win.uid)};width:${(share * 50).toFixed(2)}%;${k === 0 ? "right" : "left"}:50%"></i>` : "";
+  return `<span class="tb-words">${escapeHtml(words)}</span><span class="tb-bar" aria-hidden="true" data-share="${share.toFixed(3)}" data-to="${win ? escapeHtml(win.uid) : ""}">${fill}<i class="tb-axis"></i></span>`;
+}
+
+/* One asset on its own line in an exchange row: a position pill, then the name (4.14.9.3). */
+function assetLineHtml(a) {
+  const pill = a.kind === "player" ? `<span class="pill pos-${escapeHtml(String(a.pos || "").toLowerCase())}">${escapeHtml(a.pos || "")}</span>` : `<span class="pill pos-pick">${escapeHtml(TR.pick)}</span>`;
+  return `<span class="tl-line">${pill}${rowAssetHtml(a)}</span>`;
+}
+
+/* A two-sided trade as an exchange: a Manager at each end with what he got, the result between (4.14.9.3.6). */
+function pairRowHtml(T, t, ctx, sides, size) {
+  const end = (n, k) => {
+    const got = n.assets.map(assetLineHtml);
+    if (n.faab) got.push(`<span class="tl-line"><span class="pill pos-pick">$</span><span class="tl-asset">${escapeHtml(TR.faab(n.faab))}</span></span>`);
+    return `<span class="tl-side is-end is-${k}" data-uid="${escapeHtml(n.uid)}"><span class="tl-endtop">${whoHtml(ctx, n.uid, "tl-who", false)}<strong class="tl-war ${tone(n.initial)}"><span class="visually-hidden">${escapeHtml(TR.sorts.initial)} </span>${signed(n.initial)}</strong></span><span class="tl-got">${got.join("")}</span></span>`;
+  };
+  return `<li class="tl-row is-pair" data-tx="${escapeHtml(t.tx)}"><a class="tl-link" href="${ctx.tradeHref(t.tx, ctx.tf.mgr ? { side: ctx.tf.mgr } : {})}" data-hx-nav>
+    <span class="tl-top"><span class="tl-when">${escapeHtml(whenOf(t))}</span>${size > 1 ? `<span class="tl-tree">${escapeHtml(TR.inTree(size))}</span>` : ""}</span>
+    ${end(sides[0], "a")}<span class="tl-mid">${balanceHtml(sides, ctx)}</span>${end(sides[1], "b")}</a></li>`;
+}
+
 function rowHtml(T, t, ctx) {
   const sides = sidesOf(T, t);
   const size = Math.max(...sides.map((n) => n.tree_size || 1));
-  const side = (n) => {
+  if (sides.length === 2) return pairRowHtml(T, t, ctx, sides, size);
+  const side = (n) => {                                      /* three or more sides stack, each with a chip (4.14.9.3.7) */
     const got = n.assets.map(rowAssetHtml);
     if (n.faab) got.push(`<span class="tl-asset">${escapeHtml(TR.faab(n.faab))}</span>`);
     return `<span class="tl-side" data-uid="${escapeHtml(n.uid)}">${whoHtml(ctx, n.uid, "tl-who", false)}<span class="tl-got">${got.join('<span class="tl-sep">, </span>')}</span>${chipHtml(n)}</span>`;

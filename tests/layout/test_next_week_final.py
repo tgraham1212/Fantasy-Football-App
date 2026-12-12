@@ -161,6 +161,26 @@ def test_season_table(open_page):
     assert cell.get_attribute("data-rank") == str(last_week["rank"]) and cell.get_attribute("data-result") == last_week["result"]
     ranks = {c.get_attribute("data-rank"): c.get_attribute("class") for c in page.locator("#week-recap td.st-cell").all()}
     assert "heat-b3" in ranks["1"] and "heat-w3" in ranks[str(len(recap["season_table"]))], "blue for the most, red for the fewest"
+    # each regular-season week still to play is a dashed cell naming the opponent, from schedule.json (1.6.6)
+    entry = json.loads((SITE_DATA / LEAGUE / "schedule.json").read_text(encoding="utf-8"))["seasons"][str(recap["season"])]
+    names = {str(t["user_id"]): t["display_name"] for t in json.loads((SITE_DATA / f"{LEAGUE}.json").read_text(encoding="utf-8"))["teams"]}
+    for week, wide in ((RECAP_WEEK, page), (3, open_week(open_page, 1280, 3))):
+        later = [w for w in entry["weeks"] if w > week]
+        assert later, "the fixture season has weeks after this one"
+        for row in entry["ranks"][:3]:
+            cells = wide.locator(f"#week-recap .st tr[data-user='{row['user']}']")
+            assert cells.locator("td.st-cell").count() == week
+            ahead = cells.locator("td.st-up")
+            assert ahead.count() == len(later)
+            opp = {c["week"]: c["opp"] for c in row["cells"]}
+            assert [a.get_attribute("title") for a in ahead.locator(".st-opp").all()] == [names[str(opp[w])] for w in later]
+            assert ahead.first.evaluate("e => getComputedStyle(e).borderTopStyle") == "dashed"
+        heads = wide.eval_on_selector_all("#week-recap .st tr:first-child th", "els => els.map((e) => e.textContent.trim())")
+        assert heads[1:-2] == [f"W{w}" for w in entry["weeks"]] and heads[-2:] == ["Record", "Points"]
+        assert wide.evaluate("(() => { const s = document.querySelector('.st-scroll'); return s.scrollWidth <= s.clientWidth + 1; })()"), "Record and Points stay in view at 1280 px"
+    playoff = open_week(open_page, 1280, PLAYOFF_WEEK)
+    if playoff.locator("#week-recap .st").count():
+        assert playoff.locator("#week-recap td.st-up").count() == 0
     phone = open_week(open_page, 360, RECAP_WEEK)
     assert phone.evaluate("document.documentElement.scrollWidth") <= 360, "the page itself never scrolls sideways"
     assert phone.evaluate("(() => { const s = document.querySelector('.st-scroll'); return s.scrollWidth > s.clientWidth; })()")
@@ -227,3 +247,14 @@ def test_second_bracket(open_page):
     heading = "Toilet bowl" if league_file().get("toilet_bowl") or week.get("toilet_bowl") else "Consolation"
     assert second.locator("h3").inner_text() == heading
     assert "99.5" in second.inner_text() and "88.0" in second.inner_text()
+
+
+def test_season_table_without_the_schedule_file(open_page):
+    """2.12.7.5 (design, decision 7): when schedule.json cannot be read the recap still draws, with the played
+    weeks only."""
+    page = open_week(open_page, 1280, 3)
+    page.route("**/schedule.json*", lambda route: route.abort())
+    page.reload()
+    page.wait_for_selector("#week-recap .st td.st-cell")
+    assert page.locator("#week-recap .st tr[data-user]").first.locator("td.st-cell").count() == 3
+    assert page.locator("#week-recap td.st-up").count() == 0

@@ -10,7 +10,7 @@ import { escapeHtml } from "./week-util.js?v=__BUILD__";
 import { nameHtml } from "./names.js?v=__BUILD__";
 import { TR, ordinal } from "./history-trades-text.js?v=__BUILD__";
 import { whoHtml } from "./history-overview.js?v=__BUILD__";
-import { signed, tone, chipHtml, hasTrees, sidesOf } from "./history-trades.js?v=__BUILD__";
+import { signed, tone, chipHtml, hasTrees, sidesOf, balanceHtml } from "./history-trades.js?v=__BUILD__";
 
 /* The desktop tree's fixed sizes (board R8-TradeTree), so a line's ends come from the data alone. */
 export const TREE = { cw: 300, gap: 100, head: 52, row: 48, vgap: 28, top: 8, lane: 14 };
@@ -45,15 +45,25 @@ function assetRowHtml(a, short = false) {
 
 /* -- header (4.14.9.5, 4.14.9.5.4) ------------------------------------------------------------------------------ */
 
+/* Two sides read as a scoreboard: each Manager at his end with his Initial WAR as the largest number and
+   Full Chain WAR beneath, the result and its balance bar between (4.14.9.5.4, 4.14.9.5.4.1). Three or more
+   sides keep a chip each (4.14.9.5.4.2). */
 function headerHtml(T, t, ctx) {
   const trees = hasTrees(T);
-  const sides = sidesOf(T, t).map((n) => `<div class="tp-side" data-uid="${escapeHtml(n.uid)}">${whoHtml(ctx, n.uid, "tp-who", false)}
-      <span class="tp-chips">${chipHtml(n)}${trees && n.chain != null ? `<span class="tx-chip is-chain ${tone(n.chain)}">${escapeHtml(TR.fullChain(signed(n.chain)))}</span>` : ""}</span></div>`).join("");
+  const nodes = sidesOf(T, t);
+  const end = (n, k) => `<div class="tp-side is-end is-${k}" data-uid="${escapeHtml(n.uid)}">${whoHtml(ctx, n.uid, "tp-who", false)}
+      <strong class="tp-war ${tone(n.initial)}">${signed(n.initial)}</strong><span class="tp-lab">${escapeHtml(TR.sorts.initial)}</span>
+      ${trees && n.chain != null ? `<span class="tp-chain"><b class="${tone(n.chain)}">${signed(n.chain)}</b> ${escapeHtml(TR.sorts.chain)}</span>` : ""}</div>`;
+  const chips = (n) => `<div class="tp-side" data-uid="${escapeHtml(n.uid)}">${whoHtml(ctx, n.uid, "tp-who", false)}
+      <span class="tp-chips">${chipHtml(n)}${trees && n.chain != null ? `<span class="tx-chip is-chain ${tone(n.chain)}">${escapeHtml(TR.fullChain(signed(n.chain)))}</span>` : ""}</span></div>`;
+  const board = nodes.length === 2
+    ? `<div class="tp-board">${end(nodes[0], "a")}<div class="tp-mid">${balanceHtml(nodes, ctx)}</div>${end(nodes[1], "b")}</div>`
+    : `<div class="tp-sides">${nodes.map(chips).join("")}</div>`;
   const views = trees ? `<div class="rb-seg tp-views" role="group" aria-label="${escapeHtml(TR.viewLabel)}">${[["trade", TR.viewTrade], ["tree", TR.viewTree]].map(([v, text]) =>
     `<button type="button" data-tview="${v}" aria-pressed="${ctx.view === v}">${escapeHtml(text)}</button>`).join("")}</div>` : "";
   return `<a class="hx-link tp-back" href="${ctx.listHref()}" data-hx-nav><span aria-hidden="true">‹</span> ${escapeHtml(TR.back)}</a>
-    <div class="tp-head"><div><h2 class="tp-when" id="tp-title" tabindex="-1">${escapeHtml(TR.when(t.week, t.season))}</h2><div class="tp-sides">${sides}</div></div>
-      <a class="hx-link tx-scored" href="${ctx.scoredHref}">${escapeHtml(TR.scoredLink)}</a></div>${views ? `<div class="tp-switch">${views}</div>` : ""}`;
+    <div class="tp-head"><h2 class="tp-when" id="tp-title" tabindex="-1">${escapeHtml(TR.when(t.week, t.season))}</h2>
+      <a class="hx-link tx-scored" href="${ctx.scoredHref}">${escapeHtml(TR.scoredLink)}</a></div>${board}${views ? `<div class="tp-switch">${views}</div>` : ""}`;
 }
 
 /* -- Trade view (4.14.9.5.1) ------------------------------------------------------------------------------------ */
@@ -90,6 +100,16 @@ function nodeHeadHtml(T, n, ctx, root) {
   const chain = root && n.chain != null ? `, ${escapeHtml(TR.chain)} <b class="${tone(n.chain)}">${signed(n.chain)}</b>` : "";
   return `<span class="tn-head"><strong class="tn-title">${escapeHtml(`${whenOf(T, n)}, ${TR.withName(partners)}`)}</strong>
     <span class="tn-totals">${escapeHtml(TR.initial)} <b class="${tone(n.initial)}">${signed(n.initial)}</b>${chain}${isOpen(n) ? `, ${escapeHtml(TR.stillOpen)}` : ""}</span></span>`;
+}
+
+/* A desktop card's head: who the trade was with and when, and its Initial WAR as the card's largest number
+   (4.14.9.5.3.8). The first card adds its Full Chain WAR to the date line. */
+function deskHeadHtml(T, n, ctx, root) {
+  const partners = partnersOf(T, n).map((u) => ctx.nameOf(u)).join(" & ");
+  const chain = root && n.chain != null ? `, ${escapeHtml(TR.chain)} <b class="${tone(n.chain)}">${signed(n.chain)}</b>` : "";
+  return `<span class="tn-head is-desk"><span class="tn-headtxt"><strong class="tn-title">${escapeHtml(TR.withName(partners))}</strong>
+    <span class="tn-totals">${escapeHtml(whenOf(T, n))}${chain}${isOpen(n) ? `, ${escapeHtml(TR.stillOpen)}` : ""}</span></span>
+    <strong class="tn-war ${tone(n.initial)}"><span class="visually-hidden">${escapeHtml(TR.initial)} </span>${signed(n.initial)}</strong></span>`;
 }
 
 /* -- desktop tree (4.14.9.5.3.1, 4.14.9.5.3.2; design.md, decision 6) ------------------------------------------- */
@@ -168,14 +188,18 @@ export function treeLayout(T, root) {
 function desktopTreeHtml(T, root, ctx) {
   const L = treeLayout(T, root);
   const lines = L.edges.map((e) => `<path data-line="${escapeHtml(e.from)}" data-to="${escapeHtml(e.to)}" d="${e.d}"/>`).join("");
-  const steps = [...new Set(Object.values(L.box).map((b) => b.gen))].sort((a, b) => a - b)
-    .map((g) => `<span class="tt-step" style="left:${g * (TREE.cw + TREE.gap)}px">${escapeHtml(g === 0 ? TR.theTrade : TR.thenTradedOn)}</span>`).join("");
+  let run = 0;                                               /* Initial WAR of this column and every one before it (4.14.9.5.3.9) */
+  const steps = [...new Set(Object.values(L.box).map((b) => b.gen))].sort((a, b) => a - b).map((g) => {
+    run += treeOf(root).filter((it) => it.gen === g && L.box[it.id]).reduce((sum, it) => sum + (T.nodes[it.id].initial || 0), 0);
+    return `<span class="tt-step" data-step="${g}" style="left:${g * (TREE.cw + TREE.gap)}px;width:${TREE.cw}px"><span>${escapeHtml(g === 0 ? TR.theTrade : TR.thenTradedOn)}</span>
+      <span class="tt-run">${escapeHtml(TR.runningTotal)} <b class="${tone(run)}">${signed(run)}</b></span></span>`;
+  }).join("");
   const cards = treeOf(root).filter((it) => L.box[it.id]).map((it) => {
     const n = T.nodes[it.id];
     const b = L.box[it.id];
     const first = it.id === root.id;
-    return `<div class="tn-card${first ? " is-root" : ""}" data-node="${escapeHtml(n.id)}" style="left:${b.x}px;top:${b.y}px;width:${TREE.cw}px;height:${b.h}px;--mc:${ctx.colourOf(root.uid)}">
-      ${first ? nodeHeadHtml(T, n, ctx, true) : `<a class="tn-open" href="${ctx.tradeHref(n.tx, { view: "tree", side: n.uid })}" data-hx-nav>${nodeHeadHtml(T, n, ctx, false)}</a>`}
+    return `<div class="tn-card${first ? " is-root" : ""}" data-node="${escapeHtml(n.id)}" style="left:${b.x}px;top:${b.y}px;width:${TREE.cw}px;height:${b.h}px;--mc:${ctx.colourOf(root.uid)};--pc:${ctx.colourOf(partnersOf(T, n)[0])}">
+      ${first ? deskHeadHtml(T, n, ctx, true) : `<a class="tn-open" href="${ctx.tradeHref(n.tx, { view: "tree", side: n.uid })}" data-hx-nav>${deskHeadHtml(T, n, ctx, false)}</a>`}
       ${n.assets.map((a, ai) => `<span class="tn-row" data-asset="${ai}">${assetRowHtml(a, true)}</span>`).join("")}</div>`;
   }).join("");
   return `<div class="tt-desk" tabindex="0" role="group" aria-label="${escapeHtml(TR.treeScroll)}"><div class="tt-canvas" style="width:${L.width}px;height:${L.height + 28}px">

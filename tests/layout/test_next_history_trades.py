@@ -114,8 +114,9 @@ def test_longest_tree(open_page):
 # -- All Trades ------------------------------------------------------------------------------------------------------
 
 def test_all_trades_rows(open_page):
-    """4.14.9.3, 4.14.9.3.5: week and season, the tree count, each side's Manager, assets and result chip; a used
-    pick reads as a pick; a three-team trade shows three sides."""
+    """4.14.9.3, 4.14.9.3.5, 4.14.9.3.7: week and season, the tree count, each side's Manager, assets with position
+    pills and Initial WAR in blue or red; a used pick reads as a pick; a three-team trade stacks three sides, each
+    with a chip, and has no bar."""
     page = open_trades(open_page, "&season=2022&all=1")
     row = page.locator(f"#tx-all .tl-row[data-tx='{GIBBS}']")
     text = row.inner_text()
@@ -123,13 +124,66 @@ def test_all_trades_rows(open_page):
     gix, cory = side(GIBBS, "Gixxersean1"), side(GIBBS, "corygraham12")
     mine = row.locator(f".tl-side[data-uid='{gix['uid']}']")
     assert shown("Gixxersean1") in mine.inner_text() and "2023 1st (Jahmyr Gibbs)" in mine.inner_text()
-    assert mine.locator(".tx-chip").inner_text() == f"Won {signed(gix['initial'])}"
+    assert mine.locator(".tl-war").inner_text().endswith(signed(gix["initial"]))
+    assert ("is-up" in mine.locator(".tl-war").get_attribute("class")) == (gix["initial"] > 0.005)
+    up, down = (page.evaluate(f"getComputedStyle(document.querySelector('#tx-all .tl-war.{c}')).color") for c in ("is-up", "is-down"))
+    assert up != down                                      # blue above zero, red below
     theirs = row.locator(f".tl-side[data-uid='{cory['uid']}']")
-    assert "Austin Ekeler" in theirs.inner_text() and theirs.locator(".tx-chip").inner_text() == f"Lost {signed(cory['initial'])}"
+    assert "Austin Ekeler" in theirs.inner_text() and theirs.locator(".tl-war").inner_text().endswith(signed(cory["initial"]))
+    assert theirs.locator(".tl-line", has_text="Austin Ekeler").locator(".pill").inner_text() == "RB"
+    assert row.locator(".tx-chip").count() == 0 and row.locator(".tb-bar").count() == 1
     three = next(t for t in trades()["trades"] if t["date"] == THREE_TEAM_DATE and len(t["sides"]) == 3)
-    assert page.locator(f"#tx-all .tl-row[data-tx='{three['tx']}'] .tl-side").count() == 3
+    stacked = page.locator(f"#tx-all .tl-row[data-tx='{three['tx']}']")
+    assert stacked.locator(".tl-side").count() == 3 and stacked.locator(".tl-side .tx-chip").count() == 3
+    assert stacked.locator(".tb-bar").count() == 0
+    tops = stacked.locator(".tl-side").evaluate_all("els => els.map((e) => e.getBoundingClientRect().top)")
+    assert tops == sorted(tops) and len(set(tops)) == 3    # one under another
     single = next(t for t in trades()["trades"] if t["season"] == "2022" and max(trades()["nodes"][s]["tree_size"] for s in t["sides"]) == 1)
     assert page.locator(f"#tx-all .tl-row[data-tx='{single['tx']}'] .tl-tree").count() == 0
+
+
+def _bar(row) -> dict:
+    """The balance bar's fill as a share of the half it fills, the side it fills toward, and its colour."""
+    return row.locator(".tb-bar").evaluate("""(bar) => {
+      const b = bar.getBoundingClientRect(), f = bar.querySelector('.tb-fill');
+      if (!f) return { share: 0, toward: null, colour: null };
+      const r = f.getBoundingClientRect(), mid = b.left + b.width / 2;
+      return { share: r.width / (b.width / 2), toward: r.right <= mid + 1 ? 'left' : 'right', touches: Math.min(Math.abs(r.right - mid), Math.abs(r.left - mid)), colour: getComputedStyle(f).backgroundColor };
+    }""")
+
+
+@pytest.mark.parametrize("width", [PHONE, WIDE])
+def test_trade_balance(open_page, width):
+    """4.14.9.3.6: between a two-sided trade's Managers, who won and by how much over a bar that fills from its
+    centre toward the winner, in his colour, in proportion to the margin and full at 8 WAR; an even trade reads
+    Even with an empty bar; below 700 px the words and bar sit above the two stacked sides."""
+    T = trades()
+    pairs = [t for t in T["trades"] if len(t["sides"]) == 2]
+    won = lambda t: next((T["nodes"][s] for s in t["sides"] if T["nodes"][s]["result"] == "won"), None)   # noqa: E731
+    narrow = next(t for t in pairs if won(t) and 1 <= abs(won(t)["margin"]) <= 4)
+    even = next(t for t in pairs if not won(t))
+    page = open_trades(open_page, "&all=1", width)
+    row = page.locator(f"#tx-all .tl-row[data-tx='{narrow['tx']}']")
+    w = won(narrow)
+    name = T["managers"][w["uid"]]["name"]
+    assert row.locator(".tb-words").inner_text() == f"{name} won by {abs(w['margin']):.2f}"
+    bar = _bar(row)
+    assert abs(bar["share"] - abs(w["margin"]) / 8) <= 0.02 and bar["touches"] <= 1
+    ends = {k: row.locator(f".tl-side.is-{k}").get_attribute("data-uid") for k in ("a", "b")}
+    assert bar["toward"] == ("left" if ends["a"] == w["uid"] else "right")
+    tick = row.locator(f".tl-side[data-uid='{w['uid']}'] .hx-tick").evaluate("e => getComputedStyle(e).backgroundColor")
+    assert bar["colour"] == tick                           # the winner's colour
+    quiet = page.locator(f"#tx-all .tl-row[data-tx='{even['tx']}']")
+    assert quiet.locator(".tb-words").inner_text() == "Even" and quiet.locator(".tb-fill").count() == 0
+    box = lambda sel: row.locator(sel).bounding_box()      # noqa: E731
+    a, mid, b = box(".tl-side.is-a"), box(".tl-mid"), box(".tl-side.is-b")
+    if width < 700:
+        assert mid["y"] + mid["height"] <= a["y"] + 1 and a["y"] + a["height"] <= b["y"] + 1
+    else:
+        assert a["x"] + a["width"] <= mid["x"] + 1 and mid["x"] + mid["width"] <= b["x"] + 1
+    big = next((t for t in pairs if won(t) and abs(won(t)["margin"]) >= 8), None)
+    if big:
+        assert abs(_bar(page.locator(f"#tx-all .tl-row[data-tx='{big['tx']}']"))["share"] - 1) <= 0.02
 
 
 def test_trade_filters(open_page):
@@ -231,22 +285,41 @@ def test_who_has_won(open_page):
 # -- one trade -------------------------------------------------------------------------------------------------------
 
 def test_trade_page(open_page):
-    """4.14.9.5, 4.14.9.5.4: a trade's address shows it in place of the sections, with its sides' chips, the view in
-    the address, and a link back that keeps the filters."""
+    """4.14.9.5, 4.14.9.5.4, 4.14.9.5.4.1, 4.14.9.5.4.2: a trade's address shows it in place of the sections. Two
+    sides read as a scoreboard: a Manager at each end in type of 22 px or more, his Initial WAR the header's largest
+    number, Full Chain WAR beneath, the result in words over the balance bar between. Three sides keep chips. The
+    view is in the address and the link back keeps the filters."""
     page = open_trades(open_page, f"&trade={GIBBS}")
     assert page.inner_text("#hx-trade .tp-when") == "Week 10, 2022"
     assert not page.is_visible("#hx-trades")
     gix, cory = side(GIBBS, "Gixxersean1"), side(GIBBS, "corygraham12")
-    mine = page.locator(f".tp-side[data-uid='{gix['uid']}']")
-    assert mine.locator(".tx-chip.is-won").inner_text() == f"Won {signed(gix['initial'])}"
-    assert mine.locator(".tx-chip.is-chain").inner_text() == f"Full Chain {signed(gix['chain'])}"
-    assert page.locator(f".tp-side[data-uid='{cory['uid']}'] .tx-chip.is-lost").count() == 1
+    mine, theirs = (page.locator(f".tp-side[data-uid='{n['uid']}']") for n in (gix, cory))
+    assert mine.locator(".tp-war").inner_text() == signed(gix["initial"]) and theirs.locator(".tp-war").inner_text() == signed(cory["initial"])
+    assert mine.locator(".tp-chain").inner_text() == f"{signed(gix['chain'])} Full Chain WAR"
+    size = lambda sel: page.eval_on_selector_all(f"#hx-trade {sel}", "els => els.map((e) => parseFloat(getComputedStyle(e).fontSize))")   # noqa: E731
+    assert min(size(".tp-side.is-end .hx-name")) >= 22
+    assert min(size(".tp-war")) > max(size(".tp-chain b") + size(".tb-words") + size(".tp-when") + size(".tp-side.is-end .hx-name"))
+    a, mid, b = (page.locator(sel).bounding_box() for sel in (".tp-side.is-a", ".tp-mid", ".tp-side.is-b"))
+    assert a["x"] + a["width"] <= mid["x"] + 1 and mid["x"] + mid["width"] <= b["x"] + 1
+    winner = gix if gix["result"] == "won" else cory
+    assert page.inner_text("#hx-trade .tp-mid .tb-words") == f"{trades()['managers'][winner['uid']]['name']} won by {abs(winner['margin']):.2f}"
+    assert abs(_bar(page.locator("#hx-trade .tp-mid"))["share"] - min(1, abs(winner["margin"]) / 8)) <= 0.02
+    assert page.locator("#hx-trade .tp-board .tx-chip").count() == 0
     assert page.get_attribute("[data-tview='trade']", "aria-pressed") == "true" and page.locator(".tv-side").count() == 2
     mid = page.evaluate("(() => { const r = document.querySelector('.tp-views').getBoundingClientRect(); return (r.left + r.right) / 2 - document.documentElement.clientWidth / 2; })()")
     assert abs(mid) <= 2                                   # the Trade and Tree switch is centred
     page.click("[data-tview='tree']")
     page.wait_for_selector("#hx-trade .tt-sec")
     assert "view=tree" in page.url
+
+    full = open_trades(open_page, f"&trade={LONGEST}")       # the widest margin in the league fills its half
+    top = side(LONGEST, "alwaysflexin")
+    if abs(top["margin"]) >= 8:
+        assert abs(_bar(full.locator("#hx-trade .tp-mid"))["share"] - 1) <= 0.02
+    three = next(t for t in trades()["trades"] if t["date"] == THREE_TEAM_DATE and len(t["sides"]) == 3)
+    trio = open_trades(open_page, f"&trade={three['tx']}")
+    assert trio.locator(".tp-sides .tp-side").count() == 3 and trio.locator("#hx-trade .tb-bar").count() == 0
+    assert trio.locator(".tp-side .tx-chip").count() == 3 * 2 or trio.locator(".tp-side .tx-chip:not(.is-chain)").count() == 3
 
     listing = open_trades(open_page, "&season=2022&all=1")
     listing.click(f"#tx-all .tl-row[data-tx='{GIBBS}'] .tl-link")
@@ -395,6 +468,52 @@ def test_desktop_tree(open_page):
     for i, a in enumerate(boxes):
         for b in boxes[i + 1:]:
             assert a[2] <= b[0] + 1 or b[2] <= a[0] + 1 or a[3] <= b[1] + 1 or b[3] <= a[1] + 1
+
+
+def test_tree_card_heads(open_page):
+    """4.14.9.5.3.8: each later card names the Manager the trade was made with, edged in his colour, with the week
+    and season and the trade's Initial WAR as the card's largest number."""
+    T = trades()
+    root = side(LONGEST, "alwaysflexin")
+    page = open_trades(open_page, f"&trade={LONGEST}&view=tree&side={uid('alwaysflexin')}")
+    later = [x for x in root["tree"] if x["gen"] > 0]
+    assert later
+    edges = {}
+    for x in later:
+        n = T["nodes"][x["id"]]
+        t = next(t for t in T["trades"] if t["tx"] == n["tx"])
+        partner = next(s.split(":")[1] for s in t["sides"] if s != n["id"])
+        card = page.locator(f".tt-desk .tn-card[data-node='{n['id']}']")
+        assert card.locator(".tn-title").inner_text() == f"with {T['managers'][partner]['name']}"
+        assert f"Week {t['week']}, {t['season']}" in card.locator(".tn-totals").inner_text()
+        assert card.locator(".tn-war").inner_text().endswith(signed(n["initial"]))
+        seen = card.evaluate("""(c) => ({ war: parseFloat(getComputedStyle(c.querySelector('.tn-war')).fontSize),
+          rest: Math.max(...[...c.querySelectorAll('.ta-war, .tn-title, .ta-name')].map((e) => parseFloat(getComputedStyle(e).fontSize))),
+          edge: getComputedStyle(c).boxShadow })""")
+        assert seen["war"] > seen["rest"]
+        assert "4px 0px 0px 0px inset" in seen["edge"]
+        edges.setdefault(partner, set()).add(seen["edge"])
+    assert all(len(v) == 1 for v in edges.values())        # one colour per Manager
+    assert len({next(iter(v)) for v in edges.values()}) >= 3   # and different Managers differ
+    first = page.locator(".tt-desk .tn-card.is-root")
+    assert "4px 0px 0px 0px inset" not in first.evaluate("c => getComputedStyle(c).boxShadow")
+
+
+def test_tree_running_totals(open_page):
+    """4.14.9.5.3.9: each column is headed by the sum of the Initial WAR of its trades and of every column before."""
+    T = trades()
+    root = side(LONGEST, "alwaysflexin")
+    page = open_trades(open_page, f"&trade={LONGEST}&view=tree&side={uid('alwaysflexin')}")
+    shown_totals = page.eval_on_selector_all(".tt-desk .tt-step", "els => els.map((e) => [Number(e.dataset.step), e.querySelector('.tt-run b').textContent])")
+    run, want = 0.0, []
+    for g in sorted({x["gen"] for x in root["tree"]}):
+        run += sum(T["nodes"][x["id"]]["initial"] or 0 for x in root["tree"] if x["gen"] == g)
+        want.append([g, signed(run)])
+    assert shown_totals == want and len(want) >= 3
+    assert all("Running total" in t for t in page.eval_on_selector_all(".tt-desk .tt-step", "els => els.map((e) => e.textContent)"))
+    # a heading stays inside its own column
+    boxes = page.eval_on_selector_all(".tt-desk .tt-step", "els => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, e.scrollWidth - e.clientWidth]; })")
+    assert all(b[2] <= 1 for b in boxes) and all(a[1] <= b[0] for a, b in zip(boxes, boxes[1:]))
 
 
 def test_single_trade_tree(open_page):

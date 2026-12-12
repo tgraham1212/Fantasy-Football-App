@@ -97,25 +97,79 @@ def test_games_sorted_closest_first(open_page):
 
 
 def test_card_parts(open_page):
-    """2.12.1.1: a live card shows both Managers in their colours, scores, one dot per starter filled once
-    played, projected finals, the win bar and the starter with the largest win probability added."""
+    """2.12.1.1: a live card shows both Managers in their colours, scores, one mark per starter (a ring before
+    his game), projected finals, the win bar and the starter with the largest win probability added."""
     week = fixture_week()
     page = open_states(open_page, week=week)
     game = next(g for g in week["games"] if g["state"] == "scoring")
     card = page.locator(f"a.game-card[data-key='{game['key']}']")
     info = card.evaluate("""(e) => ({
       ticks: [...e.querySelectorAll('.tick')].map((t) => getComputedStyle(t).backgroundColor),
-      dots: [...e.querySelectorAll('.dots')].map((d) => [d.children.length, d.querySelectorAll('.is-played').length]),
+      dots: [...e.querySelectorAll('.dots')].map((d) => [d.children.length, d.querySelectorAll('.dot:not(.is-live):not(.is-done)').length]),
       proj: [...e.querySelectorAll('.proj')].map((p) => p.textContent.trim()),
       bar: !!e.querySelector('.tug .tug-knot'), swing: (e.querySelector('.swing') || {}).textContent || '' })""")
     assert len(info["ticks"]) == 2 and info["ticks"][0] != info["ticks"][1], info
-    for t, (n, played) in zip(game["teams"], info["dots"]):
-        assert n == len(t["lineup"]) and played == sum(r["status"] in ("in_progress", "final") for r in t["lineup"]), info
+    for t, (n, rings) in zip(game["teams"], info["dots"]):
+        assert n == len(t["lineup"]) and rings == sum(r["status"] not in ("in_progress", "final") for r in t["lineup"]), info
     assert info["proj"] == [f"{t['mean']:.1f}" for t in game["teams"]] and info["bar"], info
     rows = [r for t in game["teams"] for r in t["lineup"] if r.get("wpa") is not None and r.get("player_id")]
     if rows:
         best = max(rows, key=lambda r: abs(r["wpa"]))
         assert info["swing"].startswith(best["name"]), info
+
+
+MARKS_JS = """(e) => [...e.querySelectorAll('.dots')].map((d) => [...d.children].map((i) => {
+  const cs = getComputedStyle(i), r = i.getBoundingClientRect();
+  return { state: i.classList.contains('is-live') ? 'live' : i.classList.contains('is-done') ? 'done' : 'ahead',
+    filled: cs.backgroundColor !== 'rgba(0, 0, 0, 0)', round: cs.borderRadius === '50%', ring: cs.boxShadow !== 'none',
+    stroke: cs.borderRightWidth, colour: cs.getPropertyValue('--pos').trim(), anim: cs.animationName, secs: parseFloat(cs.animationDuration),
+    repeat: cs.animationIterationCount, w: r.width, h: r.height };
+}))"""
+
+
+def test_starter_marks(open_page):
+    """2.12.1.1.1: in lineup order, a ring in the Player's position colour before his game, a filled dot pulsing in
+    a cycle of 1 second while it is in progress, and a tick once it is over."""
+    week = fixture_week()
+    page = open_states(open_page, week=week)
+    game = next(g for g in week["games"] if g["state"] == "scoring")
+    card = page.locator(f"a.game-card[data-key='{game['key']}']")
+    marks = card.evaluate(MARKS_JS)
+    want = {"in_progress": "live", "final": "done"}
+    seen = set()
+    for t, row in zip(game["teams"], marks):
+        assert [m["state"] for m in row] == [want.get(r["status"], "ahead") for r in t["lineup"]]
+        for m in row:
+            seen.add(m["state"])
+            assert m["colour"], m                          # the position's colour
+            if m["state"] == "ahead":
+                assert m["ring"] and m["round"] and not m["filled"], m
+            elif m["state"] == "live":
+                assert m["filled"] and m["round"] and m["anim"] == "playing-pulse" and 0.8 <= m["secs"] <= 1.2 and m["repeat"] == "infinite", m
+            else:
+                assert not m["filled"] and not m["round"] and not m["ring"] and m["stroke"] == "2px" and m["anim"] == "none", m
+            assert m["w"] <= 12 and m["h"] <= 12, m       # the marks keep the card's height
+    assert seen == {"ahead", "live", "done"}, seen
+    heights = page.eval_on_selector_all("a.game-card .dots", "els => els.map((e) => Math.round(e.getBoundingClientRect().height))")
+    assert len(set(heights)) == 1, heights
+
+
+def test_starter_marks_hold_still_under_reduced_motion(browser, base_url):
+    """2.12.1.1.1.1: the pulsing starter mark holds still for a visitor who asked for reduced motion; it stays a
+    filled dot, told from a finished starter's tick by its shape."""
+    week = fixture_week()
+    game = next(g for g in week["games"] if g["state"] == "scoring")
+    ctx = browser.new_context(viewport={"width": WIDE, "height": 860}, reduced_motion="reduce")
+    page = ctx.new_page()
+    page.goto(f"{base_url}/next/week.html?league={LEAGUE}")
+    page.wait_for_load_state("networkidle")
+    open_next_states(page, week)
+    page.wait_for_selector(f"a.game-card[data-key='{game['key']}'] .dot.is-live")
+    marks = [m for row in page.locator(f"a.game-card[data-key='{game['key']}']").evaluate(MARKS_JS) for m in row]
+    live = [m for m in marks if m["state"] == "live"]
+    assert live and all(m["anim"] == "none" and m["filled"] and m["round"] for m in live), live
+    assert all(not m["filled"] and not m["round"] for m in marks if m["state"] == "done")
+    ctx.close()
 
 
 # -- the game view ------------------------------------------------------------------------------------

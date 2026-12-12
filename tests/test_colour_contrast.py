@@ -207,7 +207,8 @@ NEXT_CSS = ROOT / "site" / "next" / "tokens.css"
 NEXT_SURFACES = ("page", "card", "raised")
 NEXT_TEXT = ("ink", "ink-2", "muted", "better-1", "better-2", "worse-1", "worse-2", "gold", "silver", "bronze", "live", "focus")
 NEXT_LINE_SURFACES = ("page", "card")
-NEXT_LINES = ("better-3", "worse-3", "neutral", "focus", "prob-4", "prob-5", "pct-low")  # chart marks, focus ring; Manager colours added below
+NEXT_LINES = ("better-3", "worse-3", "neutral", "focus", "prob-4", "prob-5", "pct-low",  # chart marks, focus ring; Manager colours added below
+              "pos-qb", "pos-rb", "pos-wr", "pos-te", "pos-def", "pos-k")  # a game card's starter marks (week-page 2.12.1.1.1)
 NEXT_TEXT_ON_FILLS = (  # (text, fill)
     ("ink-on-light", "better-2"),  # the current week chip
     ("ink", "better-wash"), ("ink", "bar"), ("muted", "bar"), ("ink", "playoff-wash"), ("muted", "playoff-wash"),

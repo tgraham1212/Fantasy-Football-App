@@ -56,6 +56,8 @@ export const TR = {
   won: /*copy:NX-536*/"Won",
   lost: /*copy:NX-537*/"Lost",
   even: /*copy:NX-538*/"Even",
+  wonBy: (name, margin) => /*copy:NX-1631*/`${name} won by ${margin}`,
+  runningTotal: /*copy:NX-1632*/"Running total",
   faab: (n) => /*copy:NX-539*/`$${n} FAAB`,
   pickOf: (season, round) => /*copy:NX-540*/`${season} ${round}`,
   pickUsed: (pick, player) => /*copy:NX-541*/`${pick} (${player})`,

@@ -9,8 +9,8 @@
 .tx-none { margin: 0; }
 
 /* blue for a gain, red for a loss (9.9.4) */
-.ta-war.is-up, .tw-v.is-up, .tn-totals .is-up, .lt-meta .is-up, .tx-chip.is-chain.is-up { color: var(--better-1); }
-.ta-war.is-down, .tw-v.is-down, .tn-totals .is-down, .lt-meta .is-down, .tx-chip.is-chain.is-down { color: var(--worse-1); }
+.ta-war.is-up, .tw-v.is-up, .tn-totals .is-up, .lt-meta .is-up, .tx-chip.is-chain.is-up, .tl-war.is-up, .tp-war.is-up, .tp-chain .is-up, .tn-war.is-up, .tt-run .is-up { color: var(--better-1); }
+.ta-war.is-down, .tw-v.is-down, .tn-totals .is-down, .lt-meta .is-down, .tx-chip.is-chain.is-down, .tl-war.is-down, .tp-war.is-down, .tp-chain .is-down, .tn-war.is-down, .tt-run .is-down { color: var(--worse-1); }
 
 /* -- result chips (4.14.9.3) ------------------------------------------------------------------------------- */
 .tx-chip { flex: none; padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
@@ -61,6 +61,25 @@
 .tl-got { min-width: 0; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
 .tl-asset { white-space: nowrap; }
 .tl-showall.is-phone-only { display: none; }
+/* a two-sided trade as an exchange: a Manager at each end, the result between (4.14.9.3.6) */
+.tl-row.is-pair .tl-link { grid-template-columns: 168px minmax(0, 1fr) minmax(170px, 250px) minmax(0, 1fr); align-items: center; padding: 12px 0; }
+.tl-row.is-pair .tl-top { grid-row: auto; align-self: start; }
+.tl-side.is-end { grid-column: auto; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.tl-side.is-b { align-items: flex-end; }
+.tl-endtop { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.tl-side.is-b .tl-endtop { flex-direction: row-reverse; }
+.tl-who { align-self: center; }
+.tl-war { font-family: var(--font-display); font-size: 20px; line-height: 1; font-variant-numeric: tabular-nums; }
+.tl-side.is-end .tl-got { display: flex; flex-direction: column; gap: 4px; align-items: inherit; max-width: 100%; color: var(--ink); }
+.tl-line { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.tl-line .pill { width: 36px; font-size: 10.5px; }
+.tl-line .tl-asset { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+.tl-mid, .tp-mid { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; text-align: center; }
+.tb-words { font-family: var(--font-display); font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; }
+/* the track is a surface every Manager colour keeps 3:1 against: --page inside the All Trades card, --card on the page */
+.tb-bar { position: relative; display: block; width: 100%; height: 8px; border-radius: 4px; background: var(--page); overflow: hidden; }
+.tb-fill { position: absolute; top: 0; bottom: 0; }
+.tb-axis { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--ink); }
 
 /* -- Who Has Won the Trades (4.14.9.4) and the measure explanations (4.14.9.7) ------------------------------------- */
 .tw-table th, .tw-table td { height: 40px; }
@@ -75,9 +94,22 @@
 
 /* -- one trade: header (4.14.9.5, 4.14.9.5.4) ------------------------------------------------------------------ */
 .tp-back { align-self: flex-start; gap: 6px; text-decoration: none; }
-.tp-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
-.tp-when { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.1; }
+.tp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+.tp-when { margin: 0; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.1; color: var(--ink-2); font-weight: 400; }
 .tp-when:focus { outline: none; }
+/* two sides as a scoreboard (4.14.9.5.4): the Initial WAR is the header's largest number */
+.tp-board { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 340px) minmax(0, 1fr); gap: 10px 28px; align-items: center; }
+.tp-side.is-end { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; min-width: 0; }
+.tp-side.is-b { align-items: flex-end; text-align: right; }
+.tp-side.is-b .tp-who { flex-direction: row-reverse; }
+.tp-side.is-end .tp-who { font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1.1; }
+.tp-side.is-end .tp-who .hx-tick { width: 6px; height: 30px; }
+.tp-war { font-family: var(--font-display); font-size: 54px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.tp-lab { font-size: 13px; color: var(--muted); }
+.tp-chain { margin-top: 6px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tp-chain b { font-size: 17px; color: var(--ink); }
+.tp-mid .tb-words { font-size: 22px; }
+.tp-mid .tb-bar { height: 12px; border-radius: 6px; background: var(--card); }
 .tp-sides { display: flex; flex-wrap: wrap; gap: var(--space-3) 28px; }
 .tp-side { display: flex; flex-direction: column; gap: 6px; }
 .tp-who { font-size: var(--step-1); font-weight: 700; }
@@ -120,12 +152,19 @@
 @media (min-width: 700px) { .tt-sec { box-sizing: border-box; width: calc(100vw - 64px); max-width: none; margin-left: calc((100% - (100vw - 64px)) / 2); } }
 .tt-canvas { position: relative; margin: 0 auto; }
 .tt-steps { position: relative; height: 28px; }
-.tt-step { position: absolute; top: 0; font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+.tt-step { position: absolute; top: 0; box-sizing: border-box; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: var(--step--1); color: var(--muted); white-space: nowrap; }
+.tt-run b { font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .tt-plane { position: relative; }
 .tt-lines { position: absolute; left: 0; top: 0; }
 .tt-lines path { fill: none; stroke: var(--neutral); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tn-card { position: absolute; box-sizing: border-box; display: flex; flex-direction: column; padding: 0 12px; border-radius: 12px; background: var(--raised); overflow: hidden; }
 .tn-card.is-root { box-shadow: inset 0 0 0 1.5px var(--mc); }
+/* a later trade's card: an edge in the colour of the Manager it was made with, its Initial WAR large (4.14.9.5.3.8) */
+.tt-desk .tn-card:not(.is-root) { box-shadow: inset 4px 0 0 var(--pc); }
+.tn-head.is-desk { flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; }
+.tn-headtxt { display: flex; flex-direction: column; min-width: 0; }
+.tn-head.is-desk .tn-title { font-size: 14px; }
+.tn-war { flex: none; font-family: var(--font-display); font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
 .tn-head { box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; height: 52px; border-bottom: 1px solid var(--rule); min-width: 0; }
 .tn-title { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tn-totals { font-size: 11.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
@@ -161,6 +200,15 @@
   .tl-list:not(.is-all) .tl-row:nth-child(n + 6) { display: none; }
   .tl-showall.is-phone-only { display: block; }
   .tl-link { grid-template-columns: minmax(0, 1fr); min-height: var(--target); }
+  .tl-row.is-pair .tl-link { grid-template-columns: minmax(0, 1fr); align-items: stretch; gap: 10px; }
+  .tl-row.is-pair .tl-mid { order: 1; } .tl-row.is-pair .tl-side.is-a { order: 2; } .tl-row.is-pair .tl-side.is-b { order: 3; }
+  .tl-side.is-end, .tl-side.is-b { align-items: stretch; }
+  .tl-side.is-end .tl-endtop, .tl-side.is-b .tl-endtop { flex-direction: row; justify-content: space-between; }
+  .tl-side.is-end .tl-got { grid-column: auto; padding-left: 12px; align-items: flex-start; font-size: 13px; }
+  .tp-board { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 12px; }
+  .tp-mid { grid-column: 1 / -1; grid-row: 2; }
+  .tp-side.is-end .tp-who { font-size: 22px; } .tp-side.is-end .tp-who .hx-tick { height: 22px; }
+  .tp-war { font-size: 38px; }
   .tl-top { grid-row: auto; flex-direction: row; justify-content: space-between; }
   .tl-when { font-size: 12.5px; color: var(--muted); }
   .tl-side { grid-column: 1; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; }
@@ -177,7 +225,7 @@
   .tw-pick { width: 100%; min-width: 0; min-height: var(--target); }
   .tw-pick .hx-who { min-width: 0; }
   .tx-scored, .tp-back { min-height: var(--target); }
-  .tp-head { align-items: stretch; flex-direction: column; }
+  .tp-head { align-items: baseline; }
   .tp-switch, .tp-views, .tt-sides { display: flex; }
   .tp-views, .tt-sides { flex: 1; }
   .tp-views button, .tt-sides button { flex: 1; min-height: var(--target); }

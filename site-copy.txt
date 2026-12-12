@@ -2193,12 +2193,12 @@ TEXT:
 Toilet bowl
 
 [NX-53] generated text
-WHERE: site/next/week.js line 58 (generated)
+WHERE: site/next/week.js line 60 (generated)
 TEXT:
 Forecast final score
 
 [NX-54] generated text
-WHERE: site/next/week.js line 88 (generated)
+WHERE: site/next/week.js line 90 (generated)
 TEXT:
 Seed ${escapeHtml(bye.seed)}, on a bye
 
@@ -2208,12 +2208,12 @@ TEXT:
 Games for this week are not available yet.
 
 [NX-56] generated text
-WHERE: site/next/week.js line 144 (generated)
+WHERE: site/next/week.js line 146 (generated)
 TEXT:
 Live
 
 [NX-57] generated text
-WHERE: site/next/week.js line 147 (generated)
+WHERE: site/next/week.js line 149 (generated)
 TEXT:
 Updated ${kickoffText(dataAt)}
 
@@ -2348,7 +2348,7 @@ TEXT:
 Where the final scores could land
 
 [NX-84] generated text
-WHERE: site/next/week.js line 68 (generated)
+WHERE: site/next/week.js line 70 (generated)
 TEXT:
 This pairing happens in ${Math.round((game.frequency || 0) * 100)}% of Forecasts
 
@@ -2738,7 +2738,7 @@ TEXT:
 How the Playoff Forecast moved
 
 [NX-162] generated text
-WHERE: site/next/week-recap.js line 101 (generated)
+WHERE: site/next/week-recap.js line 112 (generated)
 TEXT:
 The season through week ${recap.week}
 
@@ -2748,17 +2748,17 @@ TEXT:
 The recap for this week is being written. The results are below.
 
 [NX-167] generated text
-WHERE: site/next/week-recap.js line 82 (generated)
+WHERE: site/next/week-recap.js line 89 (generated)
 TEXT:
 Manager
 
 [NX-168] generated text
-WHERE: site/next/week-recap.js line 84 (generated)
+WHERE: site/next/week-recap.js line 91 (generated)
 TEXT:
 Record
 
 [NX-169] generated text
-WHERE: site/next/week-recap.js line 84 (generated)
+WHERE: site/next/week-recap.js line 91 (generated)
 TEXT:
 Points
 
@@ -2868,27 +2868,27 @@ TEXT:
 League record
 
 [NX-196] generated text
-WHERE: site/next/week-recap.js line 83 (generated)
+WHERE: site/next/week-recap.js line 90 (generated)
 TEXT:
 W${w}
 
 [NX-197] generated text
-WHERE: site/next/week-recap.js line 97 (generated)
+WHERE: site/next/week-recap.js line 108 (generated)
 TEXT:
 Shade: rank that week in points, most to fewest
 
 [NX-198] generated text
-WHERE: site/next/week-recap.js line 99 (generated)
+WHERE: site/next/week-recap.js line 110 (generated)
 TEXT:
 Won
 
 [NX-199] generated text
-WHERE: site/next/week-recap.js line 99 (generated)
+WHERE: site/next/week-recap.js line 110 (generated)
 TEXT:
 Lost
 
 [NX-200] generated text
-WHERE: site/next/week.js line 64 (generated)
+WHERE: site/next/week.js line 66 (generated)
 TEXT:
 By ${fmt(margin)}, ${Math.round(winner.win_prob * 100)}% at kickoff
 
@@ -4478,227 +4478,227 @@ TEXT:
 Even
 
 [NX-539] generated text
-WHERE: site/next/history-trades-text.js line 59 (generated)
+WHERE: site/next/history-trades-text.js line 61 (generated)
 TEXT:
 $${n} FAAB
 
 [NX-540] generated text
-WHERE: site/next/history-trades-text.js line 60 (generated)
+WHERE: site/next/history-trades-text.js line 62 (generated)
 TEXT:
 ${season} ${round}
 
 [NX-541] generated text
-WHERE: site/next/history-trades-text.js line 61 (generated)
+WHERE: site/next/history-trades-text.js line 63 (generated)
 TEXT:
 ${pick} (${player})
 
 [NX-542] generated text
-WHERE: site/next/history-trades-text.js line 64 (generated)
+WHERE: site/next/history-trades-text.js line 66 (generated)
 TEXT:
 Manager
 
 [NX-543] generated text
-WHERE: site/next/history-trades-text.js line 65 (generated)
+WHERE: site/next/history-trades-text.js line 67 (generated)
 TEXT:
 Trades
 
 [NX-544] generated text
-WHERE: site/next/history-trades-text.js line 66 (generated)
+WHERE: site/next/history-trades-text.js line 68 (generated)
 TEXT:
 Won–Lost–Even
 
 [NX-545] generated text
-WHERE: site/next/history-trades-text.js line 67 (generated)
+WHERE: site/next/history-trades-text.js line 69 (generated)
 TEXT:
 Net Initial WAR
 
 [NX-546] generated text
-WHERE: site/next/history-trades-text.js line 68 (generated)
+WHERE: site/next/history-trades-text.js line 70 (generated)
 TEXT:
 Net Full Chain WAR
 
 [NX-547] generated text
-WHERE: site/next/history-trades-text.js line 69 (generated)
+WHERE: site/next/history-trades-text.js line 71 (generated)
 TEXT:
 Initial
 
 [NX-548] generated text
-WHERE: site/next/history-trades-text.js line 70 (generated)
+WHERE: site/next/history-trades-text.js line 72 (generated)
 TEXT:
 Full Chain
 
 [NX-549] generated text
-WHERE: site/next/history-trades-text.js line 71 (generated)
+WHERE: site/next/history-trades-text.js line 73 (generated)
 TEXT:
 Show ${name}'s trades
 
 [NX-550] generated text
-WHERE: site/next/history-trades-text.js line 72 (generated)
+WHERE: site/next/history-trades-text.js line 74 (generated)
 TEXT:
 Initial WAR: the WAR a side's assets earned while that Manager held them.
 
 [NX-551] generated text
-WHERE: site/next/history-trades-text.js line 73 (generated)
+WHERE: site/next/history-trades-text.js line 75 (generated)
 TEXT:
 Full Chain WAR: Initial WAR plus the WAR of everything those assets were later traded for.
 
 [NX-552] generated text
-WHERE: site/next/history-trades-text.js line 76 (generated)
+WHERE: site/next/history-trades-text.js line 78 (generated)
 TEXT:
 All trades
 
 [NX-553] generated text
-WHERE: site/next/history-trades-text.js line 77 (generated)
+WHERE: site/next/history-trades-text.js line 79 (generated)
 TEXT:
 View
 
 [NX-554] generated text
-WHERE: site/next/history-trades-text.js line 78 (generated)
+WHERE: site/next/history-trades-text.js line 80 (generated)
 TEXT:
 Trade
 
 [NX-555] generated text
-WHERE: site/next/history-trades-text.js line 79 (generated)
+WHERE: site/next/history-trades-text.js line 81 (generated)
 TEXT:
 Tree
 
 [NX-556] generated text
-WHERE: site/next/history-trades-text.js line 80 (generated)
+WHERE: site/next/history-trades-text.js line 82 (generated)
 TEXT:
 Side to follow
 
 [NX-557] generated text
-WHERE: site/next/history-trades-text.js line 81 (generated)
+WHERE: site/next/history-trades-text.js line 83 (generated)
 TEXT:
 ${name}'s side
 
 [NX-558] generated text
-WHERE: site/next/history-trades-text.js line 82 (generated)
+WHERE: site/next/history-trades-text.js line 84 (generated)
 TEXT:
 Full Chain ${v}
 
 [NX-559] generated text
-WHERE: site/next/history-trades-text.js line 83 (generated)
+WHERE: site/next/history-trades-text.js line 85 (generated)
 TEXT:
 got
 
 [NX-560] generated text
-WHERE: site/next/history-trades-text.js line 85 (generated)
+WHERE: site/next/history-trades-text.js line 87 (generated)
 TEXT:
 That trade is not in this league's history.
 
 [NX-561] generated text
-WHERE: site/next/history-trades-text.js line 88 (generated)
+WHERE: site/next/history-trades-text.js line 90 (generated)
 TEXT:
 Pick
 
 [NX-562] generated text
-WHERE: site/next/history-trades-text.js line 89 (generated)
+WHERE: site/next/history-trades-text.js line 91 (generated)
 TEXT:
 Never played for this team
 
 [NX-563] generated text
-WHERE: site/next/history-trades-text.js line 91 (generated)
+WHERE: site/next/history-trades-text.js line 93 (generated)
 TEXT:
 ${pick}, pick ${slot}
 
 [NX-564] generated text
-WHERE: site/next/history-trades-text.js line 92 (generated)
+WHERE: site/next/history-trades-text.js line 94 (generated)
 TEXT:
 ${pick}, traded before the draft
 
 [NX-565] generated text
-WHERE: site/next/history-trades-text.js line 93 (generated)
+WHERE: site/next/history-trades-text.js line 95 (generated)
 TEXT:
 Not used by this team
 
 [NX-566] generated text
-WHERE: site/next/history-trades-text.js line 94 (generated)
+WHERE: site/next/history-trades-text.js line 96 (generated)
 TEXT:
 ${third} ${round}
 
 [NX-567] generated text
-WHERE: site/next/history-trades-text.js line 95 (generated)
+WHERE: site/next/history-trades-text.js line 97 (generated)
 TEXT:
 ${text} (forecast)
 
 [NX-568] generated text
-WHERE: site/next/history-trades-text.js line 96 (generated)
+WHERE: site/next/history-trades-text.js line 98 (generated)
 TEXT:
 Round average
 
 [NX-569] generated text
-WHERE: site/next/history-trades-text.js line 97 (generated)
+WHERE: site/next/history-trades-text.js line 99 (generated)
 TEXT:
 pick value
 
 [NX-570] generated text
-WHERE: site/next/history-trades-text.js line 99 (generated)
+WHERE: site/next/history-trades-text.js line 101 (generated)
 TEXT:
 On roster
 
 [NX-571] generated text
-WHERE: site/next/history-trades-text.js line 99 (generated)
+WHERE: site/next/history-trades-text.js line 101 (generated)
 TEXT:
 Traded
 
 [NX-572] generated text
-WHERE: site/next/history-trades-text.js line 99 (generated)
+WHERE: site/next/history-trades-text.js line 101 (generated)
 TEXT:
 Dropped
 
 [NX-573] generated text
-WHERE: site/next/history-trades-text.js line 100 (generated)
+WHERE: site/next/history-trades-text.js line 102 (generated)
 TEXT:
 Kept
 
 [NX-574] generated text
-WHERE: site/next/history-trades-text.js line 100 (generated)
+WHERE: site/next/history-trades-text.js line 102 (generated)
 TEXT:
 Gone
 
 [NX-575] generated text
-WHERE: site/next/history-trades-text.js line 100 (generated)
+WHERE: site/next/history-trades-text.js line 102 (generated)
 TEXT:
 Still open
 
 [NX-576] generated text
-WHERE: site/next/history-trades-text.js line 104 (generated)
+WHERE: site/next/history-trades-text.js line 106 (generated)
 TEXT:
 ${name}'s side of the trade tree
 
 [NX-577] generated text
-WHERE: site/next/history-trades-text.js line 105 (generated)
+WHERE: site/next/history-trades-text.js line 107 (generated)
 TEXT:
 Then traded on
 
 [NX-578] generated text
-WHERE: site/next/history-trades-text.js line 106 (generated)
+WHERE: site/next/history-trades-text.js line 108 (generated)
 TEXT:
 Initial
 
 [NX-579] generated text
-WHERE: site/next/history-trades-text.js line 107 (generated)
+WHERE: site/next/history-trades-text.js line 109 (generated)
 TEXT:
 Full Chain
 
 [NX-580] generated text
-WHERE: site/next/history-trades-text.js line 108 (generated)
+WHERE: site/next/history-trades-text.js line 110 (generated)
 TEXT:
 still open
 
 [NX-581] generated text
-WHERE: site/next/history-trades-text.js line 109 (generated)
+WHERE: site/next/history-trades-text.js line 111 (generated)
 TEXT:
 Also went into the ${when} trade above
 
 [NX-582] generated text
-WHERE: site/next/history-trades-text.js line 110 (generated)
+WHERE: site/next/history-trades-text.js line 112 (generated)
 TEXT:
 ${asset}: show the ${when} trade it went into
 
 [NX-583] generated text
-WHERE: site/next/history-trades-text.js line 111 (generated)
+WHERE: site/next/history-trades-text.js line 113 (generated)
 TEXT:
 Trade tree, scrolls sideways
 
@@ -4783,12 +4783,12 @@ TEXT:
 A redraft pick not used yet counts the average slot WAR of its round.
 
 [NX-600] generated text
-WHERE: site/next/history-trades-text.js line 90 (generated)
+WHERE: site/next/history-trades-text.js line 92 (generated)
 TEXT:
 No games here
 
 [NX-601] generated text
-WHERE: site/next/history-trades-text.js line 84 (generated)
+WHERE: site/next/history-trades-text.js line 86 (generated)
 TEXT:
 WAR
 
@@ -9901,6 +9901,21 @@ down
 WHERE: site/next/week-game.js line 110 (generated)
 TEXT:
 Proj ${fmt(r.live_projected)}
+
+[NX-1631] generated text
+WHERE: site/next/history-trades-text.js line 59 (generated)
+TEXT:
+${name} won by ${margin}
+
+[NX-1632] generated text
+WHERE: site/next/history-trades-text.js line 60 (generated)
+TEXT:
+Running total
+
+[NX-1633] generated text
+WHERE: site/next/week-recap.js line 103 (generated)
+TEXT:
+plays
 
 
 ##############################################################################

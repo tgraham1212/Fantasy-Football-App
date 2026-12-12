@@ -67,7 +67,9 @@ function recordLineHtml(recap, ctx) {
 }
 
 /* Points by week shaded by that week's rank, most to fewest: blue for the most, red for the fewest,
-   no shade in the middle (2.12.7.5), with a won or lost mark in the corner. */
+   no shade in the middle (2.12.7.5), with a won or lost mark in the corner. Each regular-season week after
+   the recap's week is a dashed cell naming the opponent, read from the season's entry in schedule.json
+   (ctx.schedule), as on the Season page (1.6.6); without that file the table holds the played weeks only. */
 export function heatStep(rank, teams) {
   if (teams < 2) return 0;
   const step = Math.round(((rank - 1) / (teams - 1)) * 6);   // 0 (most) .. 6 (fewest)
@@ -79,8 +81,13 @@ function tableHtml(recap, ctx) {
   if (!rows.length) return "";
   const weeks = rows[0].weeks.map((w) => w.week);
   const teams = rows.length;
+  const entry = ctx.schedule || {};
+  const regular = entry.weeks || [];
+  const later = regular.includes(recap.week) ? regular.filter((w) => w > recap.week) : [];   // none in the playoffs
+  const oppOf = new Map();
+  for (const r of entry.ranks || []) for (const c of r.cells || []) oppOf.set(`${r.user}|${c.week}`, c.opp);
   const head = `<tr><th scope="col" class="st-name"><span class="visually-hidden">${/*copy:NX-167*/"Manager"}</span></th>
-    ${weeks.map((w) => `<th scope="col"${w === recap.week ? ' class="is-now"' : ""}>${/*copy:NX-196*/`W${w}`}</th>`).join("")}
+    ${[...weeks, ...later].map((w) => `<th scope="col"${w === recap.week ? ' class="is-now"' : ""}>${/*copy:NX-196*/`W${w}`}</th>`).join("")}
     <th scope="col">${/*copy:NX-168*/"Record"}</th><th scope="col">${/*copy:NX-169*/"Points"}</th></tr>`;
   const body = rows.map((r) => {
     const byWeek = new Map(r.weeks.map((w) => [w.week, w]));
@@ -91,8 +98,12 @@ function tableHtml(recap, ctx) {
       const shade = step > 0 ? `heat-b${step}` : step < 0 ? `heat-w${-step}` : "heat-0";
       return `<td class="st-cell ${shade}${wk === recap.week ? " is-now" : ""}" data-rank="${w.rank}" data-result="${w.result}">${Math.round(w.points)}<span class="st-mark mark-${w.result}" aria-hidden="true"></span><span class="visually-hidden">, ${RESULT_TEXT[w.result]}</span></td>`;
     }).join("");
+    const ahead = later.map((wk) => {
+      const opp = oppOf.get(`${r.user}|${wk}`);
+      return opp == null ? "<td></td>" : `<td class="st-up" data-week="${wk}"><span class="st-opp" title="${escapeHtml(ctx.nameOf(opp))}"><span class="visually-hidden">${/*copy:NX-1633*/"plays"} </span>${escapeHtml(ctx.nameOf(opp))}</span></td>`;
+    }).join("");
     const rec = `${r.record.w}–${r.record.l}${r.record.t ? `–${r.record.t}` : ""}`;
-    return `<tr data-user="${escapeHtml(r.user)}"><th scope="row" class="st-name"><span class="who"><span class="tick" style="background:${ctx.colourOf(r.user)}"></span>${managerHtml(ctx.nameOf(r.user), r.user)}</span></th>${cells}<td class="st-rec">${rec}</td><td class="st-pf">${Math.round(r.points_for)}</td></tr>`;
+    return `<tr data-user="${escapeHtml(r.user)}"><th scope="row" class="st-name"><span class="who"><span class="tick" style="background:${ctx.colourOf(r.user)}"></span>${managerHtml(ctx.nameOf(r.user), r.user)}</span></th>${cells}${ahead}<td class="st-rec">${rec}</td><td class="st-pf">${Math.round(r.points_for)}</td></tr>`;
   }).join("");
   const key = `<div class="st-key" aria-hidden="true"><span>${/*copy:NX-197*/"Shade: rank that week in points, most to fewest"}</span>
     <span class="st-ramp">${["b3", "b2", "b1", "0", "w1", "w2", "w3"].map((s) => `<i class="heat-${s}"></i>`).join("")}</span>
