@@ -79,8 +79,11 @@ jobs:
           fi
           python -m playwright install webkit firefox
 
-      # The layout check must not skip here.
+      # The layout check must not skip here. A shard takes 15 to 17 minutes; one that hangs (run 83's
+      # shard 2 sat in this step for over 90 minutes, 2026-12-11) fails at 30 with its log instead of
+      # holding the deploy for GitHub's 6-hour default.
       - name: Test (layout check shard ${{ matrix.shard }} of 8)
+        timeout-minutes: 30
         env:
           LAYOUT_REQUIRED: "1"
           LAYOUT_SHARD: "${{ matrix.shard }}/8"
