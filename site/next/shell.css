@@ -213,3 +213,6 @@ a.nm-link:hover, .nm-go:hover { text-decoration: underline; text-underline-offse
 a.nm-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 .nm-go { cursor: pointer; }
 
+
+/* The link from a Forecast to the page that says how good the Forecasts are (odds-calibration 7.9.3.5). */
+.method-link { display: inline-flex; align-items: center; min-height: var(--target); margin-top: var(--space-2); font-size: var(--step--1); font-weight: 700; color: var(--focus); }

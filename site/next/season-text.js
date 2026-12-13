@@ -11,6 +11,7 @@ export const T = {
   switchLabel: /*copy:NX-302*/"Season",
   standings: /*copy:NX-303*/"Standings",
   finalStandings: /*copy:NX-304*/"Final Standings",
+  howGood: /*copy:NX-1831*/"How good are these Forecasts?",
   preseasonToNow: /*copy:NX-305*/"Preseason to Now",
   sos: /*copy:NX-306*/"Strength of Schedule",
   sosLink: /*copy:NX-307*/"Weekly ranks and schedule swap",

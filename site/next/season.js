@@ -207,10 +207,9 @@ function preseasonToNow(rows, state, ctx) {
   return chart + note;
 }
 
-function cardsHtml(year, key) {
-  const old = (path) => `../#${key}/league/${path}/${year}`;
+function cardsHtml(year) {
   const one = (title, text, link, href) => `<a class="sn-card" href="${href}"><h2 class="sn-card-h">${escapeHtml(title)}</h2><span class="sn-card-text">${escapeHtml(text)}</span><span class="sn-card-link">${escapeHtml(link)}</span></a>`;
-  return one(CARD.draft(year), CARD.draftText, CARD.draftLink, withLeague(`history.html?tab=drafts&draft=${year}`)) + one(CARD.preseason(year), CARD.preseasonText, CARD.preseasonLink, old("preseason"));
+  return one(CARD.draft(year), CARD.draftText, CARD.draftLink, withLeague(`history.html?tab=drafts&draft=${year}`)) + one(CARD.preseason(year), CARD.preseasonText, CARD.preseasonLink, withLeague(`preseason.html?season=${year}`));
 }
 
 function recordsHtml(year, ctx) {
@@ -314,7 +313,8 @@ function draw() {
   const fc = !forecasts ? [] : state === "playoffs" ? ["semis", "final", "title"] : ["playoffs", "bye", "title"];
   fill("sn-standings", `<h2 class="sn-h">${state === "complete" ? T.finalStandings : T.standings}</h2>` + standingsHtml(rows, {
     forecast: fc, form: state !== "preseason", next: forecasts && (state === "regular" || state === "locked" || state === "preseason"),
-    cut: state === "complete" ? 0 : ctx.playoffTeams, open: page.open, complete: state === "complete" }));
+    cut: state === "complete" ? 0 : ctx.playoffTeams, open: page.open, complete: state === "complete" })
+    + `<a class="method-link" id="sn-calibration" href="${withLeague("calibration.html")}">${escapeHtml(T.howGood)}</a>`);
 
   const bracketEl = fill("sn-bracket", state === "playoffs" ? " " : "");
   if (state === "playoffs" && !drawBracket(bracketEl, showYear, snap, ctx)) fill("sn-bracket", "");
@@ -326,10 +326,10 @@ function draw() {
   } else fill("sn-summary", "");
 
   fill("sn-pre", forecasts ? preseasonToNow(rows, state, ctx) : "");
-  fill("sn-sos", state === "preseason" && !entry ? "" : sosHtml(entry, ctx, `../#${snap.league.key}/league/schedule/${showYear}`));
+  fill("sn-sos", state === "preseason" && !entry ? "" : sosHtml(entry, ctx, withLeague(`schedule.html?season=${showYear}`)));
   fill("sn-seeds", forecasts && state !== "playoffs" ? seedTableHtml(rows, { teams: rows.length, cut: ctx.playoffTeams, tb: toiletBowl(showYear), open: page.heat }) : "");
   fill("sn-weeks", entry && state !== "preseason" ? weeksHtml(rows, table, entry.weeks || [], ctx, page.heat) : "");
-  fill("sn-cards", cardsHtml(predraft ? String(L.season) : showYear, snap.league.key));
+  fill("sn-cards", cardsHtml(predraft ? String(L.season) : showYear));
   document.getElementById("sn-grid").classList.toggle("no-pre", !document.getElementById("sn-pre").innerHTML);
 
   if (page.drawn) window.scrollTo(0, keepY);

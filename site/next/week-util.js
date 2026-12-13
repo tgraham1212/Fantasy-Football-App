@@ -115,6 +115,13 @@ export function teamColour(teamOf, rid) {
   return rec && rec.colour ? `var(--mgr-${rec.colour})` : "var(--mgr-former)";
 }
 
+/* A Manager's colour for writing their name (next-site 9.9.5.3): a deep colour's text tone, a light colour as it
+   is, grey for a former Manager. `slot` is the exported colour slot ("h2-deep", "h4-light") or empty. */
+export function textTone(slot) {
+  if (!slot) return "var(--mgr-former)";
+  return slot.endsWith("-deep") ? `var(--mgr-${slot.slice(0, -5)}-text)` : `var(--mgr-${slot})`;
+}
+
 
 /* -- stat lines (week-page 2.12.2.9) ------------------------------------------------------------------- */
 

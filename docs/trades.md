@@ -14,6 +14,8 @@ date. "Calc N" means section N of `Calculations.txt`.
   - `src/ffapp/draft.py`: the round's mean slot WAR for an unused redraft pick.
   - `site/trades.js`: the tab; `site/league.js` adds it to the League sub-tab and its URL.
   - `site/next/history-trades.js` and `site/next/history-trade.js`: the Trades tab and the trade page of the redesign at `/next/`.
+  - `site/next/tree-layout.js`: where each card and line of a trade tree goes, with no imports, so the page
+    and the Node check below lay out a tree with the same code.
 - **Runs:**
   - `python -m ffapp build`, and the export at the end of every cold run, write
     `site/data/<league>/trades.json`. See `docs/refresh-modes.md` for when cold runs happen.
@@ -21,6 +23,11 @@ date. "Calc N" means section N of `Calculations.txt`.
   - `tests/test_trades.py`: asset WAR against the Moves card, lines, exits, picks, Initial and Full
     Chain, packages, trees, results, rankings, superlatives and the export.
   - `tests/layout/test_trades_page.py`: the tab in the browser, at desktop and phone widths.
+  - `tests/js/tree_layout.test.mjs`: every trade tree of both leagues laid out by `site/next/tree-layout.js`
+    and checked without a browser: no two cards overlap, no two lines share a stretch, no line runs
+    behind a card, and lines into one card enter at least 10 px apart. Run with
+    `node --test tests/js/tree_layout.test.mjs`; the site workflow runs it before the other tests, and
+    `tests/test_tree_layout.py` runs it in the local pytest suite (it skips when Node is missing).
 
 ## Diagram
 
@@ -30,7 +37,8 @@ Read it left to right. A solid box is a record, committed to git and kept foreve
 rebuilt and never committed. The arrows in column 3 are the order of the calculations.
 
 On desktop a tree line runs straight across when its card is level with the box it enters, and otherwise
-turns in a lane of its own in the gap before that box, so no two lines share a stretch.
+turns in a lane of its own in the gap before that box, so no two lines share a stretch. Every tree of
+both leagues is checked against that rule on each test run (`tests/js/tree_layout.test.mjs`).
 
 Redraw it after changing a source, a stored path, a calculation or what the tab shows with
 `python -X utf8 tools/trades_diagram.py`. Its wording must match this document.

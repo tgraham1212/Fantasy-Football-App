@@ -38,7 +38,8 @@ FEATURE_DOCS = {
                  "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js",
                  "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js",
                  "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js",
-                 "site/next/list.js", "site/next/help.js", "site/next/leaders.js"),
+                 "site/next/list.js", "site/next/help.js", "site/next/leaders.js",
+                 "site/next/tree-layout.js", "site/next/season-detail.css", "site/next/method.js", "site/next/method.css"),
     },
     "players-hub.md": {
         "diagram": "tools/players_hub_diagram.py",
@@ -84,7 +85,8 @@ FEATURE_DOCS = {
     },
     "simulation.md": {
         "diagram": "tools/simulation_diagram.py",
-        "code": ("src/ffapp/simulate.py", "src/ffapp/odds.py", "src/ffapp/forecast.py", "src/ffapp/games.py", "src/ffapp/live.py", "site/updates.js"),
+        "code": ("src/ffapp/simulate.py", "src/ffapp/odds.py", "src/ffapp/forecast.py", "src/ffapp/games.py", "src/ffapp/live.py", "site/updates.js",
+                 "site/next/calibration.html", "site/next/calibration.js"),
     },
     "requirements.md": {
         "diagram": "tools/requirements_diagram.py",
@@ -96,19 +98,20 @@ FEATURE_DOCS = {
     },
     "strength-of-schedule.md": {
         "diagram": "tools/strength_of_schedule_diagram.py",
-        "code": ("src/ffapp/schedule_strength.py", "site/schedule.js"),
+        "code": ("src/ffapp/schedule_strength.py", "site/schedule.js", "site/next/schedule.html", "site/next/schedule.js"),
     },
     "pick-values.md": {
         "diagram": "tools/pick_values_diagram.py",
-        "code": ("src/ffapp/pick_values.py", "src/ffapp/mizelle.py", "site/pick-values.js"),
+        "code": ("src/ffapp/pick_values.py", "src/ffapp/mizelle.py", "site/pick-values.js", "site/next/pick-values.html", "site/next/pick-values.js"),
     },
     "trades.md": {
         "diagram": "tools/trades_diagram.py",
-        "code": ("src/ffapp/trades.py", "site/trades.js", "site/next/history-trades.js", "site/next/history-trade.js"),
+        "code": ("src/ffapp/trades.py", "site/trades.js", "site/next/history-trades.js", "site/next/history-trade.js",
+                 "site/next/tree-layout.js", "tests/js/tree_layout.test.mjs", "tests/test_tree_layout.py"),
     },
     "preseason.md": {
         "diagram": "tools/preseason_diagram.py",
-        "code": ("src/ffapp/preseason.py", "site/preseason.js"),
+        "code": ("src/ffapp/preseason.py", "site/preseason.js", "site/next/preseason.html", "site/next/preseason.js"),
     },
     "draft.md": {
         "diagram": "tools/draft_diagram.py",

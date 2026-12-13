@@ -272,6 +272,39 @@ def test_next_tokens_meet_contrast():
     assert not found, "\n".join(found)
 
 
+MANAGER_TEXT_TONES = (*(f"mgr-h{n}-text" for n in range(1, 7)), *(f"mgr-h{n}-light" for n in range(1, 7)))
+
+
+def test_manager_text_tones():
+    """next-site 9.9.5.3: every Manager colour has a text tone with 4.5:1 on --card and --raised. A deep one is
+    raised to the lowest lightness (steps of .01, at least .60) that passes, hue and chroma kept; the light ones
+    are text tones as they are; the former grey is written on --card only."""
+    css = NEXT_CSS.read_text(encoding="utf-8")
+    t = next_token_hexes(css)
+    found = []
+    for n in range(1, 7):
+        deep = re.search(rf"--mgr-h{n}-deep:\s*oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)", css).groups()
+        text = re.search(rf"--mgr-h{n}-text:\s*oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)", css)
+        if not text:
+            found.append(f"--mgr-h{n}-text is missing")
+            continue
+        L, C, h = text.groups()
+        if (C, h) != deep[1:] or float(L) < 0.60:
+            found.append(f"--mgr-h{n}-text keeps --mgr-h{n}-deep's hue and chroma at L 0.60 or more")
+        elif float(L) > 0.60:
+            lower = to_hex(round(float(L) - 0.01, 2), float(C), float(h))
+            if min(contrast(lower, t["card"]), contrast(lower, t["raised"])) >= TEXT_RATIO:
+                found.append(f"--mgr-h{n}-text is lighter than needed: L {float(L) - 0.01:.2f} already passes")
+    if contrast(t["mgr-former"], t["card"]) < TEXT_RATIO:
+        found.append("--mgr-former on --card is below 4.5:1")
+    for fg in MANAGER_TEXT_TONES:
+        for bg in ("card", "raised"):
+            ratio = contrast(t[fg], t[bg])
+            if ratio < TEXT_RATIO:
+                found.append(f"--{fg} on --{bg} is {ratio:.2f}:1, needs {TEXT_RATIO}:1")
+    assert not found, "\n".join(found)
+
+
 def test_next_check_names_site_tokens_and_ratio():
     css = NEXT_CSS.read_text(encoding="utf-8")
     muted = re.search(r"--muted: oklch\([^)]*\)", css).group(0)

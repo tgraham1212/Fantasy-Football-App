@@ -12,6 +12,8 @@ built by hand from committed records and kept as a record; every build exports i
     value of an unused pick, the record and the export.
   - `src/ffapp/mizelle.py`: the 2013–2021 rookie order from the cached DLF pages.
   - `site/pick-values.html` and `site/pick-values.js`: the page.
+  - `site/next/pick-values.html` and `site/next/pick-values.js`: the page on the redesign at `/next/`,
+    with the shared chart pieces in `site/next/method.js` ([next-site.md](next-site.md)).
 - **Runs:**
   - `python -m ffapp history-fetch`, by hand and once: Sleeper's weekly stats (slimmed) and ESPN's
     season start percentages for 2013–2021 into `data/history/`.
@@ -25,6 +27,7 @@ built by hand from committed records and kept as a record; every build exports i
   - `tests/test_pick_values.py`: the history records and WAR, the rookie orders, the model, unused
     picks, the record and the export.
   - `tests/layout/test_pick_values_page.py`: the page in the browser.
+  - `tests/layout/test_next_method_pages.py`: the `/next/` page, its charts, its empty state and its links.
 
 ## Diagram
 
@@ -94,6 +97,7 @@ replacement level more often than they help.
 |---|---|---|
 | How Pick Values Work (linked from every league page's footer) | The group table, total WAR over eight seasons by round, WAR in each season, value by slot, each chart with a table view, and the method with source credits | `site/data/pick-values.json` |
 | League: Trades (change `league-trades`) | Each unused pick's value and basis | `site/data/pick-values.json` |
+| How Pick Values Work at `/next/` (linked from How Trades Are Scored and How Drafts Are Graded) | The same page in the redesign: the group table, the three charts with a legend, the value on hover and focus and a table view, the round switch, the method and source credits | `site/data/pick-values.json` |
 
 ## Keeping This Document Current
 

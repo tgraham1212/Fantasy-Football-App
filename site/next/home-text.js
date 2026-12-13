@@ -32,6 +32,7 @@ export const T = {
   moveWeek: /*copy:NX-224*/"Playoff Forecast this week",
   moveLast: (n) => /*copy:NX-225*/`How week ${n} moved the Playoff Forecast`,
   movePreseason: /*copy:NX-226*/"Playoff Forecast, preseason",
+  howGood: /*copy:NX-1832*/"How good are these Forecasts?",
   moveTitle: /*copy:NX-227*/"Title Forecast",
   moveFinal: /*copy:NX-228*/"Final",
   moveSemis: /*copy:NX-229*/"Semis",

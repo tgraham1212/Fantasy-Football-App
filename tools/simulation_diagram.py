@@ -64,7 +64,7 @@ FEATURES = [
     ("Forecasts Page", ["Probability of the playoffs, a bye,", "the final, the title and the losers", "bracket; projected record; weekly", "history chart"]),
     ("Games Page", ["Win probability, projected scores", "and score spread per game; Model |", "Actual lineups, lineup choices and", "WPA tags; live swaps from the bundle"]),
     ("Managers Page", ["Team News: a story when a team's", "playoff probability moves sharply", "between weeks"]),
-    ("Calibration Page", ["How often results landed inside", "the Forecast ranges, by season,", "game and score"]),
+    ("Calibration Page", ["How often results landed inside", "the Forecast ranges, by season,", "game and score; on the classic", "site and at /next/"]),
     ("League Page", ["Strength of Schedule: upcoming", "weeks' projected scores and every", "pair's win share (Calc 24)"]),
     ("Home (/next/)", ["Playoff Forecast movement; what", "each game is worth before kickoff", "(Calc 30)"]),
 ]

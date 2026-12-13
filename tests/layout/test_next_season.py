@@ -56,6 +56,13 @@ def users_in(page, selector) -> list[str]:
     return page.eval_on_selector_all(selector, "els => els.map(e => e.dataset.user)")
 
 
+def same_address(href: str, path: str, **want) -> bool:
+    """A /next/ link to `path` whose query holds exactly `want`, in any order."""
+    from urllib.parse import parse_qsl
+    base, _, query = href.partition("?")
+    return base == path and dict(parse_qsl(query)) == {k: str(v) for k, v in want.items()}
+
+
 def box(page, selector):
     return page.locator(selector).first.bounding_box()
 
@@ -153,7 +160,7 @@ def test_preseason_to_now(open_page):
 
 
 def test_strength_of_schedule(open_page):
-    """1.6.4: toughest season first, played and still-to-play bars, the link to the current site."""
+    """1.6.4: toughest season first, played and still-to-play bars, the link to the season's Strength of Schedule page."""
     page, _, _ = open_season(open_page)
     ranks = read(f"{LEAGUE}/schedule.json")["seasons"][season()]["ranks"]
     first = min(ranks, key=lambda r: r["season"])
@@ -161,7 +168,7 @@ def test_strength_of_schedule(open_page):
     assert row.get_attribute("data-user") == first["user"]
     assert row.locator(".sos-bar b").all_inner_texts() == [fixed1(first["played"]), fixed1(first["upcoming"])]
     assert row.locator("strong.sos-season").inner_text() == fixed1(first["season"])
-    assert page.get_attribute("#sn-sos a.sn-link", "href").endswith(f"#{LEAGUE}/league/schedule/{season()}")
+    assert same_address(page.get_attribute("#sn-sos a.sn-link", "href"), "schedule.html", league=LEAGUE, season=season())
 
 
 def test_seed_table(open_page):
@@ -199,10 +206,11 @@ def test_week_by_week(open_page):
 
 
 def test_detail_cards(open_page):
-    """1.6.7: the Draft card opens that draft on History's Drafts tab; the Preseason card opens the current site's tab."""
+    """1.6.7: the Draft card opens that draft on History's Drafts tab; the Preseason card opens that season's
+    Preseason Grades page."""
     page, _, _ = open_season(open_page)
     hrefs = page.eval_on_selector_all("a.sn-card", "els => els.map(e => e.getAttribute('href'))")
-    assert hrefs[1] == f"../#{LEAGUE}/league/preseason/{season()}"
+    assert same_address(hrefs[1], "preseason.html", league=LEAGUE, season=season())
     assert hrefs[0].startswith("history.html?") and all(part in hrefs[0] for part in ("tab=drafts", f"draft={season()}", f"league={LEAGUE}"))
     page.click("a.sn-card >> nth=0")
     page.wait_for_selector("#dr-board .dc-cell", state="attached")

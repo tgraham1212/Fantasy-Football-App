@@ -7,7 +7,8 @@ formulas are in `Calculations.txt`. "Calc N" in the diagram and below means sect
 
 - **Code:** `src/ffapp/simulate.py` (the runs), `src/ffapp/odds.py` (season Forecasts),
   `src/ffapp/forecast.py` and `src/ffapp/games.py` (game Forecasts), `src/ffapp/live.py` (games in
-  progress).
+  progress); the calibration report is drawn by `site/calibration.js` and, on the redesign, by
+  `site/next/calibration.html` with `site/next/calibration.js`.
 - **Runs:** each cold run simulates after it syncs (`python -m ffapp refresh`), and each hot run simulates
   the current week (`python -m ffapp hot`). See `docs/refresh-modes.md` for when each one runs.
 - **Tests:** `tests/test_simulate.py`, `tests/test_odds.py`, `tests/test_live.py`, and the calibration
@@ -128,6 +129,7 @@ Nothing is re-run; a side with fewer than 200 runs is left empty.
 | Games | Each game's win probability, projected scores and score spread; Model and Actual lineups; lineup choices; WPA tags; live updates from the bundle | `site/data/<league>/games/` |
 | Managers | Team News stories when a team's playoff probability moves sharply between weeks | `site/data/<league>/managers.json` |
 | Calibration | How often results landed inside the Forecast ranges, by season, game and score | `site/data/calibration.json` |
+| How Good Are These Forecasts? at `/next/` (linked under Season's standings and Home's movement chart) | The same report: the season outcome chart with an outcome switch, the score noise chart, coverage, head-to-head games, lineup gap and caveats, each chart with a legend, its value on hover and focus, and a table view; how the Forecasts are made, with each league's live replacement levels and roster drift | `site/data/calibration.json`, `site/data/<league>.json` |
 | League (Strength of Schedule) | Upcoming weeks' projected scores and every pair's win share, behind the Weekly Ranks and Schedule Swap tables | `site/data/<league>/schedule.json` |
 | Home at `/next/` | The Playoff Forecast movement chart, and before kickoff each Manager's Playoff Forecast with a win and with a loss (`stakes`) | `site/data/<league>.json` |
 

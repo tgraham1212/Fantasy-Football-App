@@ -48,6 +48,7 @@ OUTPUTS = [
 
 FEATURES = [
     ("League Page: Preseason", ["Grade, shares with bars, forecast,", "points per week, Wins Saved,", "finished; Draft Strength (redraft)", "Season picker; list rows on phones"]),
+    ("/next/ Preseason Grades", ["Sorted by title share; a grade", "explains itself on hover or tap;", "Finish in medal colours;", "season links; a list on phones"]),
 ]
 
 RUNS = [

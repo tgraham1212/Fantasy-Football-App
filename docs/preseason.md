@@ -14,6 +14,8 @@ completes and exported for the page; the page only draws it. "Calc N" means sect
   - `src/ffapp/espn.py`: the season projections request.
   - `site/preseason.js`: the tab.
   - `site/league.js`: the League sub-tab's tabs and URL.
+  - `site/next/preseason.html` and `site/next/preseason.js`: the Preseason Grades page of the redesign at
+    `/next/`, opened from the Season page's Preseason card, with `site/next/season-detail.css`.
 - **Runs:**
   - The cold run's `preseason` step makes each league-season's Forecast once, at the first run after its
     draft is complete.
@@ -23,6 +25,7 @@ completes and exported for the page; the page only draws it. "Calc N" means sect
   - `tests/test_preseason.py`: the calculations, record and export.
   - `tests/test_colour_contrast.py`: the grade badges and share bars.
   - `tests/layout/test_preseason_page.py`: the tab in the browser.
+  - `tests/layout/test_next_preseason.py`: the `/next/` page in the browser.
 
 ## Diagram
 
@@ -93,6 +96,7 @@ starter/bench draft rankings is in the backlog.
 | Page | What it shows | Reads |
 |---|---|---|
 | League: Preseason | Grade, Manager, Title, Playoffs and Last shares with bars, Forecast record, Pts/Wk, Draft Strength (redraft), Wins Saved and Finished, sortable, with a Season picker, the grade key and the method note. On phones, one row per team | `site/data/<league>/preseason.json` |
+| `/next/` Preseason Grades (`preseason.html?league=&season=`) | One season at a time, sorted by title share: Grade (its band shown on hover, focus or tap; no key), Manager in their text tone, Title, Playoffs and Last Place shares with bars, Forecast Record, Points a Week, Draft Strength (redraft), Wins Saved and Finish (gold, silver and bronze for the top three; blank while the season is played, with a link to the Season page). Every header sorts; season links switch the year; below 700 px a list row per team with a Sort control | `site/data/<league>/preseason.json` |
 
 ## Keeping This Document Current
 

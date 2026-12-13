@@ -644,7 +644,7 @@ def test_scored_page(open_page):
     assert page.inner_text("h1") == "How Trades Are Scored"
     assert page.eval_on_selector_all(".sc-page h2", "els => els.map((e) => e.textContent.trim())") == ["Initial WAR", "Full Chain WAR", "Won, Lost or Even", "Picks"]
     assert "0.5 WAR" in page.inner_text(".sc-page")
-    assert page.locator(".sc-page a", has_text="How Pick Values Work").get_attribute("href") == "../pick-values.html"
+    assert page.locator(".sc-page a", has_text="How Pick Values Work").get_attribute("href") == "pick-values.html"
     back = page.get_attribute("#sc-back", "href")
     assert "tab=trades" in back and f"league={LEAGUE}" in back
     assert page.get_attribute("meta[name='robots']", "content") == "noindex"

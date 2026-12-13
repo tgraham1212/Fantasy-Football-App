@@ -10,13 +10,16 @@ means section N there.
 
 - **Code:** `src/ffapp/schedule_strength.py` (the figures and the export), `src/ffapp/simulate.py`
   (`upcoming_pairings`, each upcoming week's mean scores and pair win shares in the season Forecast),
-  `site/schedule.js` (the tab) and `site/league.js` (the League sub-tab's tabs and URL).
+  `site/schedule.js` (the tab) and `site/league.js` (the League sub-tab's tabs and URL);
+  `site/next/schedule.html` and `site/next/schedule.js` (the Strength of Schedule page of the redesign at
+  `/next/`, opened from the Season page) with `site/next/season-detail.css`.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write
   `site/data/<league>/schedule.json`. Each cold run's season Forecast writes the upcoming pairings it
   reads. See `docs/refresh-modes.md` for when cold runs happen.
 - **Tests:** `tests/test_schedule_strength.py` (the calculations and export), `tests/test_simulate.py`
   (`test_upcoming_pairings`), `tests/test_colour_contrast.py` (cell colours) and
-  `tests/layout/test_schedule_page.py` (the tab in the browser).
+  `tests/layout/test_schedule_page.py` (the tab in the browser), `tests/layout/test_next_schedule.py` (the
+  `/next/` page).
 
 ## Diagram
 
@@ -78,9 +81,10 @@ shows with `python -X utf8 tools/strength_of_schedule_diagram.py`. Its wording m
 | League: Strength of Schedule, Weekly Ranks | Each Manager's rank, Season, Played and Upcoming averages, and a cell per week with the opponent's points, rank and picture; played weeks faded, forecast weeks solid | `site/data/<league>/schedule.json` |
 | League: Strength of Schedule, Schedule Swap | Each Manager's wins under every schedule (own outlined), Own, Avg, Index and Range | `site/data/<league>/schedule.json` |
 | `/next/` Season | Strength of Schedule bars (Played, Still to Play, Season), Next 3 shading, Record, For, Against, Form, week by week, and each finished season's final bracket | `site/data/<league>/schedule.json` |
+| `/next/` Strength of Schedule (`schedule.html?league=&season=&view=`) | Weekly Ranks: each Manager's record, rank ("1st Hardest"), Season and Played averages, and a cell per week holding the opponent's rank, coloured in four equal groups as on the Season page's week table (deepest blue for the week's top scorers), the opponent and points on hover and focus, Forecast weeks dashed and unfilled. Schedule Swap: wins under every schedule (own ringed in gold), coloured beyond 0.25, 1 and 2 wins from the own, Own, Average and Index. Names in each Manager's text tone | `site/data/<league>/schedule.json` |
 
-Both views have a Season selector and sortable headers; on phones the table scrolls sideways with the
-Manager column pinned.
+Both views have a Season selector (season links on `/next/`) and sortable headers; on phones the table
+scrolls sideways with the Manager column pinned.
 
 ## Keeping This Document Current
 

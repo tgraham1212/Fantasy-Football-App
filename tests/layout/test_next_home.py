@@ -6,6 +6,7 @@ checks what Home draws from them.
 
 from __future__ import annotations
 
+import math
 import copy
 import json
 
@@ -213,7 +214,7 @@ def test_storylines(open_page):
     wpa = sorted((abs(r["wpa"]) for g in files[f"{LEAGUE}/games/week_{n:02d}.json"]["games"] for t in g["teams"] for r in t["lineup"]
                   if r.get("wpa") is not None and r.get("player_id") and r.get("points") is not None), reverse=True)[:4]
     shown = page.eval_on_selector_all('[data-story="swings"] .swing-val', "els => els.map((e) => e.textContent)")
-    assert [s.lstrip("+−").rstrip("%") for s in shown] == [str(round(v * 100)) for v in wpa]
+    assert [s.lstrip("+−").rstrip("%") for s in shown] == [str(math.floor(v * 100 + 0.5)) for v in wpa]  # as the page's Math.round: halves up
 
 
 def test_look_ahead_storylines(open_page):

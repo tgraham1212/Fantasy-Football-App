@@ -144,6 +144,11 @@ function gamesHtml(week, ctx, ahead) {
 /* -- the movement chart (2.14.3, 2.14.7, 2.14.8) --------------------------------------------------- */
 
 function movementHtml(state, ctx, snap, week, ls) {
+  return movementChartHtml(state, ctx, snap, week, ls)
+    + `<a class="method-link" id="home-calibration" href="${withLeague("calibration.html")}">${escapeHtml(T.howGood)}</a>`;
+}
+
+function movementChartHtml(state, ctx, snap, week, ls) {
   const link = { href: withLeague("season.html"), label: T.season };
   if (state === "preseason") {
     const rows = preseasonTeams(ctx).map((p) => ({ user: p.user, before: p.playoffs, after: null }));

@@ -100,6 +100,14 @@
   --mgr-h6-light: oklch(.695 0.14 330);
   --mgr-h6-deep: oklch(.535 0.17 330);
   --mgr-former: oklch(.62 .01 60);
+  /* text tones (9.9.5.3): a name written in a deep colour, raised from L .535 to the lowest L, in steps of .01, with 4.5:1 on
+     --card and --raised, hue and chroma kept; a light colour is already a text tone */
+  --mgr-h1-text: oklch(.65 0.14 60);
+  --mgr-h2-text: oklch(.64 0.13 100);
+  --mgr-h3-text: oklch(.62 0.14 145);
+  --mgr-h4-text: oklch(.62 0.11 172);
+  --mgr-h5-text: oklch(.65 0.16 300);
+  --mgr-h6-text: oklch(.66 0.17 330);
 
   /* Type: Newsreader for headings and big numbers, Atkinson Hyperlegible for text.
      Scale: a perfect fourth (1.333) from 16 px. */

@@ -48,6 +48,7 @@ OUTPUTS = [
 FEATURES = [
     ("League Page: Strength of Schedule", ["Weekly Ranks: opponent rank per", "week, played faded, forecast solid", "Schedule Swap: wins under every", "schedule, Index and range", "Season selector; Manager pinned on phones"]),
     ("/next/ Season", ["Strength of Schedule bars, Next 3,", "record, form, week by week and", "each finished season's bracket"]),
+    ("/next/ Strength of Schedule", ["Weekly Ranks: opponent rank per", "week in four colour groups,", "Forecast weeks dashed", "Schedule Swap: wins, own ringed", "in gold, Own, Average, Index"]),
 ]
 
 RUNS = [

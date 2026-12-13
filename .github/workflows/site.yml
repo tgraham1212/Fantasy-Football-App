@@ -33,6 +33,13 @@ jobs:
       - uses: ./.github/actions/site-data
         with:
           extras: "[dev,browser]"
+      # Every trade tree of both leagues, laid out by site/next/tree-layout.js (history-page 4.14.9.5.3.5.1). Run
+      # first and on its own so a skip in the pytest wrapper (no Node) can never hide it here.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Trade tree check
+        run: node --test tests/js/tree_layout.test.mjs
       - name: Test (without the layout check)
         run: pytest --ignore=tests/layout
 

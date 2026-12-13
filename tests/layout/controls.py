@@ -61,6 +61,10 @@ class View:
     setup: Callable | None = None  # extra steps after the page loads
 
 
+def _method_ready(page):
+    page.wait_for_selector("body[data-method-ready]", state="attached")
+
+
 def _war_all(page):
     page.select_option("#war-season", "all")
     page.wait_for_timeout(400)
@@ -270,6 +274,15 @@ VIEWS = {
     "next-history-drafts-earlier": View("next-history-drafts-earlier", f"next/history.html?league={LEAGUE}&tab=drafts&draft=2023&picks=1.01,2.11"),
     "next-history-drafts-table": View("next-history-drafts-table", f"next/history.html?league={LEAGUE}&tab=drafts&draft=2023&dview=table"),
     "next-drafts-graded": View("next-drafts-graded", f"next/drafts-graded.html?league={LEAGUE}"),
+    # Season's detail pages (season-page 1.6.4.1, 1.6.7.1)
+    "next-schedule": View("next-schedule", f"next/schedule.html?league={LEAGUE}"),
+    "next-schedule-swap": View("next-schedule-swap", f"next/schedule.html?league={LEAGUE}&view=swap"),
+    "next-preseason": View("next-preseason", f"next/preseason.html?league={LEAGUE}&season=2025"),
+    "next-preseason-current": View("next-preseason-current", f"next/preseason.html?league={LEAGUE}"),
+    "next-preseason-redraft": View("next-preseason-redraft", "next/preseason.html?league=redraft&season=2025"),
+    # The method pages (odds-calibration 7.9.3, pick-values-page 8.3.6)
+    "next-calibration": View("next-calibration", f"next/calibration.html?league={LEAGUE}", _method_ready),
+    "next-pick-values": View("next-pick-values", f"next/pick-values.html?league={LEAGUE}", _method_ready),
 }
 NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-players", "next-history", "next-week-sheet", "next-week-game",
               "next-week-final", "next-week-playoffs", "next-home-board", "next-home-ahead", "next-home-preseason", "next-home-playoffs",
@@ -277,6 +290,8 @@ NEXT_VIEWS = ("next-home", "next-week", "next-season", "next-managers", "next-pl
               "next-history-dynasty", "next-history-records", "next-history-players",
               "next-history-trades", "next-history-trades-redraft", "next-history-trade", "next-history-tree", "next-trades-scored",
               "next-history-drafts", "next-history-drafts-redraft", "next-history-drafts-earlier", "next-history-drafts-table", "next-drafts-graded",
+              "next-schedule", "next-schedule-swap", "next-preseason", "next-preseason-current", "next-preseason-redraft",
+              "next-calibration", "next-pick-values",
               "next-players-positions", "next-players-earlier", "next-players-redraft", "next-players-nodata",
               "next-player", "next-player-log", "next-player-defence", "next-player-unknown",
               "next-player-journey", "next-player-against", "next-player-compare",
@@ -800,6 +815,42 @@ CONTROLS: tuple[Control, ...] = (
     Control("next drafts table header", "next-history-drafts-table", "button.dt-sort"),
     Control("next drafts table box", "next-history-drafts-table", "#dr-board .dt-scroll"),
     Control("next drafts graded links", "next-drafts-graded", ".sc-page a"),
+    # Strength of Schedule (season-page 1.6.4.1)
+    Control("next schedule back link", "next-schedule", "a.sd-back"),
+    Control("next schedule season links", "next-schedule", "a.sd-year"),
+    Control("next schedule view switch", "next-schedule", "button.sd-view"),
+    Control("next schedule sort headers", "next-schedule", "button.sd-sort"),
+    Control("next schedule week cells", "next-schedule", "td.sw-cell"),
+    Control("next schedule manager names", "next-schedule", "a.sd-name"),
+    Control("next schedule swap back link", "next-schedule-swap", "a.sd-back"),
+    Control("next schedule swap season links", "next-schedule-swap", "a.sd-year"),
+    Control("next schedule swap view switch", "next-schedule-swap", "button.sd-view"),
+    Control("next schedule swap sort headers", "next-schedule-swap", "button.sd-sort"),
+    Control("next schedule swap manager names", "next-schedule-swap", "a.sd-name"),
+    # Preseason Grades (season-page 1.6.7.1)
+    Control("next preseason back link", "next-preseason", "a.sd-back"),
+    Control("next preseason season links", "next-preseason", "a.sd-year"),
+    Control("next preseason sort headers", "next-preseason", "button.sd-sort"),
+    Control("next preseason grade", "next-preseason", ".pg-grade button.tx-help"),
+    Control("next preseason measure help", "next-preseason", "th button.tx-help"),
+    Control("next preseason manager names", "next-preseason", "a.sd-name"),
+    Control("next preseason sort picker", "next-preseason", "select#pg-sort"),
+    Control("next preseason season link", "next-preseason-current", "a#pg-season-link"),
+    Control("next preseason redraft sort headers", "next-preseason-redraft", "button.sd-sort"),
+    # The method pages: back link, switches, charts (one tab stop each), table views, table boxes, links
+    Control("next calibration back link", "next-calibration", "a.mt-back"),
+    Control("next calibration outcome switch", "next-calibration", "button[data-outcome]"),
+    Control("next calibration charts", "next-calibration", "svg.mt-svg"),
+    Control("next calibration table views", "next-calibration", "details.mt-numbers > summary"),
+    Control("next calibration table boxes", "next-calibration", "div.mt-scroll"),
+    Control("next pick values back link", "next-pick-values", "a.mt-back"),
+    Control("next pick values round switch", "next-pick-values", "button[data-round]"),
+    Control("next pick values charts", "next-pick-values", "svg.mt-svg"),
+    Control("next pick values table views", "next-pick-values", "details.mt-numbers > summary"),
+    Control("next pick values table boxes", "next-pick-values", "div.mt-scroll"),
+    Control("next pick values credit links", "next-pick-values", "#pv-method a[href]"),
+    Control("next calibration links", "next-season", "a.method-link"),
+    Control("next home calibration link", "next-home", "a.method-link"),
     # Players (players-page 3.8)
     Control("next players sub-tabs", "next-players", "a.px-tab"),
     Control("next players pickers", "next-players", ".px-main select[data-filter]"),

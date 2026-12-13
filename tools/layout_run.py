@@ -68,6 +68,10 @@ GROUPS: dict[str, dict] = {
     "season": {"site": (r"site/next/season[^/]*$",),
                "tests": ("test_next_season.py",),
                "states": ("season_states.py",), "registry": (("next", "season"),)},
+    # pages outside the tabs (next-gaps): Season's detail pages and the two method pages
+    "detail": {"site": (r"site/next/(schedule|preseason|season-detail|calibration|pick-values|method)[^/]*$",),
+               "tests": ("test_next_schedule.py", "test_next_preseason.py", "test_next_method_pages.py"),
+               "states": (), "registry": (("next", "schedule"), ("next", "preseason"), ("next", "calibration"), ("next", "pick"))},
 }
 
 
