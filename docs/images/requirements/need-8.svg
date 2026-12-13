@@ -304,7 +304,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="2358">Pick Values Work&quot;, SHALL show the group values</text>
 <text class="rtext" x="668" y="2372">table, the charts, the method and the credits</text>
 <text class="rtext" x="668" y="2386">of 8.3.1 to 8.3.3 inside the redesign&#x27;s pag…</text>
-<text class="spec" x="668" y="2405">pick-values-page · proposed</text>
+<text class="spec" x="668" y="2405">pick-values-page</text>
 <rect class="req" x="970" y="2428" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="2428.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="2441" text-anchor="middle">«requirement»</text>
@@ -313,7 +313,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2492">SHALL have a legend, its value on hover and</text>
 <text class="rtext" x="978" y="2506">keyboard focus, and a table view of its</text>
 <text class="rtext" x="978" y="2520">numbers.</text>
-<text class="spec" x="978" y="2539">pick-values-page · proposed</text>
+<text class="spec" x="978" y="2539">pick-values-page</text>
 <rect class="req" x="970" y="2562" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="2562.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="2575" text-anchor="middle">«requirement»</text>
@@ -322,7 +322,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2626">page SHALL show every table and chart with no</text>
 <text class="rtext" x="978" y="2640">sideways page scroll, wide tables scrolling</text>
 <text class="rtext" x="978" y="2654">inside their own box.</text>
-<text class="spec" x="978" y="2673">pick-values-page · proposed</text>
+<text class="spec" x="978" y="2673">pick-values-page</text>
 <rect class="req" x="970" y="2696" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="2696.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="2709" text-anchor="middle">«requirement»</text>
@@ -330,7 +330,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2746">Without a pick values file the redesign&#x27;s pick</text>
 <text class="rtext" x="978" y="2760">values page SHALL say that pick values have</text>
 <text class="rtext" x="978" y="2774">not been built.</text>
-<text class="spec" x="978" y="2807">pick-values-page · proposed</text>
+<text class="spec" x="978" y="2807">pick-values-page</text>
 <rect class="req" x="970" y="2830" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="2830.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="2843" text-anchor="middle">«requirement»</text>
@@ -338,7 +338,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2880">The redesign&#x27;s &quot;How Trades Are Scored&quot; and</text>
 <text class="rtext" x="978" y="2894">&quot;How Drafts Are Graded&quot; pages SHALL link to</text>
 <text class="rtext" x="978" y="2908">the redesign&#x27;s pick values page.</text>
-<text class="spec" x="978" y="2941">pick-values-page · proposed</text>
+<text class="spec" x="978" y="2941">pick-values-page</text>
 <text class="col" x="40" y="2998">OTHER BRANCHES · «trace» (extra parents)</text>
 <rect class="ext" x="350" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="350.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
@@ -490,59 +490,59 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="5000" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5000.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="5130.0" y="3027" text-anchor="middle">«requirement»</text>
-<text x="5130.0" y="3042" text-anchor="middle"><tspan class="rid">1.2.2</tspan><tspan class="rname" dx="6">Model recorded</tspan></text>
-<text class="rtext" x="5008" y="3064">Each stored Forecast SHALL record its residual</text>
-<text class="rtext" x="5008" y="3078">scale, its drift slopes and spreads by</text>
-<text class="rtext" x="5008" y="3092">horizon, the seasons they were fitted from,</text>
-<text class="rtext" x="5008" y="3106">and whether the replacement floor and the…</text>
-<text class="spec" x="5008" y="3125">playoff-odds-simulation</text>
-<path class="trace" d="M5130.0,3014 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="5130.0" y="3042" text-anchor="middle"><tspan class="rid">7.9.3.1</tspan><tspan class="rname" dx="6">Forecasts explained on the re…</tspan></text>
+<text class="rtext" x="5008" y="3064">The redesign&#x27;s calibration page SHALL explain</text>
+<text class="rtext" x="5008" y="3078">how the Forecasts are made as 8.1 sets out,</text>
+<text class="rtext" x="5008" y="3092">with the live model numbers of 8.1.1 and the</text>
+<text class="rtext" x="5008" y="3106">model switches of 8.1.2.</text>
+<text class="spec" x="5008" y="3125">odds-calibration</text>
+<path class="trace" d="M5130.0,3014 V420 H460.0 V402" marker-end="url(#openg)"/>
 <rect class="ext" x="5310" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5310.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="5440.0" y="3027" text-anchor="middle">«requirement»</text>
-<text x="5440.0" y="3042" text-anchor="middle"><tspan class="rid">4.9.6.8</tspan><tspan class="rname" dx="6">Measures explained</tspan></text>
-<text class="rtext" x="5318" y="3064">Each table SHALL carry a one-line note under</text>
-<text class="rtext" x="5318" y="3078">it saying what the cells hold and which end is</text>
-<text class="rtext" x="5318" y="3092">the hardest schedule.</text>
-<text class="spec" x="5318" y="3125">strength-of-schedule-page</text>
+<text x="5440.0" y="3042" text-anchor="middle"><tspan class="rid">1.2.2</tspan><tspan class="rname" dx="6">Model recorded</tspan></text>
+<text class="rtext" x="5318" y="3064">Each stored Forecast SHALL record its residual</text>
+<text class="rtext" x="5318" y="3078">scale, its drift slopes and spreads by</text>
+<text class="rtext" x="5318" y="3092">horizon, the seasons they were fitted from,</text>
+<text class="rtext" x="5318" y="3106">and whether the replacement floor and the…</text>
+<text class="spec" x="5318" y="3125">playoff-odds-simulation</text>
 <path class="trace" d="M5440.0,3014 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="5620" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5620.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="5750.0" y="3027" text-anchor="middle">«requirement»</text>
-<text x="5750.0" y="3042" text-anchor="middle"><tspan class="rid">3.2.1.3</tspan><tspan class="rname" dx="6">Cut note</tspan></text>
-<text class="rtext" x="5628" y="3064">The page SHALL say which replacement cut the</text>
-<text class="rtext" x="5628" y="3078">shown season uses, a yearly or a merged cut,</text>
-<text class="rtext" x="5628" y="3092">with no note for a weekly cut.</text>
-<text class="spec" x="5628" y="3125">war-leaderboard-page</text>
+<text x="5750.0" y="3042" text-anchor="middle"><tspan class="rid">1.6.4.1.6</tspan><tspan class="rname" dx="6">Schedule measures explained</tspan></text>
+<text class="rtext" x="5628" y="3064">Each view SHALL say above its table what its</text>
+<text class="rtext" x="5628" y="3078">cells hold and which end is the hardest</text>
+<text class="rtext" x="5628" y="3092">schedule.</text>
+<text class="spec" x="5628" y="3125">season-page</text>
 <path class="trace" d="M5750.0,3014 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="5930" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5930.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="6060.0" y="3027" text-anchor="middle">«requirement»</text>
-<text x="6060.0" y="3042" text-anchor="middle"><tspan class="rid">3.2.8</tspan><tspan class="rname" dx="6">Calculation explained</tspan></text>
-<text class="rtext" x="5938" y="3064">The page SHALL end with a flow chart of the</text>
-<text class="rtext" x="5938" y="3078">calculation: start percentage, consensus</text>
-<text class="rtext" x="5938" y="3092">lineup, slot means and spread, replacement</text>
-<text class="rtext" x="5938" y="3106">cut, weekly win probability, season sum and…</text>
-<text class="spec" x="5938" y="3125">war-leaderboard-page</text>
+<text x="6060.0" y="3042" text-anchor="middle"><tspan class="rid">4.9.6.8</tspan><tspan class="rname" dx="6">Measures explained</tspan></text>
+<text class="rtext" x="5938" y="3064">Each table SHALL carry a one-line note under</text>
+<text class="rtext" x="5938" y="3078">it saying what the cells hold and which end is</text>
+<text class="rtext" x="5938" y="3092">the hardest schedule.</text>
+<text class="spec" x="5938" y="3125">strength-of-schedule-page</text>
 <path class="trace" d="M6060.0,3014 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="6240" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="6240.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="6370.0" y="3027" text-anchor="middle">«requirement»</text>
-<text x="6370.0" y="3042" text-anchor="middle"><tspan class="rid">7.9.3.1</tspan><tspan class="rname" dx="6">Forecasts explained on the re…</tspan></text>
-<text class="rtext" x="6248" y="3064">The redesign&#x27;s calibration page SHALL explain</text>
-<text class="rtext" x="6248" y="3078">how the Forecasts are made as 8.1 sets out,</text>
-<text class="rtext" x="6248" y="3092">with the live model numbers of 8.1.1 and the</text>
-<text class="rtext" x="6248" y="3106">model switches of 8.1.2.</text>
-<text class="spec" x="6248" y="3125">odds-calibration · proposed</text>
-<path class="trace" d="M6370.0,3014 V410 H460.0 V402" marker-end="url(#openg)"/>
+<text x="6370.0" y="3042" text-anchor="middle"><tspan class="rid">3.2.1.3</tspan><tspan class="rname" dx="6">Cut note</tspan></text>
+<text class="rtext" x="6248" y="3064">The page SHALL say which replacement cut the</text>
+<text class="rtext" x="6248" y="3078">shown season uses, a yearly or a merged cut,</text>
+<text class="rtext" x="6248" y="3092">with no note for a weekly cut.</text>
+<text class="spec" x="6248" y="3125">war-leaderboard-page</text>
+<path class="trace" d="M6370.0,3014 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="6550" y="3014" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="6550.7" y="3014.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="6680.0" y="3027" text-anchor="middle">«requirement»</text>
-<text x="6680.0" y="3042" text-anchor="middle"><tspan class="rid">1.6.4.1.6</tspan><tspan class="rname" dx="6">Schedule measures explained</tspan></text>
-<text class="rtext" x="6558" y="3064">Each view SHALL say above its table what its</text>
-<text class="rtext" x="6558" y="3078">cells hold and which end is the hardest</text>
-<text class="rtext" x="6558" y="3092">schedule.</text>
-<text class="spec" x="6558" y="3125">season-page · proposed</text>
+<text x="6680.0" y="3042" text-anchor="middle"><tspan class="rid">3.2.8</tspan><tspan class="rname" dx="6">Calculation explained</tspan></text>
+<text class="rtext" x="6558" y="3064">The page SHALL end with a flow chart of the</text>
+<text class="rtext" x="6558" y="3078">calculation: start percentage, consensus</text>
+<text class="rtext" x="6558" y="3092">lineup, slot means and spread, replacement</text>
+<text class="rtext" x="6558" y="3106">cut, weekly win probability, season sum and…</text>
+<text class="spec" x="6558" y="3125">war-leaderboard-page</text>
 <path class="trace" d="M6680.0,3014 V281 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,3232 H86" marker-end="url(#open)"/><text class="lg" x="96" y="3236">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,3232 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="3236">«trace»: extra parent</text>
