@@ -10,7 +10,7 @@ Per league and season, each Manager's rostered Players by position, with a regul
 A Player's points per game SHALL be his actual points in the regular-season weeks he played plus his projected points for the regular-season weeks not yet final, divided by the number of those played and projected weeks.
 
 **Rationale:** Calculations.txt section 17.
-**Traces to:** 3; 3.1
+**Traces to:** 3
 **Verified by:** Test: `tests/test_positions.py::test_points_per_game_blends_actual_and_projected`
 
 #### Scenario: Mid-season blend
@@ -75,7 +75,7 @@ A Player's points SHALL count from every game he played, for any team or as a fr
 ### Requirement: 3.4.6 Roster used
 Each team's Players SHALL be its final roster for a completed season and its current roster for the season in progress.
 
-**Traces to:** 3.4; 3.1
+**Traces to:** 3.4
 **Verified by:** Test: `tests/test_positions.py::test_completed_season_uses_actual_points_and_no_injury_flags`; Test: `tests/test_positions.py::test_roster_flags_and_owners`
 
 #### Scenario: Completed season
@@ -85,7 +85,7 @@ Each team's Players SHALL be its final roster for a completed season and its cur
 ### Requirement: 3.4.6.1 Taxi and reserve marked
 Players on the taxi squad and on reserve SHALL be included and marked as taxi or reserve.
 
-**Traces to:** 3.4.6; 3.1.6
+**Traces to:** 3.4.6
 **Verified by:** Test: `tests/test_positions.py::test_roster_flags_and_owners`
 
 #### Scenario: Season in progress
@@ -105,7 +105,7 @@ Only Players at a position the league starts SHALL be included.
 ### Requirement: 3.4.7 Injury flag
 For the season in progress, a Player whose latest stored status is on the shared out-status list SHALL be flagged as injured, with that status recorded.
 
-**Traces to:** 3.4; 3.1.6
+**Traces to:** 3.4
 **Verified by:** Test: `tests/test_positions.py::test_roster_flags_and_owners`
 
 #### Scenario: Doubtful
@@ -129,7 +129,7 @@ Completed seasons SHALL carry no injury flags or statuses.
 ### Requirement: 3.4.8 Replacement level carried
 Each league-season's rankings SHALL carry, per position, the replacement level from that league-season's WAR file, or none when the file is missing.
 
-**Traces to:** 3.4; 3.1.4; 3.3.4.1
+**Traces to:** 3.4; 3.3.4.1
 **Verified by:** Test: `tests/test_positions.py::test_replacement_level_from_war_or_none`
 
 #### Scenario: WAR present
@@ -143,7 +143,7 @@ Each league-season's rankings SHALL carry, per position, the replacement level f
 ### Requirement: 3.4.9 Fixed axis range
 A position's axis range SHALL be the same in every season of a league, covering about 99% of all its seasons' points-per-game values, rounded outward to multiples of 5, and including zero and the highest replacement level.
 
-**Traces to:** 3.4; 3.1.2.4
+**Traces to:** 3.4
 **Verified by:** Test: `tests/test_positions.py::test_axis_is_shared_across_seasons_and_ignores_outliers`
 
 #### Scenario: Outlier outside the range
@@ -153,7 +153,7 @@ A position's axis range SHALL be the same in every season of a league, covering 
 ### Requirement: 3.4.10 Positional rankings exported
 The export SHALL write, per league, one positional rankings file per stored season and an index listing the seasons and the current one.
 
-**Traces to:** 3.4; 3.1.1.1
+**Traces to:** 3.4
 **Verified by:** Test: `tests/test_export.py::test_export_writes_positional_rankings`; Test: `tests/test_positions.py::test_export_payload_has_axis_in_every_season_and_an_index`
 
 #### Scenario: Files per season

@@ -58,7 +58,7 @@
 
 - [x] 9.1 Run the unit tests (`python -X utf8 -m pytest tests -q --ignore=tests/layout`) and the requirements check. Verify: both pass.
 - [x] 9.2 Run the full layout check with `python -X utf8 tools/layout_run.py`, including the two whole-site accessibility tests. Report the minutes against the 20-minute target. Verify: no failures.
-- [ ] 9.3 After the owner's push: watch the site deploy, then check the live site. `/` shows Home; `/#dynasty/games/7` opens Week 7; `/#redraft/league/trades` opens History, Trades; `/next/season.html?league=dynasty` opens `/season.html?league=dynasty`; `/calibration.html` and `/pick-values.html` show the redesigned pages. Verify: each address checked by hand or by a script against the live site.
+- [x] 9.3 After the owner's push: watch the site deploy, then check the live site. `/` shows Home; `/#dynasty/games/7` opens Week 7; `/#redraft/league/trades` opens History, Trades; `/next/season.html?league=dynasty` opens `/season.html?league=dynasty`; `/calibration.html` and `/pick-values.html` show the redesigned pages. Verify: each address checked by hand or by a script against the live site.
 
 ## Workflow follow-up
 

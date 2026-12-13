@@ -10,7 +10,7 @@ The per-Manager figures behind the Managers sub-tab: identity across seasons, fi
 A Manager SHALL be identified by Sleeper user id across seasons, a vacant roster counting as the Manager who held it before, and shown under the name set for them in the Manager directory or, where none is set, their latest Sleeper display name.
 
 **Rationale:** Calculations.txt section 19.
-**Traces to:** 4; 4.4
+**Traces to:** 4
 **Verified by:** Test: `tests/test_vacant_owner.py::test_owner_quit_before_the_year_ended`; Test: `tests/test_manager_directory.py::test_directory_name_replaces_the_sleeper_name`
 
 #### Scenario: Renamed account
@@ -69,7 +69,7 @@ In a league without a toilet bowl, the teams outside the playoffs SHALL finish i
 ### Requirement: 4.5.3 Honours
 Honours SHALL list the years a Manager was champion, runner-up, first after the regular season, top in points for, in the playoffs, and, in a toilet-bowl league, toilet bowl champion.
 
-**Traces to:** 4.5; 4.5.2; 4.4.7.1
+**Traces to:** 4.5; 4.5.2
 **Verified by:** Test: `tests/test_managers.py::test_dynasty_champions_and_runners_up_match_league_history`; Inspection: each dynasty Manager's Honours against Sleeper's league history
 
 #### Scenario: Dynasty
@@ -79,7 +79,7 @@ Honours SHALL list the years a Manager was champion, runner-up, first after the 
 ### Requirement: 4.5.4 Head to head
 For each opponent, head to head SHALL give regular-season and playoff wins, losses and ties, points for and against, and the most recent result, over every season both Managers played.
 
-**Traces to:** 4.5; 4.4.7.2
+**Traces to:** 4.5
 **Verified by:** Test: `tests/test_managers.py::test_head_to_head_counts_regular_and_playoff_games`
 
 #### Scenario: Last meeting
@@ -89,7 +89,7 @@ For each opponent, head to head SHALL give regular-season and playoff wins, loss
 ### Requirement: 4.5.5 Records
 Each Manager's records SHALL come from regular-season and playoff games: highest and lowest score, biggest win and loss, closest loss, longest winning and losing streaks, most points in a season, and the rivalry-week record.
 
-**Traces to:** 4.5; 4.4.7.3
+**Traces to:** 4.5
 **Verified by:** Test: `tests/test_managers.py::test_records_rank_against_every_game_in_league_history`; Test: `tests/test_managers.py::test_rivalry_week_record_follows_the_roster`
 
 #### Scenario: Highest score
@@ -99,7 +99,7 @@ Each Manager's records SHALL come from regular-season and playoff games: highest
 ### Requirement: 4.5.5.1 All-time ranks
 Each record SHALL be ranked against every Manager's equivalent across league history, ties sharing the better rank, with ranks 1 to 3 exported.
 
-**Traces to:** 4.5.5; 4.4.7.3.1
+**Traces to:** 4.5.5
 **Verified by:** Test: `tests/test_managers.py::test_records_rank_against_every_game_in_league_history`; Test: `tests/test_managers.py::test_ties_share_the_better_rank`
 
 #### Scenario: Second-best ever
@@ -109,7 +109,7 @@ Each record SHALL be ranked against every Manager's equivalent across league his
 ### Requirement: 4.5.6 Luck figures
 For each Manager, the export SHALL give the all-play record, wins above all-play pace, points against per game against the league average, and points left on the bench.
 
-**Traces to:** 4.5; 4.4.7.1
+**Traces to:** 4.5
 **Verified by:** Test: `tests/test_managers.py::test_all_play_and_luck`; Inspection: `src/ffapp/managers.py`, points against per game beside the league average
 
 #### Scenario: All-play pace
@@ -129,7 +129,7 @@ Points left on the bench SHALL be the sum over seasons of Sleeper's potential po
 ### Requirement: 4.5.7 Rivals from the configuration
 Redraft rivals SHALL be read from the league configuration as pairs of rosters with each season's rivalry week, so that a rivalry follows the team when its Manager changes.
 
-**Traces to:** 4.5; 4.4.4.1
+**Traces to:** 4.5
 **Verified by:** Test: `tests/test_config.py::test_repo_redraft_rivals_follow_the_team`; Test: `tests/test_managers.py::test_rivalry_week_record_follows_the_roster`
 
 #### Scenario: Rival follows the team
@@ -185,7 +185,7 @@ Windows SHALL end with their season in redraft and carry across seasons in dynas
 ### Requirement: 4.5.9 Best players
 Best Player All-Time SHALL be the Player with the most WAR in weeks on the Manager's team across all seasons, shown with his WAR and seasons on the team.
 
-**Traces to:** 4.5; 4.4.4
+**Traces to:** 4.5
 **Verified by:** Inspection: `src/ffapp/managers.py`, the best-player and most-seasons picks in the Players block
 
 #### Scenario: Long-time starter
@@ -195,7 +195,7 @@ Best Player All-Time SHALL be the Player with the most WAR in weeks on the Manag
 ### Requirement: 4.5.9.1 The one that got away
 "The one that got away" SHALL be the Player with the most WAR in a single departed window, among windows starting in the latest season in redraft and across the whole team history in dynasty.
 
-**Traces to:** 4.5.9; 4.4.9.4
+**Traces to:** 4.5.9
 **Verified by:** Test: `tests/test_managers.py::test_redraft_got_away_counts_only_the_latest_season`
 
 #### Scenario: Got away
@@ -205,7 +205,7 @@ Best Player All-Time SHALL be the Player with the most WAR in weeks on the Manag
 ### Requirement: 4.5.9.2 Most seasons on the team
 "Most seasons on this team" SHALL name the Player with the most seasons having at least one week on the Manager's roster.
 
-**Traces to:** 4.5.9; 4.4.9.4
+**Traces to:** 4.5.9
 **Verified by:** Inspection: `src/ffapp/managers.py`, the most-seasons pick counts seasons with a week on the roster
 
 #### Scenario: Long-time backup
@@ -215,7 +215,7 @@ Best Player All-Time SHALL be the Player with the most WAR in weeks on the Manag
 ### Requirement: 4.5.10 Moves from transactions
 Each completed waiver, free-agent and commissioner transaction SHALL give one added or dropped row per Player for the Managers involved, with how it happened and its week.
 
-**Traces to:** 4.5; 4.4.10
+**Traces to:** 4.5
 **Verified by:** Test: `tests/test_moves.py::test_add_and_drop_in_one_move_and_claimed_by`
 
 #### Scenario: Add and drop in one move
@@ -235,7 +235,7 @@ Moves SHALL come only from transactions, so that drafted Players have no move ro
 ### Requirement: 4.5.10.2 Trades in moves
 A trade SHALL give one trade entry per side, naming the other Manager and the week and listing the Players, picks (season and round) and FAAB each side got and gave, with its Players kept out of the added and dropped rows.
 
-**Traces to:** 4.5.10; 4.4.10.4
+**Traces to:** 4.5.10
 **Verified by:** Test: `tests/test_moves.py::test_trade_with_pick_and_faab_never_repeats_as_rows`
 
 #### Scenario: Trade with a pick and FAAB
@@ -279,7 +279,7 @@ A Player who played no game inside the window SHALL be marked as having no games
 ### Requirement: 4.5.11 Waiver overpay
 A won waiver claim's overpay SHALL be its bid minus the highest failed bid for the same Player in the same waiver run, the whole bid when no other claim was made, and none, marked as tied, when the highest failed bid equals it.
 
-**Traces to:** 4.5; 4.5.10; 4.4.10.2
+**Traces to:** 4.5; 4.5.10
 **Verified by:** Test: `tests/test_moves.py::test_overpay_contested_uncontested_tie_and_other_runs`; Test: `tests/test_moves.py::test_higher_failed_bid_lost_for_another_reason_is_ignored`
 
 #### Scenario: Contested claim
@@ -293,7 +293,7 @@ A won waiver claim's overpay SHALL be its bid minus the highest failed bid for t
 ### Requirement: 4.5.11.1 Season FAAB figures
 Each season SHALL total a Manager's FAAB spent and overpay, against the budget, and give their biggest winning bid with the Player and week.
 
-**Traces to:** 4.5.11; 4.4.9.3
+**Traces to:** 4.5.11
 **Verified by:** Test: `tests/test_moves.py::test_faab_biggest_bid_and_overpaid_total`; Test: `tests/test_managers.py::test_faab_by_season_reads_budget_and_used`
 
 #### Scenario: Season meter
@@ -301,9 +301,9 @@ Each season SHALL total a Manager's FAAB spent and overpay, against the budget, 
 - **THEN** 2026's biggest bid is the $41 with its Player and week
 
 ### Requirement: 4.5.12 Manager file exported
-The export SHALL write one Managers file per league holding everything the Managers sub-tab draws for every current and retired Manager.
+The export SHALL write one Managers file per league holding everything the Managers page draws for every current and retired Manager.
 
-**Traces to:** 4.5; 4.4
+**Traces to:** 4.5
 **Verified by:** Test: `tests/test_export.py::test_export_writes_the_managers_file_with_every_manager`
 
 #### Scenario: File present
@@ -322,10 +322,10 @@ The league configuration SHALL hold one Manager directory, keyed by Sleeper user
 - **THEN** that Manager is Tim, in h6-light, in the dynasty league and in the redraft league
 
 ### Requirement: 4.5.13.1 Directory names on every page
-Every page of the current site and of `/next/` SHALL show a Manager under the directory name wherever it shows that Manager's name, for every stored season and week.
+Every page SHALL show a Manager under the directory name wherever it shows that Manager's name, for every stored season and week.
 
 **Rationale:** Owner decision 2026-11-30: both sites. Records stored before the directory hold account names, so the export replaces a name by its user id.
-**Traces to:** 4.5.13; 9.1
+**Traces to:** 4.5.13
 **Verified by:** Test: `tests/test_manager_directory.py::test_exports_carry_directory_names`
 
 #### Scenario: A week stored before the directory

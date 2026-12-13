@@ -206,10 +206,10 @@ The calibrate command SHALL take the run count, a residual scale and switches th
 - **THEN** the replay applies the replacement floor but no drift, and the report records that drift was off
 
 ### Requirement: 7.9 Calibration page
-The site SHALL have a calibration page titled "How Good Are These Forecasts?", linked from every league page.
+The site SHALL have a calibration page titled "How Good Are These Forecasts?", linked from the Season page and Home.
 
 **Traces to:** 7; 9
-**Verified by:** Test: `tests/layout/test_calibration_page.py::test_page_is_titled_and_linked_from_the_league_pages`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_calibration_linked`
 
 #### Scenario: Open the page
 - **WHEN** a visitor follows the footer link on a league page
@@ -229,7 +229,7 @@ The calibration page SHALL show each season outcome's Forecast against its obser
 Without a published report, the calibration page SHALL say that calibration has not been run.
 
 **Traces to:** 7.9
-**Verified by:** Test: `tests/layout/test_calibration_page.py::test_not_run_message_without_a_report`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_calibration_not_run`
 
 #### Scenario: Calibration not yet run
 - **WHEN** the site is published without a calibration report
@@ -269,7 +269,7 @@ The calibration page SHALL explain in plain language how the Forecasts are made:
 The explanation SHALL show each league's current replacement level per position and how much of a 20-point edge the model expects a team to keep 2 and 12 weeks ahead, from the published drift fit.
 
 **Traces to:** 8.1; 1.1.6
-**Verified by:** Test: `tests/layout/test_calibration_page.py::test_explanation_uses_the_published_model`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_calibration_explains_the_model`
 
 #### Scenario: Edge kept
 - **WHEN** the redraft drift slopes are 0.89 at two weeks and 0.73 at twelve
@@ -279,7 +279,7 @@ The explanation SHALL show each league's current replacement level per position 
 The calibration page SHALL state whether the replacement floor and roster drift were on for the shown report, and the N used.
 
 **Traces to:** 8.1; 7.7
-**Verified by:** Test: `tests/layout/test_calibration_page.py::test_switches_and_n_are_stated`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_calibration_explains_the_model`
 
 #### Scenario: Switches stated
 - **WHEN** the calibration page shows a report run with both switches on and N of 5
@@ -306,14 +306,14 @@ The export SHALL succeed without replacement or model files, leaving those field
 - **THEN** the league files are written without the replacement fields
 
 ### Requirement: 7.9.3 Calibration page on the redesign
-The page `/next/calibration.html`, titled "How Good Are These Forecasts?", SHALL show the figures of 7.9.1 inside the redesign's page shell.
+The page `/calibration.html`, titled "How Good Are These Forecasts?", SHALL show the figures of 7.9.1 inside the redesign's page shell.
 
 **Rationale:** The calibration page needs a `/next/` home before the cutover (owner 2026-12-12); it keeps its file name, so its address still works after the move.
 **Traces to:** 7.9; 9.9
 **Verified by:** Test: `tests/layout/test_next_method_pages.py::test_calibration_page_figures`
 
 #### Scenario: A published report
-- **WHEN** a visitor opens `/next/calibration.html` with a calibration report published
+- **WHEN** a visitor opens `/calibration.html` with a calibration report published
 - **THEN** the page shows the redesign's header, the season outcome chart with its counts, score coverage, Brier skill, the lineup gap per league, the report date, the seasons covered, the residual scale and the caveats
 
 ### Requirement: 7.9.3.1 Forecasts explained on the redesign
@@ -366,4 +366,4 @@ The redesign's Season page, below its standings, and Home, below its Forecast mo
 
 #### Scenario: From Season
 - **WHEN** a visitor presses "How good are these Forecasts?" under the dynasty standings
-- **THEN** `/next/calibration.html` opens
+- **THEN** `/calibration.html` opens

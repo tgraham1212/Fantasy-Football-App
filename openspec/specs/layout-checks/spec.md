@@ -7,7 +7,7 @@ Catches layout and accessibility faults before they ship: every page is loaded i
 ## Requirements
 
 ### Requirement: 9.4 Layout check
-A browser test SHALL load each page, including each `/next/` page, in Chromium at 360, 390, 414, 440, 768, 1000 and 1280 px, and in WebKit and Firefox at 440 and 1280 px, failing when a page scrolls sideways and naming the page, engine and width.
+A browser test SHALL load each page in Chromium at 360, 390, 414, 440, 768, 1000 and 1280 px, and in WebKit and Firefox at 440 and 1280 px, failing when a page scrolls sideways and naming the page, engine and width.
 
 **Rationale:** Two widths for the other engines keep the code-push run under 20 minutes.
 **Traces to:** 9; 9.5
@@ -22,8 +22,8 @@ A browser test SHALL load each page, including each `/next/` page, in Chromium a
 - **THEN** the layout check fails naming WebKit and 440 px
 
 #### Scenario: Redesign page at phone width
-- **WHEN** the `/next/` Week page's timeline runs past the right edge at 360 px
-- **THEN** the layout check fails naming the `/next/` Week page and 360 px
+- **WHEN** the Week page's timeline runs past the right edge at 360 px
+- **THEN** the layout check fails naming the Week page and 360 px
 
 ### Requirement: 9.4.1 Controls keep the layout
 For every control on every page, the layout check SHALL drive the control through each of its states and fail when an element outside the control's declared effect moves or changes size, naming the control, state, element and width.
@@ -80,7 +80,7 @@ Without a browser on the machine, the layout check SHALL be skipped with a messa
 - **THEN** the layout check is skipped with a message naming what to install
 
 ### Requirement: 9.4.4 Accessibility check
-A browser test SHALL run axe-core's WCAG 2.2 A and AA rules on every page and its main views, in Chromium at a phone and a desktop width, in light and dark mode for the current site and in dark mode for each `/next/` page, failing on any violation not in a committed baseline and naming the rule, page, mode and element.
+A browser test SHALL run axe-core's WCAG 2.2 A and AA rules on every page and its main views, in Chromium at a phone and a desktop width, in the site's one dark mode, failing on any violation not in a committed baseline and naming the rule, page and element.
 
 **Rationale:** The redesign at `/next/` has no light mode to check.
 **Traces to:** 9.4; 9
@@ -91,8 +91,8 @@ A browser test SHALL run axe-core's WCAG 2.2 A and AA rules on every page and it
 - **THEN** the accessibility check fails naming dark mode and the button
 
 #### Scenario: Redesign tab bar
-- **WHEN** a `/next/` tab bar link has no accessible name at 390 px
-- **THEN** the accessibility check fails naming the `/next/` page, dark mode and the link
+- **WHEN** a tab bar link has no accessible name at 390 px
+- **THEN** the accessibility check fails naming the page, dark mode and the link
 
 ### Requirement: 9.4.4.1 Baselines only shrink
 A baselined finding that no longer occurs SHALL fail its check until it is removed from the baseline.

@@ -7,14 +7,14 @@ The Players hub at `/next/players.html`: the award races and winners, the All-Fa
 ## Requirements
 
 ### Requirement: 3.8 Players page
-The Players tab at `/next/players.html` SHALL show the shown league's Players in four views: Awards, Standings, Charts and Positions.
+The Players tab at `/players.html` SHALL show the shown league's Players in four views: Awards, Standings, Charts and Positions.
 
 **Rationale:** Owner decision 2026-12-01: the Players tab is the central place for Player data (boards R11-PlayersHub and PH-Players).
 **Traces to:** 3; 9.9.6
 **Verified by:** Test: `tests/layout/test_next_players.py::test_players_page`
 
 #### Scenario: Dynasty
-- **WHEN** a visitor opens `/next/players.html?league=dynasty`
+- **WHEN** a visitor opens `/players.html?league=dynasty`
 - **THEN** the page holds the award cards, the standings, the charts and, under Positions, the Positions charts
 
 ### Requirement: 3.8.1 Sub-tab in the address
@@ -300,7 +300,7 @@ The Charts sub-tab SHALL draw points per game by age for QB, RB, WR and TE, one 
 The Positions sub-tab SHALL draw, for the picked season, one chart a position with a row for each Manager, each of that Manager's Players as a dot on a points-per-game axis, and the position's replacement line.
 
 **Rationale:** Board R11-PlayersHub: the depth chart by Manager stays as on the current site (3.1.2 to 3.1.5), redrawn in the `/next/` style.
-**Traces to:** 3.8; 3.1.2; 9.9.8
+**Traces to:** 3.8; 9.9.8
 **Verified by:** Test: `tests/layout/test_next_players.py::test_positions_charts`
 
 #### Scenario: Dynasty
@@ -311,7 +311,7 @@ The Positions sub-tab SHALL draw, for the picked season, one chart a position wi
 Each Positions dot SHALL give its Player's name, points per game and, where stored, injury status and taxi squad on hover, on tap and, from the keyboard, with the left and right arrow keys on its Manager's row.
 
 **Rationale:** Keeps the current site's dot popup (3.1.10). Owner decision 2026-12-07: no step buttons; a row is the focus target (9.4.5).
-**Traces to:** 3.8.10; 3.1.10
+**Traces to:** 3.8.10
 **Verified by:** Test: `tests/layout/test_next_players.py::test_position_dot_note`
 
 #### Scenario: Tap
@@ -422,7 +422,7 @@ The hub file SHALL give the MVP score (3.7.1) of every Player at an MVP position
 - **THEN** the five MVP leaders have the same score in both
 
 ### Requirement: 3.8.12 League without hub data
-For a league with no hub file, the Players page SHALL state that Player data is not built yet and link to the current site.
+For a league with no hub file, the Players page SHALL state that Player data is not built yet.
 
 **Rationale:** A fresh checkout or a failed build still gives a page that says what is missing.
 **Traces to:** 3.8

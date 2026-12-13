@@ -7,14 +7,14 @@ The Player profile at `/next/player.html`: one page that draws any Player of the
 ## Requirements
 
 ### Requirement: 3.9 Player profile page
-The page `/next/player.html` SHALL show one Player of the shown league, named by `id=` in the address, under a top bar with the tabs Profile, Game Log, League Journey, Against Managers and Compare, each a link.
+The page `/player.html` SHALL show one Player of the shown league, named by `id=` in the address, under a top bar with the tabs Profile, Game Log, League Journey, Against Managers and Compare, each a link.
 
 **Rationale:** Owner decisions 2026-12-01 and 2026-12-07: every Player gets a profile drawn from a small data file; next-players-c opens the last three tabs.
 **Traces to:** 3; 9.9.6
 **Verified by:** Test: `tests/layout/test_next_player.py::test_profile_page`
 
 #### Scenario: A running back
-- **WHEN** a visitor opens `/next/player.html?league=dynasty&id=9221`
+- **WHEN** a visitor opens `/player.html?league=dynasty&id=9221`
 - **THEN** the page shows Jahmyr Gibbs with the Profile tab open and the six cards drawn
 
 #### Scenario: Five tabs open
@@ -44,7 +44,7 @@ When the address names no Player, or one with no profile file in the shown leagu
 **Verified by:** Test: `tests/layout/test_next_player.py::test_unknown_player`
 
 #### Scenario: No such Player
-- **WHEN** a visitor opens `/next/player.html?league=dynasty&id=nobody`
+- **WHEN** a visitor opens `/player.html?league=dynasty&id=nobody`
 - **THEN** the page shows the message and the link, and no empty cards
 
 ### Requirement: 3.9.2 Top bar

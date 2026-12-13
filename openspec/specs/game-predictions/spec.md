@@ -222,7 +222,7 @@ While a week is current, the committed week file SHALL hold each team's IR and t
 For every finished week and the live week, each game SHALL be stored in two views, Model and Actual, each with its own lineups, means, histogram, win probabilities and margin, simulated with the same model and without results.
 
 **Rationale:** Calculations.txt section 11.
-**Traces to:** 2; 2.1.13
+**Traces to:** 2
 **Verified by:** Test: `tests/test_views.py::test_views_for_pre_log_and_logged_weeks`; Test: `tests/test_games_export.py::test_export_lineup_views`
 
 #### Scenario: Same lineup
@@ -303,7 +303,7 @@ When a week turns final while its stored views are still the live week's, the ne
 For each team in a finished or live game, the system SHALL compute lineup choices to 0.1 point: its starters' points minus those of the best legal lineup of its rostered Players at their pre-kickoff Sleeper Projections.
 
 **Rationale:** Following the projections scores 0. Calculations.txt section 11.
-**Traces to:** 2; 2.1.14
+**Traces to:** 2
 **Verified by:** Test: `tests/test_views.py::test_lineup_choices_examples_and_live_rule`; Test: `tests/test_views.py::test_default_lineup_is_roster_only`
 
 #### Scenario: Better choice

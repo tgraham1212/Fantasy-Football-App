@@ -1012,14 +1012,14 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="348">every week of the current season, each game&#x27;s</text>
 <text class="rtext" x="358" y="362">data: teams, Managers, mean points, win</text>
 <text class="rtext" x="358" y="376">probabilities, histograms, lineups, key…</text>
-<text class="spec" x="358" y="395">week-files · proposed</text>
+<text class="spec" x="358" y="395">week-files</text>
 <rect class="req" x="660" y="418" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="418.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="431" text-anchor="middle">«requirement»</text>
 <text x="790.0" y="446" text-anchor="middle"><tspan class="rid">2.2.1</tspan><tspan class="rname" dx="6">One week at a time</tspan></text>
 <text class="rtext" x="668" y="468">The Week page SHALL load only the week file it</text>
 <text class="rtext" x="668" y="482">shows.</text>
-<text class="spec" x="668" y="529">week-files · proposed</text>
+<text class="spec" x="668" y="529">week-files</text>
 <rect class="req" x="660" y="552" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="552.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="565" text-anchor="middle">«requirement»</text>
@@ -1027,7 +1027,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="602">The export SHALL succeed without game data,</text>
 <text class="rtext" x="668" y="616">leaving the Week page to say that games are</text>
 <text class="rtext" x="668" y="630">not yet available.</text>
-<text class="spec" x="668" y="663">week-files · proposed</text>
+<text class="spec" x="668" y="663">week-files</text>
 <rect class="req" x="660" y="686" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="686.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="699" text-anchor="middle">«requirement»</text>
@@ -1035,7 +1035,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="736">Each game of the live week&#x27;s file SHALL carry</text>
 <text class="rtext" x="668" y="750">its kickoff score ranges from the pre-kickoff</text>
 <text class="rtext" x="668" y="764">baseline, in the order of the game&#x27;s teams.</text>
-<text class="spec" x="668" y="797">week-files · proposed</text>
+<text class="spec" x="668" y="797">week-files</text>
 <rect class="req" x="350" y="820" width="260" height="118" rx="3"/>
 <rect class="hdr" x="350.7" y="820.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="480.0" y="833" text-anchor="middle">«requirement»</text>
@@ -1214,7 +1214,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="3698">each game SHALL be stored in two views, Model</text>
 <text class="rtext" x="358" y="3712">and Actual, each with its own lineups, means,</text>
 <text class="rtext" x="358" y="3726">histogram, win probabilities and margin,…</text>
-<text class="spec" x="358" y="3745">game-predictions · proposed</text>
+<text class="spec" x="358" y="3745">game-predictions</text>
 <rect class="req" x="660" y="3768" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="3768.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="3781" text-anchor="middle">«requirement»</text>
@@ -1273,7 +1273,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="4636">system SHALL compute lineup choices to 0.1</text>
 <text class="rtext" x="358" y="4650">point: its starters&#x27; points minus those of the</text>
 <text class="rtext" x="358" y="4664">best legal lineup of its rostered Players a…</text>
-<text class="spec" x="358" y="4683">game-predictions · proposed</text>
+<text class="spec" x="358" y="4683">game-predictions</text>
 <rect class="req" x="660" y="4706" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="4706.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="4719" text-anchor="middle">«requirement»</text>
@@ -1299,7 +1299,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="5038">system SHALL compute his win probability</text>
 <text class="rtext" x="358" y="5052">added: his team&#x27;s probability of winning with</text>
 <text class="rtext" x="358" y="5066">his projection replaced by his score, minus…</text>
-<text class="spec" x="358" y="5085">win-probability-added · proposed</text>
+<text class="spec" x="358" y="5085">win-probability-added</text>
 <rect class="req" x="660" y="5108" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="5108.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="5121" text-anchor="middle">«requirement»</text>
@@ -1390,7 +1390,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="6498">In a finished week&#x27;s Actual view, every</text>
 <text class="rtext" x="978" y="6512">starter with a score SHALL carry his win</text>
 <text class="rtext" x="978" y="6526">probability added.</text>
-<text class="spec" x="978" y="6559">win-probability-added · proposed</text>
+<text class="spec" x="978" y="6559">win-probability-added</text>
 <rect class="req" x="350" y="6582" width="260" height="118" rx="3"/>
 <rect class="hdr" x="350.7" y="6582.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="480.0" y="6595" text-anchor="middle">«requirement»</text>
@@ -1399,7 +1399,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="6646">states, F1, F2, C, L1, L2, P1, P2, O1, O2, O3</text>
 <text class="rtext" x="358" y="6660">and PW, computed by the exporter and stored</text>
 <text class="rtext" x="358" y="6674">with the card.</text>
-<text class="spec" x="358" y="6693">game-card-states · proposed</text>
+<text class="spec" x="358" y="6693">game-card-states</text>
 <rect class="req" x="660" y="6716" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="6716.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="6729" text-anchor="middle">«requirement»</text>
@@ -1434,7 +1434,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="7182">real starters and bench, so switching between</text>
 <text class="rtext" x="668" y="7196">the Model and Actual views never changes a</text>
 <text class="rtext" x="668" y="7210">card&#x27;s state.</text>
-<text class="spec" x="668" y="7229">game-card-states · proposed</text>
+<text class="spec" x="668" y="7229">game-card-states</text>
 <rect class="req" x="660" y="7252" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="7252.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="7265" text-anchor="middle">«requirement»</text>
@@ -1509,7 +1509,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="8388">for a finished week, points so far and game</text>
 <text class="rtext" x="668" y="8402">status for the live week, and the Projection</text>
 <text class="rtext" x="668" y="8416">and kickoff time for a later week.</text>
-<text class="spec" x="668" y="8435">week-files · proposed</text>
+<text class="spec" x="668" y="8435">week-files</text>
 <rect class="req" x="660" y="8458" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="8458.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="8471" text-anchor="middle">«requirement»</text>
@@ -1603,7 +1603,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="9848">The Week tab at /week.html SHALL show every</text>
 <text class="rtext" x="358" y="9862">game of the shown week with both Managers,</text>
 <text class="rtext" x="358" y="9876">their scores and the win probability.</text>
-<text class="spec" x="358" y="9909">week-page · proposed</text>
+<text class="spec" x="358" y="9909">week-page</text>
 <rect class="req" x="660" y="9932" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="9932.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="9945" text-anchor="middle">«requirement»</text>
@@ -2183,7 +2183,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="18826">The Costliest Player award SHALL be left out</text>
 <text class="rtext" x="978" y="18840">of a week where no starter has a win</text>
 <text class="rtext" x="978" y="18854">probability added value.</text>
-<text class="spec" x="978" y="18887">weekly-recap · proposed</text>
+<text class="spec" x="978" y="18887">weekly-recap</text>
 <rect class="req" x="970" y="18910" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="18910.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="18923" text-anchor="middle">«requirement»</text>
@@ -2268,7 +2268,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="358" y="20180">of the shown league: its games, the Playoff</text>
 <text class="rtext" x="358" y="20194">Forecast movement, the record watch, the</text>
 <text class="rtext" x="358" y="20208">storylines and the last recap.</text>
-<text class="spec" x="358" y="20227">home-page · proposed</text>
+<text class="spec" x="358" y="20227">home-page</text>
 <rect class="req" x="660" y="20250" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="20250.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="20263" text-anchor="middle">«requirement»</text>
@@ -2570,7 +2570,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="5008" y="22508">Season, Managers, Players and History, in that</text>
 <text class="rtext" x="5008" y="22522">order, with the open tab marked as the current</text>
 <text class="rtext" x="5008" y="22536">page.</text>
-<text class="spec" x="5008" y="22555">next-site · proposed</text>
+<text class="spec" x="5008" y="22555">next-site</text>
 <path class="trace" d="M500.0,9916 V9929 H5130.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="5310" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5310.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2580,7 +2580,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="5318" y="22508">every page, league view and season, set once</text>
 <text class="rtext" x="5318" y="22522">for the person in the Manager directory and</text>
 <text class="rtext" x="5318" y="22536">chosen from 6 hues in 2 lightnesses, with n…</text>
-<text class="spec" x="5318" y="22555">next-site · proposed</text>
+<text class="spec" x="5318" y="22555">next-site</text>
 <path class="trace" d="M1120.0,10184 V10202 H5440.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="5620" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5620.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2600,7 +2600,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="5938" y="22508">and AA rules on every page and its main views,</text>
 <text class="rtext" x="5938" y="22522">in Chromium at a phone and a desktop width, in</text>
 <text class="rtext" x="5938" y="22536">the site&#x27;s one dark mode, failing on any…</text>
-<text class="spec" x="5938" y="22555">layout-checks · proposed</text>
+<text class="spec" x="5938" y="22555">layout-checks</text>
 <path class="trace" d="M1740.0,10452 V10465 H6060.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="6240" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="6240.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2610,7 +2610,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="6248" y="22508">worse than a reference SHALL be coloured blue</text>
 <text class="rtext" x="6248" y="22522">(OKLCH hue 250, +/-10) when better and red</text>
 <text class="rtext" x="6248" y="22536">(hue 25, +/-10) when worse, with grey at th…</text>
-<text class="spec" x="6248" y="22555">next-site · proposed</text>
+<text class="spec" x="6248" y="22555">next-site</text>
 <path class="trace" d="M1430.0,10854 V10872 H6370.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="6550" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="6550.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2620,7 +2620,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="6558" y="22508">limited space, it SHALL show the full name,</text>
 <text class="rtext" x="6558" y="22522">switching to first initial and last name (&quot;A.</text>
 <text class="rtext" x="6558" y="22536">St. Brown&quot;) only when the full name does no…</text>
-<text class="spec" x="6558" y="22555">project-standards · proposed</text>
+<text class="spec" x="6558" y="22555">project-standards</text>
 <path class="trace" d="M1430.0,10988 V10996 H6680.0 V22444" marker-end="url(#openg)"/>
 <path class="trace" d="M1430.0,11658 V11671 H6060.0 V22444" marker-end="url(#openg)"/>
 <path class="trace" d="M1120.0,11926 V11944 H5750.0 V22444" marker-end="url(#openg)"/>
@@ -2632,7 +2632,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="6868" y="22494">Every page SHALL mark the current week Live</text>
 <text class="rtext" x="6868" y="22508">while the NFL scoreboard read by the last</text>
 <text class="rtext" x="6868" y="22522">refresh shows a game in progress.</text>
-<text class="spec" x="6868" y="22555">next-site · proposed</text>
+<text class="spec" x="6868" y="22555">next-site</text>
 <path class="trace" d="M1120.0,12730 V12743 H6990.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="7170" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="7170.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2641,7 +2641,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="7178" y="22494">The redesigned site SHALL be served at the</text>
 <text class="rtext" x="7178" y="22508">site root, each page at its own address, from</text>
 <text class="rtext" x="7178" y="22522">one deploy of site/.</text>
-<text class="spec" x="7178" y="22555">next-site · proposed</text>
+<text class="spec" x="7178" y="22555">next-site</text>
 <path class="trace" d="M810.0,12864 V12882 H7300.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="7480" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="7480.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2683,7 +2683,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text x="8540.0" y="22472" text-anchor="middle"><tspan class="rid">9.9.8</tspan><tspan class="rname" dx="6">One chart style</tspan></text>
 <text class="rtext" x="8418" y="22494">Charts SHALL take their colours, type and</text>
 <text class="rtext" x="8418" y="22508">gridlines from the site&#x27;s tokens.</text>
-<text class="spec" x="8418" y="22555">next-site · proposed</text>
+<text class="spec" x="8418" y="22555">next-site</text>
 <path class="trace" d="M1120.0,16214 V16222 H8540.0 V22444" marker-end="url(#openg)"/>
 <rect class="ext" x="8720" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="8720.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
@@ -2891,42 +2891,42 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="14610" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14610.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="14740.0" y="22457" text-anchor="middle">«requirement»</text>
-<text x="14740.0" y="22472" text-anchor="middle"><tspan class="rid">3.3.9.6.3</tspan><tspan class="rname" dx="6">Meaningful games share</tspan></text>
-<text class="rtext" x="14618" y="22494">A Player&#x27;s season share SHALL be the team&#x27;s</text>
-<text class="rtext" x="14618" y="22508">meaningful games played with him on its</text>
-<text class="rtext" x="14618" y="22522">matchup roster divided by its meaningful games</text>
-<text class="rtext" x="14618" y="22536">played: regular-season games and the bracke…</text>
-<text class="spec" x="14618" y="22555">roster-war</text>
-<path class="trace" d="M14740.0,22444 V15428 H1390.0 V15410" marker-end="url(#openg)"/>
+<text x="14740.0" y="22472" text-anchor="middle"><tspan class="rid">1.1.8.4</tspan><tspan class="rname" dx="6">Projected bracket</tspan></text>
+<text class="rtext" x="14618" y="22494">Until Sleeper sets a playoff week&#x27;s real</text>
+<text class="rtext" x="14618" y="22508">pairings, that week&#x27;s data SHALL carry the</text>
+<text class="rtext" x="14618" y="22522">projected bracket, the 1 seed&#x27;s side first and</text>
+<text class="rtext" x="14618" y="22536">the 2 seed&#x27;s side last.</text>
+<text class="spec" x="14618" y="22555">playoff-odds-simulation</text>
+<path class="trace" d="M14740.0,22444 V14892 H1080.0 V14874" marker-end="url(#openg)"/>
 <rect class="ext" x="14920" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="14920.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15050.0" y="22457" text-anchor="middle">«requirement»</text>
-<text x="15050.0" y="22472" text-anchor="middle"><tspan class="rid">1.6.11</tspan><tspan class="rname" dx="6">Playoffs</tspan></text>
-<text class="rtext" x="14928" y="22494">In a playoff week, Season SHALL show the</text>
-<text class="rtext" x="14928" y="22508">playoff bracket under Standings, drawn as on</text>
-<text class="rtext" x="14928" y="22522">the Week page, and show only the Semis, Final</text>
-<text class="rtext" x="14928" y="22536">and Title Forecast columns.</text>
-<text class="spec" x="14928" y="22555">season-page</text>
-<path class="trace" d="M15050.0,22444 V14882 H1080.0 V14874" marker-end="url(#openg)"/>
+<text x="15050.0" y="22472" text-anchor="middle"><tspan class="rid">3.3.9.6.3</tspan><tspan class="rname" dx="6">Meaningful games share</tspan></text>
+<text class="rtext" x="14928" y="22494">A Player&#x27;s season share SHALL be the team&#x27;s</text>
+<text class="rtext" x="14928" y="22508">meaningful games played with him on its</text>
+<text class="rtext" x="14928" y="22522">matchup roster divided by its meaningful games</text>
+<text class="rtext" x="14928" y="22536">played: regular-season games and the bracke…</text>
+<text class="spec" x="14928" y="22555">roster-war</text>
+<path class="trace" d="M15050.0,22444 V15418 H1390.0 V15410" marker-end="url(#openg)"/>
 <rect class="ext" x="15230" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15230.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15360.0" y="22457" text-anchor="middle">«requirement»</text>
-<text x="15360.0" y="22472" text-anchor="middle"><tspan class="rid">5.3.6</tspan><tspan class="rname" dx="6">Place kept across reloads</tspan></text>
-<text class="rtext" x="15238" y="22494">The Week page&#x27;s address SHALL carry the week</text>
-<text class="rtext" x="15238" y="22508">and the open game, so that a reload or a</text>
-<text class="rtext" x="15238" y="22522">shared link opens the same place.</text>
-<text class="spec" x="15238" y="22555">site-updates · proposed</text>
-<path class="trace" d="M15360.0,22444 V13011 H1080.0 V12998" marker-end="url(#openg)"/>
+<text x="15360.0" y="22472" text-anchor="middle"><tspan class="rid">1.6.11</tspan><tspan class="rname" dx="6">Playoffs</tspan></text>
+<text class="rtext" x="15238" y="22494">In a playoff week, Season SHALL show the</text>
+<text class="rtext" x="15238" y="22508">playoff bracket under Standings, drawn as on</text>
+<text class="rtext" x="15238" y="22522">the Week page, and show only the Semis, Final</text>
+<text class="rtext" x="15238" y="22536">and Title Forecast columns.</text>
+<text class="spec" x="15238" y="22555">season-page</text>
+<path class="trace" d="M15360.0,22444 V14887 H1080.0 V14874" marker-end="url(#openg)"/>
 <rect class="ext" x="15540" y="22444" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="15540.7" y="22444.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="15670.0" y="22457" text-anchor="middle">«requirement»</text>
-<text x="15670.0" y="22472" text-anchor="middle"><tspan class="rid">1.1.8.4</tspan><tspan class="rname" dx="6">Projected bracket</tspan></text>
-<text class="rtext" x="15548" y="22494">Until Sleeper sets a playoff week&#x27;s real</text>
-<text class="rtext" x="15548" y="22508">pairings, that week&#x27;s data SHALL carry the</text>
-<text class="rtext" x="15548" y="22522">projected bracket, the 1 seed&#x27;s side first and</text>
-<text class="rtext" x="15548" y="22536">the 2 seed&#x27;s side last.</text>
-<text class="spec" x="15548" y="22555">playoff-odds-simulation · proposed</text>
-<path class="trace" d="M15670.0,22444 V14892 H1080.0 V14874" marker-end="url(#openg)"/>
+<text x="15670.0" y="22472" text-anchor="middle"><tspan class="rid">5.3.6</tspan><tspan class="rname" dx="6">Place kept across reloads</tspan></text>
+<text class="rtext" x="15548" y="22494">The Week page&#x27;s address SHALL carry the week</text>
+<text class="rtext" x="15548" y="22508">and the open game, so that a reload or a</text>
+<text class="rtext" x="15548" y="22522">shared link opens the same place.</text>
+<text class="spec" x="15548" y="22555">site-updates</text>
+<path class="trace" d="M15670.0,22444 V13016 H1080.0 V12998" marker-end="url(#openg)"/>
 <path class="derive" d="M40,22662 H86" marker-end="url(#open)"/><text class="lg" x="96" y="22666">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,22662 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="22666">«trace»: extra parent</text>
 <path class="verify" d="M680,22662 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="22666">«verify»: test, inspection or analysis</text>

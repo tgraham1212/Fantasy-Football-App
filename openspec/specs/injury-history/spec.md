@@ -31,7 +31,7 @@ A saved week's statuses SHALL stay as they were once a later week is current, wi
 The out statuses SHALL be one list shared by the whole system: Out, Doubtful, IR, PUP, Sus, NA and DNR, labelled Out, Doubtful, IR, PUP, Suspended, Not active and Did not report.
 
 **Rationale:** Doubtful counts as out because such Players almost never play (Calculations.txt section 3).
-**Traces to:** 6.6; 2.1.6.1
+**Traces to:** 6.6
 **Verified by:** Test: `tests/test_injuries.py::test_shared_out_statuses_and_labels`
 
 #### Scenario: Not active
@@ -41,7 +41,7 @@ The out statuses SHALL be one list shared by the whole system: Out, Doubtful, IR
 ### Requirement: 6.6.3 Not playing in a week
 For a team in a week, the system SHALL list each rostered Player expected not to play: on bye when his NFL team has no game, otherwise when his saved status is an out status.
 
-**Traces to:** 6.6; 2.1.6
+**Traces to:** 6.6
 **Verified by:** Test: `tests/test_injuries.py::test_saved_statuses_and_bye_take_precedence`; Test: `tests/test_injuries.py::test_defense_bye_by_team_key`
 
 #### Scenario: Bye
@@ -71,7 +71,7 @@ For a week before statuses were first saved, a Player SHALL be listed as inferre
 ### Requirement: 6.6.4 Weekly Player details saved
 Alongside each week's statuses, each run SHALL save, for every fantasy-position Player on a league roster, Sleeper's injury body part, practice participation and depth-chart order when set, replacing the week's earlier save and keeping earlier weeks.
 
-**Traces to:** 6.6; 4.7.6
+**Traces to:** 6.6
 **Verified by:** Test: `tests/test_player_details.py::test_details_keep_rostered_fantasy_players_with_something_set`; Test: `tests/test_player_details.py::test_last_save_of_the_week_wins_and_earlier_weeks_stay`
 
 #### Scenario: Depth chart change

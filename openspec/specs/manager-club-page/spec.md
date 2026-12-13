@@ -6,7 +6,7 @@ The Managers tab at `/next/managers.html`: a wall of Manager cards, and a club p
 ## Requirements
 
 ### Requirement: 4.16 Managers page
-The page `/next/managers.html` SHALL show the wall of Manager cards of the shown league and, when the address names a Manager with `manager=`, that Manager's club page.
+The page `/managers.html` SHALL show the wall of Manager cards of the shown league and, when the address names a Manager with `manager=`, that Manager's club page.
 
 **Rationale:** Owner decisions 2026-11-28 (six tabs) and 2026-12-08 (a wall, then a club page each).
 **Traces to:** 4; 9.9.6
@@ -165,7 +165,7 @@ The Roster card SHALL list every Player on the Manager's roster in the groups st
 On a redraft Manager's Roster card, each keeper-eligible Player SHALL carry a gold badge reading "KE" after his name at 700 px and wider, and the words "Keeper eligible" in the line under his name below 700 px.
 
 **Rationale:** Owner review 2026-12-08: the redraft roster needs the keeper badge, as on the current site (4.4.6.5).
-**Traces to:** 4.16.4.5; 4.4.6.5
+**Traces to:** 4.16.4.5
 **Verified by:** Test: `tests/layout/test_next_managers.py::test_keeper_eligible_badge`
 
 #### Scenario: Redraft
@@ -413,7 +413,7 @@ The grid SHALL carry a position picker and a name search that together limit its
 At 700 px and wider, the grid SHALL sit in a box 12 rows high, plus or minus 1 row, that scrolls on its own, with the heading row fixed at its top, reachable and scrollable by keyboard.
 
 **Rationale:** Owner decision 2026-12-08: scrollable, showing a decent number at once.
-**Traces to:** 4.16.8.3; 9.1
+**Traces to:** 4.16.8.3
 **Verified by:** Test: `tests/layout/test_next_manager_tabs.py::test_grid_scrolls_in_its_box`
 
 #### Scenario: 98 Players at 1280 px
@@ -784,7 +784,7 @@ Every Pick SHALL carry a Season picker, a Position picker and column headings th
 At 700 px and wider, Every Pick SHALL sit in a box 12 rows high, plus or minus 1 row, that scrolls on its own, with the heading row fixed at its top, reachable and scrollable by keyboard.
 
 **Rationale:** Board R16-ManagerTabs, section 3; the same box as the roster WAR grid (4.16.8.3.3).
-**Traces to:** 4.16.11.4; 9.1
+**Traces to:** 4.16.11.4
 **Verified by:** Test: `tests/layout/test_next_manager_trades.py::test_picks_scroll_in_their_box`
 
 #### Scenario: Eighty-four picks at 1280 px

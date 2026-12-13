@@ -7,11 +7,11 @@ The "How Pick Values Work" page: the rookie pick value model shown and explained
 ## Requirements
 
 ### Requirement: 8.3 Pick values page
-The site SHALL have a page titled "How Pick Values Work", linked from every league page.
+The site SHALL have a page titled "How Pick Values Work", linked from How Trades Are Scored and How Drafts Are Graded.
 
 **Rationale:** Trade values that include picks rest on this model; Managers need to see where it comes from.
 **Traces to:** 8; 4.12; 9
-**Verified by:** Test: `tests/layout/test_pick_values_page.py::test_page_is_titled_and_linked`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_values_linked`
 
 #### Scenario: Open the page
 - **WHEN** a visitor follows the "How Pick Values Work" link on a league page
@@ -22,7 +22,7 @@ The page SHALL show a table of the nine pick groups with each group's slots, mea
 
 **Rationale:** The model value differs from the measured one where values were averaged; both are shown.
 **Traces to:** 8.3; 4.12.3.2
-**Verified by:** Test: `tests/layout/test_pick_values_page.py::test_group_table`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_values_page`
 
 #### Scenario: Round 2
 - **WHEN** the page loads
@@ -32,7 +32,7 @@ The page SHALL show a table of the nine pick groups with each group's slots, mea
 The page SHALL chart total WAR by season since the draft for each group, WAR in each season by round, and mean WAR by slot, each with a legend, a hover value and a table view.
 
 **Traces to:** 8.3; 4.12.6
-**Verified by:** Test: `tests/layout/test_pick_values_page.py::test_charts_and_table_views`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_value_charts`
 
 #### Scenario: Hover a season
 - **WHEN** a visitor hovers season 3 on the total-WAR chart
@@ -43,7 +43,7 @@ The page SHALL state how the values are made and credit Dynasty League Football 
 
 **Rationale:** The rookie order comes from their pages; crediting it is owed.
 **Traces to:** 8.3; 4.12.1
-**Verified by:** Test: `tests/layout/test_pick_values_page.py::test_method_and_credits`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_values_page`
 
 #### Scenario: Credits
 - **WHEN** the page loads
@@ -53,7 +53,7 @@ The page SHALL state how the values are made and credit Dynasty League Football 
 At 360 to 440 px the page SHALL show every table and chart with no sideways page scroll, wide tables scrolling inside their own box.
 
 **Traces to:** 8.3; 9
-**Verified by:** Test: `tests/layout/test_pick_values_page.py::test_phone_widths`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_method_pages_on_phones`
 
 #### Scenario: 360 px
 - **WHEN** the page opens at 360 px
@@ -63,21 +63,21 @@ At 360 to 440 px the page SHALL show every table and chart with no sideways page
 Without a pick values file the page SHALL say that pick values have not been built.
 
 **Traces to:** 8.3
-**Verified by:** Test: `tests/layout/test_pick_values_page.py::test_not_built_message`
+**Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_values_not_built`
 
 #### Scenario: No model
 - **WHEN** the site is built without the model record
 - **THEN** the page says pick values have not been built and the league pages work as before
 
 ### Requirement: 8.3.6 Pick values page on the redesign
-The page `/next/pick-values.html`, titled "How Pick Values Work", SHALL show the group values table, the charts, the method and the credits of 8.3.1 to 8.3.3 inside the redesign's page shell.
+The page `/pick-values.html`, titled "How Pick Values Work", SHALL show the group values table, the charts, the method and the credits of 8.3.1 to 8.3.3 inside the redesign's page shell.
 
 **Rationale:** The pick values page needs a `/next/` home before the cutover (owner 2026-12-12); it keeps its file name, so its address still works after the move.
 **Traces to:** 8.3; 9.9
 **Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_values_page`
 
 #### Scenario: Built values
-- **WHEN** a visitor opens `/next/pick-values.html` with pick values built
+- **WHEN** a visitor opens `/pick-values.html` with pick values built
 - **THEN** the page shows the redesign's header, the nine-group table, the three charts, "How the Values Are Made" and the credit to Dynasty League Football and mizelle.net
 
 ### Requirement: 8.3.6.1 Pick value charts explain themselves
@@ -117,5 +117,5 @@ The redesign's "How Trades Are Scored" and "How Drafts Are Graded" pages SHALL l
 **Verified by:** Test: `tests/layout/test_next_method_pages.py::test_pick_values_linked`
 
 #### Scenario: From How Trades Are Scored
-- **WHEN** a visitor presses "How Pick Values Work" on `/next/trades-scored.html`
-- **THEN** `/next/pick-values.html` opens, not the classic page
+- **WHEN** a visitor presses "How Pick Values Work" on `/trades-scored.html`
+- **THEN** `/pick-values.html` opens

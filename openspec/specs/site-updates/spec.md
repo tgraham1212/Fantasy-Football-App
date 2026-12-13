@@ -42,30 +42,20 @@ A page served without a code fingerprint SHALL check the deployed data only, wit
 - **THEN** the page checks `data/index.json` only
 
 ### Requirement: 5.3.3 In-place data swap
-When newer deployed data arrives under unchanged site code, the page SHALL redraw the open view in place, keeping the league, sub-tab, Games week, each card's view, open full lineups, table sort, highlighted team, and an open full list with its sort.
+When newer deployed data arrives under unchanged site code, the page SHALL redraw the open view in place, keeping the league, the state its address carries and the scroll position.
 
 **Traces to:** 5.3; 9
-**Verified by:** Test: `tests/layout/test_layout.py::test_data_swap_keeps_the_visitors_place`; Test: `tests/layout/test_layout.py::test_positions_data_swap_keeps_the_season`
+**Verified by:** Test: `tests/layout/test_layout.py::test_data_swap_keeps_the_visitors_place`
 
 #### Scenario: Live week update
 - **WHEN** a cold run deploys while a visitor views week 11 with one card on Model and its lineups open
 - **THEN** the cards show the new scores, week 11 is still selected, and that card is still on Model with its lineups open
 
-### Requirement: 5.3.3.1 Updated note after a swap
-After any data swap, scheduled or started by the visitor, the refresh note SHALL read "Updated just now".
-
-**Traces to:** 5.3.3; 5.4.4
-**Verified by:** Test: `tests/layout/test_layout.py::test_data_swap_keeps_the_visitors_place`
-
-#### Scenario: Scheduled refresh lands
-- **WHEN** a scheduled cold run's data is swapped in
-- **THEN** the note reads "Updated just now"
-
 ### Requirement: 5.3.3.2 Week gone from the new data
 When the new data no longer has the selected week, the page SHALL show its default week, as on a fresh load.
 
 **Traces to:** 5.3.3
-**Verified by:** Inspection: `site/games.js`, a missing week falls back to the index's current week
+**Verified by:** Inspection: `site/week.js`, a missing week falls back to the index's current week
 
 #### Scenario: A week that no longer exists
 - **WHEN** the new data no longer has the selected week
@@ -98,7 +88,7 @@ The page SHALL ignore a bundle older than the deployed static files, and keep wh
 ### Requirement: 5.3.4.2 Updated time
 The page's "Updated" time SHALL be the newer of the bundle's time and the static files' refresh time.
 
-**Traces to:** 5.3.4; 1.3.12
+**Traces to:** 5.3.4
 **Verified by:** Test: `tests/test_build_last_refresh.py::test_last_commit_time_is_the_commit_in_utc`; Inspection: `site/updates.js`, the time given to the refresh note is the newer of the two
 
 #### Scenario: Bundle newer
@@ -127,9 +117,9 @@ The new version note SHALL leave every other element where it was.
 - **THEN** no other element moves
 
 ### Requirement: 5.3.6 Place kept across reloads
-The page URL SHALL also carry the Games week, so that a reload or a shared link opens the same week.
+The Week page's address SHALL carry the week and the open game, so that a reload or a shared link opens the same place.
 
-**Traces to:** 5.3; 9.1.1.1
+**Traces to:** 5.3; 2.12.3.1
 **Verified by:** Test: `tests/layout/test_layout.py::test_data_swap_keeps_the_visitors_place`
 
 #### Scenario: Shared link

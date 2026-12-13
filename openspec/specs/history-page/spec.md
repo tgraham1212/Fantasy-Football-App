@@ -7,14 +7,14 @@ The History tab of the redesigned site at `/next/`: the league's memory. Its Ove
 ## Requirements
 
 ### Requirement: 4.14 History page
-The History tab at `/next/history.html` SHALL show the shown league's history in the sub-tabs Overview, Record Book, Trades and Drafts.
+The History tab at `/history.html` SHALL show the shown league's history in the sub-tabs Overview, Record Book, Trades and Drafts.
 
 **Rationale:** History answers "who has won, who has been best, and what are the records" (six-tab decision, round 4; boards R8-History and R8-RecordBook).
 **Traces to:** 4; 9.9.6
 **Verified by:** Test: `tests/layout/test_next_history.py::test_history_page`
 
 #### Scenario: Dynasty
-- **WHEN** a visitor opens `/next/history.html?league=dynasty`
+- **WHEN** a visitor opens `/history.html?league=dynasty`
 - **THEN** the page shows the sub-tabs Overview, Record Book, Trades and Drafts with Overview open, and the sections Champions, All-Time Standings, League Records and Players With the Most Titles
 
 ### Requirement: 4.14.1 History sub-tabs
@@ -249,7 +249,7 @@ The Trades sub-tab SHALL show, in this order, the sections Standout Trades, The 
 **Verified by:** Test: `tests/layout/test_next_history_trades.py::test_trades_tab`
 
 #### Scenario: Dynasty
-- **WHEN** a visitor opens `/next/history.html?league=dynasty&tab=trades`
+- **WHEN** a visitor opens `/history.html?league=dynasty&tab=trades`
 - **THEN** the Trades tab is marked open and the four sections show in that order
 
 ### Requirement: 4.14.9.1 Standout trade cards
@@ -622,7 +622,7 @@ Each Initial WAR and Full Chain WAR column header on the Trades tab SHALL be a b
 - **THEN** a sentence explaining Full Chain WAR shows, and Escape hides it
 
 ### Requirement: 4.14.9.7.1 How Trades Are Scored page
-The Trades tab and every trade page SHALL link to `/next/trades-scored.html`, a page explaining Initial WAR, Full Chain WAR, the 0.5 WAR even margin and how used and unused picks are valued, with a link to "How Pick Values Work".
+The Trades tab and every trade page SHALL link to `/trades-scored.html`, a page explaining Initial WAR, Full Chain WAR, the 0.5 WAR even margin and how used and unused picks are valued, with a link to "How Pick Values Work".
 
 **Rationale:** Owner guidance 2026-11-30: a description page for a complex measure, pick values included.
 **Traces to:** 4.14.9.7; 8.3
@@ -673,7 +673,7 @@ The Drafts sub-tab SHALL show one draft of the shown league, the latest at first
 **Verified by:** Test: `tests/layout/test_next_history_drafts.py::test_drafts_tab`
 
 #### Scenario: Dynasty
-- **WHEN** a visitor opens `/next/history.html?league=dynasty&tab=drafts`
+- **WHEN** a visitor opens `/history.html?league=dynasty&tab=drafts`
 - **THEN** the Drafts tab is marked open, the 2026 rookie draft shows, and the picker lists 2022 to 2026
 
 #### Scenario: An earlier draft
@@ -865,14 +865,14 @@ The headers for Steal and Reach, for Hit and Bust, and for WAR against expected 
 - **THEN** its text shows, and Escape closes it
 
 ### Requirement: 4.14.10.12.1 How Drafts Are Graded page
-The page `/next/drafts-graded.html` SHALL explain Steal and Reach, the grading window, slot WAR, expected WAR, Hit, Bust and Unlucky, and career WAR for each league kind, and link back to the shown league's Drafts tab.
+The page `/drafts-graded.html` SHALL explain Steal and Reach, the grading window, slot WAR, expected WAR, Hit, Bust and Unlucky, and career WAR for each league kind, and link back to the shown league's Drafts tab.
 
 **Traces to:** 4.14.10.12; 4.11
 **Verified by:** Test: `tests/layout/test_next_history_drafts.py::test_graded_page`
 
 #### Scenario: From the tab
 - **WHEN** a visitor follows the link from the dynasty Drafts tab
-- **THEN** the page shows in the `/next/` shell and its link back opens `history.html?league=dynasty&tab=drafts`
+- **THEN** the page shows in the site's shell and its link back opens `history.html?league=dynasty&tab=drafts`
 
 ### Requirement: 4.14.10.13 Drafts on a phone
 At widths below 700 px, the tab SHALL show the draft as a map of one shaded square per pick, a Manager picker, and one list of picks by round in rows at least 48 px tall holding what a cell holds, with no sideways scrolling.

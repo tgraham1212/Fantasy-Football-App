@@ -7,14 +7,14 @@ The Season tab of the redesigned site at `/next/`: how a season is going and how
 ## Requirements
 
 ### Requirement: 1.6 Season page
-The Season tab at `/next/season.html` SHALL show one season of the shown league: its standings, Preseason to now, Strength of Schedule, where each Manager finishes, week by week, and the Draft and Preseason cards.
+The Season tab at `/season.html` SHALL show one season of the shown league: its standings, Preseason to now, Strength of Schedule, where each Manager finishes, week by week, and the Draft and Preseason cards.
 
 **Rationale:** Season answers "how is this season going, and how will it end" (six-tab decision, round 4; board R5-Season).
 **Traces to:** 1; 9.9.6
 **Verified by:** Test: `tests/layout/test_next_season.py::test_season_page`
 
 #### Scenario: Dynasty after week 11
-- **WHEN** a visitor opens `/next/season.html?league=dynasty` after week 11 of 2026
+- **WHEN** a visitor opens `/season.html?league=dynasty` after week 11 of 2026
 - **THEN** the page shows "2026 Season", "After week 11 of 14. Six make the playoffs, weeks 15 to 17.", and the sections Standings, Preseason to Now, Strength of Schedule, Where Each Manager Finishes, Week by Week, and the 2026 Draft and 2026 Preseason Grades cards
 
 ### Requirement: 1.6.1 Season switch
@@ -304,7 +304,7 @@ When the update check brings newer data, Season SHALL redraw with it within 2 se
 - **THEN** within 2 seconds the Playoffs cell reads 58% and the page stays where it was scrolled
 
 ### Requirement: 1.6.4.1 Strength of Schedule page
-The page `/next/schedule.html` SHALL show the shown league's strength of schedule for one season in a Weekly Ranks view and a Schedule Swap view, switched by a two-button control.
+The page `/schedule.html` SHALL show the shown league's strength of schedule for one season in a Weekly Ranks view and a Schedule Swap view, switched by a two-button control.
 
 **Rationale:** Board R18-ScheduleStrength (owner 2026-12-12); it replaces the classic League tab before the cutover.
 **Traces to:** 1.6.4; 4.10
@@ -420,7 +420,7 @@ Each view SHALL say above its table what its cells hold and which end is the har
 ### Requirement: 1.6.4.1.7 Pinned Manager column below 700 px
 Below 700 px each Strength of Schedule table SHALL scroll sideways inside its box, with the Manager column pinned at its left edge and each name on one line.
 
-**Traces to:** 1.6.4.1; 9.2.1
+**Traces to:** 1.6.4.1
 **Verified by:** Test: `tests/layout/test_next_schedule.py::test_manager_column_pinned_on_phones`
 
 #### Scenario: 390 px
@@ -450,7 +450,7 @@ Each Manager name on the Strength of Schedule page SHALL be written in that Mana
 - **THEN** each row's Manager name and each schedule column's name is in that Manager's text tone, and the table holds no colour dots
 
 ### Requirement: 1.6.7.1 Preseason Grades page
-The page `/next/preseason.html` SHALL show one season's preseason Forecast for the shown league as a table with one row per team.
+The page `/preseason.html` SHALL show one season's preseason Forecast for the shown league as a table with one row per team.
 
 **Rationale:** Board R17-PreseasonGrades (owner 2026-12-12); it replaces the classic League tab before the cutover.
 **Traces to:** 1.6.7; 1.5
@@ -556,7 +556,7 @@ For a season not yet finished the page SHALL say that Finish fills in when the s
 ### Requirement: 1.6.7.1.6 Preseason list below 700 px
 Below 700 px the page SHALL show each team as a list row with its grade, Manager and finish, then its title and playoffs shares, Forecast record and points a week, ordered by a Sort control.
 
-**Traces to:** 1.6.7.1; 1.6.7.1.3; 9.2.1
+**Traces to:** 1.6.7.1; 1.6.7.1.3
 **Verified by:** Test: `tests/layout/test_next_preseason.py::test_phone_list`
 
 #### Scenario: 390 px
