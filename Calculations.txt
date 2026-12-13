@@ -38,7 +38,7 @@ Sections
  17. Positional rankings
  18. Calibration
  19. Manager history
- 20. Team news
+ 20. Team news (retired)
  21. Moves
  22. Game card states
  23. League records
@@ -744,54 +744,20 @@ Assumptions and decisions:
 
 
 ================================================================
-20. TEAM NEWS
+20. TEAM NEWS (RETIRED)
 ================================================================
-Code:          src/ffapp/news.py
-Data sources:  The games of section 19, the forecast history (data/odds), saved statuses
-               and player details (data/injuries, data/players), Sleeper's trending adds
-               (data/trending), weekly WAR, the rivals block, and the moves of section 21.
-               Exported inside managers.json; the page writes each story from a template
-               in site-copy.txt.
-Depends on:    3, 9, 16, 19, 21
+Code:          None. src/ffapp/news.py was removed by the next-cutover change (2026-12-13);
+               the last version is in git history at the tag classic-site-final.
+Data sources:  None.
+Depends on:    None.
 Formula:
-  stories for the current season only (a retired manager's last season):
-    result (with the top-scoring starter); rivalry result and preview
-    forecast move: |playoff forecast change in a week| >= 10 points
-    record: a score above the manager's best before this season, with its league rank
-    streak: 3 or more wins or losses in a row
-    injury: a rostered player newly given an out status (section 3)
-    practice: a rostered starter listed DNP or Limited
-    depth chart: a rostered player's depth-chart order changing between weeks
-    trending: a rostered player in Sleeper's 10 most-added
-    milestone: a player's season WAR on the team passing a whole number
-    Team of the Week: the best legal lineup from every rostered player's points that week,
-      shown only when it includes one of the manager's players
-    final season: for retired managers, their last season and place
-    Moves stories (budget B = the season's waiver budget):
-      trade: every trade, with what each side got (players, picks, FAAB)
-      big bid: a won bid >= 0.25 B, or the season's biggest won bid, with the next bid
-      pays off: once, in the week an added move's running WAR (weeks on the team from the
-        move) first reaches +1.0
-      got away: once, in the week a dropped move's running WAR (weeks away from the move
-        until back) first reaches +1.0, naming the team he is on that week
-      outbid: a lost bid b with b >= 0.20 B, or (winning bid - b <= 3, a tie included)
-        with b >= 0.05 B
-  date: games end on the Monday "week" weeks after Labor Day; Thursday for practice,
-    injuries, depth charts and previews
-  order: newest first; at most 3 player stories and, separately, 3 Moves stories per team
-    per week (highest priority kept);
-    the feature story is the latest game week's highest priority story: final season >
-    record > forecast move of 20 points or more > result
+  None. The number 20 is kept so the later section numbers do not change.
 In plain English:
-  Short headlines about each manager's season, generated from data the site already has,
-  with the most important story of the latest week shown large.
+  Team News wrote short stories about each Manager's season for the classic Managers page.
+  The redesigned site has no news card, so the stories are no longer made.
 Assumptions and decisions:
-  - Thresholds keep the feed readable: small forecast moves and too many injury stories
-    in one week are left out. Moves thresholds are shares of the budget, because dynasty's
-    budget rose from $100 to $150 in 2025; Moves stories have their own cap so a busy
-    trade week cannot push out injury news.
-  - The text is not generated here: the page writes it from editable templates, so the
-    owner can reword any story type in site-copy.txt.
+  - Retired with the classic site (owner, 2026-12-13): no page reads the stories, so the
+    calculation and its export were removed rather than kept unused.
 
 
 ================================================================

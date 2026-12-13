@@ -1,15 +1,17 @@
 # Games Page States
 
-Every game card on the Games page is in exactly one of 11 states. The exporter works the state out once,
+Every game in a week file is in exactly one of 11 states. The exporter works the state out once,
 from the managers' real starters and bench and each player's NFL game as the site saw it at the last
-refresh, and stores it on the card as `state`. The page then draws the card from one table keyed by that
-state, so no part of the page guesses what is going on from which numbers happen to exist.
+refresh, and stores it on the game as `state`. The Week page (`week.html`) reads that state, so no part of
+the page guesses what is going on from which numbers happen to exist. The Games page that first drew one
+card look per state was retired with the cutover (2026-12-13); its code is kept in `archive/classic-site/`.
 
 - **States:** `src/ffapp/card_states.py` (`card_state()`), used by `src/ffapp/games_export.py`.
-- **Looks:** the `CARD_LOOK` table in `site/games.js`.
+- **Looks:** the Week page's games in `site/week-game.js` (see [next-site.md](next-site.md)); it treats the
+  three states with every starter done (O1 to O3) as settled.
 - **Calculations:** `Calculations.txt`, section 22 (Game card states).
-- **Tests:** `tests/test_card_states.py` (every state and transition), `tests/layout/test_game_states.py`
-  (every state's look), on the fixture week in `tests/layout/game_states.py`.
+- **Tests:** `tests/test_card_states.py` (every state and transition), `tests/layout/test_next_week.py`
+  (the Week page in every state), on the fixture week in `tests/layout/game_states.py`.
 
 ## Diagram
 
@@ -95,8 +97,8 @@ starters.
 
 ## Bench, IR and Taxi Rows
 
-Besides its starters, each team in a week file carries a `bench` list for the Week page at `/next/`. The
-current Games page ignores it. Each row covers one rostered non-starter: Player, position, `group`
+Besides its starters, each team in a week file carries a `bench` list for the Week page. Each row covers
+one rostered non-starter: Player, position, `group`
 (`bench`, `ir` or `taxi`), Projection, points, game status and kickoff. Which fields are filled depends
 on the week:
 
@@ -118,7 +120,7 @@ group (`week_groups()` in `src/ffapp/games_export.py`).
 
 ## Stat Lines and the Live Projection
 
-Two more fields serve the Week page at `/next/`; the current Games page ignores both.
+Two more fields serve the Week page.
 
 - **`stats`** on a starter, bench or taxi row whose game is in progress or final, in the current week and
   in finished weeks: a list of `[stat, amount]` pairs from the week's stored stats
@@ -140,21 +142,22 @@ the page shows Sleeper's points untouched and the line as stored.
 
 The current week's file also carries `nfl`: the NFL scoreboard it was built with, with each game's
 `away`, `home`, `kickoff_utc` and `state`, and `fetched_at`, the time the scoreboard was read (`scoreboard()`
-in `src/ffapp/games_export.py`). Finished and later weeks have none. The Games page ignores it. The
-redesign at `/next/` marks a week Live from it ([next-site.md](next-site.md)).
+in `src/ffapp/games_export.py`). Finished and later weeks have none. The site marks a week Live from it
+([next-site.md](next-site.md)).
 
 ## Kickoff Ranges and the Bench Clock in the Live Week
 
 While a week is live, each game of its file also carries `kickoff_hist`: the score ranges of the pre-kickoff
 baseline (`live_baseline()` in `src/ffapp/games.py`, the same provisional Forecast that win probability added
 is measured from), in the order of the game's teams. A bench row of a Player whose game is in progress carries
-`clock`, the quarter and clock, as starter rows do. The Games page ignores both. The Week page at `/next/`
+`clock`, the quarter and clock, as starter rows do. The Week page
 draws the kickoff ranges once both starting lineups are finished and shows the clock on bench and taxi rows
 ([next-site.md](next-site.md)).
 
 ## Gallery
 
-Each image is the state's card from the fixture week (a real finished week edited per state). Redraw them
+Each image is the state's card from the fixture week (a real finished week edited per state), as the
+retired Games page drew it before the cutover (2026-12-13). Redraw them
 after any change to how cards look:
 
 ```
@@ -201,8 +204,8 @@ Past week, Model view (full lineup):
 ## Keeping This Document Current
 
 - Change this document, the diagram and `Calculations.txt` section 22 together whenever a state, a
-  transition or a card's look changes (`src/ffapp/card_states.py`, `src/ffapp/games_export.py`,
-  `site/games.js`).
+  transition or a game's look changes (`src/ffapp/card_states.py`, `src/ffapp/games_export.py`,
+  `site/week-game.js`).
 - Redraw the gallery with `python -X utf8 tools/games_states_gallery.py` after any change to how game
   cards look.
 - The diagram above was drawn by hand before the feature-docs standard. Give it a generator

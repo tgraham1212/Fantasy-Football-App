@@ -2,7 +2,7 @@
 
 A Player's WAR is earned week by week, so this feature credits each week to the Manager who had him that week. A Player traded in week 6 splits his season between two Managers. The **club score** then asks how much a Player meant to one Manager: the WAR he earned there, his seasons with the club, and the 1st, 2nd and 3rd place seasons he was part of.
 
-The redesigned Manager pages will use it for "WAR earned on this roster" and Club legends, and History will use it for Players with the most titles. Everything is computed at build time into one file per league.
+The Manager club pages use it for "WAR earned on this roster" and Club legends, and History uses it for Players with the most titles. Everything is computed at build time into one file per league.
 
 This document follows the data from where it comes from to where it shows. The formulas are in `Calculations.txt`. "Calc N" in the diagram and below means section N there.
 
@@ -86,13 +86,12 @@ After changing a source, a stored path, a calculation or what reads the file, re
 
 ## 5. Where It Shows
 
-| Page | What it will show | Reads |
+| Page | What it shows | Reads |
 |---|---|---|
-| `/next/` Manager club page (`docs/manager-club-page.md`) | Overview: Club Legends in Legend, Icon and Favorite tiers. Players tab: WAR by Position (the all-season totals) and WAR Earned on This Roster (every Player's season credits, weeks and total, with each season's roster rank in its heading) | `site/data/<league>/roster-war.json` |
-| `/next/` History (next-history-a) | Players with the most titles | `site/data/<league>/roster-war.json` |
-| `/next/` Player profile (`docs/player-profile.md`) | Club standing with the current Manager | the Player's profile file, built from this one |
+| Manager club page (`docs/manager-club-page.md`) | Overview: Club Legends in Legend, Icon and Favorite tiers. Players tab: WAR by Position (the all-season totals) and WAR Earned on This Roster (every Player's season credits, weeks and total, with each season's roster rank in its heading) | `site/data/<league>/roster-war.json` |
+| History | Players with the most titles | `site/data/<league>/roster-war.json` |
+| Player profile (`docs/player-profile.md`) | Club standing with the current Manager | the Player's profile file, built from this one |
 
-The current site's Player WAR page still credits each season to the end-of-season Manager.
 
 ## Keeping This Document Current
 

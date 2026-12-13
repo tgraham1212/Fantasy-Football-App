@@ -1,4 +1,4 @@
-"""Preseason Grades at /next/ (season-page 1.6.7.1 to 1.6.7.1.7, board R17-PreseasonGrades; next-gaps).
+"""Preseason Grades (season-page 1.6.7.1 to 1.6.7.1.7, board R17-PreseasonGrades; next-gaps).
 
 The page draws data/<league>/preseason.json as it is served; expected values are worked out here from the same
 file. 2025 is a finished season in both leagues; the latest season is still being played.
@@ -37,7 +37,7 @@ def by_title(season: dict) -> list[dict]:
 
 
 def open_preseason(open_page, query: str = f"&season={DONE}", width: int = WIDE, league: str = LEAGUE):
-    page, _ = open_page(f"next/preseason.html?league={league}{query}", width)
+    page, _ = open_page(f"preseason.html?league={league}{query}", width)
     page.wait_for_function("document.body.dataset.preseasonReady === '1'")
     return page
 

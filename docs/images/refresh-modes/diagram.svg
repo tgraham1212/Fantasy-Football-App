@@ -29,7 +29,7 @@
 <text x="108" y="183" class="v" text-anchor="start">Off</text>
 <text x="40" y="209" class="k" text-anchor="start">Cold</text>
 <text x="108" y="209" class="v" text-anchor="start">Daily at 11:00 UTC</text>
-<text x="40" y="235" class="k" text-anchor="start">Button</text>
+<text x="40" y="235" class="k" text-anchor="start">/refresh</text>
 <text x="108" y="235" class="v" text-anchor="start">Starts a cold run</text>
 <text x="40" y="261" class="k" text-anchor="start">Page</text>
 <text x="108" y="261" class="v" text-anchor="start">Static files only</text>
@@ -44,7 +44,7 @@
 <text x="512" y="209" class="k" text-anchor="start">Cold</text>
 <text x="580" y="209" class="v" text-anchor="start">Every 15 min; commits and deploys</text>
 <text x="580" y="226" class="v" text-anchor="start">only when something changed</text>
-<text x="512" y="252" class="k" text-anchor="start">Button</text>
+<text x="512" y="252" class="k" text-anchor="start">/refresh</text>
 <text x="580" y="252" class="v" text-anchor="start">Starts a hot run and a cold run</text>
 <text x="512" y="278" class="k" text-anchor="start">Page</text>
 <text x="580" y="278" class="v" text-anchor="start">Newer of the live bundle and static files</text>
@@ -59,8 +59,8 @@
 <text x="984" y="209" class="k" text-anchor="start">Cold</text>
 <text x="1052" y="209" class="v" text-anchor="start">Every 15 min, no simulation; commits</text>
 <text x="1052" y="226" class="v" text-anchor="start">only when a record changed</text>
-<text x="984" y="252" class="k" text-anchor="start">Button</text>
-<text x="1052" y="252" class="v" text-anchor="start">Held: live updates are already on</text>
+<text x="984" y="252" class="k" text-anchor="start">/refresh</text>
+<text x="1052" y="252" class="v" text-anchor="start">Refused: live updates are already on</text>
 <text x="984" y="278" class="k" text-anchor="start">Page</text>
 <text x="1052" y="278" class="v" text-anchor="start">Live bundle, checked every 30 s</text>
 <path d="M426 154 H493" class="e" marker-end="url(#a)"/>
@@ -120,8 +120,8 @@
 <text x="40" y="696" class="gl" text-anchor="start">ONE COLD RUN  (GitHub Actions, writes git and GitHub Pages; never reads the live bundle)</text>
 <rect x="40" y="712" width="190" height="92" rx="8" class="st"/>
 <text x="52" y="734" class="stt" text-anchor="start">Trigger</text>
-<text x="52" y="753" class="sd" text-anchor="start">15 min, button, slate</text>
-<text x="52" y="769" class="sd" text-anchor="start">final, or daily</text>
+<text x="52" y="753" class="sd" text-anchor="start">15 min, slate final,</text>
+<text x="52" y="769" class="sd" text-anchor="start">daily, or /refresh</text>
 <rect x="260" y="712" width="190" height="92" rx="8" class="st"/>
 <text x="272" y="734" class="stt" text-anchor="start">Full sync</text>
 <text x="272" y="753" class="sd" text-anchor="start">Rosters, moves, stats,</text>

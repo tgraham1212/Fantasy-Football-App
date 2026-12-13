@@ -1,0 +1,433 @@
+ID,Spec,Requirement,Action,Moves to,New ID,Why
+9.9.13,next-site,Classic addresses forwarded,add,,,new for the cutover
+9.9.13.1,next-site,Manager names in classic addresses,add,,,new for the cutover
+9.9.14,next-site,Redesign addresses forwarded,add,,,new for the cutover
+9.9.15,next-site,Every link resolves,add,,,new for the cutover
+9.9.16,next-site,Classic site kept at a tag,add,,,new for the cutover
+9.9.16.1,next-site,Classic files in the archive folder,add,,,new for the cutover
+9.9.17,next-site,Open to search,add,,,new for the cutover
+2.10,game-card-states,Card states,modify,,,drops or remaps retired parents 2.1
+2.10.3,game-card-states,Real lineups decide,modify,,,drops or remaps retired parents 2.1.13
+2.7,game-predictions,Lineup views,modify,,,drops or remaps retired parents 2.1.13
+2.8,game-predictions,Lineup choices,modify,,,drops or remaps retired parents 2.1.14
+4.14,history-page,History page,modify,,,addresses lose /next/
+4.14.9,history-page,Trades tab,modify,,,addresses lose /next/
+4.14.9.7.1,history-page,How Trades Are Scored page,modify,,,addresses lose /next/
+4.14.10,history-page,Drafts tab,modify,,,addresses lose /next/
+4.14.10.12.1,history-page,How Drafts Are Graded page,modify,,,addresses lose /next/
+2.14,home-page,Home page,modify,,,addresses lose /next/
+6.6.2,injury-history,Shared out statuses,modify,,,drops or remaps retired parents 2.1.6.1
+6.6.3,injury-history,Not playing in a week,modify,,,drops or remaps retired parents 2.1.6
+6.6.4,injury-history,Weekly Player details saved,modify,,,drops or remaps retired parents 4.7.6
+9.4,layout-checks,Layout check,modify,,,reworded for the cutover; addresses lose /next/
+9.4.4,layout-checks,Accessibility check,modify,,,reworded for the cutover; addresses lose /next/
+4.16,manager-club-page,Managers page,modify,,,addresses lose /next/
+4.16.4.5.2,manager-club-page,Keeper eligible badge,modify,,,drops or remaps retired parents 4.4.6.5
+4.16.8.3.3,manager-club-page,Grid scrolling box,modify,,,drops or remaps retired parents 9.1
+4.16.11.4.2,manager-club-page,Picks scrolling box,modify,,,drops or remaps retired parents 9.1
+4.5,manager-history,Manager identity,modify,,,drops or remaps retired parents 4.4
+4.5.3,manager-history,Honours,modify,,,drops or remaps retired parents 4.4.7.1
+4.5.4,manager-history,Head to head,modify,,,drops or remaps retired parents 4.4.7.2
+4.5.5,manager-history,Records,modify,,,drops or remaps retired parents 4.4.7.3
+4.5.5.1,manager-history,All-time ranks,modify,,,drops or remaps retired parents 4.4.7.3.1
+4.5.6,manager-history,Luck figures,modify,,,drops or remaps retired parents 4.4.7.1
+4.5.7,manager-history,Rivals from the configuration,modify,,,drops or remaps retired parents 4.4.4.1
+4.5.9,manager-history,Best players,modify,,,drops or remaps retired parents 4.4.4
+4.5.9.1,manager-history,The one that got away,modify,,,drops or remaps retired parents 4.4.9.4
+4.5.9.2,manager-history,Most seasons on the team,modify,,,drops or remaps retired parents 4.4.9.4
+4.5.10,manager-history,Moves from transactions,modify,,,drops or remaps retired parents 4.4.10
+4.5.10.2,manager-history,Trades in moves,modify,,,drops or remaps retired parents 4.4.10.4
+4.5.11,manager-history,Waiver overpay,modify,,,drops or remaps retired parents 4.4.10.2
+4.5.11.1,manager-history,Season FAAB figures,modify,,,drops or remaps retired parents 4.4.9.3
+4.5.12,manager-history,Manager file exported,modify,,,reworded for the cutover; drops or remaps retired parents 4.4
+4.5.13.1,manager-history,Directory names on every page,modify,,,reworded for the cutover; drops or remaps retired parents 9.1; addresses lose /next/
+4.6.6.1,manager-ratings,Career mean z-score,modify,,,drops or remaps retired parents 4.2.1
+9.9,next-site,Redesigned site beside the current one,modify,,,reworded for the cutover; addresses lose /next/
+9.9.3,next-site,Dark only,modify,,,addresses lose /next/
+9.9.4,next-site,"Blue for better, red for worse",modify,,,addresses lose /next/
+9.9.5,next-site,Fixed Manager colours,modify,,,addresses lose /next/
+9.9.5.1,next-site,Manager colour contrast,modify,,,addresses lose /next/
+9.9.5.3,next-site,Manager colours as text,modify,,,addresses lose /next/
+9.9.6,next-site,Six tabs,modify,,,drops or remaps retired parents 9.1; addresses lose /next/
+9.9.6.2,next-site,League switch,modify,,,drops or remaps retired parents 9.1; addresses lose /next/
+9.9.8,next-site,One chart style,modify,,,addresses lose /next/
+9.9.9,next-site,Live from the NFL scoreboard,modify,,,addresses lose /next/
+9.9.10,next-site,Player names link to the profile,modify,,,addresses lose /next/
+9.9.11,next-site,Manager names link to the club page,modify,,,addresses lose /next/
+9.9.12,next-site,Leaders strip,modify,,,addresses lose /next/
+7.9,odds-calibration,Calibration page,modify,,,reworded for the cutover
+7.9.2,odds-calibration,Calibration not yet run,modify,,,reworded for the cutover
+7.9.3,odds-calibration,Calibration page on the redesign,modify,,,addresses lose /next/
+7.9.3.5,odds-calibration,Calibration page linked,modify,,,addresses lose /next/
+8.1.1,odds-calibration,Live model numbers,modify,,,reworded for the cutover
+8.1.2,odds-calibration,Model switches stated,modify,,,reworded for the cutover
+8.3,pick-values-page,Pick values page,modify,,,reworded for the cutover
+8.3.1,pick-values-page,Group values table,modify,,,reworded for the cutover
+8.3.2,pick-values-page,Pick value charts,modify,,,reworded for the cutover
+8.3.3,pick-values-page,Method and sources,modify,,,reworded for the cutover
+8.3.4,pick-values-page,Pick values page on phones,modify,,,reworded for the cutover
+8.3.5,pick-values-page,Pick values not yet built,modify,,,reworded for the cutover
+8.3.6,pick-values-page,Pick values page on the redesign,modify,,,addresses lose /next/
+8.3.6.4,pick-values-page,Pick values page linked,modify,,,reworded for the cutover; addresses lose /next/
+3.9,player-profile,Player profile page,modify,,,addresses lose /next/
+3.9.1.1,player-profile,Unknown Player,modify,,,addresses lose /next/
+3.3,player-war,Wins above replacement,modify,,,drops or remaps retired parents 3.2
+3.8,players-page,Players page,modify,,,addresses lose /next/
+3.8.10,players-page,Positions charts,modify,,,drops or remaps retired parents 3.1.2; addresses lose /next/
+3.8.10.1,players-page,Position dot note,modify,,,drops or remaps retired parents 3.1.10
+3.8.12,players-page,League without hub data,modify,,,reworded for the cutover
+3.4,positional-rankings,Points per game,modify,,,drops or remaps retired parents 3.1
+3.4.6,positional-rankings,Roster used,modify,,,drops or remaps retired parents 3.1
+3.4.6.1,positional-rankings,Taxi and reserve marked,modify,,,drops or remaps retired parents 3.1.6
+3.4.7,positional-rankings,Injury flag,modify,,,drops or remaps retired parents 3.1.6
+3.4.8,positional-rankings,Replacement level carried,modify,,,drops or remaps retired parents 3.1.4
+3.4.9,positional-rankings,Fixed axis range,modify,,,drops or remaps retired parents 3.1.2.4
+3.4.10,positional-rankings,Positional rankings exported,modify,,,drops or remaps retired parents 3.1.1.1
+9.7.1,project-standards,Colour contrast check,modify,,,reworded for the cutover; addresses lose /next/
+9.8,project-standards,Player name standard,modify,,,reworded for the cutover
+1.6,season-page,Season page,modify,,,addresses lose /next/
+1.6.4.1,season-page,Strength of Schedule page,modify,,,addresses lose /next/
+1.6.4.1.7,season-page,Pinned Manager column below 700 px,modify,,,drops or remaps retired parents 9.2.1
+1.6.7.1,season-page,Preseason Grades page,modify,,,addresses lose /next/
+1.6.7.1.6,season-page,Preseason list below 700 px,modify,,,drops or remaps retired parents 9.2.1
+5.3.3,site-updates,In-place data swap,modify,,,reworded for the cutover
+5.3.3.2,site-updates,Week gone from the new data,modify,,,reworded for the cutover
+5.3.4.2,site-updates,Updated time,modify,,,drops or remaps retired parents 1.3.12
+5.3.6,site-updates,Place kept across reloads,modify,,,reworded for the cutover; drops or remaps retired parents 9.1.1.1
+2.11.1,week-files,Points by week state,modify,,,drops or remaps retired parents 2.1.11
+2.12,week-page,Week page,modify,,,reworded for the cutover; addresses lose /next/
+2.13.3.1,weekly-recap,Costliest Player without win probability added,modify,,,drops or remaps retired parents 2.1.12
+2.9,win-probability-added,Win probability added,modify,,,drops or remaps retired parents 2.1.12
+2.9.6.1,win-probability-added,Every starter in a finished week,modify,,,drops or remaps retired parents 2.1.12
+2.1.8,games-page,Projected bracket,move,playoff-odds-simulation,1.1.8.4,1.1.8.4 Projected bracket
+2.1.8.1,games-page,Pairing frequency,move,playoff-odds-simulation,1.1.8.4.1,1.1.8.4.1 Pairing frequency
+2.1.8.3,games-page,Toilet bowl,move,playoff-odds-simulation,1.1.8.4.2,1.1.8.4.2 Projected toilet bowl
+2.2,games-page,Games data exported,move,week-files,2.2,2.2 Games data exported
+2.2.1,games-page,One week at a time,move,week-files,2.2.1,2.2.1 One week at a time
+2.2.2,games-page,Export without games,move,week-files,2.2.2,2.2.2 Export without games
+2.2.3,games-page,Kickoff ranges in the live week file,move,week-files,2.2.3,2.2.3 Kickoff ranges in the live week file
+1.3.7,league-odds-site,Bottom column,move,playoff-odds-simulation,1.1.9.6,1.1.9.6 Bottom measure
+1.3.7.1,league-odds-site,Bottom column named in the data,move,playoff-odds-simulation,1.1.9.6.1,1.1.9.6.1 Bottom measure named in the data
+4.1,league-odds-site,ELO columns,move,manager-ratings,4.1,4.1 ELO in the league data
+4.1.1,league-odds-site,ELO before week one,move,manager-ratings,4.1.1,4.1.1 ELO before week one
+4.1.2,league-odds-site,Empty change cell,move,manager-ratings,4.1.2,4.1.2 Empty change
+4.1.4,league-odds-site,No ratings yet,move,manager-ratings,4.1.4,4.1.4 No ratings yet
+4.2.5,league-odds-site,Vacant rosters hidden,move,manager-ratings,4.3.2,4.3.2 Vacant rosters left out
+4.2.6,league-odds-site,Inherited rosters,move,manager-ratings,4.3.3,4.3.3 Inherited rosters
+4.3,league-odds-site,Rating history exported,move,manager-ratings,4.3,4.3 Rating history exported
+4.3.1,league-odds-site,Export without ratings,move,manager-ratings,4.3.1,4.3.1 Export without ratings
+9.2,league-odds-site,Fits a phone,move,next-site,9.2,9.2 Fits a phone
+9.3,league-odds-site,Public pages,move,next-site,9.3,9.3 Public pages
+11.1,league-odds-site,Static site,move,next-site,11.1,11.1 Static site
+11.1.1,league-odds-site,Works without the relay,move,next-site,11.1.1,11.1.1 Works without the relay
+3.2.4,war-leaderboard-page,Manager shown,move,player-war,3.3.8.4,3.3.8.4 Manager of a Player-season
+3.2.6.1,war-leaderboard-page,Stat totals,move,player-war,3.3.8.5,3.3.8.5 Stat totals
+3.2.9,war-leaderboard-page,Leaderboard data exported,move,player-war,3.3.8.3,3.3.8.3 WAR data exported
+3.2.9.1,war-leaderboard-page,Export without WAR,move,player-war,3.3.8.3.1,3.3.8.3.1 Export without WAR
+2.1,games-page,Games sub-tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.1,games-page,Opens on the current week,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.1.1,games-page,Week list,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.1.2,games-page,Week arrows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.2,games-page,Card columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.3,games-page,Team rows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.3.1,games-page,Forecast score,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.3.2,games-page,Played score,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.3.3,games-page,Score distributions,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.3.4,games-page,Cards on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.3.5,games-page,Win probability box on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.4,games-page,Win probability fill,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.4.1,games-page,Readable win probability,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+2.1.5,games-page,Key players,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.5.1,games-page,Full Lineup control,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.5.1.1,games-page,Linked full lineups,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.6,games-page,Not playing,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.6.1,games-page,Reason shown,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.7,games-page,Winner check,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.7.1,games-page,Actual score on the chart,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.7.2,games-page,Pre-week Forecast labelled,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.8.2,games-page,Bye cards,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.9,games-page,LIVE badge,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.9.1,games-page,Still badge for reduced motion,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.10,games-page,Points so far,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.11,games-page,Player game status,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.11.1,games-page,Final tag,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.12,games-page,Win probability added shown,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.12.1,games-page,Win probability added note,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.13,games-page,Model and Actual views,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.13.1,games-page,Opens on Actual,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.13.2,games-page,Actual scores in both views,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.13.3,games-page,Model view only before play,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.13.4,games-page,Rebuilt view labelled,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.14,games-page,Lineup choices shown,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.15,games-page,Bench tag,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.15.1,games-page,No win probability added in the model view,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.16,games-page,Player rows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.16.1,games-page,Empty right-hand column,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.16.2,games-page,Aligned points,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.16.3,games-page,Lists on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.16.3.1,games-page,Free agent on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.16.4,games-page,Ruled-out Player,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.17,games-page,Full lineups while games are on,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.18,games-page,Impact-ranked key players,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.18.1,games-page,Ties broken by position,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.18.2,games-page,Full lineup in the model view,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.19,games-page,Card chips,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+2.1.19.1,games-page,Unofficial explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7,league-draft-page,Draft tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.1,league-draft-page,Draft views,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.2,league-draft-page,Draft season picker,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.3,league-draft-page,Draft view and season in the URL,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.4,league-draft-page,Draft board,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.4.1,league-draft-page,Traded and kept picks on the board,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.4.2,league-draft-page,Grade switch,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.4.3,league-draft-page,Draft board on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.5,league-draft-page,Draft table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.5.1,league-draft-page,Steal or Reach in the Player column,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.5.2,league-draft-page,Position rank badges,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.5.3,league-draft-page,Traded picks in the table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.5.4,league-draft-page,Sortable draft table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.5.5,league-draft-page,Draft table on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.6,league-draft-page,Grade colours,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+4.9.7.6.1,league-draft-page,WAR colours,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+4.9.7.7,league-draft-page,Managers card,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.8,league-draft-page,Draft measures explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.9,league-draft-page,Keeper Eligible matrix,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.7.9.1,league-draft-page,Keeper matrix on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3,league-odds-site,Forecast table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.1,league-odds-site,Standings order,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.2,league-odds-site,Manager cell,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.3,league-odds-site,Column alignment,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.4,league-odds-site,Narrow rating columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.5,league-odds-site,Projected record format,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.6,league-odds-site,Weekly change on hover,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.8,league-odds-site,Probability format,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.8.1,league-odds-site,Probability fill,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.8.1.1,league-odds-site,Readable fills,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+1.3.9,league-odds-site,Grouped probability headers,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.10,league-odds-site,Sorting,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.10.1,league-odds-site,Sort state shown,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.10.2,league-odds-site,Sort keys,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.11,league-odds-site,Live Forecast in the table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.11.1,league-odds-site,Live changes,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.3.12,league-odds-site,Freshness shown,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.4,league-odds-site,Forecast chart,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.4.1,league-odds-site,Chart uses as-of Forecasts,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.4.2,league-odds-site,Chart metric buttons,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.4.3,league-odds-site,Team colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.4.3.1,league-odds-site,Readable lines,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+1.4.4,league-odds-site,Highlight a team,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+1.4.5,league-odds-site,Chart axis,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.1.3,league-odds-site,ELO change fill,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2,league-odds-site,Rating chart,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.1,league-odds-site,Rating metrics,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.2,league-odds-site,Rating chart range,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.2.1,league-odds-site,Short history,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.3,league-odds-site,Manager colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.3.1,league-odds-site,Former Managers,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.4,league-odds-site,Highlight across charts,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.2.7,league-odds-site,End labels,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.1,league-odds-site,League pages,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.1.1,league-odds-site,Sub-tabs,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.1.1.1,league-odds-site,Sub-tab in the URL,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.1.1.2,league-odds-site,Sub-tab kept across leagues,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.2.1,league-odds-site,Pinned Manager column,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.2.1.1,league-odds-site,Manager names on one line,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.2.2,league-odds-site,Sub-tab strip on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.2.3,league-odds-site,Metric buttons on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+9.2.4,league-odds-site,Charts on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9,league-records-page,League sub-tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.1,league-records-page,Tab and view in the URL,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2,league-records-page,Records views,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1,league-records-page,Managers view,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.1,league-records-page,Champions table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.2,league-records-page,All-time standings table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.2.1,league-records-page,Former Managers,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.3,league-records-page,Record rows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.3.1,league-records-page,Luck explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.3.2,league-records-page,Current season marker,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.3.3,league-records-page,Game tags,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.1.3.4,league-records-page,Lineup choices explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.2,league-records-page,Players view,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.2.1,league-records-page,Position filter,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.2.2.2,league-records-page,Player games from this season,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.3,league-records-page,Record pop-up,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.3.1,league-records-page,Pop-up on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.4,league-records-page,Pictures with names,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.5,league-records-page,Records on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9,league-trades-page,Trades tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.1,league-trades-page,History and Rankings views,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.2,league-trades-page,Trade filters,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.2.1,league-trades-page,History order,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.3,league-trades-page,History rows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.3.1,league-trades-page,History list height,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.4,league-trades-page,Trade panel,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.4.1,league-trades-page,Trade sides,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.4.2,league-trades-page,Pick cards,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.5,league-trades-page,Trade tree view,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.5.1,league-trades-page,Desktop tree,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.5.1.1,league-trades-page,Tree lines,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.5.1.2,league-trades-page,Tree width,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.5.2,league-trades-page,Phone tree,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.6,league-trades-page,Rankings view,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.6.1,league-trades-page,A Manager's trades,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.7,league-trades-page,Manager colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.8,league-trades-page,Redraft trades,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.9,league-trades-page,Trades tab on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.9.10,league-trades-page,Trades method note,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4,manager-pages,Managers sub-tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.1,manager-pages,Manager picker,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.1.1,manager-pages,Manager in the URL,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.1.2,manager-pages,Manager kept across leagues,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.2,manager-pages,Manager names link to their page,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3,manager-pages,Team info bar,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3.1,manager-pages,Crest,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3.2,manager-pages,Banners,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3.3,manager-pages,Retired Manager's bar,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3.4,manager-pages,Form bars,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3.4.1,manager-pages,Form before week one,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.3.4.2,manager-pages,Form for screen readers,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4,manager-pages,Season info bar,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.1,manager-pages,Rivalry Week badge,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.2,manager-pages,Projected top scorer,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.3,manager-pages,Retired Manager's tiles,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.4,manager-pages,Tile layout,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.5,manager-pages,Tile text fits,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.6,manager-pages,Last Result tile,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.7,manager-pages,Tiles link to their source,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.4.8,manager-pages,Tiles on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.5,manager-pages,Player names on tiles and cards,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.6,manager-pages,Roster card,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.6.1,manager-pages,PPG chip colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.6.2,manager-pages,Slot pills,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.6.3,manager-pages,Status badges,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.6.4,manager-pages,Roster points footer,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.6.5,manager-pages,Keeper eligible badge,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7,manager-pages,Team History card,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7.1,manager-pages,History tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7.2,manager-pages,Head to Head tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7.3,manager-pages,Records tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7.3.1,manager-pages,All-time rank tag,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7.4,manager-pages,League History chart,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.7.4.1,manager-pages,Current season on the chart,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.8,manager-pages,Team News card,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.8.1,manager-pages,Feature result picture,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.8.2,manager-pages,Show more on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.9,manager-pages,Moves card,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.9.1,manager-pages,Moves season picker,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.9.2,manager-pages,Moves filter,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.9.3,manager-pages,FAAB meter,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.9.4,manager-pages,Players block,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.10,manager-pages,Move rows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.10.1,manager-pages,Moves list headers,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.10.2,manager-pages,Overpay tag,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.10.3,manager-pages,No games,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.10.4,manager-pages,Trade blocks,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.10.5,manager-pages,Moves text never cut,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.11,manager-pages,Cards on desktop,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.11.1,manager-pages,Cards on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.4.12,manager-pages,Managers sub-tab accessible,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+5.4.4,manual-refresh,Refresh button,retire,,,The Refresh Data button is dropped (owner decision for next-cutover).
+5.4.4.1,manual-refresh,Refresh note,retire,,,The Refresh Data button is dropped (owner decision for next-cutover).
+5.4.4.2,manual-refresh,Note keeps its space,retire,,,The Refresh Data button is dropped (owner decision for next-cutover).
+5.4.4.3,manual-refresh,Refresh that never lands,retire,,,The Refresh Data button is dropped (owner decision for next-cutover).
+9.9.1,next-site,Kept out of search,retire,,,The site leaves noindex behind at the cutover: the pages are the site now.
+9.9.2,next-site,Same data as the current site,retire,,,There is no other site to share data with; 5.3.4 covers the live bundle on every page.
+9.9.2.1,next-site,New version note,retire,,,There is no other site; 5.3.5 covers the new version note on every page.
+3.1,positional-rankings-page,Positions sub-tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.1,positional-rankings-page,Opens on the current season,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.1.1,positional-rankings-page,Season list,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.1.2,positional-rankings-page,Current season label,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.2,positional-rankings-page,Charts by position,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.2.1,positional-rankings-page,Two columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.2.2,positional-rankings-page,Shared row height,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.2.3,positional-rankings-page,Manager rows,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.2.3.1,positional-rankings-page,Long labels,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.2.4,positional-rankings-page,Points-per-game axis,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.3,positional-rankings-page,Row order,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.3.1,positional-rankings-page,Empty rows last,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.4,positional-rankings-page,Replacement line,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.5,positional-rankings-page,Player dots,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.5.1,positional-rankings-page,Shared Manager colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.6,positional-rankings-page,Taxi and injury markers,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.7,positional-rankings-page,Top player label,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.7.1,positional-rankings-page,Label inside the card,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.8,positional-rankings-page,Out-of-range values,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.9,positional-rankings-page,Overlapping dots,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.9.1,positional-rankings-page,Stable offsets,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.10,positional-rankings-page,Dot popup,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.10.1,positional-rankings-page,Status line,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.10.2,positional-rankings-page,Taxi line,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+3.1.11,positional-rankings-page,Positions on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.1.12,positional-rankings-page,Data swapped in place,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8,preseason-page,Preseason tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.1,preseason-page,Preseason season picker,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.2,preseason-page,Preseason season in the URL,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.3,preseason-page,Preseason table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.3.1,preseason-page,Share bars,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.3.2,preseason-page,Sortable preseason table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.3.3,preseason-page,Preseason table on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.3.4,preseason-page,Draft Strength column,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.8.4,preseason-page,Grade colours,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+4.9.8.5,preseason-page,Grades explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+5.3.3.1,site-updates,Updated note after a swap,retire,,,The refresh note belonged to the dropped Refresh Data button (owner decision for next-cutover).
+4.9.6,strength-of-schedule-page,Strength of Schedule tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.1,strength-of-schedule-page,Strength of Schedule views,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.2,strength-of-schedule-page,Season selector,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.3,strength-of-schedule-page,View and season in the URL,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.4,strength-of-schedule-page,Weekly Ranks table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.4.1,strength-of-schedule-page,Week cell,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.4.2,strength-of-schedule-page,Weekly Ranks colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.4.3,strength-of-schedule-page,Forecast weeks,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.5,strength-of-schedule-page,Schedule Swap table,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.5.1,strength-of-schedule-page,Schedule Swap colours,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.6,strength-of-schedule-page,Cell text colour,retire,,,A contrast check on a classic colour token; the classic stylesheet leaves the deploy at the cutover.
+4.9.6.7,strength-of-schedule-page,Sortable columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.8,strength-of-schedule-page,Measures explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.9,strength-of-schedule-page,Pinned Manager column on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.9.6.9.1,strength-of-schedule-page,Summary columns first on phones,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+4.7,team-news,Team News stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.1,team-news,Result and streak stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.2,team-news,Record stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.3,team-news,Forecast move stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.4,team-news,Rivalry stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.5,team-news,Injury stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.6,team-news,Practice and depth chart stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.7,team-news,Trending add stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.8,team-news,WAR milestone stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.9,team-news,Team of the Week,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.10,team-news,Trade stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.11,team-news,Big bid stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.12,team-news,Pickup pays off,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.13,team-news,Got away stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.14,team-news,Outbid stories,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.15,team-news,Moves stories per week,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.16,team-news,Editable templates,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.17,team-news,Story order,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.17.1,team-news,Feature story,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.18,team-news,Retired Managers' news,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.19,team-news,Trending adds saved,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+4.7.19.1,team-news,Trending failure,retire,,,Team News is dropped (owner decision in the next-cutover explore); its code and the trending step are removed.
+3.2,war-leaderboard-page,Player WAR sub-tab,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.1,war-leaderboard-page,Opens on the current season,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.1.1,war-leaderboard-page,Season list,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.1.2,war-leaderboard-page,Current season label,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.1.3,war-leaderboard-page,Cut note,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.2,war-leaderboard-page,Leaderboards,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.2.1,war-leaderboard-page,Leaderboard columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.2.2,war-leaderboard-page,Two columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.2.3,war-leaderboard-page,Leaderboards on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.3,war-leaderboard-page,All-Time modes,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.3.1,war-leaderboard-page,Seasons by default,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.4.1,war-leaderboard-page,Other holders on hover,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.4.2,war-leaderboard-page,Unrostered Player,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.4.3,war-leaderboard-page,Career Manager,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.5,war-leaderboard-page,Expanded list,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.5.1,war-leaderboard-page,One scroll area,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.5.2,war-leaderboard-page,Pinned names on a phone,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.5.3,war-leaderboard-page,Closing the overlay,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.6,war-leaderboard-page,Position stat columns,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.7,war-leaderboard-page,Expanded list sorting,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.8,war-leaderboard-page,Calculation explained,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.8.1,war-leaderboard-page,Worked example,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.8.2,war-leaderboard-page,Missed weeks,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.
+3.2.8.3,war-leaderboard-page,No 2024 file,retire,,,The classic page is retired at the cutover; the redesigned site at the root replaces it.

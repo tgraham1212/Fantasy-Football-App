@@ -1,4 +1,4 @@
-"""The leaders strip on every page at /next/ (next-site 9.9.12 to 9.9.12.6; site/next/leaders.js).
+"""The leaders strip on every page (next-site 9.9.12 to 9.9.12.6; site/leaders.js).
 
 The strip reads site/data/<league>/leaders.json (league-leaders 6.4.3.1). Expected names come from the same
 file; edited copies are served through page.route for the before-kickoff case. Passes are driven through the
@@ -29,7 +29,7 @@ def league_file(league: str = LEAGUE) -> dict:
 
 
 def open_strip(open_page, width: int = WIDE, path: str = "index.html", relay=None):
-    page, relay = open_page(f"next/{path}?league={LEAGUE}", width, relay)
+    page, relay = open_page(f"{path}?league={LEAGUE}", width, relay)
     page.wait_for_selector(".ld-strip", timeout=15000)
     return page, relay
 
@@ -84,7 +84,7 @@ def test_strip_on_every_page(open_page):
         page.close()
     page, _ = open_strip(open_page, 1000, "season.html")
     assert page.locator(".ld-strip").is_visible()
-    page, _ = open_page(f"next/index.html?league={LEAGUE}", 768)
+    page, _ = open_page(f"index.html?league={LEAGUE}", 768)
     page.wait_for_selector("body[data-ready]")
     page.wait_for_timeout(500)
     assert page.locator(".leaders").evaluate("e => e.getBoundingClientRect().height") == 0
@@ -122,7 +122,7 @@ def test_season_only_before_kickoff(open_page):
     """9.9.12.1.1: before the week's first kickoff the season's leaders show and the label never turns over."""
     data = copy.deepcopy(leaders())
     data["started"] = False
-    page, _ = open_page(f"next/index.html?league={LEAGUE}", WIDE)
+    page, _ = open_page(f"index.html?league={LEAGUE}", WIDE)
     page.route(f"**/data/{LEAGUE}/leaders.json", lambda route: route.fulfill(status=200, json=data))
     page.reload()
     page.wait_for_selector(".ld-strip", timeout=15000)
@@ -191,7 +191,7 @@ def test_label_switches_the_list(open_page):
 
 def test_still_under_reduced_motion(open_page):
     """9.9.12.4: with reduced motion nothing moves or turns; the list scrolls by hand; the label still switches."""
-    page, _ = open_page(f"next/index.html?league={LEAGUE}", WIDE)
+    page, _ = open_page(f"index.html?league={LEAGUE}", WIDE)
     page.emulate_media(reduced_motion="reduce")
     page.reload()
     page.wait_for_selector(".ld-strip", timeout=15000)

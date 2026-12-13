@@ -44,13 +44,13 @@ CALCS = [
 
 OUTPUTS = [
     ("Recap Files", "Calc 29", "site/data/<league>/recaps/", ["week_NN.json for each finished week", "of the current season; index.json"], True),
-    ("Recap Text", "", "site/next/recap-text.js", ["One template per kind and award,", "each with a copy ID"], False),
+    ("Recap Text", "", "site/recap-text.js", ["One template per kind and award,", "each with a copy ID"], False),
 ]
 
 FEATURES = [
-    ("Recap Check Page", ["next/_recap-check.html: every", "recap of the season as text"]),
+    ("Recap Check Page", ["_recap-check.html: every", "recap of the season as text"]),
     ("Week Tab, Finished Weeks", ["The recap above the games:", "lead, awards, movement chart,", "stories, record line, season table", "with the week's top Players beside it", "(from the leaders file)"]),
-    ("Later: Home", ["The latest recap on Home", "(next-home)"]),
+    ("Home", ["The last recap card, a link", "to the latest recap"]),
 ]
 
 RUNS = [
@@ -63,7 +63,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git; rebuilt files in the build cache", "g2", 270),
     ("3. HOW IT IS CALCULATED", "In this order, every build", "g3", 290),
     ("4. WHAT IT PRODUCES", "Derived data, deployed with the site", "g4", 310),
-    ("5. WHERE IT SHOWS", "fantasyfoosball.net/next/", "g5", 300),
+    ("5. WHERE IT SHOWS", "fantasyfoosball.net", "g5", 300),
 ]
 GAP, LEFT, TOP, LINE = 34, 24, 64, 15.5
 

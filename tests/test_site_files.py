@@ -39,21 +39,21 @@ def test_every_script_reference_carries_the_build_placeholder():
 
 def test_both_pages_and_their_imports_are_covered():
     refs = {p.name: local_references(p) for p in [*SITE.glob("*.html"), *SITE.glob("*.js")]}
-    assert f"app.js{PLACEHOLDER}" in refs["index.html"]
+    assert f"shell.js{PLACEHOLDER}" in refs["index.html"] and f"forward.js{PLACEHOLDER}" in refs["index.html"]
     assert f"calibration.js{PLACEHOLDER}" in refs["calibration.html"]
-    assert f"./war.js{PLACEHOLDER}" in refs["app.js"]
-    assert f"./sorting.js{PLACEHOLDER}" in refs["war.js"]
+    assert f"./data.js{PLACEHOLDER}" in refs["shell.js"]
+    assert f"./week-util.js{PLACEHOLDER}" in refs["week.js"]
 
 
 def test_stylesheets_carry_the_placeholder():
-    for page in ("index.html", "calibration.html"):
-        assert f"styles.css{PLACEHOLDER}" in local_references(SITE / page)
+    for page in ("index.html", "calibration.html", "404.html"):
+        assert any(r.endswith(f"tokens.css{PLACEHOLDER}") for r in local_references(SITE / page)), page
 
 
 @pytest.mark.parametrize("name,old,new", [
-    ("index.html", 'src="app.js?v=__BUILD__"', 'src="app.js"'),
-    ("index.html", 'href="styles.css?v=__BUILD__"', 'href="styles.css"'),
-    ("app.js", '"./war.js?v=__BUILD__"', '"./war.js"'),
+    ("index.html", 'src="shell.js?v=__BUILD__"', 'src="shell.js"'),
+    ("index.html", 'href="tokens.css?v=__BUILD__"', 'href="tokens.css"'),
+    ("shell.js", '"./data.js?v=__BUILD__"', '"./data.js"'),
 ])
 def test_a_stripped_reference_is_reported(tmp_path, name, old, new):
     for path in [*SITE.glob("*.html"), *SITE.glob("*.js")]:
@@ -101,7 +101,7 @@ def test_fingerprint_ignores_data_and_line_endings(tmp_path):
     (site / "data" / "index.json").write_text('{"last_refresh": "later"}', encoding="utf-8")
     (site / "data" / "extra.json").write_text("[]", encoding="utf-8")
     assert fingerprint(site) == first
-    script = site / "games.js"
+    script = site / "week.js"
     script.write_bytes(script.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
     assert fingerprint(site) == first
 
@@ -109,7 +109,7 @@ def test_fingerprint_ignores_data_and_line_endings(tmp_path):
 def test_fingerprint_changes_with_code(tmp_path):
     site = copy_site(tmp_path / "site")
     first = fingerprint(site)
-    (site / "styles.css").write_bytes((site / "styles.css").read_bytes() + b"\n/* changed */\n")
+    (site / "tokens.css").write_bytes((site / "tokens.css").read_bytes() + b"\n/* changed */\n")
     assert fingerprint(site) != first
 
 
@@ -121,20 +121,19 @@ def test_stamp_site_writes_the_fingerprint_everywhere(tmp_path):
     for path in [*site.glob("*.html"), *site.glob("*.js")]:
         assert BARE not in path.read_text(encoding="utf-8"), path.name
     index = (site / "index.html").read_text(encoding="utf-8")
-    assert f'src="app.js?v={fp}"' in index and f'href="styles.css?v={fp}"' in index
+    assert f'src="shell.js?v={fp}"' in index and f'href="tokens.css?v={fp}"' in index
     assert f'CODE = "{fp}"' in (site / "version.js").read_text(encoding="utf-8")
     assert json.loads((site / "version.json").read_text(encoding="utf-8")) == {"code": fp}
 
 
 def test_stamp_site_stamps_subfolders(tmp_path):
-    """Pages and scripts in a subfolder (the redesign at next/) are stamped too; data and vendor
-    files are not."""
+    """Pages and scripts in a subfolder are stamped too; data and vendor files are not."""
     site = copy_site(tmp_path / "site")
-    (site / "next").mkdir(exist_ok=True)
-    (site / "next" / "probe.html").write_text('<script type="module" src="probe.js?v=__BUILD__"></script>', encoding="utf-8")
-    (site / "next" / "probe.js").write_text('import { x } from "../data.js?v=__BUILD__";', encoding="utf-8")
+    (site / "extra").mkdir(exist_ok=True)
+    (site / "extra" / "probe.html").write_text('<script type="module" src="probe.js?v=__BUILD__"></script>', encoding="utf-8")
+    (site / "extra" / "probe.js").write_text('import { x } from "../data.js?v=__BUILD__";', encoding="utf-8")
     (site / "vendor" / "lib.js").write_text("/* __BUILD__ left alone */", encoding="utf-8")
     fp = stamp_site(site)
-    assert f'src="probe.js?v={fp}"' in (site / "next" / "probe.html").read_text(encoding="utf-8")
-    assert f'"../data.js?v={fp}"' in (site / "next" / "probe.js").read_text(encoding="utf-8")
+    assert f'src="probe.js?v={fp}"' in (site / "extra" / "probe.html").read_text(encoding="utf-8")
+    assert f'"../data.js?v={fp}"' in (site / "extra" / "probe.js").read_text(encoding="utf-8")
     assert BARE in (site / "vendor" / "lib.js").read_text(encoding="utf-8")

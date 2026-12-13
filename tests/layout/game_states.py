@@ -286,7 +286,7 @@ def open_states(page) -> dict:
 
 
 def open_next_states(page, week: dict | None = None) -> dict:
-    """The same fixture on the redesign's Week page at /next/ (week-page 2.12.5), whose data paths
+    """The same fixture on the Week page (week-page 2.12.5), whose data paths
     resolve to the same files; ``week`` replaces the fixture (a test's edited copy). Reloads the page."""
     week = week or fixture_week()
     index = fixture_index(week["season"])

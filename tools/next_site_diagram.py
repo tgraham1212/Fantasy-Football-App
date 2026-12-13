@@ -1,7 +1,7 @@
-"""Draw docs/images/next-site/diagram.svg: how the redesign at /next/ is put together beside the current
-site, from its data and configuration to the pages at fantasyfoosball.net/next/.
+"""Draw docs/images/next-site/diagram.svg: how the site is put together, from its data and
+configuration to the pages at fantasyfoosball.net.
 
-Run after changing a source, a stored path, a build step or what the /next/ shell shows:
+Run after changing a source, a stored path, a build step or what the shell shows:
     python -X utf8 tools/next_site_diagram.py
 The wording here must match docs/next-site.md.
 """
@@ -27,41 +27,41 @@ STYLE = """
 SOURCES = [
     ("League Configuration", "", "", ["Each Manager's colour slot by Sleeper", "user id (colours), set by hand"], False),
     ("Sleeper: League Settings", "", "", ["Playoff start week, playoff teams,", "regular-season weeks"], False),
-    ("Hot and Cold Runs", "", "", ["The same Forecasts, games and", "Manager files the current site uses"], False),
+    ("Hot and Cold Runs", "", "", ["The Forecasts, games and", "Manager files"], False),
 ]
 
 STORED = [
     ("League Configuration", "", "config/leagues.yaml", ["colours: 12 slots per league,", "h1-light to h6-deep"], False),
-    ("Site Data", "", "site/data/", ["Built by the export; shared by both", "sites, never copied"], True),
+    ("Site Data", "", "site/data/", ["Built by the export, deployed", "with the pages"], True),
     ("Live Bundle", "", "", ["On the refresh relay during games;", "newer copies of this week's files"], True),
 ]
 
 CALCS = [
     ("Export Adds Two Fields", "", "", ["Each team's colour slot (former", "Managers: none); the league's", "playoff weeks, one per round"], False),
-    ("Stamp the Site", "", "", ["stamp-site fingerprints every page", "and script, next/ included"], False),
-    ("Shell Loads the Data", "", "", ["setDataBase('../'): the same files", "and bundle, one folder up;", "updates.js swaps newer data in"], False),
+    ("Stamp the Site", "", "", ["stamp-site fingerprints every page", "and script"], False),
+    ("Shell Loads the Data", "", "", ["data.js reads data/ from the site", "root; updates.js swaps newer", "data in"], False),
 ]
 
 OUTPUTS = [
-    ("Redesign Pages", "", "site/next/", ["Six tab pages, shell.js, timeline.js,", "leaders.js (the leaders strip),", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js,", "week-recap.js, week-bracket.js;", "Home: home.js, home-watch.js,", "home-text.js; movement.js;", "Season: season.js, season-tables.js,", "season-text.js; History: history.js,", "history-overview.js, history-records.js,", "history-text.js, history-trades.js,", "history-trade.js, tree-layout.js,", "trades-scored.html, history-drafts.js,", "history-draft-charts.js,", "drafts-graded.html; schedule.html,", "preseason.html, season-detail.css;", "calibration.html, pick-values.html,", "method.js, method.css"], False),
+    ("Site Pages", "", "site/", ["Six tab pages, shell.js, timeline.js,", "leaders.js (the leaders strip),", "charts.js, tokens.css (dark only),", "self-hosted fonts; Week: week.js,", "week-game.js, week-util.js, names.js,", "week-recap.js, week-bracket.js;", "Home: home.js, home-watch.js,", "home-text.js; movement.js;", "Season: season.js, season-tables.js,", "season-text.js; History: history.js,", "history-overview.js, history-records.js,", "history-text.js, history-trades.js,", "history-trade.js, tree-layout.js,", "trades-scored.html, history-drafts.js,", "history-draft-charts.js,", "drafts-graded.html; schedule.html,", "preseason.html, season-detail.css;", "calibration.html, pick-values.html,", "method.js, method.css"], False),
     ("Chart Libraries", "", "site/vendor/", ["Observable Plot on D3, bundled"], False),
 ]
 
 FEATURES = [
-    ("fantasyfoosball.net/next/", ["Not linked, noindex", "Six tabs; phone tab bar below 700 px", "League switch keeps the tab", "Season timeline on Home and Week;", "stepper and season sheet on phones", "Leaders strip at 1000 px and wider", "Week: games closest first, lineups", "and benches side by side, live", "Home: game board or matchups,", "movement, record watch, stories", "Season: standings, Forecasts,", "schedule, every season's bracket", "History: champions, standings,", "Record Book, former Manager card,", "Trades with trade trees,", "Drafts by state with draft classes", "Strength of Schedule, Preseason Grades,", "How Good Are These Forecasts?,", "How Pick Values Work", "Live from the NFL scoreboard", "The current site at / is unchanged"]),
+    ("fantasyfoosball.net", ["Six tabs; phone tab bar below 700 px", "League switch keeps the tab", "Season timeline on Home and Week;", "stepper and season sheet on phones", "Leaders strip at 1000 px and wider", "Week: games closest first, lineups", "and benches side by side, live", "Home: game board or matchups,", "movement, record watch, stories", "Season: standings, Forecasts,", "schedule, every season's bracket", "History: champions, standings,", "Record Book, former Manager card,", "Trades with trade trees,", "Drafts by state with draft classes", "Strength of Schedule, Preseason Grades,", "How Good Are These Forecasts?,", "How Pick Values Work", "Live from the NFL scoreboard", "Old /next/ and classic addresses", "forward (404.html, forward.js)"]),
 ]
 
 RUNS = [
     ("Build", "python -m ffapp build (and every cold run's export) writes the colour and playoff week fields into site/data/"),
-    ("Deploy", "both deploying workflows upload all of site/, stamped by python -m ffapp stamp-site, so /next/ ships with every deploy"),
+    ("Deploy", "both deploying workflows upload all of site/, stamped by python -m ffapp stamp-site, so the pages ship with every deploy"),
 ]
 
 COLS = [
     ("1. WHERE IT COMES FROM", "Configuration and the existing runs", "g1", 250),
-    ("2. WHERE IT IS STORED", "One copy of the data for both sites", "g2", 260),
+    ("2. WHERE IT IS STORED", "One copy of the data", "g2", 260),
     ("3. HOW IT IS BUILT", "In this order", "g3", 270),
-    ("4. WHAT IT PRODUCES", "Deployed with the current site", "g4", 290),
-    ("5. WHERE IT SHOWS", "Beside the current site", "g5", 290),
+    ("4. WHAT IT PRODUCES", "Deployed with the data", "g4", 290),
+    ("5. WHERE IT SHOWS", "At the site root", "g5", 290),
 ]
 GAP, LEFT, TOP, LINE = 34, 24, 64, 15.5
 
@@ -125,11 +125,11 @@ def build():
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" '
            f'aria-labelledby="nx-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">',
            f"<style>{STYLE}</style>", f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
-           '<title id="nx-t">How the redesign at /next/ is put together: its sources, where the data is stored, the build steps in order, '
+           '<title id="nx-t">How the site is put together: its sources, where the data is stored, the build steps in order, '
            'the pages it produces and where they show</title>',
            '<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
            '<path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>',
-           text(LEFT, 34, "HOW THE REDESIGN AT /NEXT/ IS PUT TOGETHER", "gl")]
+           text(LEFT, 34, "HOW THE SITE IS PUT TOGETHER", "gl")]
     for x, w, cls, title, sub, parts, _ in bodies:
         out.append(f'<rect x="{x}" y="{TOP}" width="{w}" height="{bottom - TOP}" rx="10" class="grp {cls}"/>')
         out.append(text(x + 14, TOP + 24, title, "gl"))

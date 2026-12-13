@@ -1,6 +1,6 @@
 # How the Trade Values Work
 
-The Trades tab values every completed trade in a league: what each side's new assets did for the
+History's Trades tab (`history.html`) values every completed trade in a league: what each side's new assets did for the
 Manager who got them, while they were on that team. It follows each side's assets into every later
 trade the Manager made with them, ranks the Managers and draws each side's trade tree. Everything is
 rebuilt from the stored records at every export, so values are live and nothing is frozen at the trade
@@ -9,12 +9,13 @@ date. "Calc N" means section N of `Calculations.txt`.
 - **Code:**
   - `src/ffapp/trades.py`: asset lines, picks, Initial and Full Chain, trees, results, rankings,
     superlatives and the export.
-  - `src/ffapp/moves.py`: the Moves card's move windows, with the trade detail the Trades tab reads
+  - `src/ffapp/moves.py`: the Moves card's move windows, with the trade detail the trades file reads
     (transaction ids, rosters, each pick's original roster, each Player's window and exit).
   - `src/ffapp/draft.py`: the round's mean slot WAR for an unused redraft pick.
-  - `site/trades.js`: the tab; `site/league.js` adds it to the League sub-tab and its URL.
-  - `site/next/history-trades.js` and `site/next/history-trade.js`: the Trades tab and the trade page of the redesign at `/next/`.
-  - `site/next/tree-layout.js`: where each card and line of a trade tree goes, with no imports, so the page
+  - `site/history-trades.js` and `site/history-trade.js`: History's Trades tab and the trade page. The
+    classic League page's Trades tab was retired with the cutover (2026-12-13); its code is kept in
+    `archive/classic-site/`.
+  - `site/tree-layout.js`: where each card and line of a trade tree goes, with no imports, so the page
     and the Node check below lay out a tree with the same code.
 - **Runs:**
   - `python -m ffapp build`, and the export at the end of every cold run, write
@@ -22,8 +23,8 @@ date. "Calc N" means section N of `Calculations.txt`.
 - **Tests:**
   - `tests/test_trades.py`: asset WAR against the Moves card, lines, exits, picks, Initial and Full
     Chain, packages, trees, results, rankings, superlatives and the export.
-  - `tests/layout/test_trades_page.py`: the tab in the browser, at desktop and phone widths.
-  - `tests/js/tree_layout.test.mjs`: every trade tree of both leagues laid out by `site/next/tree-layout.js`
+  - `tests/layout/test_next_history_trades.py`: the tab and the trade page in the browser.
+  - `tests/js/tree_layout.test.mjs`: every trade tree of both leagues laid out by `site/tree-layout.js`
     and checked without a browser: no two cards overlap, no two lines share a stretch, no line runs
     behind a card, and lines into one card enter at least 10 px apart. Run with
     `node --test tests/js/tree_layout.test.mjs`; the site workflow runs it before the other tests, and
@@ -31,7 +32,7 @@ date. "Calc N" means section N of `Calculations.txt`.
 
 ## Diagram
 
-![How the trade values are made: sources, storage, calculations, the trades file and the tab that shows it](images/trades/diagram.svg)
+![How the trade values are made: sources, storage, calculations, the trades file and the tabs that show it](images/trades/diagram.svg)
 
 Read it left to right. A solid box is a record, committed to git and kept forever. A dashed box is
 rebuilt and never committed. The arrows in column 3 are the order of the calculations.
@@ -40,7 +41,7 @@ On desktop a tree line runs straight across when its card is level with the box 
 turns in a lane of its own in the gap before that box, so no two lines share a stretch. Every tree of
 both leagues is checked against that rule on each test run (`tests/js/tree_layout.test.mjs`).
 
-Redraw it after changing a source, a stored path, a calculation or what the tab shows with
+Redraw it after changing a source, a stored path, a calculation or what the tabs show with
 `python -X utf8 tools/trades_diagram.py`. Its wording must match this document.
 
 ## 1. Where the Data Comes From
@@ -97,12 +98,11 @@ Redraft rosters reset each season, so redraft trades have no chains or trees.
 
 | Page | What it shows | Reads |
 |---|---|---|
-| League: Trades | Rankings, the default (superlatives and the Managers table; a row opens that Manager's trades with each trade's net Initial and net Full Chain WAR), and History (Season and Manager filters; newest first, or by most Initial or Full Chain WAR); a trade's panel with its sides and asset cards, and the Tree view: group boxes from 768 px, an indented list that opens one "Traded for" at a time below that | `site/data/<league>/trades.json` |
-| Managers: a club page's Trades tab at `/next/` ([manager-club-page.md](manager-club-page.md)) | One Manager's tiles with ranks, Trade Partners, Best Trades, Worst Trades and Every Trade, each row a link to the trade's page on History | `site/data/<league>/trades.json` |
-| History: Trades at `/next/` ([next-site.md](next-site.md)) | Standout Trades (the superlatives), The Longest Tree, All Trades (Season and Manager filters; by date, Initial WAR, Full Chain WAR or tree length, either way), Trade Results (the Managers table); All Trades draws a two-sided trade as an exchange with the result in words over a balance bar (the side's `result` and `margin`; full at 8 WAR); a trade's own page with a scoreboard header (Initial WAR, Full Chain WAR, the same bar), its sides and asset cards, and the Tree view: cards joined by lines from 700 px, each later card edged in its trade partner's colour and each column headed by a running total of Initial WAR, branches that open under their asset below that; How Trades Are Scored | `site/data/<league>/trades.json` |
+| Managers: a club page's Trades tab ([manager-club-page.md](manager-club-page.md)) | One Manager's tiles with ranks, Trade Partners, Best Trades, Worst Trades and Every Trade, each row a link to the trade's page on History | `site/data/<league>/trades.json` |
+| History: Trades ([next-site.md](next-site.md)) | Standout Trades (the superlatives), The Longest Tree, All Trades (Season and Manager filters; by date, Initial WAR, Full Chain WAR or tree length, either way), Trade Results (the Managers table); All Trades draws a two-sided trade as an exchange with the result in words over a balance bar (the side's `result` and `margin`; full at 8 WAR); a trade's own page with a scoreboard header (Initial WAR, Full Chain WAR, the same bar), its sides and asset cards, and the Tree view: cards joined by lines from 700 px, each later card edged in its trade partner's colour and each column headed by a running total of Initial WAR, branches that open under their asset below that; How Trades Are Scored | `site/data/<league>/trades.json` |
 
 ## Keeping This Document Current
 
 Change this document, the diagram's generator and `Calculations.txt` section 28 together whenever a
-source, a stored path, a trade value calculation or what the tab shows changes. The Moves card's
+source, a stored path, a trade value calculation or what the tabs show changes. The Moves card's
 windows are section 21: a change there changes asset WAR here too.

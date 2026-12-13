@@ -32,21 +32,21 @@ MODES = [
         ("When", ["Both leagues' seasons are over, until the", "next NFL season's week 1"]),
         ("Hot", ["Off"]),
         ("Cold", ["Daily at 11:00 UTC"]),
-        ("Button", ["Starts a cold run"]),
+        ("/refresh", ["Starts a cold run"]),
         ("Page", ["Static files only"]),
     ]),
     ("grp-quiet", "Quiet", "quiet", [
         ("When", ["In season, no NFL game in progress"]),
         ("Hot", ["Every 15 min: current-week forecast", "and game cards"]),
         ("Cold", ["Every 15 min; commits and deploys", "only when something changed"]),
-        ("Button", ["Starts a hot run and a cold run"]),
+        ("/refresh", ["Starts a hot run and a cold run"]),
         ("Page", ["Newer of the live bundle and static files"]),
     ]),
     ("grp-live", "Live", "live", [
         ("When", ["An NFL game has kicked off and is not final"]),
         ("Hot", ["Back to back: the clock starts one each", "minute when none is running (1-1.5 min)"]),
         ("Cold", ["Every 15 min, no simulation; commits", "only when a record changed"]),
-        ("Button", ["Held: live updates are already on"]),
+        ("/refresh", ["Refused: live updates are already on"]),
         ("Page", ["Live bundle, checked every 30 s"]),
     ]),
 ]
@@ -68,7 +68,7 @@ HOT = [
     ("One KV write", ["Bundle: forecasts, cards,", "leaders, game status, time"]),
 ]
 COLD = [
-    ("Trigger", ["15 min, button, slate", "final, or daily"]),
+    ("Trigger", ["15 min, slate final,", "daily, or /refresh"]),
     ("Full sync", ["Rosters, moves, stats,", "projections, schedule"]),
     ("Records", ["Game log, slate forecasts,", "scored weeks, frozen", "projections"]),
     ("Rebuild derived", ["Ratings, replacement,", "WAR, site export"]),

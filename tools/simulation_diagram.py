@@ -61,12 +61,11 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("Forecasts Page", ["Probability of the playoffs, a bye,", "the final, the title and the losers", "bracket; projected record; weekly", "history chart"]),
-    ("Games Page", ["Win probability, projected scores", "and score spread per game; Model |", "Actual lineups, lineup choices and", "WPA tags; live swaps from the bundle"]),
-    ("Managers Page", ["Team News: a story when a team's", "playoff probability moves sharply", "between weeks"]),
-    ("Calibration Page", ["How often results landed inside", "the Forecast ranges, by season,", "game and score; on the classic", "site and at /next/"]),
-    ("League Page", ["Strength of Schedule: upcoming", "weeks' projected scores and every", "pair's win share (Calc 24)"]),
-    ("Home (/next/)", ["Playoff Forecast movement; what", "each game is worth before kickoff", "(Calc 30)"]),
+    ("Season", ["Standings' Forecasts: the playoffs,", "a bye, the semis, the final and", "the title"]),
+    ("Week", ["Win probability, projected scores", "and score ranges per game; lineups,", "lineup choices and win probability", "added; live swaps from the bundle"]),
+    ("How Good Are These Forecasts?", ["How often results landed inside", "the Forecast ranges, by season,", "game and score"]),
+    ("Strength of Schedule", ["Upcoming weeks' projected scores", "and every pair's win share", "(Calc 24)"]),
+    ("Home", ["Playoff Forecast movement; what", "each game is worth before kickoff", "(Calc 30)"]),
 ]
 
 RUNS = [

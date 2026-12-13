@@ -47,31 +47,35 @@ ALL = "all"
 # A page's group: the site files that belong to it, its test files, and the words that pick its rows
 # of the control registry (tests/layout/test_layout.py ids hold the view or control name).
 GROUPS: dict[str, dict] = {
-    "managers": {"site": (r"site/next/managers[^/]*$", r"site/next/medals\.js$"),
+    "managers": {"site": (r"site/managers[^/]*$", r"site/medals\.js$"),
                  "tests": ("test_next_managers.py", "test_next_manager_tabs.py", "test_next_manager_trades.py", "test_next_manager_links.py"),
                  "states": ("managers_states.py",), "registry": (("next", "manager"),)},
-    "player": {"site": (r"site/next/player[.-][^/]*$",),
+    "player": {"site": (r"site/player[.-][^/]*$",),
                "tests": ("test_next_player.py", "test_next_player_tabs.py", "test_next_player_links.py"),
                "states": ("player_states.py",), "registry": (("next", "player"),)},
-    "players": {"site": (r"site/next/players[^/]*$",),
+    "players": {"site": (r"site/players[^/]*$",),
                 "tests": ("test_next_players.py", "test_next_player_links.py"),
                 "states": (), "registry": (("next", "player"),)},
-    "history": {"site": (r"site/next/history[^/]*$", r"site/next/(drafts-graded|trades-scored|movement)[^/]*$"),
+    "history": {"site": (r"site/history[^/]*$", r"site/(drafts-graded|trades-scored|movement)[^/]*$"),
                 "tests": ("test_next_history.py", "test_next_history_drafts.py", "test_next_history_trades.py"),
                 "states": ("history_states.py",), "registry": (("next", "history"), ("next", "trades"), ("next", "drafts"))},
-    "home": {"site": (r"site/next/(home[^/]*|index\.html|recap-text\.js)$",),
+    "home": {"site": (r"site/(home[^/]*|index\.html|recap-text\.js)$",),
              "tests": ("test_next_home.py", "test_recap_text.py"),
              "states": ("home_states.py",), "registry": (("next", "home"),)},
-    "week": {"site": (r"site/next/week[^/]*$",),
+    "week": {"site": (r"site/week[^/]*$",),
              "tests": ("test_next_week.py", "test_next_week_final.py"),
              "states": (), "registry": (("next", "week"),)},
-    "season": {"site": (r"site/next/season[^/]*$",),
+    "season": {"site": (r"site/season[^/]*$",),
                "tests": ("test_next_season.py",),
                "states": ("season_states.py",), "registry": (("next", "season"),)},
     # pages outside the tabs (next-gaps): Season's detail pages and the two method pages
-    "detail": {"site": (r"site/next/(schedule|preseason|season-detail|calibration|pick-values|method)[^/]*$",),
+    "detail": {"site": (r"site/(schedule|preseason|season-detail|calibration|pick-values|method)[^/]*$",),
                "tests": ("test_next_schedule.py", "test_next_preseason.py", "test_next_method_pages.py"),
                "states": (), "registry": (("next", "schedule"), ("next", "preseason"), ("next", "calibration"), ("next", "pick"))},
+    # old addresses (next-cutover): classic hashes and /next/ paths
+    "cutover": {"site": (r"site/(forward\.js|404\.html)$",),
+                "tests": ("test_cutover.py",),
+                "states": (), "registry": ()},
 }
 
 

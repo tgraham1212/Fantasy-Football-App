@@ -73,9 +73,9 @@ Re-run `python -X utf8 tools/awards_analysis.py --out <file>.csv` after a build 
 
 | Page | What it shows | Reads |
 |---|---|---|
-| `/next/` Players, Awards sub-tab (built; see `docs/players-hub.md`) | The award races or winners, the Playoff Awards, Manager of the Year and the All-Fantasy teams | `site/data/<league>/awards.json` |
-| `/next/` Player profile (next-players-b, to come) | A Player's honours, age and bio line | `site/data/<league>/awards.json`, and the bios through that change's per-Player files |
-| `/next/` Manager pages (next-managers, to come) | Manager of the Year and the awards credited to a Manager | `site/data/<league>/awards.json` |
+| Players, Awards sub-tab (built; see `docs/players-hub.md`) | The award races or winners, the Playoff Awards, Manager of the Year and the All-Fantasy teams | `site/data/<league>/awards.json` |
+| Player profile (next-players-b, to come) | A Player's honours, age and bio line | `site/data/<league>/awards.json`, and the bios through that change's per-Player files |
+| Manager pages (next-managers, to come) | Manager of the Year and the awards credited to a Manager | `site/data/<league>/awards.json` |
 
 The Players page reads the file now; the other two pages are still to come. The hub's own build step takes the MVP score for every Player from the same function (`src/ffapp/players_hub.py`).
 

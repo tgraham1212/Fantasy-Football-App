@@ -1,4 +1,4 @@
-"""History's Trades tab and the trade page at /next/ (history-page 4.14.9 and children; next-history-b design.md).
+"""History's Trades tab and the trade page (history-page 4.14.9 and children; next-history-b design.md).
 
 Each test serves the league's real files and checks what the page draws from trades.json. WAR moves every
 week, so expected values and orders are worked out here from the same file; only counts, names and structure
@@ -54,7 +54,7 @@ def expected_order(season: str = "", mgr: str = "", sort: str = "date", directio
 
 
 def open_trades(open_page, query: str = "", width: int = WIDE, state: str = "now", league: str = LEAGUE, wait: str | None = "#tx-all .tl-row, #hx-trade > *"):
-    page, _ = open_page(f"next/history.html?league={league}&tab=trades{query}", width)
+    page, _ = open_page(f"history.html?league={league}&tab=trades{query}", width)
     install_history(page, state if league == LEAGUE else "now")
     if wait:
         page.wait_for_selector(wait)
@@ -647,7 +647,7 @@ def test_scored_page(open_page):
     assert page.locator(".sc-page a", has_text="How Pick Values Work").get_attribute("href") == "pick-values.html"
     back = page.get_attribute("#sc-back", "href")
     assert "tab=trades" in back and f"league={LEAGUE}" in back
-    assert page.get_attribute("meta[name='robots']", "content") == "noindex"
+    assert page.locator("meta[name='robots']").count() == 0, "open to search (9.9.17)"
 
 
 # -- layout -------------------------------------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
-"""Manager names link to the club page on every /next/ page (next-site 9.9.11 and 9.9.11.1; next-managers-a
-design.md, decision 8). A page writes a name as ``<span data-manager="user id">``; site/next/names.js turns it
+"""Manager names link to the club page on every page (next-site 9.9.11 and 9.9.11.1; next-managers-a
+design.md, decision 8). A page writes a name as ``<span data-manager="user id">``; site/names.js turns it
 into a link once it is in the page, by the rules Player names follow (9.9.10)."""
 
 from __future__ import annotations
@@ -18,12 +18,12 @@ STATE = """() => { const all = [...document.querySelectorAll('[data-manager]')];
     nested: document.querySelectorAll('a a').length, empty: all.filter((e) => !e.dataset.manager || !e.textContent.trim()).length,
     wrongLeague: all.filter((e) => e.tagName === 'A' && !e.getAttribute('href').includes('league=' + league)).length }; }"""
 # (page, a selector to wait for, the least Manager names it must hold)
-PAGES = (("next/index.html?league={league}", None, 2), ("next/week.html?league={league}", None, 2), ("next/week.html?league={league}&week=1&game=first", None, 2),
-         ("next/season.html?league={league}", "#sn-standings .sn-mgr-static [data-manager]", 12), ("next/season.html?league={league}&season=2022", "#sn-standings .sn-mgr-static [data-manager]", 10),
-         ("next/players.html?league={league}", ".ps-row .px-mgr-n", 10), ("next/players.html?league={league}&tab=positions", ".pp-mgr", 0), ("next/players.html?league={league}&tab=awards", None, 1),
-         ("next/player.html?league={league}&id={player}", ".pf-own", 1), ("next/player.html?league={league}&id={player}&tab=against", "[data-against]", 3),
-         ("next/history.html?league={league}", ".hs-row .hx-name", 12), ("next/history.html?league={league}&tab=trades", None, 0), ("next/history.html?league={league}&tab=drafts", None, 0),
-         ("next/managers.html?league={league}&manager={manager}&tab=h2h", "tr.mh-tr", 10))
+PAGES = (("index.html?league={league}", None, 2), ("week.html?league={league}", None, 2), ("week.html?league={league}&week=1&game=first", None, 2),
+         ("season.html?league={league}", "#sn-standings .sn-mgr-static [data-manager]", 12), ("season.html?league={league}&season=2022", "#sn-standings .sn-mgr-static [data-manager]", 10),
+         ("players.html?league={league}", ".ps-row .px-mgr-n", 10), ("players.html?league={league}&tab=positions", ".pp-mgr", 0), ("players.html?league={league}&tab=awards", None, 1),
+         ("player.html?league={league}&id={player}", ".pf-own", 1), ("player.html?league={league}&id={player}&tab=against", "[data-against]", 3),
+         ("history.html?league={league}", ".hs-row .hx-name", 12), ("history.html?league={league}&tab=trades", None, 0), ("history.html?league={league}&tab=drafts", None, 0),
+         ("managers.html?league={league}&manager={manager}&tab=h2h", "tr.mh-tr", 10))
 
 
 def test_manager_names_link(open_page):
@@ -48,7 +48,7 @@ def test_manager_names_link(open_page):
             page.close()
     assert seen > 300
     # a name in the redraft Season standings opens that Manager's club page
-    page, _ = open_page("next/season.html?league=redraft", WIDE)
+    page, _ = open_page("season.html?league=redraft", WIDE)
     page.wait_for_selector("#sn-standings .sn-mgr-static a.mg-link")
     link = page.locator("#sn-standings .sn-mgr-static a.mg-link").first
     uid, shown = link.get_attribute("data-manager"), link.inner_text()
@@ -57,7 +57,7 @@ def test_manager_names_link(open_page):
     page.wait_for_selector(f"body[data-managers-ready='redraft-{uid}-overview']", state="attached", timeout=15000)
     assert "managers.html" in page.url and "league=redraft" in page.url and f"manager={uid}" in page.url and page.locator("h1.mg-name").inner_text() == shown
     # on a phone names are plain text: the club pages are reached through the Managers tab
-    phone, _ = open_page(f"next/season.html?league={LEAGUE}", PHONE)
+    phone, _ = open_page(f"season.html?league={LEAGUE}", PHONE)
     phone.wait_for_selector("#sn-standings [data-manager]", state="attached")
     phone.wait_for_timeout(500)
     assert phone.locator("a.mg-link").count() == 0 and phone.locator("#sn-standings span[data-manager]").count() >= 12
@@ -67,7 +67,7 @@ def test_manager_names_link(open_page):
 def test_manager_names_in_linked_cards(open_page):
     """9.9.11.1: a Manager's name inside a card that is a link opens the club page; the rest of the card opens what it
     opened before."""
-    for path, card in (("next/index.html", "a.home-card"), ("next/week.html", "a.game-card")):
+    for path, card in (("index.html", "a.home-card"), ("week.html", "a.game-card")):
         page, _ = open_page(f"{path}?league={LEAGUE}", WIDE)
         page.wait_for_selector(f"{card} [data-manager]", state="attached", timeout=15000)
         page.wait_for_timeout(500)

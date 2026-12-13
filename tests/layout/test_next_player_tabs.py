@@ -492,7 +492,7 @@ def test_compare_file_not_loaded(open_page):
     """Design decision 6: a picked Player whose file cannot be read says so in his column, with the button that empties
     it; the other columns are drawn."""
     other = profile(other_back())
-    page, _ = open_page(f"next/player.html?league={LEAGUE}&id={GIBBS}&tab=compare&vs={other['id']},", WIDE)
+    page, _ = open_page(f"player.html?league={LEAGUE}&id={GIBBS}&tab=compare&vs={other['id']},", WIDE)
     page.route(re.compile(rf"/players/p/{re.escape(other['id'])}\.json"), lambda route: route.fulfill(status=404, body=""))
     from tests.layout.player_states import install_player
 

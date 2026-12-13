@@ -1,4 +1,4 @@
-"""The Managers tab at /next/ (manager-club-page 4.16 and children; next-managers-a design.md).
+"""The Managers tab (manager-club-page 4.16 and children; next-managers-a design.md).
 
 Each test serves the league's real files, edited into one state where needed (tests/layout/managers_states.py),
 and checks what the page draws against values worked out here from the same files. The text fit test (4.16.7)
@@ -26,7 +26,7 @@ TOKEN_JS = """(name) => { const s = document.createElement('span'); s.style.colo
 
 
 def open_managers(open_page, query: str = "", width: int = WIDE, state: str = "now", wide: bool = False, league: str = LEAGUE, edit=None, ready: str | None = None):
-    page, _ = open_page(f"next/managers.html?league={league}{query}", width)
+    page, _ = open_page(f"managers.html?league={league}{query}", width)
     if edit:
         body = copy.deepcopy(read(f"{league}/managers.json"))
         edit(body)

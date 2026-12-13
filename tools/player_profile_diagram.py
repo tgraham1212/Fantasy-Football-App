@@ -56,12 +56,12 @@ FEATURES = [
     ("Player: League Journey Tab", ["Every event, oldest first, with", "links to trades, drafts and seasons"]),
     ("Player: Against Managers Tab", ["Starts, points and record against", "each Manager; rows open their games"]),
     ("Player: Compare Tab", ["Three Players side by side; bars", "placed and coloured by percentile"]),
-    ("Every /next/ Page", ["Player names link to the profile"]),
+    ("Every Page", ["Player names link to the profile"]),
 ]
 
 RUNS = [
     ("Build", "python -m ffapp build (and every cold run's export) writes the profile files after the hub files"),
-    ("Page", "/next/player.html?id=<Player> reads his file, the hub index, the name list and, on Compare, each picked Player's file"),
+    ("Page", "player.html?id=<Player> reads his file, the hub index, the name list and, on Compare, each picked Player's file"),
     ("Check", "tools/player_profile_check.py compares the journey with the weekly rosters and each started game with the Game Log"),
 ]
 
@@ -70,7 +70,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git", "g2", 280),
     ("3. HOW IT IS CALCULATED", "Every build", "g3", 300),
     ("4. WHAT IT PRODUCES", "Derived data, deployed with the site", "g4", 300),
-    ("5. WHERE IT SHOWS", "The Player page at /next/", "g5", 280),
+    ("5. WHERE IT SHOWS", "The Player page", "g5", 280),
 ]
 
 

@@ -1,4 +1,4 @@
-"""The method pages at /next/: How Good Are These Forecasts? (odds-calibration 7.9.3 to 7.9.3.5) and How Pick
+"""The method pages: How Good Are These Forecasts? (odds-calibration 7.9.3 to 7.9.3.5) and How Pick
 Values Work (pick-values-page 8.3.6 to 8.3.6.4); next-gaps.
 
 Both pages draw a file as it is served (data/calibration.json with each league file, data/pick-values.json);
@@ -32,7 +32,7 @@ def signed(v: float, digits: int = 2) -> str:
 
 
 def open_method(open_page, path: str, width: int = WIDE, index_edit=None):
-    page, _ = open_page(f"next/{path}{'&' if '?' in path else '?'}league={LEAGUE}", width)
+    page, _ = open_page(f"{path}{'&' if '?' in path else '?'}league={LEAGUE}", width)
     if index_edit:
         body = read("index.json")
         index_edit(body)
@@ -157,15 +157,15 @@ def test_calibration_not_run(open_page):
 
 def test_calibration_linked(open_page):
     """7.9.3.5: Season, below its standings, and Home, below its movement chart, link to the page."""
-    page, _ = open_page(f"next/season.html?league={LEAGUE}", WIDE)
+    page, _ = open_page(f"season.html?league={LEAGUE}", WIDE)
     link = page.locator("#sn-standings a.method-link")
     link.wait_for()
     assert link.inner_text() == "How good are these Forecasts?"
     link.click()
     page.wait_for_selector("body[data-method-ready]", state="attached")
-    assert "/next/calibration.html" in page.url and f"league={LEAGUE}" in page.url
+    assert "/calibration.html" in page.url and f"league={LEAGUE}" in page.url
 
-    page, _ = open_page(f"next/index.html?league={LEAGUE}", WIDE)
+    page, _ = open_page(f"index.html?league={LEAGUE}", WIDE)
     link = page.locator("#home-movement a.method-link")
     link.wait_for()
     assert link.get_attribute("href").startswith("calibration.html")
@@ -227,12 +227,12 @@ def test_pick_values_not_built(open_page):
 @pytest.mark.parametrize("path", ["trades-scored.html", "drafts-graded.html"])
 def test_pick_values_linked(open_page, path):
     """8.3.6.4: How Trades Are Scored and How Drafts Are Graded open the redesign's page, not the classic one."""
-    page, _ = open_page(f"next/{path}?league={LEAGUE}", WIDE)
+    page, _ = open_page(f"{path}?league={LEAGUE}", WIDE)
     link = page.locator("a", has_text="How Pick Values Work").first
     assert link.get_attribute("href") == "pick-values.html"
     link.click()
     page.wait_for_selector("body[data-method-ready]", state="attached")
-    assert "/next/pick-values.html" in page.url
+    assert "/pick-values.html" in page.url
 
 
 # -- both pages on phones ----------------------------------------------------------------------------------

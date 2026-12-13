@@ -1,4 +1,4 @@
-"""The Week tab's finished weeks and playoff weeks at /next/ (week-page 2.12.3, 2.12.7 and 2.12.6.1):
+"""The Week tab's finished weeks and playoff weeks (week-page 2.12.3, 2.12.7 and 2.12.6.1):
 the recap above the games, the results row above a full-width game, and the playoff bracket. Runs on
 the built site data; the "being written", champion and second-bracket cases serve edited copies of
 real files through page.route."""
@@ -27,7 +27,7 @@ def league_file(league: str = LEAGUE) -> dict:
 
 
 def open_week(open_page, width: int, week: int, league: str = LEAGUE, extra: str = ""):
-    page, _ = open_page(f"next/week.html?league={league}&week={week}{extra}", width)
+    page, _ = open_page(f"week.html?league={league}&week={week}{extra}", width)
     page.wait_for_selector("body[data-week-ready]")
     return page
 

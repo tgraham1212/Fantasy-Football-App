@@ -1,4 +1,4 @@
-"""The Player profile at /next/ (player-profile 3.9 and children; next-players-b design.md).
+"""The Player profile (player-profile 3.9 and children; next-players-b design.md).
 
 Each test serves the league's real profile files, edited into one state where needed
 (tests/layout/player_states.py), and checks what the page draws from them. Expected values are worked
@@ -26,7 +26,7 @@ STATE_WORDS = {"play": "Played", "q": "Played while listed", "out": "Out", "ir":
 
 
 def open_player(open_page, pid: str, query: str = "", width: int = WIDE, state: str = "now", wide: bool = False, league: str = LEAGUE, edit=None):
-    page, _ = open_page(f"next/player.html?league={league}&id={pid}{query}", width)
+    page, _ = open_page(f"player.html?league={league}&id={pid}{query}", width)
     if edit:
         body = edit(copy.deepcopy(profile(pid, league)))
         page.route(re.compile(rf"/data/{league}/players/p/{re.escape(pid)}\.json"), lambda route: route.fulfill(status=200, json=body))
@@ -106,7 +106,7 @@ def test_profile_address(open_page):
 def test_unknown_player(open_page):
     """3.9.1.1: no Player, or one without a file in the league, gets the message and the link, and no cards."""
     for query_id in ("nobody", ""):
-        page, _ = open_page(f"next/player.html?league={LEAGUE}&id={query_id}", WIDE)
+        page, _ = open_page(f"player.html?league={LEAGUE}&id={query_id}", WIDE)
         install_player(page, "now", ready="body[data-player-ready='unknown']")
         assert "No Player with that address" in page.locator("#pf-empty").inner_text()
         assert page.locator("#pf-empty a").get_attribute("href").startswith("players.html") and page.locator("[data-card]:visible").count() == 0

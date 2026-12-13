@@ -6,13 +6,11 @@
      the new index to the page's reload hook, which redraws in place keeping the visitor's place;
    - a newer live bundle from the refresh relay (the hot runs' forecast and this week's game cards):
      lay its files over the deployed ones (data.js) and redraw the same way.
-   Either way the refresh button is told the data arrived, with the newer of the two times.
    A local copy has no fingerprint (version.js keeps its placeholder): it checks deployed data
    only and never reads the live bundle. */
 
 import { CODE, STAMPED } from "./version.js?v=__BUILD__";
-import { dataArrived } from "./refresh.js?v=__BUILD__";
-import { clearOverlay, dataBase, setOverlay } from "./data.js?v=__BUILD__";
+import { clearOverlay, setOverlay } from "./data.js?v=__BUILD__";
 
 const CHECK_MS = 60_000;
 const LIVE_CHECK_MS = 30_000;
@@ -58,7 +56,7 @@ async function check() {
   state.busy = true;
   try {
     if (STAMPED) {
-      const version = await fetchJson(`${dataBase()}version.json`).catch(() => null);
+      const version = await fetchJson("version.json").catch(() => null);
       if (version && version.code && version.code !== CODE) {
         state.outdated = true;
         clearTimeout(state.timer);
@@ -66,7 +64,7 @@ async function check() {
         return;
       }
     }
-    const index = await fetchJson(`${dataBase()}data/index.json`);
+    const index = await fetchJson("data/index.json");
     if (newer(index.last_refresh, state.loaded)) {
       state.index = index;
       state.loaded = index.last_refresh;
@@ -75,7 +73,6 @@ async function check() {
         state.bundleAt = null;
       }
       await state.reload(index);
-      dataArrived(latest());
     }
     const bundle = STAMPED ? await fetchBundle() : null;
     if (bundle) {
@@ -83,7 +80,6 @@ async function check() {
       state.bundleAt = bundle.generated_at;
       state.live = Object.values(bundle.games || {}).includes("in_progress");
       await state.reload(state.index);
-      dataArrived(latest());
     }
   } catch (e) {
     /* offline or mid-deploy: try again at the next check */

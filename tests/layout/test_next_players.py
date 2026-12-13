@@ -1,4 +1,4 @@
-"""Players at /next/ (players-page 3.8 and children; next-players-a design.md).
+"""Players (players-page 3.8 and children; next-players-a design.md).
 
 Each test serves the league's real files, edited into one state where needed
 (tests/layout/players_states.py), and checks what the page draws from them. Expected values are worked
@@ -20,7 +20,7 @@ AWARD_KEYS = ["mvp", "rookie", "comeback", "improved", "twelfth_man", "playoff",
 
 
 def open_players(open_page, query: str = "", width: int = WIDE, state: str = "now", league: str = LEAGUE, wide: bool = False, wait: str | None = None):
-    page, _ = open_page(f"next/players.html?league={league}{query}", width)
+    page, _ = open_page(f"players.html?league={league}{query}", width)
     install_players(page, state, wide)
     if wait:
         page.wait_for_selector(wait, state="attached")
@@ -101,10 +101,10 @@ def test_season_picker(open_page):
 
 
 def test_no_hub_data(open_page):
-    """3.8.12: a league with no hub files gets the message and the link, and no empty cards."""
+    """3.8.12: a league with no hub files gets the message, with no link and no empty cards."""
     page = open_players(open_page, state="nodata", wait="#px-empty .px-none")
     assert "not built yet" in page.locator("#px-empty").inner_text()
-    assert page.locator("#px-empty a").get_attribute("href").startswith("../")
+    assert page.locator("#px-empty a").count() == 0
     assert page.locator(".aw-card, .ps-row, .pc-card, .pp-card").count() == 0 and page.locator("#px-tabs").is_hidden()
 
 

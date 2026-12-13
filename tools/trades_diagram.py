@@ -1,7 +1,7 @@
 """Draw docs/images/trades/diagram.svg: where the trade values come from, where the data is stored,
 how the values are calculated and where they show.
 
-Run after changing a source, a stored path, a calculation or what the Trades tab shows:
+Run after changing a source, a stored path, a calculation or what the Trades tabs show:
     python -X utf8 tools/trades_diagram.py
 The wording here must match docs/trades.md; "Calc N" is section N of Calculations.txt.
 """
@@ -49,8 +49,8 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("League: Trades", ["Rankings (a Manager's trades), History", "with filters and order, trade panel", "with Trade and Tree (dynasty)"]),
-    ("History: Trades at /next/", ["Standout trades, the longest tree,", "All Trades with filters and sorts,", "Trade Results; a trade's page with", "Trade and Tree (dynasty)"]),
+    ("History: Trades", ["Standout trades, the longest tree,", "All Trades with filters and sorts,", "Trade Results; a trade's page with", "Trade and Tree (dynasty)"]),
+    ("Managers: Club Page Trades Tab", ["One Manager's tiles, partners,", "best, worst and every trade"]),
 ]
 
 RUNS = [

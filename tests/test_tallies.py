@@ -1,4 +1,4 @@
-"""Trending and ESPN percentages are committed once a day (src/ffapp/tallies.py)."""
+"""ESPN percentages are committed once a day (src/ffapp/tallies.py)."""
 from __future__ import annotations
 
 import json
@@ -29,8 +29,7 @@ def put(repo: Path, rel: str, payload: dict) -> None:
 @pytest.fixture
 def repo(tmp_path):
     git(tmp_path, "init", "-q")
-    put(tmp_path, "data/trending/2026/2026-11-21.json", {"saved_at": "2026-11-21T01:00:00+00:00", "adds": [{"count": 1}]})
-    put(tmp_path, "data/trending/2026/2026-11-20.json", {"saved_at": "2026-11-20T23:00:00+00:00", "adds": [{"count": 5}]})
+    put(tmp_path, "data/espn/2026/week_12.json", {"captured_at": "2026-11-21T01:00:00+00:00", "players": {"1": 30.0}})
     put(tmp_path, "data/espn/2026/week_11.json", {"captured_at": "2026-11-20T23:30:00+00:00", "players": {"1": 40.0}})
     put(tmp_path, "data/espn/2026/season.json", {"captured_at": "2026-11-21T02:00:00+00:00", "players": {"1": 40.0}})
     put(tmp_path, "data/espn/crosswalk.json", {"1": {"team": "IND"}})
@@ -45,11 +44,11 @@ def staged(repo: Path) -> set[str]:
 
 
 def test_same_day_tallies_are_held_and_restored(repo):
-    put(repo, "data/trending/2026/2026-11-21.json", {"saved_at": "2026-11-21T15:00:00+00:00", "adds": [{"count": 9}]})
+    put(repo, "data/espn/2026/week_12.json", {"captured_at": "2026-11-21T15:00:00+00:00", "players": {"1": 31.0}})
     put(repo, "data/espn/2026/season.json", {"captured_at": "2026-11-21T15:00:00+00:00", "players": {"1": 41.0}})
     git(repo, "add", "data")
     held = hold_tallies(repo, today=TODAY)
-    assert sorted(held) == ["data/espn/2026/season.json", "data/trending/2026/2026-11-21.json"]
+    assert sorted(held) == ["data/espn/2026/season.json", "data/espn/2026/week_12.json"]
     assert staged(repo) == set() and git(repo, "status", "--porcelain") == "", "held files are restored, so the pull before the push stays clean"
 
 
@@ -61,12 +60,12 @@ def test_a_tally_from_an_earlier_day_is_committed(repo):
 
 
 def test_new_tally_files_and_other_records_are_never_held(repo):
-    put(repo, "data/trending/2026/2026-11-22.json", {"saved_at": "2026-11-21T15:00:00+00:00", "adds": []})
+    put(repo, "data/espn/2026/week_13.json", {"captured_at": "2026-11-21T15:00:00+00:00", "players": {}})
     put(repo, "data/stats/2026/week_11.json", {"1": {"pts": 2}})
     put(repo, "data/espn/crosswalk.json", {"1": {"team": None}})
     git(repo, "add", "data")
     assert hold_tallies(repo, today=TODAY) == []
-    assert staged(repo) == {"data/trending/2026/2026-11-22.json", "data/stats/2026/week_11.json", "data/espn/crosswalk.json"}
+    assert staged(repo) == {"data/espn/2026/week_13.json", "data/stats/2026/week_11.json", "data/espn/crosswalk.json"}
 
 
 def test_saved_day_is_the_utc_day():

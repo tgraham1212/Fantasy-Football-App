@@ -1,4 +1,4 @@
-"""History's Drafts tab at /next/ (history-page 4.14.10 and children; next-history-c design.md).
+"""History's Drafts tab (history-page 4.14.10 and children; next-history-c design.md).
 
 Each test serves the league's real files and checks what the page draws from draft.json. WAR moves every
 week, so expected values and orders are worked out here from the same file; only structure and the league's
@@ -39,7 +39,7 @@ def full(p: dict) -> str:
 
 def open_drafts(open_page, query: str = "", width: int = WIDE, state: str = "now", league: str = LEAGUE,
                 wait: str | None = "#dr-board .dc-cell"):
-    page, _ = open_page(f"next/history.html?league={league}&tab=drafts{query}", width)
+    page, _ = open_page(f"history.html?league={league}&tab=drafts{query}", width)
     install_history(page, state if league == LEAGUE else "now")
     if wait:
         page.wait_for_selector(wait, state="attached")
@@ -401,12 +401,12 @@ def test_draft_measures_explained(open_page):
 
 
 def test_graded_page(open_page):
-    """4.14.10.12.1: How Drafts Are Graded in the /next/ shell, linking back to the shown league's Drafts tab."""
+    """4.14.10.12.1: How Drafts Are Graded in the site's shell, linking back to the shown league's Drafts tab."""
     page = open_drafts(open_page)
     page.click("#dr-head a.dr-graded")
     page.wait_for_selector("body[data-graded-ready]", state="attached")
     assert page.locator("h1").inner_text().strip() == "How Drafts Are Graded"
-    assert page.locator("#site-header a").count() > 0, "the /next/ shell"
+    assert page.locator("#site-header a").count() > 0, "the site's shell"
     heads = texts(page, ".sc-page h2")
     assert heads == ["Steal and Reach", "The Grading Window", "Slot WAR (Redraft)", "Expected WAR (Rookie Drafts)", "Hit, Bust and Unlucky", "Careers and Draft Classes"]
     back = page.locator("#sc-back").get_attribute("href")

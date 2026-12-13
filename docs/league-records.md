@@ -1,21 +1,20 @@
 # How League Records Work
 
-The League page's Records tab lists each league's bests and worsts: who won every title, the all-time
-table, the biggest weeks and seasons, and the Players behind them. Every figure is computed from data
+History's Overview and Record Book tabs (`history.html`) and the Season page list each league's bests and
+worsts: who won every title, the all-time table, the biggest weeks and seasons, and the Players behind them.
+The classic League page's Records tab was retired with the cutover (2026-12-13); its code is kept in
+`archive/classic-site/`. Every figure is computed from data
 already stored for the league, at build time, into one file per league; the page only draws it. This
 document follows the data from where it comes from to where it shows. The formulas are in
 `Calculations.txt`. "Calc N" in the diagram and below means section N there.
 
 - **Code:** `src/ffapp/league_records.py` (the league records and the export; the roster WAR split comes from `src/ffapp/roster_war.py`), `src/ffapp/views.py`
-  (`season_lineup_choices`, lineup choices for past seasons), `site/league.js` (the page, and the League
-  sub-tab's tabs and URL, which also open the Strength of Schedule tab in `docs/strength-of-schedule.md`
-  the Draft tab in `docs/draft.md`, the Preseason tab in `docs/preseason.md` and the Trades tab in
-  `docs/trades.md`)
-  and `site/people.js` (logos, avatars, Player photos and names, shared with the Managers page).
+  (`season_lineup_choices`, lineup choices for past seasons) and `site/history-records.js` (History's
+  Record Book; the Overview tab and the Season page are described in [next-site.md](next-site.md)).
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write
   `site/data/<league>/records.json`. See `docs/refresh-modes.md` for when cold runs happen.
 - **Tests:** `tests/test_league_records.py` (the calculations), `tests/test_views.py` (past-season
-  lineup choices) and `tests/layout/test_league_records_page.py` (the page in the browser).
+  lineup choices) and `tests/layout/test_next_history.py` (History in the browser).
 
 ## Diagram
 
@@ -24,7 +23,7 @@ document follows the data from where it comes from to where it shows. The formul
 Read it left to right. A solid box is a record, committed to git and kept forever. A dashed box is
 rebuilt and never committed. The arrows in column 3 are the order of the calculations.
 
-Redraw it after changing a source, a stored path, a calculation or what the Records page shows with
+Redraw it after changing a source, a stored path, a calculation or what the pages show with
 `python -X utf8 tools/league_records_diagram.py`. Its wording must match this document.
 
 ## 1. Where the Data Comes From
@@ -54,7 +53,7 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
 2. **Manager history (Calc 19).** Who held each roster (a vacant roster counts for its previous Manager),
    each season's final places (the winners bracket for the playoff teams; the toilet bowl, or in a league
    without one the regular-season standings, for the rest, so last place is last in the standings there), all-play luck and each Player's weeks on a team are
-   reused from the Managers page's calculations, so the two pages agree.
+   reused from the Managers calculations, so the two agree.
 3. **Past lineup choices (Calc 11, 23).** The game log behind lineup choices began in 2026. For 2021 to
    2025, each team's default lineup (its rostered Players with the highest Projections, no free agents)
    is rebuilt from that week's stored Projections and set against the starters used; an empty slot counts
@@ -66,7 +65,7 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
    is left out of Fewest Points, Worst Record and the two playoff-line records.
 5. **Season bests (Calc 23).** For every season, its top entry in each weekly record and in Best Games
    (overall and at each position that season's lineup starts), marked when it is also the league record.
-   The Season page at `/next/` lists them under the season's league records.
+   The Season page lists them under the season's league records.
 6. **Player WAR records (Calc 16, 23, 31).** Best season WAR: every Player-season's WAR, naming the
    Manager who earned the most of it on the roster (from the roster WAR split, `docs/roster-war.md`) and
    how many others shared it. Career WAR: each Player's WAR summed over every season, with his first and
@@ -89,14 +88,11 @@ Redraw it after changing a source, a stored path, a calculation or what the Reco
 
 | Page | What it shows | Reads |
 |---|---|---|
-| League: Records, Managers view | Champions, All-Time Standings, Weekly Records (with game tags) and Season Records (with season results) | `site/data/<league>/records.json` |
-| League: Records, Players view | Best Games, Best Bench Games, Career Scoring and Championships, filtered by position | `site/data/<league>/records.json` |
-| `/next/` Season, season summary | The league records the season set and its team and Player season bests, gold or silver tagged | `site/data/<league>/records.json` |
-| Every record's pop-up | Its top 25 entries; on a phone, a sheet from the bottom of the screen | `site/data/<league>/records.json` |
-| `/next/` History: Overview | Champion cards, all-time standings, league record cards, Players with the most titles, the former Manager card | `site/data/<league>/records.json` |
-| `/next/` History: Record Book | Eight team and six Player categories (best season WAR, career WAR); season, Manager and position filters fill each list and its top 25, league ranks kept | `site/data/<league>/record-book.json` |
+| Season, season summary | The league records the season set and its team and Player season bests, gold or silver tagged | `site/data/<league>/records.json` |
+| History: Overview | Champion cards, all-time standings, league record cards, Players with the most titles, the former Manager card | `site/data/<league>/records.json` |
+| History: Record Book (`site/history-records.js`) | Eight team and six Player categories (best season WAR, career WAR); season, Manager and position filters fill each list and its top 25, league ranks kept; each list's top 25 opens in a sheet | `site/data/<league>/record-book.json` |
 
 ## Keeping This Document Current
 
 Change this document, the diagram's generator and `Calculations.txt` section 23 together whenever a source,
-a stored path, a league record's calculation or what the Records page shows changes.
+a stored path, a league record's calculation or what History's Overview and Record Book or the Season page show changes.

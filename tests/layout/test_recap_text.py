@@ -1,5 +1,5 @@
-"""Recap text (weekly-recap 2.13.6): the developer page next/_recap-check.html prints every recap of the
-season through next/recap-text.js; every finding, story and award has text with no empty values."""
+"""Recap text (weekly-recap 2.13.6): the developer page _recap-check.html prints every recap of the
+season through recap-text.js; every finding, story and award has text with no empty values."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import pytest
 from tests.layout.controls import SITE_DATA
 
 SRC = SITE_DATA.parent.parent / "src" / "ffapp" / "recap.py"
-TEXT_JS = SITE_DATA.parent / "next" / "recap-text.js"
+TEXT_JS = SITE_DATA.parent / "recap-text.js"
 BAD = re.compile(r"undefined|NaN|null|\[object|: ,|, \.|\$\{")
 
 
@@ -33,7 +33,7 @@ def test_finding_kinds_match_templates():
 def test_every_kind_has_a_template(open_page, league):
     recaps = recap_files(league)
     assert recaps, "the build writes recaps for the finished weeks"
-    page, _ = open_page(f"next/_recap-check.html?league={league}", 1280)
+    page, _ = open_page(f"_recap-check.html?league={league}", 1280)
     page.wait_for_selector("body[data-ready]")
     sections = page.locator("section[data-week]")
     assert sections.count() == len(recaps)

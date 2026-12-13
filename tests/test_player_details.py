@@ -1,9 +1,9 @@
-"""Player details (body part, practice, depth chart) and trending adds, saved for the Managers page's news."""
+"""Player details (body part, practice, depth chart), saved each cold run."""
 
 import json
 from datetime import datetime, timezone
 
-from ffapp.injuries import details_from_players, save_player_details, save_trending
+from ffapp.injuries import details_from_players, save_player_details
 from ffapp.store import Store
 
 PLAYERS = {
@@ -34,19 +34,3 @@ def test_no_details_saved_in_the_offseason(tmp_path):
     store = Store(tmp_path / "data")
     assert save_player_details(store, {"season": "2026", "week": 0, "season_type": "off"}, PLAYERS, {"1"}) is None
     assert not (tmp_path / "data" / "players").exists()
-
-
-class _Client:
-    def __init__(self, adds):
-        self.adds = adds
-
-    def trending_adds(self):
-        return self.adds
-
-
-def test_trending_saved_with_the_time(tmp_path):
-    store = Store(tmp_path / "data")
-    now = datetime(2026, 11, 19, 20, 3, tzinfo=timezone.utc)
-    path = save_trending(store, _Client([{"player_id": "1", "count": 900}]), IN_SEASON, now)
-    saved = json.loads(path.read_text(encoding="utf-8"))
-    assert path.name == "2026-11-19.json" and saved == {"saved_at": "2026-11-19T20:03:00+00:00", "adds": [{"player_id": "1", "count": 900}]}

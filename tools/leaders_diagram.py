@@ -49,7 +49,7 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("Leaders Strip, Every /next/ Page", ["At 1000 px and wider: the week's", "leaders scroll, turn to the season's,", "and back; pause; label switches"]),
+    ("Leaders Strip, Every Page", ["At 1000 px and wider: the week's", "leaders scroll, turn to the season's,", "and back; pause; label switches"]),
     ("Week Tab, Finished Weeks", ["The recap's top 3 Players at each", "position beside the season table"]),
 ]
 
@@ -63,7 +63,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git; rebuilt files in the build cache", "g2", 270),
     ("3. HOW IT IS CALCULATED", "In this order, every build", "g3", 290),
     ("4. WHAT IT PRODUCES", "Derived data, deployed with the site", "g4", 310),
-    ("5. WHERE IT SHOWS", "fantasyfoosball.net/next/", "g5", 300),
+    ("5. WHERE IT SHOWS", "fantasyfoosball.net", "g5", 300),
 ]
 GAP, LEFT, TOP, LINE = 34, 24, 64, 15.5
 

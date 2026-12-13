@@ -61,7 +61,7 @@ FEATURES = [
     ("Club Page: Records", ["Report card of nine measures,", "Personal Records, league", "records held, Luck"]),
     ("Club Page: Trades", ["Tiles with ranks, Trade Partners,", "Best and Worst Trades,", "Every Trade"]),
     ("Club Page: Drafts", ["Tiles, Class by Class, Every Pick,", "Best and Worst Picks"]),
-    ("Every Other /next/ Page", ["A Manager's name is a link to", "the club page (700 px and wider)"]),
+    ("Every Other Page", ["A Manager's name is a link to", "the club page (700 px and wider)"]),
 ]
 
 RUNS = [
@@ -74,7 +74,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git", "g2", 270),
     ("3. HOW IT IS CALCULATED", "By the build, then on the page", "g3", 290),
     ("4. WHAT THE PAGE READS", "Derived data, deployed with the site", "g4", 330),
-    ("5. WHERE IT SHOWS", "/next/managers.html", "g5", 290),
+    ("5. WHERE IT SHOWS", "managers.html", "g5", 290),
 ]
 
 

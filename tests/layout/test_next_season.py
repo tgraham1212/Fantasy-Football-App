@@ -1,4 +1,4 @@
-"""Season at /next/ (season-page 1.6 and children; next-season design.md).
+"""Season (season-page 1.6 and children; next-season design.md).
 
 Each test serves the league's real files edited into one Season state (tests/layout/season_states.py) and
 checks what Season draws from them. Expected values are worked out here from the same files.
@@ -13,12 +13,12 @@ from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
 from tests.layout.season_states import _schedule, install_season, read, season
 
 WIDE = 1280
-PATH = f"next/season.html?league={LEAGUE}"
+PATH = f"season.html?league={LEAGUE}"
 WORDS = ["zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"]
 
 
 def open_season(open_page, state: str = "regular", width: int = WIDE, query: str = "", extra: dict | None = None, league: str = LEAGUE):
-    page, relay = open_page(f"next/season.html?league={league}{query}", width)
+    page, relay = open_page(f"season.html?league={league}{query}", width)
     files = install_season(page, state, extra) if league == LEAGUE else install_season(page, "regular")
     return page, relay, files
 
@@ -57,7 +57,7 @@ def users_in(page, selector) -> list[str]:
 
 
 def same_address(href: str, path: str, **want) -> bool:
-    """A /next/ link to `path` whose query holds exactly `want`, in any order."""
+    """A link to `path` whose query holds exactly `want`, in any order."""
     from urllib.parse import parse_qsl
     base, _, query = href.partition("?")
     return base == path and dict(parse_qsl(query)) == {k: str(v) for k, v in want.items()}
@@ -184,7 +184,7 @@ def test_seed_table(open_page):
     redraft = copy.deepcopy(read("redraft.json"))
     for i, t in enumerate(redraft["teams"]):
         t["losers_title"] = 0.5 if i == 0 else 0.5 / (len(redraft["teams"]) - 1)
-    page, _ = open_page("next/season.html?league=redraft", WIDE)
+    page, _ = open_page("season.html?league=redraft", WIDE)
     page.route("**/data/redraft.json", lambda route: route.fulfill(status=200, json=redraft))
     page.reload()
     page.wait_for_selector("body[data-season-ready]", state="attached")

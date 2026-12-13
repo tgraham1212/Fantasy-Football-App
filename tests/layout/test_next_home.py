@@ -1,4 +1,4 @@
-"""Home at /next/ (home-page 2.14 and children; next-home design.md, decision 10).
+"""Home (home-page 2.14 and children; next-home design.md, decision 10).
 
 Each test serves the league's real files edited into one Home state (tests/layout/home_states.py) and
 checks what Home draws from them.
@@ -14,7 +14,7 @@ from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
 from tests.layout.home_states import ahead_week, files_for, install_home, league_with_stakes, scoreboard, stakes_for
 
 WIDE = 1280
-PATH = f"next/index.html?league={LEAGUE}"
+PATH = f"index.html?league={LEAGUE}"
 
 
 def read(rel: str) -> dict:

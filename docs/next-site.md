@@ -1,33 +1,36 @@
-# How the Redesign at /next/ Works
+# How the Site Works
 
-The site is being redesigned: dark only, one colour language, six tabs by question (Home, Week, Season, Managers, Players, History), and charts drawn with Observable Plot. The new site is built **beside** the current one. It lives in `site/next/`, ships with every deploy and is served at `fantasyfoosball.net/next/`, while the current site at `/` stays as it is until the redesign is finished on desktop and phone. This document covers the foundation every tab is built on: the shell, the tokens, the Manager colours, where the data comes from, the checks, and the plan for replacing the current site. The requirements are in `openspec/specs/next-site/spec.md` (9.9 and below).
+The site is dark only, with one colour language, six tabs by question (Home, Week, Season, Managers, Players, History), and charts drawn with Observable Plot. It was built at `/next/` beside the classic site and replaced it on 2026-12-13 (the `next-cutover` change): it lives in `site/` and is served at `fantasyfoosball.net/`. This document covers the foundation every tab is built on: the shell, the tokens, the Manager colours, where the data comes from, the old addresses, the checks, and where the classic site is kept. The requirements are in `openspec/specs/next-site/spec.md` (9.9 and below).
 
 - **Code:**
-  - `site/next/shell.js`: league and week from the address, header, tabs, league switch, phone tab bar, update check.
-  - `site/next/timeline.js`: the season timeline, the stepper and the season sheet.
-  - `site/next/leaders.js` and `site/next/leaders.css`: the leaders strip under the header ([leaders.md](leaders.md)).
-  - `site/next/charts.js`: chart helpers.
-  - `site/next/tokens.css`: colours, type and spacing, dark only.
-  - `site/next/shell.css`.
-  - The six tab pages in `site/next/`.
-  - The Week tab: `site/next/week.js` (list, routing, live redraw), `site/next/week-game.js` (one game), `site/next/week-util.js` (shared reading and chips), `site/next/names.js` (Player name fitting; Player and Manager name links), `site/next/week-recap.js` (a finished week's recap), `site/next/week-bracket.js` (the playoff bracket) and `site/next/week.css`.
-  - Home: `site/next/home.js` (state, loading, drawing), `site/next/home-watch.js` (the record watch rules), `site/next/home-text.js` (its words) and `site/next/home.css`.
-  - Season: `site/next/season.js` (state, loading, header, summary, live redraw), `site/next/season-tables.js` (Standings, Strength of Schedule, the seed table, week by week), `site/next/season-text.js` (its words) and `site/next/season.css`.
-  - History: `site/next/history.js` (address, sub-tabs, loading, the dialog), `site/next/history-overview.js` (champions, standings, record cards, titles), `site/next/history-records.js` (the Record Book, its filters and Top 25), `site/next/history-text.js` (its words) and `site/next/history.css`.
-  - History's Trades tab: `site/next/history-trades.js` (the standout cards, the longest tree, All Trades and its filters and sorts, Trade Results), `site/next/history-trade.js` (one trade: the Trade view and both trees), `site/next/history-trades-text.js` (its words), `site/next/history-trades.css`, `site/next/tree-layout.js` (where a tree's cards and lines go, with no imports so Node can test it), and `site/next/trades-scored.html` with `site/next/trades-scored.js` (How Trades Are Scored).
-  - History's Drafts tab: `site/next/history-drafts.js` (the pickers, the board by state, the Table, the phone map and list, Managers, classes, all drafts, Keeper Eligible), `site/next/history-draft-charts.js` (the cell graph, the chart of selected picks, draft day against the result), `site/next/history-drafts-text.js` (its words), `site/next/history-drafts.css`, and `site/next/drafts-graded.html` with `site/next/drafts-graded.js` (How Drafts Are Graded).
-  - `site/next/movement.js` and `site/next/movement.css`: the movement chart, shared by the Week recap, Home and Season.
-  - Season's detail pages: `site/next/schedule.html` with `site/next/schedule.js` (Strength of Schedule), `site/next/preseason.html` with `site/next/preseason.js` (Preseason Grades), and `site/next/season-detail.css`, shared by both.
-  - The method pages: `site/next/calibration.html` with `site/next/calibration.js` (How Good Are These Forecasts?), `site/next/pick-values.html` with `site/next/pick-values.js` (How Pick Values Work), and `site/next/method.js` with `site/next/method.css` (the figure, chart, value tip and table view both share).
-  - `site/data.js`: `setDataBase`, the shared data path.
+  - `site/shell.js`: league and week from the address, header, tabs, league switch, phone tab bar, update check.
+  - `site/timeline.js`: the season timeline, the stepper and the season sheet.
+  - `site/leaders.js` and `site/leaders.css`: the leaders strip under the header ([leaders.md](leaders.md)).
+  - `site/charts.js`: chart helpers.
+  - `site/tokens.css`: colours, type and spacing, dark only.
+  - `site/shell.css`.
+  - The six tab pages in `site/`.
+  - `site/forward.js`: opens a classic site address (`index.html#<league>/<page>`) as the page that now shows the same thing (see Old Addresses).
+  - `site/404.html`: forwards an old `/next/` address to the same page at the root, and otherwise shows a not-found note.
+  - The Week tab: `site/week.js` (list, routing, live redraw), `site/week-game.js` (one game), `site/week-util.js` (shared reading and chips), `site/names.js` (Player name fitting; Player and Manager name links), `site/week-recap.js` (a finished week's recap), `site/week-bracket.js` (the playoff bracket) and `site/week.css`.
+  - Home: `site/home.js` (state, loading, drawing), `site/home-watch.js` (the record watch rules), `site/home-text.js` (its words) and `site/home.css`.
+  - Season: `site/season.js` (state, loading, header, summary, live redraw), `site/season-tables.js` (Standings, Strength of Schedule, the seed table, week by week), `site/season-text.js` (its words) and `site/season.css`.
+  - History: `site/history.js` (address, sub-tabs, loading, the dialog), `site/history-overview.js` (champions, standings, record cards, titles), `site/history-records.js` (the Record Book, its filters and Top 25), `site/history-text.js` (its words) and `site/history.css`.
+  - History's Trades tab: `site/history-trades.js` (the standout cards, the longest tree, All Trades and its filters and sorts, Trade Results), `site/history-trade.js` (one trade: the Trade view and both trees), `site/history-trades-text.js` (its words), `site/history-trades.css`, `site/tree-layout.js` (where a tree's cards and lines go, with no imports so Node can test it), and `site/trades-scored.html` with `site/trades-scored.js` (How Trades Are Scored).
+  - History's Drafts tab: `site/history-drafts.js` (the pickers, the board by state, the Table, the phone map and list, Managers, classes, all drafts, Keeper Eligible), `site/history-draft-charts.js` (the cell graph, the chart of selected picks, draft day against the result), `site/history-drafts-text.js` (its words), `site/history-drafts.css`, and `site/drafts-graded.html` with `site/drafts-graded.js` (How Drafts Are Graded).
+  - `site/movement.js` and `site/movement.css`: the movement chart, shared by the Week recap, Home and Season.
+  - Season's detail pages: `site/schedule.html` with `site/schedule.js` (Strength of Schedule), `site/preseason.html` with `site/preseason.js` (Preseason Grades), and `site/season-detail.css`, shared by both.
+  - The method pages: `site/calibration.html` with `site/calibration.js` (How Good Are These Forecasts?), `site/pick-values.html` with `site/pick-values.js` (How Pick Values Work), and `site/method.js` with `site/method.css` (the figure, chart, value tip and table view both share).
+  - `site/data.js`: `fetchData`, which reads `data/...` and the live bundle's copies.
   - `src/ffapp/export.py`: each team's `colour` and the league's `playoff_weeks`.
   - `src/ffapp/config.py`: the `managers` block (the Manager directory: each person's shown name and colour).
-  - `src/ffapp/stamp.py`: stamps subfolders.
-  - `src/ffapp/site_copy.py`: scans `next/`.
-- **Runs:** `python -m ffapp build`, and every cold run's export, write the two new fields into `site/data/`. Every deploy uploads all of `site/`, stamped by `python -m ffapp stamp-site`, so `/next/` goes out with the current site.
+  - `src/ffapp/stamp.py`: stamps every page and import.
+  - `src/ffapp/site_copy.py`: scans `site/*.html` and `site/*.js`.
+- **Runs:** `python -m ffapp build`, and every cold run's export, write the two new fields into `site/data/`. Every deploy uploads all of `site/`, stamped by `python -m ffapp stamp-site`, so every page goes out with the data it reads.
 - **Tests:**
-  - `tests/test_next_site.py`: deploy, `noindex`, Manager colours and playoff weeks.
+  - `tests/test_next_site.py`: pages deployed at the root and open to search, the classic archive outside the deploy, Manager colours and playoff weeks.
   - `tests/layout/test_next_shell.py`: the shell in a browser.
+  - `tests/layout/test_cutover.py`: every row of the Old Addresses table, a classic Manager address, old `/next/` addresses and the not-found note.
   - `tests/layout/test_next_week.py`: the Week tab, on the built data and the states fixture (`open_next_states` in `tests/layout/game_states.py`).
   - `tests/layout/test_next_week_final.py`: finished weeks (the recap, the results row) and playoff weeks (the bracket).
   - `tests/layout/test_next_home.py`: Home in each of its states (`install_home` in `tests/layout/home_states.py`).
@@ -40,38 +43,38 @@ The site is being redesigned: dark only, one colour language, six tabs by questi
   - `tests/layout/test_next_method_pages.py`: the two method pages, their charts, their empty states and the links to them.
   - `tests/test_colour_contrast.py`: `test_next_tokens_meet_contrast` and `test_manager_text_tones`.
   - `tests/layout/test_layout.py` and `tests/layout/test_accessibility.py`: the `next-*` views, in dark mode only.
-  - `tests/test_site_files.py`: subfolder stamping.
-  - `tests/test_site_copy.py`: `next/` scanned.
+  - `tests/test_site_files.py`: stamping.
+  - `tests/test_site_copy.py`: the site's pages and scripts scanned.
 
 ## Diagram
 
-![How the redesign at /next/ is put together: its sources, where the data is stored, the build steps, the pages and where they show](images/next-site/diagram.svg)
+![How the site is put together: its sources, where the data is stored, the build steps, the pages and where they show](images/next-site/diagram.svg)
 
 Read it left to right. A solid box is a record, committed to git and kept forever. A dashed box is rebuilt and never committed. The arrows in column 3 are the order of the build steps.
 
-Redraw it after changing a source, a stored path, a build step or what the `/next/` shell shows with `python -X utf8 tools/next_site_diagram.py`. Its wording must match this document.
+Redraw it after changing a source, a stored path, a build step or what the shell shows with `python -X utf8 tools/next_site_diagram.py`. Its wording must match this document.
 
-## Built Beside the Current Site
+## Where the Classic Site Is Kept
 
 ```
-site/
-  index.html, app.js, styles.css ...   the current site, served at /
-  data/                                one copy of the data, read by both
-  vendor/                              Chart.js (current site); D3 and Plot (redesign)
-  next/                                the redesign, served at /next/ (noindex, not linked)
+site/                        the site, served at /
+  data/                      the data (built, not in git)
+  vendor/                    D3 and Observable Plot
+archive/classic-site/        the classic site's files (not deployed, not tested)
+openspec/specs-archive/      the classic site's retired specs
 ```
 
-- **No visible change to the current site.** Backend changes for the redesign only add: new fields and new files. Nothing the current site reads is renamed or removed until the cutover.
-- **The current site is frozen for features** while the redesign is built. It gets fixes only, so no feature has to be built twice.
-- **Hidden but public.** Each `/next/` page has `<meta name="robots" content="noindex">`, and no current-site page links to `/next/`.
+- **The tag.** `classic-site-final` marks the last commit with the classic site. `git worktree add <folder> classic-site-final`, then `python -m ffapp build` and any static server in its `site/` folder, runs it as it was.
+- **The folder.** `archive/classic-site/` holds the classic HTML, scripts, styles and Chart.js, with a README. No `site/` file refers into it, and nothing scans it.
+- **The specs.** The 11 retired specs are in `openspec/specs-archive/classic-site/`; their requirement IDs are listed in `openspec/retired-requirements.md` and are never reused.
 
 ## Where the Data Comes From
 
-The redesign reads the same files and the same live bundle as the current site, through the same scripts:
-- `shell.js` calls `setDataBase("../")` from `site/data.js`. `fetchData("data/...")` then fetches one folder up, while live bundle files stay keyed as `data/...`.
-- `site/updates.js` reads `data/index.json` and `version.json` through `dataBase()`. The update check, the live bundle swap and the new version note therefore work on `/next/` exactly as on the current site (see [refresh-modes.md](refresh-modes.md)).
+Every page reads its data and the live bundle through the same scripts:
+- `site/data.js` exports `fetchData("data/...")`, which reads the file beside the page, or the live bundle's copy of it when one has arrived.
+- `site/updates.js` reads `data/index.json` and `version.json`. The update check, the live bundle swap and the new version note work on every page (see [refresh-modes.md](refresh-modes.md)).
 
-The redesign needs two new fields, both added by the export:
+The site needs two fields beyond what the export always wrote:
 
 | Field | Where | What |
 |---|---|---|
@@ -82,7 +85,7 @@ The timeline marks a week past, current or future from `<league>/games/index.jso
 
 ## Tokens and Manager Colours
 
-`site/next/tokens.css` holds every colour, written in OKLCH, on `:root` only. There is no light mode and no theme switch. The groups are:
+`site/tokens.css` holds every colour, written in OKLCH, on `:root` only. There is no light mode and no theme switch. The groups are:
 
 | Group | Tokens | Rule |
 |---|---|---|
@@ -108,7 +111,7 @@ The timeline marks a week past, current or future from `<league>/games/index.jso
 - Compared across all pairs, some pairs still look alike to some readers. That is unavoidable with 12 colours and no blue or red, so **a Manager colour always comes with the Manager's name**: there are no colour-only legends.
 
 **Type:**
-- Newsreader is used for headings and big numbers, Atkinson Hyperlegible for everything else. Both are self-hosted in `site/next/fonts/` under the SIL Open Font License, so no page asks another server for anything.
+- Newsreader is used for headings and big numbers, Atkinson Hyperlegible for everything else. Both are self-hosted in `site/fonts/` under the SIL Open Font License, so no page asks another server for anything.
 - The type scale is a perfect fourth from 16 px.
 
 ## The Shell: What a Tab Change Builds On
@@ -141,13 +144,13 @@ onShell(({ index, league, leagueData, gamesIndex, week }) => {
 - `divergingScale()` and `betterWorse()` apply blue, grey and red.
 - `managerColour(record)` maps a `colour` slot to its token.
 
-The unlinked `site/next/_charts-check.html` draws one example of each, for the layout check.
+The unlinked `site/_charts-check.html` draws one example of each, for the layout check.
 
-The weekly recap's text lives in `site/next/recap-text.js`, with the unlinked `site/next/_recap-check.html` printing every recap as text; both are described in [recap.md](recap.md).
+The weekly recap's text lives in `site/recap-text.js`, with the unlinked `site/_recap-check.html` printing every recap as text; both are described in [recap.md](recap.md).
 
 ## Live: the NFL Scoreboard Rule
 
-Every page at `/next/` marks the current week Live by one rule, `liveState()` in `timeline.js` (next-site
+Every page marks the current week Live by one rule, `liveState()` in `timeline.js` (next-site
 9.9.9):
 - The current week file carries `nfl`, the NFL scoreboard the refresh read: each game's teams, kickoff
   and state, and `fetched_at` ([games-page-states.md](games-page-states.md)).
@@ -249,7 +252,7 @@ R8-RecordBook, R8-States and, for phones, PH-History H2.
   - **Selected picks** (earlier rookie drafts, 700 px and wider): a click anywhere in a cell selects or deselects its pick (the traded pick tag aside), and the Player's button does the same for keyboards; up to six picks (`picks=1.01,2.11`) are drawn on one chart of WAR minus expected with the Hit and Bust lines, each in its Manager's colour and labelled at its end, a Manager's second and third picks dashed.
   - **Draft Day Against the Result** (any draft with games played): one dot per pick in its Manager's colour, across by ADP difference and up by WAR against slot or expected WAR, with the four margins as lines. The ten picks furthest from the middle carry their pick number and Player's last name; every other dot shows its pick number and Player on hover. The Table holds the same figures for keyboard and screen reader use.
   - **Managers in the draft:** each Manager's picks, Steals, Reaches, Hits, Busts, Unlucky, total and per-pick WAR above slot or expected WAR and best pick. A name sets the Manager picker, which outlines that Manager's picks and narrows the Table and the phone list.
-  - **Dynasty:** Draft Classes, Ranked (career WAR against expected, each opening its draft) and Each Manager's Classes. **Redraft:** All Drafts (each Manager across every draft) and, under the latest draft, Keeper Eligible in the current site's format: Managers down, price rounds across, each eligible Player a chip in his position's colour (a "K" marks one kept this season); one list per Manager below 700 px; marked not final in season.
+  - **Dynasty:** Draft Classes, Ranked (career WAR against expected, each opening its draft) and Each Manager's Classes. **Redraft:** All Drafts (each Manager across every draft) and, under the latest draft, Keeper Eligible in the classic site's format: Managers down, price rounds across, each eligible Player a chip in his position's colour (a "K" marks one kept this season); one list per Manager below 700 px; marked not final in season.
   - **Explained:** three header buttons (Steal and Reach; Hit and Bust; WAR against expected) open a short text on hover, focus or tap, reusing the Trades tab's pattern, and `drafts-graded.html` explains the grades in full.
   - **Phones** (below 700 px): a map of the draft (one shaded square per pick, a picture, not a control), the pickers, and one list by round in rows of at least 48 px holding what a cell holds; the Board and Table switch and the chart of selected picks are not shown.
   - **Charts** are SVG text from `history-draft-charts.js`, with no chart library, styled by classes in `history-drafts.css`.
@@ -261,25 +264,25 @@ The Players tab is described in full in [players-hub.md](players-hub.md); the re
 
 - **Sub-tabs:** Awards, Standings, Charts and Positions, kept in the address as `tab`. At 700 px and wider the first three are sections of one page; below that each shows alone.
 - **Data:** the hub index and the picked season's hub file (`site/data/<league>/players/`), the awards file, and the positions file when Positions opens.
-- **Shared pieces:** `site/next/list.js` (the labelled picker, the segmented buttons and "show more") and `site/next/help.js` (the "?" explanation) were lifted out of the Trades tab's files; History and Players both import them, and their styles are in `shell.css`.
-- **Text fit:** the page's text must stay inside its card and clear of other text. `tests/layout/textfit.py` measures it; it can be pointed at any other `/next/` page.
+- **Shared pieces:** `site/list.js` (the labelled picker, the segmented buttons and "show more") and `site/help.js` (the "?" explanation) were lifted out of the Trades tab's files; History and Players both import them, and their styles are in `shell.css`.
+- **Text fit:** the page's text must stay inside its card and clear of other text. `tests/layout/textfit.py` measures it; it can be pointed at any other page.
 
 ## Player Profile and Name Links
 
-Each Player has a page at `/next/player.html?id=<Player>`, described in full in [player-profile.md](player-profile.md); the requirements are in the `player-profile` spec (3.9 and below) and the boards are R11-PlayerProfile, R13-ProfileTabs and PH-Players. The Players tab stays lit while it is open.
+Each Player has a page at `player.html?id=<Player>`, described in full in [player-profile.md](player-profile.md); the requirements are in the `player-profile` spec (3.9 and below) and the boards are R11-PlayerProfile, R13-ProfileTabs and PH-Players. The Players tab stays lit while it is open.
 
 - **Tabs:** Profile (six cards), Game Log, League Journey, Against Managers and Compare, drawn by `player-cards.js`, `player-log.js`, `player-journey.js`, `player-against.js` and `player-compare.js`. The address holds `id`, `tab`, `season`, `weeks`, `sort` and `vs`.
 - **Data:** the Player's own file (`site/data/<league>/players/p/<id>.json`), the hub index (Manager names and colours), the league's name list (Find a Player and Compare's search) and, on Compare, the file of each picked Player.
-- **Name links (9.9.10):** `site/next/names.js` draws every Player's name. A page passes the Player's id as the fourth argument of `nameHtml`; the module then turns the name into a link to the profile once it is in the page, at 700 px and wider. On a phone names stay plain text. Inside a card that is itself a link the name stays plain text that opens the profile on a click or tap. Names inside sentences are not links.
+- **Name links (9.9.10):** `site/names.js` draws every Player's name. A page passes the Player's id as the fourth argument of `nameHtml`; the module then turns the name into a link to the profile once it is in the page, at 700 px and wider. On a phone names stay plain text. Inside a card that is itself a link the name stays plain text that opens the profile on a click or tap. Names inside sentences are not links.
 - **Photos** load from Sleeper's image server in the visitor's browser; a drawn placeholder shows when one does not load.
 
 ## Managers Tab and Manager Name Links
 
-The Managers tab at `/next/managers.html` is a wall of Manager cards and, with `manager=<Sleeper user id>`, that Manager's club page. It is described in full in [manager-club-page.md](manager-club-page.md); the requirements are in the `manager-club-page` spec (4.16 and below) and the boards are R7-Overview, R7-H2H, R14-Managers and R15-ClubPage.
+The Managers tab at `managers.html` is a wall of Manager cards and, with `manager=<Sleeper user id>`, that Manager's club page. It is described in full in [manager-club-page.md](manager-club-page.md); the requirements are in the `manager-club-page` spec (4.16 and below) and the boards are R7-Overview, R7-H2H, R14-Managers and R15-ClubPage.
 
-- **Views:** the wall; the club page's top bar, tabs and picker (`site/next/managers.js`, `site/next/managers-wall.js`); Overview (`site/next/managers-overview.js`); Head to Head (`site/next/managers-h2h.js`). Players, Records, Trades and Drafts are greyed out until next-managers-b and -c build them.
+- **Views:** the wall; the club page's top bar, tabs and picker (`site/managers.js`, `site/managers-wall.js`); Overview (`site/managers-overview.js`); Head to Head (`site/managers-h2h.js`). Players, Records, Trades and Drafts are greyed out until next-managers-b and -c build them.
 - **Data:** the league file, the Manager file, the roster WAR file, the current season's Players hub file, the schedule file and, for a former Manager, the records file. No file was added for this tab.
-- **Name links (9.9.11):** a page writes a Manager's name with `managerHtml(name, user id)` from `site/next/names.js`; the module turns it into a link to the club page at 700 px and wider, by the rules Player names follow. Inside a card that is itself a link (a Home or Week game card) the name opens the club page and the rest of the card opens the game (9.9.11.1). Inside a button, in a sentence, in a picker, in a picture (the movement chart), right under a Player's linked name in a compact list, and on the draft board's coloured bands a name is not a link. On a phone names stay plain text.
+- **Name links (9.9.11):** a page writes a Manager's name with `managerHtml(name, user id)` from `site/names.js`; the module turns it into a link to the club page at 700 px and wider, by the rules Player names follow. Inside a card that is itself a link (a Home or Week game card) the name opens the club page and the rest of the card opens the game (9.9.11.1). Inside a button, in a sentence, in a picker, in a picture (the movement chart), right under a Player's linked name in a compact list, and on the draft board's coloured bands a name is not a link. On a phone names stay plain text.
 
 ## The Week Tab
 
@@ -297,7 +300,7 @@ The requirements are in `openspec/specs/week-page/spec.md` (2.12 and below); the
 - **Finished weeks:** the recap file, `site/data/<league>/recaps/week_NN.json` ([recap.md](recap.md)), drawn above the games by `week-recap.js` (the movement chart through `movement.js`) as board R4-WeekFinal: at the top the lead story with six award cards (name, value with the Player's name for Best Player and Costliest Player, Manager; gold League record and silver Season best tags) beside how the Playoff Forecast moved (grey dot before, white dot after, a blue rise or red fall line, a dashed line under the last playoff place); then the two stories, one gold record line, only in a week that set a league record (the record and how many weekly records the season now holds, with a link to its Record Book list) and the season table (whole points on a blue to red heat by weekly rank, `--heat-b3` to `--heat-w3`, with won and lost marks, then each regular-season week still to play as a dashed cell naming the opponent, read from `schedule.json` as on the Season tab; a playoff week's recap, or a page that could not read that file, shows the played weeks only). The table's Manager column holds to the left and its Record and Points columns to the right while the weeks scroll. Beside the table at 1000 px and wider, and under it below, sit the week's top 3 Players at each position from the leaders file ([leaders.md](leaders.md)), each with points and the Manager's name, tagged Bench or Free agent; without the leaders file the recap draws without them. Without a recap file the space says the recap is being written. The result cards read "By 5.9, 48% at kickoff" under "The games", with a Final chip by the title. At 1000 px and wider they form one sticky row above a full-width game (`body[data-kind="final"]`); below 1000 px the recap sits above the cards on the list page.
 - **Playoff weeks:** `week-bracket.js` (shared with Season) draws meaningful games only (no 5th place game; in a toilet bowl no 3rd or 5th place game; the consolation bracket keeps all), seed 1's bye above the first round and seed 2's below, the 3rd place winner in bronze and the toilet bowl final's lower scorer as its winner. It draws the championship bracket from the three playoff week files: rounds as columns, byes, seeds, final scores or each team's Forecast to reach that round (`playoffs`, `semifinal`, `final` from the league export), how often a projected pairing happens, the place games, the title line until the final is played and then the champion's card in gold. The consolation bracket or toilet bowl appears once its games are in the week files. A bracket game in the shown week changes the address like a card; one in another week opens that week.
 - **Address:** `?game=<key>` names the open game (for example `8-12`). Cards and step buttons change it with `history.pushState`, so a link opens the same game and Back returns to the list.
-- **States:** chips by card state from one table in `week-util.js` (the same rules as `CARD_LOOK` in `site/games.js`), the Live badge on the current week by the scoreboard rule (`liveState()` in `timeline.js`, see above), and the time the data was generated (the scoreboard's read time when it is stale).
+- **States:** chips by card state from one table in `week-util.js` (the card states of `src/ffapp/card_states.py`), the Live badge on the current week by the scoreboard rule (`liveState()` in `timeline.js`, see above), and the time the data was generated (the scoreboard's read time when it is stale).
 - **Live redraw:** the shell calls the page again whenever newer data or a live bundle arrives; the page re-fetches the week file (the bundle copy, through the overlay) and redraws in place, keeping the open game, the scroll position, open bench groups and focus.
 - **Change highlight:** after each draw `highlightChanges()` in `week.js` keeps the numbers on screen (`shownNumbers()` in `week-util.js`: Player points, stat lines, team scores, win percentages). When a newer payload of the same league and current week is drawn, `changesBetween()` names what moved, and the page marks it for 4 seconds (`--flash-time` in `week.css`): green when the number rose, red when it fell. A points box fills solid; a stat line, a team score, a total and a game card's score change text colour; a stat line is marked only with its Player's points. The first load, a move to another game, another week or league, and an update that moves no number mark nothing. The live Projection, the win percentage, the clock and the win probability added bars change without a mark. Under reduced motion the colour holds and returns in one step (the shell stops every other animation; this one is let through because nothing moves). On the same update a win bar whose percentage changed is set at its old place and moves to the new one over 0.7 seconds, at once under reduced motion.
 
@@ -311,29 +314,48 @@ Two pages explain where numbers come from; the requirements are in the `odds-cal
 
 ## Checks
 
-| Check | What runs on `/next/` |
+| Check | What runs |
 |---|---|
-| Stamping | `stamp-site` stamps every `*.html` and `*.js` under `site/` except `data/` and `vendor/`, so `next/` pages and imports get the fingerprint. |
-| Site copy | `site-copy` scans `next/*.html` and `next/*.js`, skipping files starting with `_`. `/next/` copy IDs start `NX-`, under "Redesign" in `site-copy.txt`. |
-| Contrast | `test_next_tokens_meet_contrast` converts the OKLCH tokens and checks text at 4.5:1 and lines and Manager colours at 3:1, in dark mode only. Every token is checked or exempt with a reason. |
-| Layout | the `next-*` views load at every tested width and engine, and every `/next/` control is registered in `tests/layout/controls.py`. |
-| Accessibility | axe-core (WCAG 2.2 AA) and the 48 px touch target check run on the `next-*` views, in dark mode only. |
+| Stamping | `stamp-site` stamps every `*.html` and `*.js` under `site/` except `data/` and `vendor/`, so every page and import gets the fingerprint. |
+| Site copy | `site-copy` scans `site/*.html` and `site/*.js`, skipping files starting with `_`. Page copy IDs start `NX-`, under "Pages" in `site-copy.txt`. |
+| Contrast | `test_next_tokens_meet_contrast` converts the OKLCH tokens and checks text at 4.5:1 and lines and Manager colours at 3:1, in dark mode. Every token is checked or exempt with a reason. |
+| Layout | the `next-*` views load at every tested width and engine, and every control is registered in `tests/layout/controls.py`. |
+| Accessibility | axe-core (WCAG 2.2 AA) and the 48 px touch target check run on the `next-*` views, in dark mode. |
+| Old addresses | `tests/layout/test_cutover.py` opens every row of the table below. |
 
-## The Cutover
+## Old Addresses
 
-When every tab is finished on desktop and phone, a final change (`next-cutover`) will:
-1. Move `site/next/` to `site/` and take the current site down, keeping it archived (a git tag, an `archive/classic-site/` folder and its archived specs) rather than at a live address.
-2. Retire the current site's page requirements (`openspec/retired-requirements.md`), and narrow 9.7.1 and 9.4.4 to dark mode only.
-3. Update the standards text in `openspec/config.yaml` and `CLAUDE.md` ("light and dark mode").
-4. Drop Chart.js from `site/vendor/` and the data base path from `site/data.js`.
+The classic site was one page with the view in the hash, so a saved link such as `fantasyfoosball.net/#dynasty/games/7` still opens Home. `site/forward.js`, loaded first by Home, reads the hash and replaces the address with the page that now shows the same thing (`L` is the league key; next-site 9.9.13). A hash that does not start with a league key leaves Home as it is.
+
+| Classic address | Opens |
+|---|---|
+| `#L`, `#L/predictions`, any unknown page | `index.html?league=L` (Home) |
+| `#L/games/N` | `week.html?league=L&week=N` |
+| `#L/games` | `week.html?league=L` |
+| `#L/war` | `players.html?league=L&tab=standings` |
+| `#L/positions` | `players.html?league=L&tab=positions` |
+| `#L/managers` | `managers.html?league=L` |
+| `#L/managers/<name>` | `managers.html?league=L&manager=<id>` when the name matches, otherwise the wall |
+| `#L/league`, `#L/league/records` | `history.html?league=L&tab=records` |
+| `#L/league/records/players` | `history.html?league=L&tab=records&kind=players` |
+| `#L/league/schedule[/swap][/Y]` | `schedule.html?league=L[&view=swap][&season=Y]` |
+| `#L/league/draft[/table][/Y]` | `history.html?league=L&tab=drafts[&dview=table][&draft=Y]` |
+| `#L/league/preseason[/Y]` | `preseason.html?league=L[&season=Y]` |
+| `#L/league/trades[/history]` | `history.html?league=L&tab=trades` |
+| `#L/league/trades/<tx>` | `history.html?league=L&tab=trades&trade=<tx>` |
+| `#L/league/trades/<tx>/tree/<uid>` | `history.html?league=L&tab=trades&trade=<tx>&view=tree&side=<uid>` |
+
+- **Manager names (9.9.13.1):** the name is matched, ignoring case, against the Manager's Sleeper user id, the directory name, then the Sleeper display name, in the league's managers file.
+- **`/next/` addresses (9.9.14):** a `/next/` path no longer exists, so GitHub Pages answers it with `site/404.html`. Its script replaces the address with the same path at the root, keeping the query and hash (`/next/week.html?league=redraft#game-2` opens `/week.html?league=redraft#game-2`). Any other missing address shows a short not-found note with a link to Home (copy IDs `NX-1901` to `NX-1904`).
 
 ## Keeping This Document Current
 
 Update this document and redraw the diagram in the same change whenever any of these change:
-- the shell (`site/next/shell.js`, `site/next/timeline.js`, `site/next/leaders.js`);
-- the chart helpers (`site/next/charts.js`);
-- the tokens (`site/next/tokens.css`);
+- the shell (`site/shell.js`, `site/timeline.js`, `site/leaders.js`);
+- the old address forwarding (`site/forward.js`, `site/404.html`), with the Old Addresses table and `tests/layout/test_cutover.py` kept row for row;
+- the chart helpers (`site/charts.js`);
+- the tokens (`site/tokens.css`);
 - the shared data path (`site/data.js`);
-- the Week tab's files (`site/next/week.js`, `site/next/week-game.js`, `site/next/week-util.js`, `site/next/names.js`, `site/next/week-recap.js`, `site/next/week-bracket.js`).
+- the Week tab's files (`site/week.js`, `site/week-game.js`, `site/week-util.js`, `site/names.js`, `site/week-recap.js`, `site/week-bracket.js`).
 
 A tab change that only adds its own page script needs a line here only if it adds to the shell's API. Keep the Manager colour section in step with `config/leagues.yaml` and with the colour-blind check when a colour changes.

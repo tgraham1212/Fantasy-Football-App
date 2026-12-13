@@ -51,55 +51,55 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="350" y="334" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="350.7" y="334.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="480.0" y="347" text-anchor="middle">«requirement»</text>
-<text x="480.0" y="362" text-anchor="middle"><tspan class="rid">11.1</tspan><tspan class="rname" dx="6">Static site</tspan></text>
-<text class="rtext" x="358" y="384">The site SHALL be static files, with no server</text>
-<text class="rtext" x="358" y="398">code, no sign-in and no calls to Sleeper from</text>
-<text class="rtext" x="358" y="412">the visitor&#x27;s browser.</text>
-<text class="spec" x="358" y="445">league-odds-site</text>
+<text x="480.0" y="362" text-anchor="middle"><tspan class="rid">5.2.4.1</tspan><tspan class="rname" dx="6">Writes need the secret</tspan></text>
+<text class="rtext" x="358" y="384">The relay SHALL accept a bundle only with the</text>
+<text class="rtext" x="358" y="398">hot run&#x27;s secret, which the site never sees.</text>
+<text class="spec" x="358" y="445">live-refresh</text>
 <path class="trace" d="M480.0,334 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="660" y="334" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="660.7" y="334.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="347" text-anchor="middle">«requirement»</text>
-<text x="790.0" y="362" text-anchor="middle"><tspan class="rid">5.2.4.1</tspan><tspan class="rname" dx="6">Writes need the secret</tspan></text>
-<text class="rtext" x="668" y="384">The relay SHALL accept a bundle only with the</text>
-<text class="rtext" x="668" y="398">hot run&#x27;s secret, which the site never sees.</text>
-<text class="spec" x="668" y="445">live-refresh</text>
+<text x="790.0" y="362" text-anchor="middle"><tspan class="rid">5.4</tspan><tspan class="rname" dx="6">Refresh relay</tspan></text>
+<text class="rtext" x="668" y="384">The refresh relay SHALL accept refresh</text>
+<text class="rtext" x="668" y="398">requests from the published site only.</text>
+<text class="spec" x="668" y="445">manual-refresh</text>
 <path class="trace" d="M790.0,334 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="970" y="334" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="970.7" y="334.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="347" text-anchor="middle">«requirement»</text>
-<text x="1100.0" y="362" text-anchor="middle"><tspan class="rid">5.4</tspan><tspan class="rname" dx="6">Refresh relay</tspan></text>
-<text class="rtext" x="978" y="384">The refresh relay SHALL accept refresh</text>
-<text class="rtext" x="978" y="398">requests from the published site only.</text>
+<text x="1100.0" y="362" text-anchor="middle"><tspan class="rid">5.4.1</tspan><tspan class="rname" dx="6">Relay credential</tspan></text>
+<text class="rtext" x="978" y="384">The relay SHALL start the refresh workflows</text>
+<text class="rtext" x="978" y="398">with a credential limited to running this</text>
+<text class="rtext" x="978" y="412">repository&#x27;s workflows, held as a relay secret</text>
+<text class="rtext" x="978" y="426">outside the repository and the site.</text>
 <text class="spec" x="978" y="445">manual-refresh</text>
 <path class="trace" d="M1100.0,334 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="1280" y="334" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="1280.7" y="334.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1410.0" y="347" text-anchor="middle">«requirement»</text>
-<text x="1410.0" y="362" text-anchor="middle"><tspan class="rid">5.4.1</tspan><tspan class="rname" dx="6">Relay credential</tspan></text>
-<text class="rtext" x="1288" y="384">The relay SHALL start the refresh workflows</text>
-<text class="rtext" x="1288" y="398">with a credential limited to running this</text>
-<text class="rtext" x="1288" y="412">repository&#x27;s workflows, held as a relay secret</text>
-<text class="rtext" x="1288" y="426">outside the repository and the site.</text>
-<text class="spec" x="1288" y="445">manual-refresh</text>
+<text x="1410.0" y="362" text-anchor="middle"><tspan class="rid">6.5.5</tspan><tspan class="rname" dx="6">Anonymous requests</tspan></text>
+<text class="rtext" x="1288" y="384">Scoreboard requests SHALL carry a generic</text>
+<text class="rtext" x="1288" y="398">client identifier, with no league or personal</text>
+<text class="rtext" x="1288" y="412">identifiers.</text>
+<text class="spec" x="1288" y="445">nfl-schedule</text>
 <path class="trace" d="M1410.0,334 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="1590" y="334" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="1590.7" y="334.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1720.0" y="347" text-anchor="middle">«requirement»</text>
-<text x="1720.0" y="362" text-anchor="middle"><tspan class="rid">6.5.5</tspan><tspan class="rname" dx="6">Anonymous requests</tspan></text>
-<text class="rtext" x="1598" y="384">Scoreboard requests SHALL carry a generic</text>
-<text class="rtext" x="1598" y="398">client identifier, with no league or personal</text>
+<text x="1720.0" y="362" text-anchor="middle"><tspan class="rid">6.7.5</tspan><tspan class="rname" dx="6">Anonymous ESPN requests</tspan></text>
+<text class="rtext" x="1598" y="384">Requests to ESPN SHALL carry a generic client</text>
+<text class="rtext" x="1598" y="398">identifier, with no league, user or personal</text>
 <text class="rtext" x="1598" y="412">identifiers.</text>
-<text class="spec" x="1598" y="445">nfl-schedule</text>
+<text class="spec" x="1598" y="445">start-percentage-snapshots</text>
 <path class="trace" d="M1720.0,334 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="1900" y="334" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="1900.7" y="334.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="2030.0" y="347" text-anchor="middle">«requirement»</text>
-<text x="2030.0" y="362" text-anchor="middle"><tspan class="rid">6.7.5</tspan><tspan class="rname" dx="6">Anonymous ESPN requests</tspan></text>
-<text class="rtext" x="1908" y="384">Requests to ESPN SHALL carry a generic client</text>
-<text class="rtext" x="1908" y="398">identifier, with no league, user or personal</text>
-<text class="rtext" x="1908" y="412">identifiers.</text>
-<text class="spec" x="1908" y="445">start-percentage-snapshots</text>
+<text x="2030.0" y="362" text-anchor="middle"><tspan class="rid">11.1</tspan><tspan class="rname" dx="6">Static site</tspan></text>
+<text class="rtext" x="1908" y="384">The site SHALL be static files, with no server</text>
+<text class="rtext" x="1908" y="398">code, no sign-in and no calls to Sleeper from</text>
+<text class="rtext" x="1908" y="412">the visitor&#x27;s browser.</text>
+<text class="spec" x="1908" y="445">next-site · proposed</text>
 <path class="trace" d="M2030.0,334 V286 H150.0 V268" marker-end="url(#openg)"/>
 <path class="derive" d="M40,552 H86" marker-end="url(#open)"/><text class="lg" x="96" y="556">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,552 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="556">«trace»: extra parent</text>

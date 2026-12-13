@@ -1,6 +1,6 @@
 # How the Weekly Recap Works
 
-Once a week is final, the redesigned site writes a recap of it: a lead story and two more, six awards,
+Once a week is final, the site writes a recap of it: a lead story and two more, six awards,
 the league records the season now holds, the season's best Player games and how every Playoff Forecast
 moved. Python finds the facts and chooses the stories. Templates on the site turn them into words, and
 every template has a copy ID so the wording can be changed in `site-copy.txt`. This document follows
@@ -10,8 +10,8 @@ in the diagram and below means section N there.
 - **Code:**
   - `src/ffapp/recap.py`: findings, stories, awards, record band and movement;
   - `src/ffapp/export.py`: `write_recaps` and `season_forecasts`, which write the files;
-  - `site/next/recap-text.js`: the templates;
-  - `site/next/_recap-check.html`: a developer page, not linked, that prints every recap as text.
+  - `site/recap-text.js`: the templates;
+  - `site/_recap-check.html`: a developer page, not linked, that prints every recap as text.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write `site/data/<league>/recaps/` after the week files and the records export. A file is rewritten only when more than its generation time changed. See `docs/refresh-modes.md` for when cold runs happen.
 - **Tests:**
   - `tests/test_recap.py`: the findings, scores, stories, awards, tags, band, movement and files;
@@ -68,15 +68,15 @@ After changing a source, a stored path, a calculation or where the recap shows, 
 |---|---|---|
 | A recap file per finished week of the current season (Calc 29): lead, stories, every finding, awards, records held, season-best Player games, movement and the season table | `site/data/<league>/recaps/week_NN.json` | Rebuilt (derived data, deployed with the site) |
 | The recap index: the season, the weeks with a recap and the latest | `site/data/<league>/recaps/index.json` | Rebuilt |
-| The recap text: one template per finding kind and award, two wordings for most headlines picked by season, week and kind | `site/next/recap-text.js` | Site code |
+| The recap text: one template per finding kind and award, two wordings for most headlines picked by season, week and kind | `site/recap-text.js` | Site code |
 
 ## 5. Where It Shows
 
 | Page | What it shows | Reads |
 |---|---|---|
-| Recap check page (`/next/_recap-check.html?league=dynasty`), not linked | Every recap of the season as text, with every finding and its score | `site/data/<league>/recaps/`, the league export |
-| Week tab at `/next/`, finished weeks (`site/next/week-recap.js`) | The recap above the games: lead and awards beside the movement chart, stories, the record line, and the season table with the week's top Players beside it (under it below 1000 px); the table's Record and Points columns stay in view while its weeks scroll | The same files, `recap-text.js` and the leaders file (`site/data/<league>/leaders.json`, [leaders.md](leaders.md)) |
-| Home at `/next/` (planned in `next-home`) | A link to the latest recap | `recaps/index.json` |
+| Recap check page (`_recap-check.html?league=dynasty`), not linked | Every recap of the season as text, with every finding and its score | `site/data/<league>/recaps/`, the league export |
+| Week tab, finished weeks (`site/week-recap.js`) | The recap above the games: lead and awards beside the movement chart, stories, the record line, and the season table with the week's top Players beside it (under it below 1000 px); the table's Record and Points columns stay in view while its weeks scroll | The same files, `recap-text.js` and the leaders file (`site/data/<league>/leaders.json`, [leaders.md](leaders.md)) |
+| Home | The last recap card, a link to the latest recap | The latest week named in `site/data/index.json`, and that week's recap file |
 
 ## Keeping This Document Current
 

@@ -1,4 +1,4 @@
-"""The Week tab of the redesign at /next/ in a browser (week-page 2.12, docs/next-site.md): the game list,
+"""The Week tab of the redesign in a browser (week-page 2.12, docs/next-site.md): the game list,
 the game view with both lineups and benches side by side, layout by width, the address, live updates and
 the game states. Runs on the built site data and on the states fixture (tests/layout/game_states.py)."""
 
@@ -33,13 +33,13 @@ def closest(games: list[dict]) -> list[str]:
 
 
 def open_week(open_page, width: int, query: str):
-    page, relay = open_page(f"next/week.html?league={LEAGUE}{query}", width)
+    page, relay = open_page(f"week.html?league={LEAGUE}{query}", width)
     page.wait_for_selector("body[data-week-ready]")
     return page, relay
 
 
 def open_states(open_page, width: int = WIDE, week: dict | None = None):
-    page, relay = open_page(f"next/week.html?league={LEAGUE}", width)
+    page, relay = open_page(f"week.html?league={LEAGUE}", width)
     open_next_states(page, week)
     return page
 
@@ -77,6 +77,14 @@ def test_week_lists_every_game(open_page):
     expected = {frozenset(t["display_name"] for t in g["teams"]) for g in payload["games"]}
     assert {frozenset(c["names"]) for c in cards} == expected
     assert all(len(c["scores"]) == 2 and all(c["scores"]) and c["pct"].rstrip("%").split()[-1].isdigit() for c in cards), cards
+
+
+def test_week_the_data_does_not_have_opens_the_current_week(open_page):
+    """5.3.3.2: a week the data does not have (an old link, or a week gone from new data) opens the current
+    week, as a fresh load does."""
+    current = games_index()["current"]
+    page, _ = open_week(open_page, WIDE, "&week=40")
+    assert page.text_content("#week-title").strip() == (week_file(current).get("label") or f"Week {current}")
 
 
 def test_games_sorted_closest_first(open_page):
@@ -161,7 +169,7 @@ def test_starter_marks_hold_still_under_reduced_motion(browser, base_url):
     game = next(g for g in week["games"] if g["state"] == "scoring")
     ctx = browser.new_context(viewport={"width": WIDE, "height": 860}, reduced_motion="reduce")
     page = ctx.new_page()
-    page.goto(f"{base_url}/next/week.html?league={LEAGUE}")
+    page.goto(f"{base_url}/week.html?league={LEAGUE}")
     page.wait_for_load_state("networkidle")
     open_next_states(page, week)
     page.wait_for_selector(f"a.game-card[data-key='{game['key']}'] .dot.is-live")
@@ -396,7 +404,7 @@ def test_time_of_the_data(browser, base_url):
     """2.12.4.2: the time the data was generated, to the minute, in the visitor's time zone."""
     ctx = browser.new_context(viewport={"width": WIDE, "height": 860}, timezone_id="America/New_York")
     page = ctx.new_page()
-    page.goto(f"{base_url}/next/week.html?league={LEAGUE}")
+    page.goto(f"{base_url}/week.html?league={LEAGUE}")
     page.wait_for_load_state("networkidle")
     open_next_states(page, _states_week(generated_at="2026-11-29T19:14:00+00:00"))
     assert "2:14" in page.inner_text("#week-status") and "PM" in page.inner_text("#week-status")
@@ -458,7 +466,7 @@ def test_playoff_week_groups(open_page):
     if week is None:
         pytest.skip("no playoff week in the redraft games data")
     payload = week_file(week, "redraft")
-    page, _ = open_page(f"next/week.html?league=redraft&week={week}", WIDE)
+    page, _ = open_page(f"week.html?league=redraft&week={week}", WIDE)
     page.wait_for_selector("body[data-week-ready]")
     heads = page.eval_on_selector_all("#game-list h2.list-group", "els => els.map((e) => e.textContent.trim())")
     assert heads and heads[0] == "Playoffs", heads
@@ -591,7 +599,7 @@ def test_playing_dot_pulses_unless_reduced_motion(browser, base_url):
     for motion, name in (("no-preference", "playing-pulse"), ("reduce", "none")):
         ctx = browser.new_context(viewport={"width": WIDE, "height": 860}, reduced_motion=motion)
         page = ctx.new_page()
-        page.goto(f"{base_url}/next/week.html?league={LEAGUE}")
+        page.goto(f"{base_url}/week.html?league={LEAGUE}")
         page.wait_for_load_state("networkidle")
         open_next_states(page, week)
         page.goto(f"{page.url}&game={card['key']}")
@@ -862,7 +870,7 @@ def test_scoreboard_live_pill(open_page):
 def open_live_game(open_page, week: dict, state: str, width: int = WIDE):
     """The fixture's game in ``state`` open on the Week page, with the relay that will deliver updates."""
     card = state_card(week, state)
-    page, relay = open_page(f"next/week.html?league={LEAGUE}", width)
+    page, relay = open_page(f"week.html?league={LEAGUE}", width)
     open_next_states(page, week)
     page.goto(f"{page.url}&game={card['key']}")
     page.wait_for_selector("#game-view .lineups .lu-row")

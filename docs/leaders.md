@@ -1,8 +1,8 @@
 # How the Points Leaders Work
 
 Each league's points leaders are the Players who scored most at each position the league can start, this week
-and this season, by the league's own scoring. Every NFL Player counts, free agents included. The redesigned
-site shows them in a strip under the header on every page at `/next/` (1000 px and wider) and as the top
+and this season, by the league's own scoring. Every NFL Player counts, free agents included. The site
+shows them in a strip under the header on every page (1000 px and wider) and as the top
 Players beside a finished week's recap. This document follows the data from where it comes from to where it
 shows. The formula is in `Calculations.txt`. "Calc N" in the diagram and below means section N there.
 
@@ -10,8 +10,8 @@ shows. The formula is in `Calculations.txt`. "Calc N" in the diagram and below m
   - `src/ffapp/leaders.py`: positions, points, lists and where each leader was (`leaders_export`);
   - `src/ffapp/export.py`: `export_site` writes the file and lists it in `index.json`;
   - `src/ffapp/hot.py`: `bundle_files` puts the file in the live bundle;
-  - `site/next/leaders.js` and `site/next/leaders.css`: the strip;
-  - `site/next/week-recap.js`: the recap's top Players.
+  - `site/leaders.js` and `site/leaders.css`: the strip;
+  - `site/week-recap.js`: the recap's top Players.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write `site/data/<league>/leaders.json`. Every hot run rebuilds it from the week's fresh stat lines and carries it in the live bundle, so the lists follow the scores during games. See `docs/refresh-modes.md` for when the runs happen.
 - **Tests:**
   - `tests/test_leaders.py`: the file, the startable positions, free agents, where a leader was and ties;
@@ -64,8 +64,8 @@ After changing a source, a stored path, a calculation or where the leaders show,
 
 | Page | What it shows | Reads |
 |---|---|---|
-| Every page at `/next/`, 1000 px and wider (`site/next/leaders.js`) | The leaders strip: the week's leaders scroll through once, the label turns to the season's leaders, which scroll through once, and it turns back. Before the week's first kickoff and in the off-season only the season's list shows. A Manager-colour dot, or a hollow gold dot for a free agent, with the Manager's name or "Free agent" in the tooltip. It stops under the pointer and keyboard focus, has a pause button held for the browser tab, and its label switches lists. Under reduced motion nothing moves and the list scrolls by hand | The leaders file, through the live bundle when it is newer |
-| Week tab at `/next/`, finished weeks (`site/next/week-recap.js`) | The week's top 3 Players at each position beside the season table (under it below 1000 px), each with points and the Manager, tagged Bench or Free agent | The leaders file |
+| Every page, 1000 px and wider (`site/leaders.js`) | The leaders strip: the week's leaders scroll through once, the label turns to the season's leaders, which scroll through once, and it turns back. Before the week's first kickoff and in the off-season only the season's list shows. A Manager-colour dot, or a hollow gold dot for a free agent, with the Manager's name or "Free agent" in the tooltip. It stops under the pointer and keyboard focus, has a pause button held for the browser tab, and its label switches lists. Under reduced motion nothing moves and the list scrolls by hand | The leaders file, through the live bundle when it is newer |
+| Week tab, finished weeks (`site/week-recap.js`) | The week's top 3 Players at each position beside the season table (under it below 1000 px), each with points and the Manager, tagged Bench or Free agent | The leaders file |
 
 ## Keeping This Document Current
 

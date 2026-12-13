@@ -1,6 +1,6 @@
 # How the Players Hub Works
 
-The Players tab at `/next/players.html` is the central place for Player data: the award races, the All-Fantasy teams, every Player's standing, four charts and the Positions charts. It has four sub-tabs: Awards, Standings, Charts and Positions.
+The Players tab at `players.html` is the central place for Player data: the award races, the All-Fantasy teams, every Player's standing, four charts and the Positions charts. It has four sub-tabs: Awards, Standings, Charts and Positions.
 
 Most of what it shows was already built (the awards file, the WAR files, the positions files). The hub adds one small build step that gathers what no file held (weekly points, spread, season WPA, the MVP score for everyone, pickup lists, age curves) into one file a season, so the page loads one file instead of seventeen.
 
@@ -9,11 +9,11 @@ The page also carries a rule the earlier pages did not: its text must stay insid
 - **Code:**
   - `src/ffapp/players_hub.py`: the hub measures and the export;
   - `src/ffapp/export.py` writes the hub files after the awards file;
-  - `site/next/players.html` and `site/next/players.js`: the page, its address state and loading;
-  - `site/next/players-awards.js`, `site/next/players-standings.js`, `site/next/players-charts.js`, `site/next/players-positions.js`: one file a section;
-  - `site/next/players-text.js`: every word on the page, each with a copy ID;
-  - `site/next/players.css`: the layout and its fit rules;
-  - `site/next/list.js` and `site/next/help.js`: the list controls and the "?" explanation, shared with History.
+  - `site/players.html` and `site/players.js`: the page, its address state and loading;
+  - `site/players-awards.js`, `site/players-standings.js`, `site/players-charts.js`, `site/players-positions.js`: one file a section;
+  - `site/players-text.js`: every word on the page, each with a copy ID;
+  - `site/players.css`: the layout and its fit rules;
+  - `site/list.js` and `site/help.js`: the list controls and the "?" explanation, shared with History.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write `site/data/<league>/players/<season>.json` and `site/data/<league>/players/index.json`.
 - **Tests:** `tests/test_players_hub.py` covers each measure and the export; `tests/layout/test_next_players.py` covers the page and the text fit, using `tests/layout/players_states.py` (data states) and `tests/layout/textfit.py` (the measuring).
 
@@ -88,7 +88,7 @@ Three requirements (players-page 3.8.13, 3.8.13.1, 3.8.13.2), each within 0.5 px
 2. text shares no area with other text, chart labels included;
 3. text is shown whole: no ellipsis, no clipping.
 
-**How the page is built to pass** (`site/next/players.css`):
+**How the page is built to pass** (`site/players.css`):
 - every row is a grid; text columns can shrink to nothing and number columns are sized from the widest stored value;
 - a Player's name stays on one line, then switches to its short form, then wraps; rows grow taller and nothing moves sideways;
 - Manager names and notes wrap; pills and tags never shrink;
@@ -102,4 +102,4 @@ The check is itself checked: three pages with a planted fault must each fail it.
 
 ## Keeping This Document Current
 
-Update this document and redraw its diagram in the same change that touches a file registered for it in `tests/test_feature_docs.py`: a new measure in the hub file, a new section or chart on the page, a change to the fit rules or to how fit is measured. The page's place among the other `/next/` pages is in `docs/next-site.md`; the awards' rules are in `docs/player-awards.md`.
+Update this document and redraw its diagram in the same change that touches a file registered for it in `tests/test_feature_docs.py`: a new measure in the hub file, a new section or chart on the page, a change to the fit rules or to how fit is measured. The page's place among the other pages is in `docs/next-site.md`; the awards' rules are in `docs/player-awards.md`.

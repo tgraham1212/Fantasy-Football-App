@@ -30,29 +30,30 @@ DOCS = ROOT / "docs"
 FEATURE_DOCS = {
     "next-site.md": {
         "diagram": "tools/next_site_diagram.py",
-        "code": ("site/next/shell.js", "site/next/timeline.js", "site/next/charts.js", "site/next/tokens.css", "site/data.js",
-                 "site/next/week.js", "site/next/week-game.js", "site/next/week-util.js", "site/next/names.js",
-                 "site/next/week-recap.js", "site/next/week-bracket.js",
-                 "site/next/home.js", "site/next/home-watch.js", "site/next/home-text.js", "site/next/movement.js",
-                 "site/next/season.js", "site/next/season-tables.js", "site/next/season-text.js",
-                 "site/next/history.js", "site/next/history-overview.js", "site/next/history-records.js", "site/next/history-text.js",
-                 "site/next/history-trades.js", "site/next/history-trade.js", "site/next/history-trades-text.js", "site/next/trades-scored.js",
-                 "site/next/history-drafts.js", "site/next/history-draft-charts.js", "site/next/history-drafts-text.js", "site/next/drafts-graded.js",
-                 "site/next/list.js", "site/next/help.js", "site/next/leaders.js",
-                 "site/next/tree-layout.js", "site/next/season-detail.css", "site/next/method.js", "site/next/method.css"),
+        "code": ("site/shell.js", "site/timeline.js", "site/charts.js", "site/tokens.css", "site/data.js",
+                 "site/week.js", "site/week-game.js", "site/week-util.js", "site/names.js",
+                 "site/week-recap.js", "site/week-bracket.js",
+                 "site/home.js", "site/home-watch.js", "site/home-text.js", "site/movement.js",
+                 "site/season.js", "site/season-tables.js", "site/season-text.js",
+                 "site/history.js", "site/history-overview.js", "site/history-records.js", "site/history-text.js",
+                 "site/history-trades.js", "site/history-trade.js", "site/history-trades-text.js", "site/trades-scored.js",
+                 "site/history-drafts.js", "site/history-draft-charts.js", "site/history-drafts-text.js", "site/drafts-graded.js",
+                 "site/list.js", "site/help.js", "site/leaders.js",
+                 "site/tree-layout.js", "site/season-detail.css", "site/method.js", "site/method.css",
+                 "site/forward.js", "site/404.html", "tests/layout/test_cutover.py"),
     },
     "players-hub.md": {
         "diagram": "tools/players_hub_diagram.py",
-        "code": ("src/ffapp/players_hub.py", "site/next/players.html", "site/next/players.js", "site/next/players-awards.js", "site/next/players-standings.js",
-                 "site/next/players-charts.js", "site/next/players-positions.js", "site/next/players-text.js", "site/next/players.css",
+        "code": ("src/ffapp/players_hub.py", "site/players.html", "site/players.js", "site/players-awards.js", "site/players-standings.js",
+                 "site/players-charts.js", "site/players-positions.js", "site/players-text.js", "site/players.css",
                  "tests/test_players_hub.py", "tests/layout/test_next_players.py", "tests/layout/players_states.py", "tests/layout/textfit.py"),
     },
     "player-profile.md": {
         "diagram": "tools/player_profile_diagram.py",
-        "code": ("src/ffapp/player_profile.py", "src/ffapp/player_journey.py", "site/next/player.html", "site/next/player.js", "site/next/player-cards.js", "site/next/player-log.js",
-                 "site/next/player-journey.js", "site/next/player-against.js", "site/next/player-compare.js", "tests/test_player_journey.py", "tests/layout/test_next_player_tabs.py",
+        "code": ("src/ffapp/player_profile.py", "src/ffapp/player_journey.py", "site/player.html", "site/player.js", "site/player-cards.js", "site/player-log.js",
+                 "site/player-journey.js", "site/player-against.js", "site/player-compare.js", "tests/test_player_journey.py", "tests/layout/test_next_player_tabs.py",
                  "tools/player_profile_check.py",
-                 "site/next/player-text.js", "site/next/player.css", "site/next/medals.js", "tests/test_player_profile.py", "tests/layout/test_next_player.py",
+                 "site/player-text.js", "site/player.css", "site/medals.js", "tests/test_player_profile.py", "tests/layout/test_next_player.py",
                  "tests/layout/player_states.py", "tests/layout/test_next_player_links.py"),
     },
     "player-awards.md": {
@@ -61,10 +62,10 @@ FEATURE_DOCS = {
     },
     "manager-club-page.md": {
         "diagram": "tools/manager_club_page_diagram.py",
-        "code": ("site/next/managers.html", "site/next/managers.js", "site/next/managers-wall.js", "site/next/managers-overview.js", "site/next/managers-h2h.js",
-                 "site/next/managers-players.js", "site/next/managers-records.js", "src/ffapp/manager_report.py", "tools/report_card_analysis.py", "tests/layout/test_next_manager_tabs.py",
-                 "site/next/managers-text.js", "site/next/managers.css", "tests/layout/test_next_managers.py", "tests/layout/managers_states.py",
-                 "tests/layout/test_next_manager_links.py", "site/next/managers-trades.js", "site/next/managers-drafts.js",
+        "code": ("site/managers.html", "site/managers.js", "site/managers-wall.js", "site/managers-overview.js", "site/managers-h2h.js",
+                 "site/managers-players.js", "site/managers-records.js", "src/ffapp/manager_report.py", "tools/report_card_analysis.py", "tests/layout/test_next_manager_tabs.py",
+                 "site/managers-text.js", "site/managers.css", "tests/layout/test_next_managers.py", "tests/layout/managers_states.py",
+                 "tests/layout/test_next_manager_links.py", "site/managers-trades.js", "site/managers-drafts.js",
                  "tools/manager_tabs_analysis.py", "tests/layout/test_next_manager_trades.py"),
     },
     "roster-war.md": {
@@ -73,20 +74,20 @@ FEATURE_DOCS = {
     },
     "leaders.md": {
         "diagram": "tools/leaders_diagram.py",
-        "code": ("src/ffapp/leaders.py", "site/next/leaders.js", "site/next/leaders.css", "tests/test_leaders.py", "tests/layout/test_next_leaders.py"),
+        "code": ("src/ffapp/leaders.py", "site/leaders.js", "site/leaders.css", "tests/test_leaders.py", "tests/layout/test_next_leaders.py"),
     },
     "recap.md": {
         "diagram": "tools/recap_diagram.py",
-        "code": ("src/ffapp/recap.py", "site/next/recap-text.js"),
+        "code": ("src/ffapp/recap.py", "site/recap-text.js"),
     },
     "refresh-modes.md": {
         "diagram": "tools/refresh_modes_diagram.py",
-        "code": ("relay/worker.js", ".github/workflows/hot.yml", ".github/workflows/refresh.yml", "site/updates.js", "site/refresh.js"),
+        "code": ("relay/worker.js", ".github/workflows/hot.yml", ".github/workflows/refresh.yml", "site/updates.js"),
     },
     "simulation.md": {
         "diagram": "tools/simulation_diagram.py",
         "code": ("src/ffapp/simulate.py", "src/ffapp/odds.py", "src/ffapp/forecast.py", "src/ffapp/games.py", "src/ffapp/live.py", "site/updates.js",
-                 "site/next/calibration.html", "site/next/calibration.js"),
+                 "site/calibration.html", "site/calibration.js"),
     },
     "requirements.md": {
         "diagram": "tools/requirements_diagram.py",
@@ -94,32 +95,32 @@ FEATURE_DOCS = {
     },
     "league-records.md": {
         "diagram": "tools/league_records_diagram.py",
-        "code": ("src/ffapp/league_records.py", "site/league.js", "site/people.js"),
+        "code": ("src/ffapp/league_records.py", "site/history-records.js"),
     },
     "strength-of-schedule.md": {
         "diagram": "tools/strength_of_schedule_diagram.py",
-        "code": ("src/ffapp/schedule_strength.py", "site/schedule.js", "site/next/schedule.html", "site/next/schedule.js"),
+        "code": ("src/ffapp/schedule_strength.py", "site/schedule.html", "site/schedule.js"),
     },
     "pick-values.md": {
         "diagram": "tools/pick_values_diagram.py",
-        "code": ("src/ffapp/pick_values.py", "src/ffapp/mizelle.py", "site/pick-values.js", "site/next/pick-values.html", "site/next/pick-values.js"),
+        "code": ("src/ffapp/pick_values.py", "src/ffapp/mizelle.py", "site/pick-values.html", "site/pick-values.js"),
     },
     "trades.md": {
         "diagram": "tools/trades_diagram.py",
-        "code": ("src/ffapp/trades.py", "site/trades.js", "site/next/history-trades.js", "site/next/history-trade.js",
-                 "site/next/tree-layout.js", "tests/js/tree_layout.test.mjs", "tests/test_tree_layout.py"),
+        "code": ("src/ffapp/trades.py", "site/history-trades.js", "site/history-trade.js",
+                 "site/tree-layout.js", "tests/js/tree_layout.test.mjs", "tests/test_tree_layout.py"),
     },
     "preseason.md": {
         "diagram": "tools/preseason_diagram.py",
-        "code": ("src/ffapp/preseason.py", "site/preseason.js", "site/next/preseason.html", "site/next/preseason.js"),
+        "code": ("src/ffapp/preseason.py", "site/preseason.html", "site/preseason.js"),
     },
     "draft.md": {
         "diagram": "tools/draft_diagram.py",
-        "code": ("src/ffapp/draft.py", "src/ffapp/injury_reports.py", "site/draft.js", "site/next/history-drafts.js", "site/next/history-draft-charts.js"),
+        "code": ("src/ffapp/draft.py", "src/ffapp/injury_reports.py", "site/history-drafts.js", "site/history-draft-charts.js"),
     },
     "games-page-states.md": {
         "diagram": None,  # drawn by hand before the standard (baseline)
-        "code": ("src/ffapp/card_states.py", "src/ffapp/games_export.py", "site/games.js"),
+        "code": ("src/ffapp/card_states.py", "src/ffapp/games_export.py", "site/week-game.js"),
     },
 }
 

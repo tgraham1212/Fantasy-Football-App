@@ -1,23 +1,23 @@
 # How the Player Profile Works
 
-Every Player with a WAR record in a league has a page at `/next/player.html?id=<Player>`: a top bar and five tabs: Profile (six cards), Game Log, League Journey, Against Managers and Compare. It is one page for all 2,259 Players (1,028 dynasty, 1,231 redraft), drawn from one small file each.
+Every Player with a WAR record in a league has a page at `player.html?id=<Player>`: a top bar and five tabs: Profile (six cards), Game Log, League Journey, Against Managers and Compare. It is one page for all 2,259 Players (1,028 dynasty, 1,231 redraft), drawn from one small file each.
 
 The build works out every number ahead of time (ratings, percentiles, health, the sentence, the journey, the record against each Manager), so the page loads one file and does no arithmetic beyond adding up a Manager's listed games. Compare loads one more file for each Player picked. The formulas are in `Calculations.txt`. "Calc N" in the diagram means section N of that file.
 
-A Player's name on any `/next/` page opens his profile.
+A Player's name on any page opens his profile.
 
 - **Code:**
   - `src/ffapp/player_profile.py`: the profile measures and the export;
   - `src/ffapp/player_journey.py`: the journey events, the stints they are checked against, and the record against each Manager;
   - `src/ffapp/export.py` writes the profile files after the hub files;
-  - `site/next/player.html` and `site/next/player.js`: the page, its address state and loading;
-  - `site/next/player-cards.js`: the top bar and the six cards;
-  - `site/next/player-log.js`: the Game Log;
-  - `site/next/player-journey.js`, `site/next/player-against.js` and `site/next/player-compare.js`: the League Journey, Against Managers and Compare tabs;
-  - `site/next/player-text.js`: every word on the page, each with a copy ID;
-  - `site/next/player.css`: the layout and its fit rules;
-  - `site/next/medals.js`: the honour medals' drawings;
-  - `site/next/names.js`: draws every Player name on `/next/` and turns it into a link to the profile.
+  - `site/player.html` and `site/player.js`: the page, its address state and loading;
+  - `site/player-cards.js`: the top bar and the six cards;
+  - `site/player-log.js`: the Game Log;
+  - `site/player-journey.js`, `site/player-against.js` and `site/player-compare.js`: the League Journey, Against Managers and Compare tabs;
+  - `site/player-text.js`: every word on the page, each with a copy ID;
+  - `site/player.css`: the layout and its fit rules;
+  - `site/medals.js`: the honour medals' drawings;
+  - `site/names.js`: draws every Player name on the site and turns it into a link to the profile.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write `site/data/<league>/players/p/<id>.json` and `site/data/<league>/players/names.json`.
 - **Tests:** `tests/test_player_profile.py` covers each measure and the export; `tests/test_player_journey.py` covers the journey and the record against Managers; `tests/layout/test_next_player.py` covers the page and its text fit, using `tests/layout/player_states.py`; `tests/layout/test_next_player_tabs.py` covers the three later tabs; `tests/layout/test_next_player_links.py` covers the name links.
 - **Check on the built files:** `python -X utf8 tools/player_profile_check.py` compares every Player's journey with the weekly rosters and every started game with the Game Log (section 8).
@@ -112,7 +112,7 @@ Each league's `players` entry in `site/data/index.json` gains `profiles` with th
 
 ## 6. Player Names Link Here
 
-`site/next/names.js` draws every Player's name on `/next/`. A page passes the Player's id with the name, and the module turns the name into a link once it is in the page:
+`site/names.js` draws every Player's name on the site. A page passes the Player's id with the name, and the module turns the name into a link once it is in the page:
 
 - at 700 px and wider, a name outside any link becomes a link to `player.html` with the shown league. On a phone names stay plain text, so list rows keep their height (a link in every row would need its own 48 px tap area);
 - a name inside a card that is itself a link (a trade row, a game card) stays plain text that opens the profile on a click or tap, because a link cannot hold a link. The rest of the card opens what it opened before;
@@ -136,4 +136,4 @@ The page tests add a third check: a Compare value equals the same value in that 
 
 ## Keeping This Document Current
 
-Update this document and redraw its diagram in the same change that touches a file registered for it in `tests/test_feature_docs.py`: a new measure in the profile file, a new card or tab, a new journey event kind, a change to a pool or a tier, or a change to how names become links. The hub is described in `docs/players-hub.md`; the page's place among the other `/next/` pages is in `docs/next-site.md`.
+Update this document and redraw its diagram in the same change that touches a file registered for it in `tests/test_feature_docs.py`: a new measure in the profile file, a new card or tab, a new journey event kind, a change to a pool or a tier, or a change to how names become links. The hub is described in `docs/players-hub.md`; the page's place among the other pages is in `docs/next-site.md`.

@@ -1,10 +1,10 @@
 """Running tallies are committed once a day (docs/refresh-modes.md, "Committed").
 
-Trending adds (``data/trending/<season>/<day>.json``) and the ESPN rostered and started percentages
-(``data/espn/<season>/season.json`` and ``week_NN.json``) change on every fetch. Each cold run still
+The ESPN rostered and started percentages (``data/espn/<season>/season.json`` and ``week_NN.json``)
+change on every fetch. Each cold run still
 writes them, so the export and the site carry the latest values, but after ``git add data`` the run
 calls :func:`hold_tallies`: a changed tally file whose committed copy was saved on the same UTC day is
-unstaged and restored. New files (the day's first trending file) are kept. So git holds one copy a
+unstaged and restored. New files (a new week's first snapshot) are kept. So git holds one copy a
 day, from the first cold run after midnight UTC.
 """
 
@@ -16,7 +16,7 @@ import subprocess
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-TALLY_PATTERNS = ("data/trending/*/*.json", "data/espn/*/season.json", "data/espn/*/week_*.json")
+TALLY_PATTERNS = ("data/espn/*/season.json", "data/espn/*/week_*.json")
 TIME_KEYS = ("saved_at", "captured_at")
 
 
@@ -45,7 +45,7 @@ def hold_tallies(repo: Path, today: date | None = None) -> list[str]:
     """Unstage and restore staged changes to tally files whose committed copy is from ``today`` (UTC);
     returns the paths held back."""
     today = today or datetime.now(timezone.utc).date()
-    changed = _git(repo, "diff", "--cached", "--name-only", "--diff-filter=M", "--", "data/trending", "data/espn").split()
+    changed = _git(repo, "diff", "--cached", "--name-only", "--diff-filter=M", "--", "data/espn").split()
     held = []
     for path in changed:
         if not any(fnmatch.fnmatch(path, pattern) for pattern in TALLY_PATTERNS):

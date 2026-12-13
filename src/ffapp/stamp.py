@@ -46,8 +46,8 @@ UNSTAMPED_DIRS = frozenset({"data", "vendor"})
 
 
 def pages_and_scripts(site: Path) -> list[Path]:
-    """Every page and script to stamp: ``*.html`` and ``*.js`` anywhere under ``site``, including
-    subfolders such as ``next/`` (the redesign, docs/next-site.md), except data and vendor files."""
+    """Every page and script to stamp: ``*.html`` and ``*.js`` anywhere under ``site``, except data
+    and vendor files."""
     return [p for p in code_files(site)
             if p.suffix in (".html", ".js") and p.relative_to(site).parts[0] not in UNSTAMPED_DIRS]
 

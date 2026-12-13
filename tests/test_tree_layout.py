@@ -1,5 +1,5 @@
 """history-page 4.14.9.5.3.5.1: every trade tree of both leagues checked against the tree-line rule with the site's
-own layout (site/next/tree-layout.js), outside a browser. The check is tests/js/tree_layout.test.mjs, run with
+own layout (site/tree-layout.js), outside a browser. The check is tests/js/tree_layout.test.mjs, run with
 Node's built-in test runner; this wrapper runs it in the local pytest suite (docs/trades.md)."""
 
 import shutil

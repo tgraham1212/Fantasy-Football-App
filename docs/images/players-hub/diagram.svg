@@ -118,7 +118,7 @@
 <text x="980" y="367.5" class="sd" text-anchor="start">read as they are</text>
 <rect x="1290" y="64" width="280" height="459.0" rx="10" class="grp g5"/>
 <text x="1304" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
-<text x="1304" y="106" class="gs" text-anchor="start">The Players tab at /next/</text>
+<text x="1304" y="106" class="gs" text-anchor="start">The Players tab</text>
 <rect x="1302" y="122" width="256" height="61.0" rx="8" class="st"/>
 <text x="1314" y="142" class="stt" text-anchor="start">Players: Awards</text>
 <text x="1314" y="159.5" class="sd" text-anchor="start">Award races, playoff awards, Manager</text>
@@ -143,6 +143,6 @@
 <text x="396" y="553.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
 <text x="1570" y="553.0" class="ref" text-anchor="end">Calc N = section N of Calculations.txt</text>
 <text x="24" y="579.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the hub files after the awards file</text>
-<text x="24" y="603.0" class="lg"><tspan class="lgn">Page:</tspan> /next/players.html reads the hub index and the picked season&#x27;s file; Positions loads its file when opened</text>
+<text x="24" y="603.0" class="lg"><tspan class="lgn">Page:</tspan> players.html reads the hub index and the picked season&#x27;s file; Positions loads its file when opened</text>
 <text x="24" y="627.0" class="lg"><tspan class="lgn">Check:</tspan> tests/layout/test_next_players.py measures every piece of text on the page at seven widths (text fit)</text>
 </svg>

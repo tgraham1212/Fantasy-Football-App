@@ -1,4 +1,4 @@
-"""Strength of Schedule at /next/ (season-page 1.6.4.1 to 1.6.4.1.8, board R18-ScheduleStrength; next-gaps).
+"""Strength of Schedule (season-page 1.6.4.1 to 1.6.4.1.8, board R18-ScheduleStrength; next-gaps).
 
 The page draws data/<league>/schedule.json as it is served; every expected value is worked out here from the
 same file, so the tests hold as the season goes on.
@@ -43,7 +43,7 @@ def tone_var(slot: str | None) -> str:
 
 
 def open_schedule(open_page, query: str = "", width: int = WIDE):
-    page, _ = open_page(f"next/schedule.html?league={LEAGUE}{query}", width)
+    page, _ = open_page(f"schedule.html?league={LEAGUE}{query}", width)
     page.wait_for_function("document.body.dataset.scheduleReady === '1'")
     return page
 

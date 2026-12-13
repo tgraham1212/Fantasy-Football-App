@@ -1,4 +1,4 @@
-"""The redesign's shell at /next/ in a browser (next-site 9.9, docs/next-site.md): tabs, phone tab bar,
+"""The redesign's shell in a browser (next-site 9.9, docs/next-site.md): tabs, phone tab bar,
 league switch, dark theme, season timeline, week stepper and sheet, live data and the new version note.
 
 Checks that need no browser are in tests/test_next_site.py."""
@@ -120,11 +120,11 @@ def scoreboard_live(nfl: dict) -> bool:
     return datetime.now(timezone.utc) - datetime.fromisoformat(at) <= timedelta(minutes=10)
 
 
-def _with_scoreboard(page, nfl: dict, path: str = "next/week.html"):
+def _with_scoreboard(page, nfl: dict, path: str = "week.html"):
     """Serve the fixture week with the given scoreboard on a page and reload it."""
     week = fixture_week()
     week["nfl"] = nfl
-    page.goto(page.url.split("/next/")[0] + f"/{path}?league={LEAGUE}")
+    page.goto(page.url.split("/")[0] + "//" + page.url.split("/")[2] + f"/{path}?league={LEAGUE}")
     open_next_states(page, week)
     return week
 
@@ -140,7 +140,7 @@ def _live_marks(page) -> dict:
 def test_live_from_the_scoreboard(open_page):
     """9.9.9: Live on the timeline chip and the Week title while the scoreboard shows a game in progress;
     no Live when every game is final or scheduled, whatever the cards say."""
-    page, relay = open_page(f"next/week.html?league={LEAGUE}", 1280)
+    page, relay = open_page(f"week.html?league={LEAGUE}", 1280)
     _with_scoreboard(page, scoreboard("in_progress", 2))
     marks = _live_marks(page)
     assert marks["chip"] and marks["title"], marks
@@ -151,7 +151,7 @@ def test_live_from_the_scoreboard(open_page):
 
 def test_stale_scoreboard(open_page):
     """9.9.9.1: a scoreboard read more than 10 minutes ago turns Live off; the time of the last update shows."""
-    page, relay = open_page(f"next/week.html?league={LEAGUE}", 1280)
+    page, relay = open_page(f"week.html?league={LEAGUE}", 1280)
     _with_scoreboard(page, scoreboard("in_progress", 13))
     marks = _live_marks(page)
     assert not marks["chip"] and not marks["title"], marks
@@ -183,7 +183,7 @@ def test_week_stepper_and_sheet(open_page):
 
 
 def test_live_bundle_reaches_next(open_page):
-    """9.9.2: /next/ reads the same live bundle as the current site: a bundle making week 10 the
+    """5.3.4: the pages read the live bundle: a bundle making week 10 the
     current week with games being played marks week 10 Live on the timeline."""
     week_file = f"{LEAGUE}/games/week_10.json"
     games_index = json.loads((SITE_DATA / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))
@@ -208,7 +208,7 @@ def test_live_bundle_reaches_next(open_page):
 
 
 def test_new_version_note_on_next(open_page):
-    """9.9.2.1: new site code deployed while a /next/ page is open shows the new version note."""
+    """5.3.5: new site code deployed while a page is open shows the new version note."""
     page, relay, ctx = open_view(open_page, "next-home", 390)
     page.route("**/version.json", lambda route: route.fulfill(status=200, json={"code": "0000000000"}))
     page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")

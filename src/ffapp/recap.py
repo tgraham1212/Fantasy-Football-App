@@ -1,7 +1,7 @@
 """The weekly recap: findings scored for how unusual they are, the lead story and two stories chosen
 from them, six awards with League record and Season best tags, the record band and Forecast
 movement, for every finished week of the current season. Findings are data; the site's
-``next/recap-text.js`` turns each kind into text with templates that carry copy IDs. Derived from
+``recap-text.js`` turns each kind into text with templates that carry copy IDs. Derived from
 the week files, the as-of Forecasts and the records export, so a rebuild gives the same recap.
 See Calculations.txt section 29 and docs/recap.md.
 """

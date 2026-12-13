@@ -1,7 +1,7 @@
-"""Draw docs/images/league-records/diagram.svg: where the League page's league records come from, where
+"""Draw docs/images/league-records/diagram.svg: where the league records come from, where
 the data is stored, how they are calculated and where they show.
 
-Run after changing a source, a stored path, a calculation or what the Records page shows:
+Run after changing a source, a stored path, a calculation or what the pages show:
     python -X utf8 tools/league_records_diagram.py
 The wording here must match docs/league-records.md; "Calc N" is section N of Calculations.txt.
 """
@@ -48,14 +48,13 @@ CALCS = [
 ]
 
 OUTPUTS = [
-    ("League Records File", "Calc 23", "site/data/<league>/records.json", ["Everything the Records page draws,", "one file per league"], True),
+    ("League Records File", "Calc 23", "site/data/<league>/records.json", ["Champions, standings, records and", "season bests, one file per league"], True),
     ("Record Book File", "Calc 23", "site/data/<league>/record-book.json", ["Filtered lists for History's", "Record Book, compact"], True),
 ]
 
 FEATURES = [
-    ("League Page: Records", ["Managers view: Champions, All-Time", "Standings, Weekly and Season Records", "Players view: Best Games, Best Bench", "Games, Career Scoring, Championships", "Each record: a top-25 pop-up"]),
-    ("/next/ Season", ["Season summary: league records set", "and the season's bests"]),
-    ("/next/ History", ["Overview: champions, standings, record", "cards, titles, former Manager card", "Record Book: team and Player lists,", "filters that fill each list, top 25"]),
+    ("Season", ["Season summary: league records set", "and the season's bests"]),
+    ("History", ["Overview: champions, standings, record", "cards, titles, former Manager card", "Record Book: team and Player lists,", "filters that fill each list, top 25", "in a sheet"]),
 ]
 
 RUNS = [

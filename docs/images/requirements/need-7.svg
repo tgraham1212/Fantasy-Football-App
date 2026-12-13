@@ -170,8 +170,8 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <path class="verify" d="M1300,2754 H920" marker-end="url(#openv)"/>
 <rect class="tc" x="1300" y="2858" width="320" height="60" rx="3"/>
 <text class="ster" x="1308" y="2873">«testCase»</text>
-<text class="tctext" x="1308" y="2890">layout/test_calibration_page.py::test_page_is_</text>
-<text class="tctext" x="1308" y="2904">titled_and_linked_from_the_league_pages</text>
+<text class="tctext" x="1308" y="2890">layout/test_next_method_pages.py::test_calibra</text>
+<text class="tctext" x="1308" y="2904">tion_linked</text>
 <path class="verify" d="M1300,2888 H610" marker-end="url(#openv)"/>
 <rect class="insp" x="1300" y="2992" width="320" height="60" rx="3"/>
 <text class="ster" x="1308" y="3007">«inspection»</text>
@@ -180,8 +180,8 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <path class="verify" d="M1300,3022 H920" marker-end="url(#openv)"/>
 <rect class="tc" x="1300" y="3126" width="320" height="60" rx="3"/>
 <text class="ster" x="1308" y="3141">«testCase»</text>
-<text class="tctext" x="1308" y="3158">layout/test_calibration_page.py::test_not_run_</text>
-<text class="tctext" x="1308" y="3172">message_without_a_report</text>
+<text class="tctext" x="1308" y="3158">layout/test_next_method_pages.py::test_calibra</text>
+<text class="tctext" x="1308" y="3172">tion_not_run</text>
 <path class="verify" d="M1300,3156 H920" marker-end="url(#openv)"/>
 <rect class="tc" x="1300" y="3260" width="320" height="60" rx="3"/>
 <text class="ster" x="1308" y="3275">«testCase»</text>
@@ -394,8 +394,8 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text x="480.0" y="2858" text-anchor="middle"><tspan class="rid">7.9</tspan><tspan class="rname" dx="6">Calibration page</tspan></text>
 <text class="rtext" x="358" y="2880">The site SHALL have a calibration page titled</text>
 <text class="rtext" x="358" y="2894">&quot;How Good Are These Forecasts?&quot;, linked from</text>
-<text class="rtext" x="358" y="2908">every league page.</text>
-<text class="spec" x="358" y="2941">odds-calibration</text>
+<text class="rtext" x="358" y="2908">the Season page and Home.</text>
+<text class="spec" x="358" y="2941">odds-calibration · proposed</text>
 <rect class="req" x="660" y="2964" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="2964.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="2977" text-anchor="middle">«requirement»</text>
@@ -412,16 +412,15 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="668" y="3148">Without a published report, the calibration</text>
 <text class="rtext" x="668" y="3162">page SHALL say that calibration has not been</text>
 <text class="rtext" x="668" y="3176">run.</text>
-<text class="spec" x="668" y="3209">odds-calibration</text>
+<text class="spec" x="668" y="3209">odds-calibration · proposed</text>
 <rect class="req" x="660" y="3232" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="3232.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="3245" text-anchor="middle">«requirement»</text>
 <text x="790.0" y="3260" text-anchor="middle"><tspan class="rid">7.9.3</tspan><tspan class="rname" dx="6">Calibration page on the redes…</tspan></text>
-<text class="rtext" x="668" y="3282">The page /next/calibration.html, titled &quot;How</text>
-<text class="rtext" x="668" y="3296">Good Are These Forecasts?&quot;, SHALL show the</text>
-<text class="rtext" x="668" y="3310">figures of 7.9.1 inside the redesign&#x27;s page</text>
-<text class="rtext" x="668" y="3324">shell.</text>
-<text class="spec" x="668" y="3343">odds-calibration</text>
+<text class="rtext" x="668" y="3282">The page /calibration.html, titled &quot;How Good</text>
+<text class="rtext" x="668" y="3296">Are These Forecasts?&quot;, SHALL show the figures</text>
+<text class="rtext" x="668" y="3310">of 7.9.1 inside the redesign&#x27;s page shell.</text>
+<text class="spec" x="668" y="3343">odds-calibration · proposed</text>
 <rect class="req" x="970" y="3366" width="260" height="118" rx="3"/>
 <rect class="hdr" x="970.7" y="3366.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="1100.0" y="3379" text-anchor="middle">«requirement»</text>
@@ -593,12 +592,11 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="3760" y="4354" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="3760.7" y="4354.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="3890.0" y="4367" text-anchor="middle">«requirement»</text>
-<text x="3890.0" y="4382" text-anchor="middle"><tspan class="rid">9.9</tspan><tspan class="rname" dx="6">Redesigned site beside the cu…</tspan></text>
-<text class="rtext" x="3768" y="4404">The redesigned site SHALL be served under</text>
-<text class="rtext" x="3768" y="4418">/next/, from the same deploy as the current</text>
-<text class="rtext" x="3768" y="4432">site, with every page of the current site</text>
-<text class="rtext" x="3768" y="4446">served unchanged at its own address.</text>
-<text class="spec" x="3768" y="4465">next-site</text>
+<text x="3890.0" y="4382" text-anchor="middle"><tspan class="rid">9.9</tspan><tspan class="rname" dx="6">Redesigned site at the root</tspan></text>
+<text class="rtext" x="3768" y="4404">The redesigned site SHALL be served at the</text>
+<text class="rtext" x="3768" y="4418">site root, each page at its own address, from</text>
+<text class="rtext" x="3768" y="4432">one deploy of site/.</text>
+<text class="spec" x="3768" y="4465">next-site · proposed</text>
 <path class="trace" d="M810.0,3350 V3358 H3890.0 V4354" marker-end="url(#openg)"/>
 <rect class="ext" x="4070" y="4354" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="4070.7" y="4354.7" width="258.6" height="34" rx="2.5"/>
@@ -615,10 +613,10 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="exthdr" x="4380.7" y="4354.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="4510.0" y="4367" text-anchor="middle">«requirement»</text>
 <text x="4510.0" y="4382" text-anchor="middle"><tspan class="rid">9.2</tspan><tspan class="rname" dx="6">Fits a phone</tspan></text>
-<text class="rtext" x="4388" y="4404">Every league page SHALL fit each tested phone</text>
-<text class="rtext" x="4388" y="4418">width, down to 360 px, without the page</text>
-<text class="rtext" x="4388" y="4432">scrolling sideways.</text>
-<text class="spec" x="4388" y="4465">league-odds-site</text>
+<text class="rtext" x="4388" y="4404">Every page SHALL fit each tested phone width,</text>
+<text class="rtext" x="4388" y="4418">down to 360 px, without the page scrolling</text>
+<text class="rtext" x="4388" y="4432">sideways.</text>
+<text class="spec" x="4388" y="4465">next-site · proposed</text>
 <path class="trace" d="M1120.0,3886 V3894 H4510.0 V4354" marker-end="url(#openg)"/>
 <rect class="ext" x="4690" y="4354" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="4690.7" y="4354.7" width="258.6" height="34" rx="2.5"/>
@@ -648,7 +646,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="5318" y="4404">The calibration page SHALL state whether the</text>
 <text class="rtext" x="5318" y="4418">replacement floor and roster drift were on for</text>
 <text class="rtext" x="5318" y="4432">the shown report, and the N used.</text>
-<text class="spec" x="5318" y="4465">odds-calibration</text>
+<text class="spec" x="5318" y="4465">odds-calibration · proposed</text>
 <path class="trace" d="M5440.0,4354 V2157 H460.0 V2144" marker-end="url(#openg)"/>
 <rect class="ext" x="5620" y="4354" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="5620.7" y="4354.7" width="258.6" height="34" rx="2.5"/>

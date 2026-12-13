@@ -13,7 +13,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { TREE, treeOf, treeLayout } from "../../site/next/tree-layout.js";
+import { TREE, treeOf, treeLayout } from "../../site/tree-layout.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DATA = process.env.TREE_DATA_DIR || join(ROOT, "site", "data");

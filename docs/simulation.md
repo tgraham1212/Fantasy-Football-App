@@ -7,8 +7,7 @@ formulas are in `Calculations.txt`. "Calc N" in the diagram and below means sect
 
 - **Code:** `src/ffapp/simulate.py` (the runs), `src/ffapp/odds.py` (season Forecasts),
   `src/ffapp/forecast.py` and `src/ffapp/games.py` (game Forecasts), `src/ffapp/live.py` (games in
-  progress); the calibration report is drawn by `site/calibration.js` and, on the redesign, by
-  `site/next/calibration.html` with `site/next/calibration.js`.
+  progress); the calibration report is drawn by `site/calibration.html` with `site/calibration.js`.
 - **Runs:** each cold run simulates after it syncs (`python -m ffapp refresh`), and each hot run simulates
   the current week (`python -m ffapp hot`). See `docs/refresh-modes.md` for when each one runs.
 - **Tests:** `tests/test_simulate.py`, `tests/test_odds.py`, `tests/test_live.py`, and the calibration
@@ -83,7 +82,7 @@ Each simulating run does these steps in order.
    plus the Projection for the time left, with the spread shrinking as the game runs out. A defence
    starts with the league's points for 0 points allowed already on the board, so that credit, read from
    the league's scoring settings for the opponent's score so far, comes out of its Projection for the
-   time left. The Week page at `/next/` shows that same sum for a starter who is playing as his live
+   time left. The Week page shows that same sum for a starter who is playing as his live
    Projection (`live_projected`, `src/ffapp/games_export.py`): points so far plus the Projection for the
    time left, without the pool's mean miss the Forecast adds. The Forecast
    fills the slots still to play with the model's best pick. The game card's Actual view is simulated
@@ -125,18 +124,16 @@ Nothing is re-run; a side with fewer than 200 runs is left empty.
 
 | Page | What it shows from the simulation | Reads |
 |---|---|---|
-| Forecasts | The probability of each outcome per team, the projected record and the weekly history chart | `site/data/<league>.json` |
-| Games | Each game's win probability, projected scores and score spread; Model and Actual lineups; lineup choices; WPA tags; live updates from the bundle | `site/data/<league>/games/` |
-| Managers | Team News stories when a team's playoff probability moves sharply between weeks | `site/data/<league>/managers.json` |
-| Calibration | How often results landed inside the Forecast ranges, by season, game and score | `site/data/calibration.json` |
-| How Good Are These Forecasts? at `/next/` (linked under Season's standings and Home's movement chart) | The same report: the season outcome chart with an outcome switch, the score noise chart, coverage, head-to-head games, lineup gap and caveats, each chart with a legend, its value on hover and focus, and a table view; how the Forecasts are made, with each league's live replacement levels and roster drift | `site/data/calibration.json`, `site/data/<league>.json` |
-| League (Strength of Schedule) | Upcoming weeks' projected scores and every pair's win share, behind the Weekly Ranks and Schedule Swap tables | `site/data/<league>/schedule.json` |
-| Home at `/next/` | The Playoff Forecast movement chart, and before kickoff each Manager's Playoff Forecast with a win and with a loss (`stakes`) | `site/data/<league>.json` |
+| Season (`season.html`) | The standings' Forecasts: each team's share of the playoffs, a bye, the semis, the final and the title | `site/data/<league>.json` |
+| Week (`week.html`) | Each game's win probability, projected scores and score ranges; lineups; lineup choices; win probability added; live updates from the bundle | `site/data/<league>/games/` |
+| How Good Are These Forecasts? (`calibration.html`, linked under Season's standings and Home's movement chart) | How often results landed inside the Forecast ranges, by season, game and score: the season outcome chart with an outcome switch, the score noise chart, coverage, head-to-head games, lineup gap and caveats, each chart with a legend, its value on hover and focus, and a table view; how the Forecasts are made, with each league's live replacement levels and roster drift | `site/data/calibration.json`, `site/data/<league>.json` |
+| Strength of Schedule (`schedule.html`) | Upcoming weeks' projected scores and every pair's win share, behind the Weekly Ranks and Schedule Swap tables | `site/data/<league>/schedule.json` |
+| Home | The Playoff Forecast movement chart, and before kickoff each Manager's Playoff Forecast with a win and with a loss (`stakes`) | `site/data/<league>.json` |
 
 During a week, open pages read the live bundle from the relay every 30 to 60 seconds and swap in the
-newer copy of the Forecasts and Games files (`site/updates.js`). The redesign at `/next/` reads the same
-data and bundle through the same scripts, one folder up (`setDataBase("../")` in `site/data.js`;
-[next-site.md](next-site.md)).
+newer copy of the Forecasts and Games files (`site/updates.js`; [next-site.md](next-site.md)). The
+Forecasts, Games, Managers and Calibration pages of the classic site were retired with the cutover
+(2026-12-13); their code is kept in `archive/classic-site/`.
 
 ## Keeping This Document Current
 

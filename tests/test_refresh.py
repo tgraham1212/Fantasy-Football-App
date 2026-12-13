@@ -100,7 +100,7 @@ def test_refresh_steps_in_order():
     from ffapp.cli import REFRESH_STEPS
 
     assert [name for name, _ in REFRESH_STEPS] == [
-        "sync", "projections", "stats", "schedule", "snapshot", "trending", "injury-reports", "ratings", "replacement", "preseason", "war", "simulate", "slates", "games", "export",
+        "sync", "projections", "stats", "schedule", "snapshot", "injury-reports", "ratings", "replacement", "preseason", "war", "simulate", "slates", "games", "export",
     ]
 
 
@@ -251,14 +251,4 @@ def test_live_mode_skips_the_simulation(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "== simulate (skipped in live mode)" in out and "== slates (skipped in live mode)" in out
     assert live.read_text(encoding="utf-8") == before, "the live forecast is the hot runs' job"
-    assert (tmp_path / "site-data" / "index.json").exists()
-
-
-def test_refresh_continues_past_a_trending_failure_with_a_warning(tmp_path, capsys):
-    cfg = write_config(tmp_path)
-    overrides = {**projections_for_2026(), **stats_for_2026(), "players/nfl/trending/add.json": 503}
-    assert run(tmp_path, cfg, "refresh", overrides=overrides) == 0
-    out = capsys.readouterr().out
-    # a plain warning line locally, a GitHub annotation under Actions
-    assert "Refresh skipped a step: trending failed" in out or "Refresh skipped a step::trending failed" in out
     assert (tmp_path / "site-data" / "index.json").exists()

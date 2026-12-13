@@ -9,7 +9,7 @@ LAYOUT = Path(__file__).resolve().parent / "layout"
 
 
 def test_a_page_file_asks_for_its_page():
-    groups, files, _ = layout_run.plan(["site/next/managers.css", "site/next/managers-trades.js", "docs/trades.md", "tests/test_trades.py"])
+    groups, files, _ = layout_run.plan(["site/managers.css", "site/managers-trades.js", "docs/trades.md", "tests/test_trades.py"])
     assert groups == {"managers"} and files == set()
     targets, keep = layout_run.selection(groups, files)
     assert "tests/layout/test_next_manager_trades.py" in targets and "tests/layout/test_layout.py" in targets
@@ -17,9 +17,9 @@ def test_a_page_file_asks_for_its_page():
 
 
 def test_a_shared_or_unknown_file_asks_for_everything():
-    for path in ("site/next/shell.css", "site/next/names.js", "site/styles.css", "site/next/brand-new.js", "src/ffapp/trades.py",
+    for path in ("site/shell.css", "site/names.js", "site/tokens.css", "site/brand-new.js", "src/ffapp/trades.py",
                  "tests/layout/controls.py", "tests/layout/textfit.py", "tests/layout/conftest.py"):
-        groups, _, reasons = layout_run.plan(["site/next/managers.css", path])
+        groups, _, reasons = layout_run.plan(["site/managers.css", path])
         assert groups == layout_run.ALL and reasons, path
 
 

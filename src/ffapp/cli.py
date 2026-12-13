@@ -42,7 +42,6 @@ def build_parser() -> argparse.ArgumentParser:
     sched = sub.add_parser("schedule", help="Store the NFL schedule (kickoffs, game states) for the current and next week into data/nfl")
     sched.add_argument("--all", action="store_true", help="Store every week of the current season")
     sub.add_parser("snapshot", help="Capture ESPN start-percentage snapshots and the player crosswalk into data/espn")
-    sub.add_parser("trending", help="Save Sleeper's trending adds (last 24 hours) into data/trending")
     sub.add_parser("injury-reports", help="Save nflverse's weekly IR, PUP and Out statuses into data/injury-reports")
     sub.add_parser("preseason", help="Make each season's preseason Forecast once its draft is complete (data/preseason)")
     sub.add_parser("history-fetch", help="By hand, once: 2013-2021 Sleeper stats (slimmed) and ESPN season snapshots into data/history for pick values")
@@ -68,7 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
     cal.add_argument("--no-replacement-floor", action="store_true", help="Replay without the replacement-level lineup floor (evaluation only)")
     cal.add_argument("--no-roster-drift", action="store_true", help="Replay without roster drift (evaluation only)")
     sub.add_parser("export", help="Write site/data/*.json for the website")
-    refresh = sub.add_parser("refresh", help="The cold run: sync, projections, stats, schedule, snapshot, trending, ratings, replacement, war, simulate, slates, games and export in order")
+    refresh = sub.add_parser("refresh", help="The cold run: sync, projections, stats, schedule, snapshot, ratings, replacement, war, simulate, slates, games and export in order")
     refresh.add_argument("--mode", choices=REFRESH_MODES, default="full",
                          help="live skips the simulation (the hot runs own the live forecast); every other mode runs every step")
     refresh.set_defaults(full=False, backfill=False, backfill_season=False, runs=10_000, seed=None)
@@ -79,7 +78,7 @@ def build_parser() -> argparse.ArgumentParser:
     hot.add_argument("--runs", type=int, default=10_000, help="Simulation runs (default 10000)")
     site_hash = sub.add_parser("site-hash", help="Print a hash of the site folder that ignores refresh times (deploy only when it changes)")
     site_hash.add_argument("--site", type=Path, default=Path("site"), help="site directory (default site/)")
-    sub.add_parser("hold-tallies", help="After git add: unstage trending and ESPN tallies already committed today (UTC), so git keeps one a day")
+    sub.add_parser("hold-tallies", help="After git add: unstage ESPN tallies already committed today (UTC), so git keeps one a day")
     stamp = sub.add_parser("stamp-site", help="Before a deploy: stamp script and stylesheet URLs with the site code fingerprint and write version.json")
     stamp.add_argument("--site", type=Path, default=Path("site"), help="site directory (default site/)")
     copy = sub.add_parser("site-copy", help="Regenerate site-copy.txt from the site code; --check reports drift and pending edits; --apply writes confirmed edits into the code")
@@ -230,22 +229,6 @@ def cmd_snapshot(ctx: Context) -> int:
             for u in unmatched:
                 print(f"unmatched {label}: {u.name} ({u.position}) started {u.started}%")
     return 0 if report.ok else 1
-
-
-def cmd_trending(ctx: Context) -> int:
-    """Save Sleeper's trending adds for the Managers page's news (an optional refresh step)."""
-    from datetime import datetime, timezone
-
-    from ffapp.injuries import save_trending
-    from ffapp.sleeper import SleeperError
-
-    try:
-        path = save_trending(ctx.store, ctx.client, ctx.client.state(), datetime.now(timezone.utc))
-    except SleeperError as exc:
-        print(f"FAILED   trending: {exc}", file=sys.stderr)
-        return 1
-    print(f"wrote    {path}")
-    return 0
 
 
 def cmd_injury_reports(ctx: Context) -> int:
@@ -610,7 +593,6 @@ REFRESH_STEPS = (
     ("stats", cmd_stats),
     ("schedule", cmd_schedule),
     ("snapshot", cmd_snapshot),
-    ("trending", cmd_trending),
     ("injury-reports", cmd_injury_reports),
     ("ratings", cmd_ratings),
     ("replacement", cmd_replacement),
@@ -621,7 +603,7 @@ REFRESH_STEPS = (
     ("games", cmd_games),
     ("export", cmd_export),
 )
-OPTIONAL_STEPS = frozenset({"schedule", "snapshot", "trending", "injury-reports", "preseason"})
+OPTIONAL_STEPS = frozenset({"schedule", "snapshot", "injury-reports", "preseason"})
 LIVE_SKIPS = frozenset({"simulate", "slates"})
 # Offline: no step here may call Sleeper or ESPN.
 BUILD_STEPS = (
@@ -639,7 +621,6 @@ HANDLERS = {
     "stats": cmd_stats,
     "schedule": cmd_schedule,
     "snapshot": cmd_snapshot,
-    "trending": cmd_trending,
     "injury-reports": cmd_injury_reports,
     "preseason": cmd_preseason,
     "ratings": cmd_ratings,

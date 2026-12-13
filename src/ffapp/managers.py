@@ -589,11 +589,25 @@ def player_names(store: Store, league_key: str) -> dict[str, str]:
     return out
 
 
+def stat_names(store: Store, season: str) -> tuple[dict[str, str], dict[str, str]]:
+    """(player_id -> full name, player_id -> position) from one season's projection and stat records."""
+    names: dict[str, str] = {}
+    positions: dict[str, str] = {}
+    for reader, weeks in ((store.read_projections, store.projection_weeks(season)), (store.read_stats, store.stats_weeks(season))):
+        for week in weeks:
+            for pid, rec in reader(season, week).items():
+                full = f"{rec.get('first_name') or ''} {rec.get('last_name') or ''}".strip()
+                if full:
+                    names[str(pid)] = full
+                if rec.get("position"):
+                    positions[str(pid)] = rec["position"]
+    return names, positions
+
+
 def move_player_info(store: Store, league_key: str) -> tuple[dict[str, str], dict[str, str]]:
     """(player_id -> name, player_id -> position) for every player in the league's transactions:
     the WAR files first (newest season wins), then the season's stat and projection records for
     players who never had a game, then the ESPN crosswalk (Sleeper names)."""
-    from ffapp.news import stat_names
     from ffapp.war import read_war, war_seasons
 
     names: dict[str, str] = {}
@@ -715,7 +729,6 @@ def managers_export(store: Store, config, league_key: str, league_payload: dict,
                     positions_payload: dict | None) -> dict:
     """Every block the Managers page shows, for every current and retired manager of one league."""
     from ffapp.moves import league_moves
-    from ffapp.news import league_context, manager_stories
     from ffapp.ratings import read_ratings
 
     managers = managers_for_league(store, league_key)
@@ -736,8 +749,6 @@ def managers_export(store: Store, config, league_key: str, league_payload: dict,
     wins_by_user = {uid: windows(timeline, held.get(uid, {}), war, carry) for uid in managers}
     move_names, move_positions = move_player_info(store, league_key)
     lm = league_moves(store, league_key, owners_by_season, timeline, wins_by_user, war, move_names, move_positions)
-    news_ctx = league_context(store, league_key, managers, games, rivals)
-    news_ctx["moves"] = lm
     places = {s: final_places(d) for s, d in seasons_data.items()}
     pos_files = (positions_payload or {}).get("files", {})
     current = league_payload["season"]
@@ -814,7 +825,6 @@ def managers_export(store: Store, config, league_key: str, league_payload: dict,
             "moves": lm.moves.get(uid, {}),
             # redraft rosters start over each year, so the one that got away is this season's; dynasty keeps the whole history
             "players": players_block(wins, pnames, got_away_season=None if carry else season),
-            "news": manager_stories(store, league_key, m, news_ctx),
         })
     return {"league_key": league_key, "season": current, "toilet_bowl": not carry, "managers": out}
 

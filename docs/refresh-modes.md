@@ -15,8 +15,11 @@ than a Worker has.
 - **Mode and timing:** `relay/worker.js` (`mode()`, and `tick()`, which the cron trigger runs each minute).
 - **Runs:** `.github/workflows/hot.yml` (`python -m ffapp hot`) and `.github/workflows/refresh.yml`
   (`python -m ffapp refresh`).
-- **Page side:** `site/updates.js` (reads the live bundle) and `site/refresh.js` (the Refresh Data button). The redesign at `/next/` uses the same `site/updates.js`, reading `data/` and `version.json` one folder up through `dataBase()` in `site/data.js` ([next-site.md](next-site.md)).
-- **Tests:** `relay/worker.test.mjs` (every mode and transition, the button), `tests/test_hot.py` (the
+- **Page side:** `site/updates.js` checks `version.json`, `data/index.json` and the relay's live bundle
+  and lays a newer bundle over the deployed files ([next-site.md](next-site.md)). The Refresh Data button
+  was retired with the cutover (2026-12-13; its code is kept in `archive/classic-site/`). The relay still
+  answers `POST /refresh` and `GET /status`, but no page calls them.
+- **Tests:** `relay/worker.test.mjs` (every mode and transition, `/refresh`), `tests/test_hot.py` (the
   bundle), `tests/test_storage_tiers.py` (what is committed and what is rebuilt).
 
 ## Diagram
@@ -32,11 +35,11 @@ Redraw it after changing a mode, a trigger or a run's steps with
 
 ## Modes
 
-| Mode | Code | True when | Hot runs | Cold runs | Refresh Data button | Page reads |
+| Mode | Code | True when | Hot runs | Cold runs | Relay's `POST /refresh` | Page reads |
 |---|---|---|---|---|---|---|
 | Off-season | `offseason` | Both leagues' seasons are over, until the NFL season's week 1 begins | Off | Daily at 11:00 UTC | Starts a cold run | Static files only |
 | Quiet | `quiet` | In season; no NFL game in progress | Every 15 min | Every 15 min | Starts a hot run and a cold run | The newer of the live bundle and the static files, checked every 60 s |
-| Live | `live` | An NFL game has kicked off and is not final | Back to back: the clock starts one each minute when none is running, so about every 1 to 1.5 min | Every 15 min, without the simulation, plus one when a slate goes final | Held: "Live updates on" | The live bundle, checked every 30 s |
+| Live | `live` | An NFL game has kicked off and is not final | Back to back: the clock starts one each minute when none is running, so about every 1 to 1.5 min | Every 15 min, without the simulation, plus one when a slate goes final | Refused (409): live updates are already on | The live bundle, checked every 30 s |
 
 In every mode a cold run commits only when a record changed and deploys the site only when the commit or
 the rebuilt site changed. Most cold runs in Live and Quiet end without either.
@@ -92,7 +95,7 @@ the site in Live.
    content hash (`content_hash` in `src/ffapp/hot.py`) matches the stored bundle. The hash leaves out times
    but includes the run's 5-minute slot, so an unchanged bundle is still stored once every 5 minutes. That
    keeps the scoreboard's read time fresh through quiet stretches, such as halftime of a lone game, and
-   the redesign's Live mark (Live while an NFL game is in progress and the scoreboard is 10 minutes old or
+   the site's Live mark (Live while an NFL game is in progress and the scoreboard is 10 minutes old or
    less, [next-site.md](next-site.md)) stays on while the hot runs keep going.
 
 A hot run writes nothing to git and deploys nothing. A failed hot run leaves the previous bundle in place.
@@ -100,7 +103,8 @@ The page keeps showing it until a newer bundle or newer static files arrive.
 
 ## One Cold Run
 
-1. **Trigger:** every 15 minutes in Quiet and Live, the button, a slate going final, or the daily run.
+1. **Trigger:** every 15 minutes in Quiet and Live, a slate going final, the daily run, or a call to the
+   relay's `POST /refresh`.
 2. **Full sync:** rosters, transactions, stats, projections, the NFL schedule, injury statuses and the
    start-percentage snapshot.
 3. **Records:** this week's game log entries; in Live, the forecast of each slate that went final; the
@@ -142,8 +146,10 @@ never hold up a cold run.
   cold run's `preseason` step after the draft is complete, with every Player value it used, and never
   rewritten.
 - Stats for played weeks (`data/stats/`), injury statuses (`data/injuries/`), player details
-  (`data/players/`), trending (`data/trending/`), ESPN snapshots and the crosswalk (`data/espn/`).
-  Trending and the ESPN snapshots are running tallies: every cold run fetches them and the site shows
+  (`data/players/`), ESPN snapshots and the crosswalk (`data/espn/`). Sleeper's trending adds and drops
+  (`data/trending/`) are kept from before the cutover (2026-12-13), when Team News and the trending
+  fetch were removed; no run writes them now.
+  The ESPN snapshots are running tallies: every cold run fetches them and the site shows
   the latest, but git keeps one copy a day, from the first cold run after midnight UTC
   (`ffapp hold-tallies`). A projection or stat that differs only in Sleeper's `last_modified` time is
   not a change.
@@ -203,7 +209,7 @@ builds it, after fetching new data.
 
 | Limit | Allowance | Use at most |
 |---|---|---|
-| Cloudflare KV writes (free plan) | 1,000 a day | About 500 on a full Sunday: about 450 hot runs in Live, about 50 in Quiet, plus button presses. The 5-minute heartbeat adds at most 12 an hour, and only when nothing changed |
+| Cloudflare KV writes (free plan) | 1,000 a day | About 500 on a full Sunday: about 450 hot runs in Live, about 50 in Quiet, plus calls to `/refresh`. The 5-minute heartbeat adds at most 12 an hour, and only when nothing changed |
 | Cloudflare Worker requests and KV reads (free plan) | 100,000 a day each | The clock (1,440 a day) plus page checks; a page that already has the latest bundle gets an empty answer |
 | GitHub API (the Worker's token) | 5,000 an hour | About 60 an hour: one "is a run going?" check a minute when a run is due |
 | GitHub Pages deploys | About 10 an hour (soft) | Cold runs deploy only on change: a few an hour at most |

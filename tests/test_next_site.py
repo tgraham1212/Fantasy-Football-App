@@ -1,4 +1,4 @@
-"""The redesign at /next/ (next-site 9.9, docs/next-site.md): checks that need no browser.
+"""The site (next-site 9.9, docs/next-site.md): checks that need no browser.
 
 Browser checks are in tests/layout/test_next_shell.py."""
 
@@ -16,13 +16,12 @@ from ffapp.export import playoff_weeks
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-NEXT = SITE / "next"
 TABS = ("index.html", "week.html", "season.html", "managers.html", "players.html", "history.html")
 OKLCH = re.compile(r"--([a-z0-9-]+):\s*oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)")
 
 
 def next_tokens() -> dict[str, tuple[float, float, float]]:
-    css = (NEXT / "tokens.css").read_text(encoding="utf-8")
+    css = (SITE / "tokens.css").read_text(encoding="utf-8")
     return {name: (float(L), float(C), float(h)) for name, L, C, h in OKLCH.findall(css)}
 
 
@@ -50,7 +49,7 @@ def test_manager_colours_fixed_and_clear_of_blue_and_red():
     blue (250) and red (25)."""
     tokens = next_tokens()
     for slot in COLOUR_SLOTS:
-        assert f"mgr-{slot}" in tokens, f"next/tokens.css has no --mgr-{slot}"
+        assert f"mgr-{slot}" in tokens, f"tokens.css has no --mgr-{slot}"
         h = tokens[f"mgr-{slot}"][2]
         assert hue_gap(h, 250) >= 20 and hue_gap(h, 25) >= 20, f"--mgr-{slot} hue {h} is too close to blue or red"
     config = load_config(ROOT / "config" / "leagues.yaml")
@@ -66,30 +65,36 @@ def test_manager_colours_fixed_and_clear_of_blue_and_red():
         assert all(t["colour"] == colours[str(t["user_id"])] for t in teams)                  # the same slot in every league: one directory
 
 
-# -- 9.9 and 9.9.1: beside the current site, kept out of search --------------------------------------
-
-CURRENT_PAGES = ("index.html", "calibration.html", "pick-values.html")
+# -- 9.9, 9.9.16.1 and 9.9.17: at the root, the classic files archived, open to search ----------------
 
 
-def test_next_pages_deploy_beside_current():
-    """9.9: the six tab pages sit in site/next/ (deployed with the rest of site/), each loading the
-    shared shell, while the current site's pages stay at the site root."""
+def test_pages_deploy_at_the_root():
+    """9.9: the six tab pages sit at the site root, each loading the shared shell, with no /next/ folder, and the
+    deploy uploads the whole site/ folder."""
+    assert not (SITE / "next").exists(), "site/next/ is gone after the cutover"
     for page in TABS:
-        html = (NEXT / page).read_text(encoding="utf-8")
+        html = (SITE / page).read_text(encoding="utf-8")
         for ref in ("tokens.css?v=__BUILD__", "shell.css?v=__BUILD__", "shell.js?v=__BUILD__"):
-            assert ref in html, f"next/{page} does not load {ref}"
-    for page in CURRENT_PAGES:
-        assert (SITE / page).exists(), f"the current site's {page} moved"
-    # one upload: both workflows deploy the whole site/ folder, so next/ goes with it
+            assert ref in html, f"{page} does not load {ref}"
     for wf in ("refresh.yml", "site.yml"):
         text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
         assert re.search(r"upload-pages-artifact@v\d+[\s\S]*?path:\s*site\s*$", text, re.M), f"{wf} no longer uploads site/"
 
 
-def test_next_pages_noindex_and_unlinked():
-    """9.9.1: every /next/ page asks not to be indexed, and no current-site page or script links to it."""
-    for page in sorted(NEXT.glob("*.html")):
-        assert re.search(r'<meta name="robots" content="noindex">', page.read_text(encoding="utf-8")), f"next/{page.name} lacks noindex"
-    for path in [*SITE.glob("*.html"), *SITE.glob("*.js")]:
-        # an address to /next/ in an attribute or a string (comments may mention it)
-        assert not re.search(r"""["'`][^"'`\s]*\bnext/""", path.read_text(encoding="utf-8")), f"{path.name} links to /next/"
+def test_pages_open_to_search():
+    """9.9.17: no page carries a noindex robots tag."""
+    for page in sorted(SITE.glob("*.html")):
+        assert "noindex" not in page.read_text(encoding="utf-8"), f"{page.name} carries noindex"
+
+
+def test_classic_archive_outside_the_deploy():
+    """9.9.16.1: the classic site's files are kept in archive/classic-site/ with a README, and nothing in the
+    deploy refers into the archive or to a classic file."""
+    archive = ROOT / "archive" / "classic-site"
+    assert (archive / "README.md").exists() and (archive / "app.js").exists() and (archive / "styles.css").exists()
+    for name in ("app.js", "styles.css", "refresh.js", "vendor/chart.umd.js"):
+        assert not (SITE / name).exists(), f"site/{name} is a classic file"
+    for path in [*SITE.glob("*.html"), *SITE.glob("*.js"), *SITE.glob("*.css")]:
+        text = path.read_text(encoding="utf-8")
+        assert "archive/" not in text, f"{path.name} refers into the archive"
+        assert not re.search(r"""["'`(]\.\./""", text), f"{path.name} refers above the site root"

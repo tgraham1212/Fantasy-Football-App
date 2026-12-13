@@ -135,7 +135,7 @@ def week_label(week: int, rules: BracketRules) -> str:
 def scoreboard(store: Store, season: str, week: int) -> dict | None:
     """The NFL scoreboard the current week was built with (next-site 9.9.9.2): each game's teams,
     kickoff and state, and when it was read (None for a record copy without the fetch time).
-    The redesign's Live rule reads it (``liveState`` in site/next/timeline.js)."""
+    The site's Live rule reads it (``liveState`` in site/timeline.js)."""
     nfl = store.read_nfl_week(season, week)
     if not nfl:
         return None

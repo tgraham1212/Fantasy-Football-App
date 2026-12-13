@@ -25,42 +25,16 @@ from pathlib import Path
 
 COPY_FILE = "site-copy.txt"
 LOCK_FILE = "site-copy.lock.json"
-HTML_FILES = ("index.html", "calibration.html", "pick-values.html")
 SECTIONS = {  # ID prefix -> section heading, in file order
-    "HDR": "Header and footer (every page)",
-    "PRED": "Predictions tab",
-    "GAME": "Games tab",
-    "POS": "Positions tab",
-    "WAR": "Player WAR tab",
-    "LG": "League tab",
-    "CAL": "Calibration page",
-    "PV": "Pick values page",
     "MSG": "Messages",
-    "NX": "Redesign (/next/, docs/next-site.md)",
+    "NX": "Pages (docs/next-site.md)",
 }
-NEXT_DIR = "next"  # the redesigned site, scanned too; files starting with "_" are test pages
 BLOCK_TAGS = ("p", "li", "h1", "h2", "h3", "title")
 MARKER = re.compile(r"/\*copy:([A-Z]+-\d+)\*/")
 ID_RE = re.compile(r"^\[([A-Z]+-\d+)\] (.*)$")
 MIN_WORDS = 4
 # Sentence-like script strings that are not site copy: developer and error text, ARIA-only labels.
-EXEMPT = (
-    ("app.js", "Could not load the odds data"),  # developer error text
-    ("calibration.js", "Could not load the calibration data"),
-    ("pick-values.js", "Could not load the pick values"),
-    ("pick-values.js", "Through 3 seasons</th>"),  # table column labels
-    ("pick-values.js", "Seasons since the draft"),  # chart axis titles
-    ("pick-values.js", "WAR in the season"),
-    ("pick-values.js", "Season since the draft"),
-    ("positions.js", "points per game${extra"),  # screen-reader label built from the entries
-    ("positions.js", "fill: color-mix("),  # inline CSS
-    ("games.js", "background: color-mix("),
-    ("war.js", "also held by"),  # screen-reader only
-    ("war.js", "Pts allowed / game"),  # table column label (labels are not site copy)
-    ("calibration.js", "points left on the bench"),  # table column labels
-    ("calibration.js", "Season value (actual, shrunk)"),  # table row labels around CAL-26
-    ("war.js", "Kittle: score, win chance"),  # worked-example table labels around WAR-19..21
-)
+EXEMPT: tuple[tuple[str, str], ...] = ()
 
 HEADER = """SITE COPY FOR EDITING
 =====================
@@ -338,17 +312,18 @@ def unmarked_script_strings(site: Path, rel: str) -> list[tuple[int, str]]:
     return out
 
 
-def _next_files(site: Path, pattern: str) -> list[str]:
-    return sorted(f"{NEXT_DIR}/{p.name}" for p in (site / NEXT_DIR).glob(pattern) if not p.name.startswith("_"))
+def _site_files(site: Path, pattern: str) -> list[str]:
+    """The site's own files at its root; names starting with "_" are developer test pages."""
+    return sorted(p.name for p in site.glob(pattern) if not p.name.startswith("_"))
 
 
 def html_files(site: Path) -> list[str]:
-    """The pages scanned for copy: the current site's pages and the redesign's under next/."""
-    return [*HTML_FILES, *_next_files(site, "*.html")]
+    """The pages scanned for copy."""
+    return _site_files(site, "*.html")
 
 
 def script_files(site: Path) -> list[str]:
-    return sorted(p.name for p in site.glob("*.js")) + _next_files(site, "*.js")
+    return _site_files(site, "*.js")
 
 
 def code_entries(site: Path) -> dict[str, CodeEntry]:

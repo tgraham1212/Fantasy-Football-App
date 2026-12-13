@@ -12,9 +12,9 @@
 .lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
 </style>
 <rect width="1544" height="681.0" fill="#ffffff"/>
-<title id="nx-t">How the redesign at /next/ is put together: its sources, where the data is stored, the build steps in order, the pages it produces and where they show</title>
+<title id="nx-t">How the site is put together: its sources, where the data is stored, the build steps in order, the pages it produces and where they show</title>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
-<text x="24" y="34" class="gl" text-anchor="start">HOW THE REDESIGN AT /NEXT/ IS PUT TOGETHER</text>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE SITE IS PUT TOGETHER</text>
 <rect x="24" y="64" width="250" height="489.0" rx="10" class="grp g1"/>
 <text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
 <text x="38" y="106" class="gs" text-anchor="start">Configuration and the existing runs</text>
@@ -28,11 +28,11 @@
 <text x="48" y="248.0" class="sd" text-anchor="start">regular-season weeks</text>
 <rect x="36" y="268.0" width="226" height="61.0" rx="8" class="st"/>
 <text x="48" y="288.0" class="stt" text-anchor="start">Hot and Cold Runs</text>
-<text x="48" y="305.5" class="sd" text-anchor="start">The same Forecasts, games and</text>
-<text x="48" y="321.0" class="sd" text-anchor="start">Manager files the current site uses</text>
+<text x="48" y="305.5" class="sd" text-anchor="start">The Forecasts, games and</text>
+<text x="48" y="321.0" class="sd" text-anchor="start">Manager files</text>
 <rect x="308" y="64" width="260" height="489.0" rx="10" class="grp g2"/>
 <text x="322" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
-<text x="322" y="106" class="gs" text-anchor="start">One copy of the data for both sites</text>
+<text x="322" y="106" class="gs" text-anchor="start">One copy of the data</text>
 <rect x="320" y="122" width="236" height="76.5" rx="8" class="st"/>
 <text x="332" y="142" class="stt" text-anchor="start">League Configuration</text>
 <text x="332" y="159.5" class="path" text-anchor="start">config/leagues.yaml</text>
@@ -41,8 +41,8 @@
 <rect x="320" y="210.5" width="236" height="76.5" rx="8" class="st rebuilt"/>
 <text x="332" y="230.5" class="stt" text-anchor="start">Site Data</text>
 <text x="332" y="248.0" class="path" text-anchor="start">site/data/</text>
-<text x="332" y="263.5" class="sd" text-anchor="start">Built by the export; shared by both</text>
-<text x="332" y="279.0" class="sd" text-anchor="start">sites, never copied</text>
+<text x="332" y="263.5" class="sd" text-anchor="start">Built by the export, deployed</text>
+<text x="332" y="279.0" class="sd" text-anchor="start">with the pages</text>
 <rect x="320" y="299.0" width="236" height="61.0" rx="8" class="st rebuilt"/>
 <text x="332" y="319.0" class="stt" text-anchor="start">Live Bundle</text>
 <text x="332" y="336.5" class="sd" text-anchor="start">On the refresh relay during games;</text>
@@ -58,20 +58,20 @@
 <rect x="614" y="216.5" width="246" height="61.0" rx="8" class="st"/>
 <text x="626" y="236.5" class="stt" text-anchor="start">Stamp the Site</text>
 <text x="626" y="254.0" class="sd" text-anchor="start">stamp-site fingerprints every page</text>
-<text x="626" y="269.5" class="sd" text-anchor="start">and script, next/ included</text>
+<text x="626" y="269.5" class="sd" text-anchor="start">and script</text>
 <path d="M737.0 199.5 V213.5" class="e" marker-end="url(#a)"/>
 <rect x="614" y="295.5" width="246" height="76.5" rx="8" class="st"/>
 <text x="626" y="315.5" class="stt" text-anchor="start">Shell Loads the Data</text>
-<text x="626" y="333.0" class="sd" text-anchor="start">setDataBase(&#x27;../&#x27;): the same files</text>
-<text x="626" y="348.5" class="sd" text-anchor="start">and bundle, one folder up;</text>
-<text x="626" y="364.0" class="sd" text-anchor="start">updates.js swaps newer data in</text>
+<text x="626" y="333.0" class="sd" text-anchor="start">data.js reads data/ from the site</text>
+<text x="626" y="348.5" class="sd" text-anchor="start">root; updates.js swaps newer</text>
+<text x="626" y="364.0" class="sd" text-anchor="start">data in</text>
 <path d="M737.0 278.5 V292.5" class="e" marker-end="url(#a)"/>
 <rect x="906" y="64" width="290" height="489.0" rx="10" class="grp g4"/>
 <text x="920" y="88" class="gl" text-anchor="start">4. WHAT IT PRODUCES</text>
-<text x="920" y="106" class="gs" text-anchor="start">Deployed with the current site</text>
+<text x="920" y="106" class="gs" text-anchor="start">Deployed with the data</text>
 <rect x="918" y="122" width="266" height="340.0" rx="8" class="st"/>
-<text x="930" y="142" class="stt" text-anchor="start">Redesign Pages</text>
-<text x="930" y="159.5" class="path" text-anchor="start">site/next/</text>
+<text x="930" y="142" class="stt" text-anchor="start">Site Pages</text>
+<text x="930" y="159.5" class="path" text-anchor="start">site/</text>
 <text x="930" y="175.0" class="sd" text-anchor="start">Six tab pages, shell.js, timeline.js,</text>
 <text x="930" y="190.5" class="sd" text-anchor="start">leaders.js (the leaders strip),</text>
 <text x="930" y="206.0" class="sd" text-anchor="start">charts.js, tokens.css (dark only),</text>
@@ -97,30 +97,30 @@
 <text x="930" y="527.0" class="sd" text-anchor="start">Observable Plot on D3, bundled</text>
 <rect x="1230" y="64" width="290" height="489.0" rx="10" class="grp g5"/>
 <text x="1244" y="88" class="gl" text-anchor="start">5. WHERE IT SHOWS</text>
-<text x="1244" y="106" class="gs" text-anchor="start">Beside the current site</text>
+<text x="1244" y="106" class="gs" text-anchor="start">At the site root</text>
 <rect x="1242" y="122" width="266" height="355.5" rx="8" class="st"/>
-<text x="1254" y="142" class="stt" text-anchor="start">fantasyfoosball.net/next/</text>
-<text x="1254" y="159.5" class="sd" text-anchor="start">Not linked, noindex</text>
-<text x="1254" y="175.0" class="sd" text-anchor="start">Six tabs; phone tab bar below 700 px</text>
-<text x="1254" y="190.5" class="sd" text-anchor="start">League switch keeps the tab</text>
-<text x="1254" y="206.0" class="sd" text-anchor="start">Season timeline on Home and Week;</text>
-<text x="1254" y="221.5" class="sd" text-anchor="start">stepper and season sheet on phones</text>
-<text x="1254" y="237.0" class="sd" text-anchor="start">Leaders strip at 1000 px and wider</text>
-<text x="1254" y="252.5" class="sd" text-anchor="start">Week: games closest first, lineups</text>
-<text x="1254" y="268.0" class="sd" text-anchor="start">and benches side by side, live</text>
-<text x="1254" y="283.5" class="sd" text-anchor="start">Home: game board or matchups,</text>
-<text x="1254" y="299.0" class="sd" text-anchor="start">movement, record watch, stories</text>
-<text x="1254" y="314.5" class="sd" text-anchor="start">Season: standings, Forecasts,</text>
-<text x="1254" y="330.0" class="sd" text-anchor="start">schedule, every season&#x27;s bracket</text>
-<text x="1254" y="345.5" class="sd" text-anchor="start">History: champions, standings,</text>
-<text x="1254" y="361.0" class="sd" text-anchor="start">Record Book, former Manager card,</text>
-<text x="1254" y="376.5" class="sd" text-anchor="start">Trades with trade trees,</text>
-<text x="1254" y="392.0" class="sd" text-anchor="start">Drafts by state with draft classes</text>
-<text x="1254" y="407.5" class="sd" text-anchor="start">Strength of Schedule, Preseason Grades,</text>
-<text x="1254" y="423.0" class="sd" text-anchor="start">How Good Are These Forecasts?,</text>
-<text x="1254" y="438.5" class="sd" text-anchor="start">How Pick Values Work</text>
-<text x="1254" y="454.0" class="sd" text-anchor="start">Live from the NFL scoreboard</text>
-<text x="1254" y="469.5" class="sd" text-anchor="start">The current site at / is unchanged</text>
+<text x="1254" y="142" class="stt" text-anchor="start">fantasyfoosball.net</text>
+<text x="1254" y="159.5" class="sd" text-anchor="start">Six tabs; phone tab bar below 700 px</text>
+<text x="1254" y="175.0" class="sd" text-anchor="start">League switch keeps the tab</text>
+<text x="1254" y="190.5" class="sd" text-anchor="start">Season timeline on Home and Week;</text>
+<text x="1254" y="206.0" class="sd" text-anchor="start">stepper and season sheet on phones</text>
+<text x="1254" y="221.5" class="sd" text-anchor="start">Leaders strip at 1000 px and wider</text>
+<text x="1254" y="237.0" class="sd" text-anchor="start">Week: games closest first, lineups</text>
+<text x="1254" y="252.5" class="sd" text-anchor="start">and benches side by side, live</text>
+<text x="1254" y="268.0" class="sd" text-anchor="start">Home: game board or matchups,</text>
+<text x="1254" y="283.5" class="sd" text-anchor="start">movement, record watch, stories</text>
+<text x="1254" y="299.0" class="sd" text-anchor="start">Season: standings, Forecasts,</text>
+<text x="1254" y="314.5" class="sd" text-anchor="start">schedule, every season&#x27;s bracket</text>
+<text x="1254" y="330.0" class="sd" text-anchor="start">History: champions, standings,</text>
+<text x="1254" y="345.5" class="sd" text-anchor="start">Record Book, former Manager card,</text>
+<text x="1254" y="361.0" class="sd" text-anchor="start">Trades with trade trees,</text>
+<text x="1254" y="376.5" class="sd" text-anchor="start">Drafts by state with draft classes</text>
+<text x="1254" y="392.0" class="sd" text-anchor="start">Strength of Schedule, Preseason Grades,</text>
+<text x="1254" y="407.5" class="sd" text-anchor="start">How Good Are These Forecasts?,</text>
+<text x="1254" y="423.0" class="sd" text-anchor="start">How Pick Values Work</text>
+<text x="1254" y="438.5" class="sd" text-anchor="start">Live from the NFL scoreboard</text>
+<text x="1254" y="454.0" class="sd" text-anchor="start">Old /next/ and classic addresses</text>
+<text x="1254" y="469.5" class="sd" text-anchor="start">forward (404.html, forward.js)</text>
 <path d="M277 308.5 H304" class="e" marker-end="url(#a)"/>
 <path d="M571 308.5 H598" class="e" marker-end="url(#a)"/>
 <path d="M875 308.5 H902" class="e" marker-end="url(#a)"/>
@@ -130,5 +130,5 @@
 <rect x="366" y="572.0" width="22" height="13" rx="3" class="st rebuilt"/>
 <text x="396" y="583.0" class="lg" text-anchor="start">Rebuilt by each run (build cache, deployed site or relay), never committed</text>
 <text x="24" y="609.0" class="lg"><tspan class="lgn">Build:</tspan> python -m ffapp build (and every cold run&#x27;s export) writes the colour and playoff week fields into site/data/</text>
-<text x="24" y="633.0" class="lg"><tspan class="lgn">Deploy:</tspan> both deploying workflows upload all of site/, stamped by python -m ffapp stamp-site, so /next/ ships with every deploy</text>
+<text x="24" y="633.0" class="lg"><tspan class="lgn">Deploy:</tspan> both deploying workflows upload all of site/, stamped by python -m ffapp stamp-site, so the pages ship with every deploy</text>
 </svg>

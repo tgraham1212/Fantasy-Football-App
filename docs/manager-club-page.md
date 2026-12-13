@@ -1,26 +1,26 @@
 # How the Managers Tab Works
 
-The Managers tab at `/next/managers.html` has two views. Without a Manager in the address it is **the wall**: a card for each current Manager in standings order, and former Managers below in grey. With `manager=<Sleeper user id>` it is that Manager's **club page**: a top bar in the Manager's colour and six tabs: Overview, Head to Head, Players, Records, Trades and Drafts. Players and Records came with next-managers-b; Trades, Drafts and the Scored Most Against card with next-managers-c.
+The Managers tab at `managers.html` has two views. Without a Manager in the address it is **the wall**: a card for each current Manager in standings order, and former Managers below in grey. With `manager=<Sleeper user id>` it is that Manager's **club page**: a top bar in the Manager's colour and six tabs: Overview, Head to Head, Players, Records, Trades and Drafts. Players and Records came with next-managers-b; Trades, Drafts and the Scored Most Against card with next-managers-c.
 
 There are 28 club pages: 12 current and 4 former Managers in dynasty, and 12 current Managers in redraft.
 
 The build works out every number ahead of time. The page calculates only three things: a Player's rank at his position within the Players hub file, the head-to-head titles, and which report card measures rank best and worst. On the Trades and Drafts tabs it only picks, filters, sorts and counts rows the build has already scored. The formulas are in `Calculations.txt`. "Calc N" in the diagram means section N of that file.
 
-A Manager's name on any `/next/` page opens the club page.
+A Manager's name on any page opens the club page.
 
 - **Code:**
-  - `site/next/managers.html` and `site/next/managers.js`: the page, its address state, loading, the top bar, the tabs and the picker;
-  - `site/next/managers-wall.js`: the wall;
-  - `site/next/managers-overview.js`: the Overview tab's cards;
-  - `site/next/managers-h2h.js`: the Head to Head tab, with the Scored Most Against card;
-  - `site/next/managers-players.js`: the Players tab (the lineup card, WAR by Position and the WAR grid with its filters and sorting);
-  - `site/next/managers-records.js`: the Records tab (the report card, Personal Records, the league records held and Luck);
-  - `site/next/managers-trades.js`: the Trades tab (the tiles, Trade Partners, Best and Worst Trades and Every Trade);
-  - `site/next/managers-drafts.js`: the Drafts tab (the tiles, Class by Class, Every Pick and Best and Worst Picks);
-  - `site/next/managers-text.js`: every word on the page, each with a copy ID;
-  - `site/next/managers.css`: the layout and its fit rules;
-  - `site/next/medals.js`: the Champion and Toilet Bowl medals;
-  - `site/next/names.js`: turns every Manager name on `/next/` into a link to the club page;
+  - `site/managers.html` and `site/managers.js`: the page, its address state, loading, the top bar, the tabs and the picker;
+  - `site/managers-wall.js`: the wall;
+  - `site/managers-overview.js`: the Overview tab's cards;
+  - `site/managers-h2h.js`: the Head to Head tab, with the Scored Most Against card;
+  - `site/managers-players.js`: the Players tab (the lineup card, WAR by Position and the WAR grid with its filters and sorting);
+  - `site/managers-records.js`: the Records tab (the report card, Personal Records, the league records held and Luck);
+  - `site/managers-trades.js`: the Trades tab (the tiles, Trade Partners, Best and Worst Trades and Every Trade);
+  - `site/managers-drafts.js`: the Drafts tab (the tiles, Class by Class, Every Pick and Best and Worst Picks);
+  - `site/managers-text.js`: every word on the page, each with a copy ID;
+  - `site/managers.css`: the layout and its fit rules;
+  - `site/medals.js`: the Champion and Toilet Bowl medals;
+  - `site/names.js`: turns every Manager name on the site into a link to the club page;
   - `src/ffapp/managers.py`: the Manager file, with the rival rule;
   - `src/ffapp/manager_report.py`: the lineup comparison, the report card and Scored Most Against;
   - `src/ffapp/trades.py` and `src/ffapp/draft.py`: each Manager's trade ranks and trade partners, and the rank over all drafts (`docs/trades.md`, `docs/draft.md`);
@@ -130,7 +130,7 @@ The address holds the view: `league`, `manager` and `tab` (`h2h`, `players`, `re
 
 ## 5. Manager Names on Other Pages
 
-A page writes a Manager's name with the Manager's Sleeper user id (`managerHtml` in `site/next/names.js`). At 700 px and wider the name becomes a link to the club page in the shown league. Inside a card that is itself a link (a Home or Week game card) the name opens the club page and the rest of the card opens the game. Inside a button the name stays plain text. Below 700 px names are plain text and the club pages are reached through the Managers tab. Names inside sentences, pickers, pictures (the movement chart) and the draft board's coloured bands are not links, nor is a Manager's name written right under a Player's linked name in a compact list (the two would be too close to pick).
+A page writes a Manager's name with the Manager's Sleeper user id (`managerHtml` in `site/names.js`). At 700 px and wider the name becomes a link to the club page in the shown league. Inside a card that is itself a link (a Home or Week game card) the name opens the club page and the rest of the card opens the game. Inside a button the name stays plain text. Below 700 px names are plain text and the club pages are reached through the Managers tab. Names inside sentences, pickers, pictures (the movement chart) and the draft board's coloured bands are not links, nor is a Manager's name written right under a Player's linked name in a compact list (the two would be too close to pick).
 
 ## 6. Text Fit
 

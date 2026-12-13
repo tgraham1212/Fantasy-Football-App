@@ -1,6 +1,6 @@
 # How the Draft Grades Work
 
-The League page's Draft tab, and History's Drafts tab on the redesign at `/next/`, show every stored
+History's Drafts tab (`history.html`) shows every stored
 draft as a board and as a table, and grade each pick two ways. **Steal/Reach** is the draft-day grade:
 was the Player taken well after or well before where the wider market (ADP) took him? **Hit/Bust** is
 the retrospective grade: did he produce more or less WAR than that draft spot usually does? A redraft
@@ -23,11 +23,11 @@ it. This document follows the data from where it comes from to where it shows. T
     the WAR on the drafting Manager's roster.
   - `src/ffapp/export.py`: runs the trades export before the draft export.
   - `src/ffapp/injury_reports.py`: nflverse's weekly IR, PUP and Out statuses.
-  - `src/ffapp/managers.py` and `site/managers.js`: the "KE" badge on the Roster card.
-  - `site/draft.js`: the current site's tab.
-  - `site/next/history-drafts.js`, `site/next/history-draft-charts.js`, `site/next/history-drafts-text.js`
-    and `site/next/history-drafts.css`: the Drafts tab at `/next/` (see [next-site.md](next-site.md)).
-  - `site/league.js`: the League sub-tab's tabs and URL.
+  - `src/ffapp/managers.py` and `site/managers-overview.js`: the "KE" badge on a club page's roster.
+  - `site/history-drafts.js`, `site/history-draft-charts.js`, `site/history-drafts-text.js`
+    and `site/history-drafts.css`: History's Drafts tab (see [next-site.md](next-site.md)).
+  - The classic League page's Draft tab was retired with the cutover (2026-12-13); its code is kept in
+    `archive/classic-site/`.
 - **Runs:**
   - Every cold run's sync fetches a draft until it is complete, then keeps it.
   - Each cold run also fetches a season's ADP once that season's drafts are complete in every league.
@@ -40,8 +40,7 @@ it. This document follows the data from where it comes from to where it shows. T
   - `tests/test_draft.py`: the grades, keepers, keeper eligibility and export.
   - `tests/test_injury_reports.py`: the nflverse statuses and their fetch schedule.
   - `tests/test_colour_contrast.py`: badge and WAR colours.
-  - `tests/layout/test_draft_page.py`: the current site's tab in the browser.
-  - `tests/layout/test_next_history_drafts.py`: the Drafts tab at `/next/` in the browser.
+  - `tests/layout/test_next_history_drafts.py`: History's Drafts tab in the browser.
 
 ## Diagram
 
@@ -50,12 +49,12 @@ it. This document follows the data from where it comes from to where it shows. T
 Read it left to right. A solid box is a record, committed to git and kept forever. A dashed box is
 rebuilt and never committed. The arrows in column 3 are the order of the calculations.
 
-Redraw it after changing a source, a stored path, a calculation or what the Draft tab shows with
+Redraw it after changing a source, a stored path, a calculation or what the Drafts tab shows with
 `python -X utf8 tools/draft_diagram.py`. Its wording must match this document.
 
 ## 1. Where the Data Comes From
 
-| Source | What it gives the Draft tab | Fetched |
+| Source | What it gives the Drafts tab | Fetched |
 |---|---|---|
 | Sleeper: Drafts | The draft named in each season's league settings: its settings, every pick (with keepers) and every traded pick. The dynasty league's 2022 startup draft, which only moved rosters over from Yahoo, is not the named draft and is never fetched. | Every cold run until the draft is complete, then never again |
 | Sleeper: ADP | Each season's preseason half-PPR ADP (redraft) and dynasty half-PPR ADP (rookie drafts), from Sleeper's season projections | Once per season, when that season's drafts are complete |
@@ -155,29 +154,21 @@ move.
 | Output | Path | Tier |
 |---|---|---|
 | The draft file (Calc 25): the rules (thresholds), Managers, and for every stored draft its slots and their Managers, each graded pick and the draft's Managers summary, plus the summary across all drafts; a rookie pick also carries its record by season and career, a traded pick its trade, and the dynasty file its draft classes; the latest redraft draft also carries the keeper-eligible list | `site/data/<league>/draft.json` | Rebuilt (derived data, deployed with the site) |
-| Keeper-eligible flags on the redraft Roster card's rows | `site/data/<league>/managers.json` | Rebuilt |
+| Keeper-eligible flags on the rows of a redraft club page's roster | `site/data/<league>/managers.json` | Rebuilt |
 
 ## 5. Where It Shows
 
 | Page | What it shows | Reads |
 |---|---|---|
-| League: Draft, Board | Rounds by draft slots under the slot Managers. Cells are tinted by position, a traded pick names the Manager who made it, and keepers are marked. A Draft Day / Results switch shows each pick's Steal/Reach or Hit/Bust/Unlucky badge | `site/data/<league>/draft.json` |
-| League: Draft, Table | Every pick with these columns: Pick ("2.01 (13)"), Manager ("via" for traded picks), Player (with its Steal/Reach badge), ADP, ADP Rank and WAR Rank with position-rank badges, WAR, Slot WAR, Hit/Bust and Games Played | `site/data/<league>/draft.json` |
-| League: Draft, Managers card | Each Manager's picks, mean Steal/Reach, mean Hit/Bust, total WAR, best pick and unlucky picks, for this draft or all drafts | `site/data/<league>/draft.json` |
-| League: Draft, Keeper Eligible (redraft, latest draft) | Managers by price round, each eligible Player as a position chip, second-year keepers marked; one list per Manager on phones | `site/data/<league>/draft.json` |
-| Managers: Roster card (redraft) | A gold "KE" badge after each keeper-eligible Player's name | `site/data/<league>/managers.json` |
-| `/next/` History: Drafts, Board | One cell per pick: the Manager who made it as a coloured band, pick number and ADP rank, Player, a tag naming the slot's Manager on a traded pick (a link to the trade when the file names it), and Steal or Reach, Hit, Bust, Unlucky or Keeper pills. Shading is by ADP difference until a week is played, then by WAR against slot or expected WAR. A rookie draft of an earlier season adds each pick's graph against its Hit and Bust lines | `site/data/<league>/draft.json` |
-| `/next/` History: Drafts, Table, charts and Managers | Every pick with sortable columns; a chart of up to six selected picks; draft day against the result; each Manager's counts and WAR above expected for the draft | `site/data/<league>/draft.json` |
-| `/next/` Managers: a club page's Drafts tab ([manager-club-page.md](manager-club-page.md)) | One Manager's tiles with the rank over all drafts, Class by Class, Every Pick, Best Picks and Worst Picks | `site/data/<league>/draft.json` |
-| `/next/` History: Drafts, classes and all drafts | Dynasty: the draft classes ranked and each Manager's classes, on career WAR against expected. Redraft: each Manager across all drafts, and Keeper Eligible under the latest draft | `site/data/<league>/draft.json` |
-| `/next/` How Drafts Are Graded | The grades in words, per league kind | Static page |
-| League: Trades (redraft) | An unused redraft pick's value: the mean slot WAR of its round's picks, from the same slot-WAR history (Calc 28; see `docs/trades.md`) | `site/data/<league>/trades.json` |
-
-On the current site both views have a Season picker; on phones the board scrolls sideways with the
-round column pinned, and the table becomes one list row per pick. Its Hit/Bust and Slot WAR for rookie
-picks show the three-season grade against expected WAR, as its note says.
+| Managers: a club page's Overview roster (redraft; [manager-club-page.md](manager-club-page.md)) | A gold "KE" badge after each keeper-eligible Player's name | `site/data/<league>/managers.json` |
+| History: Drafts, Board | One cell per pick: the Manager who made it as a coloured band, pick number and ADP rank, Player, a tag naming the slot's Manager on a traded pick (a link to the trade when the file names it), and Steal or Reach, Hit, Bust, Unlucky or Keeper pills. Shading is by ADP difference until a week is played, then by WAR against slot or expected WAR. A rookie draft of an earlier season adds each pick's graph against its Hit and Bust lines | `site/data/<league>/draft.json` |
+| History: Drafts, Table, charts and Managers | Every pick with sortable columns; a chart of up to six selected picks; draft day against the result; each Manager's counts and WAR above expected for the draft | `site/data/<league>/draft.json` |
+| Managers: a club page's Drafts tab ([manager-club-page.md](manager-club-page.md)) | One Manager's tiles with the rank over all drafts, Class by Class, Every Pick, Best Picks and Worst Picks | `site/data/<league>/draft.json` |
+| History: Drafts, classes and all drafts | Dynasty: the draft classes ranked and each Manager's classes, on career WAR against expected. Redraft: each Manager across all drafts, and Keeper Eligible under the latest draft | `site/data/<league>/draft.json` |
+| How Drafts Are Graded | The grades in words, per league kind | Static page |
+| History: Trades (redraft) | An unused redraft pick's value: the mean slot WAR of its round's picks, from the same slot-WAR history (Calc 28; see `docs/trades.md`) | `site/data/<league>/trades.json` |
 
 ## Keeping This Document Current
 
 Change this document, the diagram's generator and `Calculations.txt` section 25 together whenever a
-source, a stored path, a draft calculation or what either Draft tab shows changes.
+source, a stored path, a draft calculation or what the Drafts tab shows changes.

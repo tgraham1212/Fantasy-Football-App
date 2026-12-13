@@ -382,7 +382,7 @@ def test_export_writes_the_managers_file_with_every_manager(seeded_store, dynast
     expected = {m.user_id for m in managers_for_league(seeded_store, "dynasty").values()}
     assert {m["user_id"] for m in payload["managers"]} == expected
     assert index["leagues"][0]["managers"] == {"file": "dynasty/managers.json", "count": len(expected)}
-    keys = {"name", "current", "team_names", "banners", "form", "all_time", "rival", "tiles", "roster", "history", "head_to_head", "records", "faab", "players", "news"}
+    keys = {"name", "current", "team_names", "banners", "form", "all_time", "rival", "tiles", "roster", "history", "head_to_head", "records", "faab", "players"}
     for manager in payload["managers"]:
         assert keys <= set(manager), manager["name"]
         assert (manager["form"] is None) == (not manager["current"])

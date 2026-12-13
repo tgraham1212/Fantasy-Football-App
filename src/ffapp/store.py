@@ -187,9 +187,6 @@ class Store:
     def player_details_path(self, season: str, week: int) -> Path:
         return self.root / "players" / str(season) / f"week_{int(week):02d}.json"
 
-    def trending_path(self, season: str, day: str) -> Path:
-        return self.root / "trending" / str(season) / f"{day}.json"
-
     def games_path(self, league_key: str, season: str, week: int) -> Path:
         return self.root / "games" / league_key / str(season) / f"week_{int(week):02d}.json"
 

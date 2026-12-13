@@ -1,7 +1,7 @@
-"""Draw docs/images/draft/diagram.svg: where the League page's Draft tab comes from, where the data is
+"""Draw docs/images/draft/diagram.svg: where History's Drafts tab comes from, where the data is
 stored, how the draft grades are calculated and where they show.
 
-Run after changing a source, a stored path, a calculation or what the Draft tab shows:
+Run after changing a source, a stored path, a calculation or what the Drafts tab shows:
     python -X utf8 tools/draft_diagram.py
 The wording here must match docs/draft.md; "Calc N" is section N of Calculations.txt.
 """
@@ -54,9 +54,9 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("League Page: Draft", ["Board: rounds by slots, position", "colours, Draft Day | Results badges", "Table: every pick, ranks, WAR,", "Slot WAR, Hit/Bust, Games Played", "Managers card; Keeper Eligible matrix"]),
-    ("Managers Page: Roster Card", ["Gold KE badge on keeper-eligible", "Players (redraft)"]),
-    ("/next/ History: Drafts", ["Board by the draft's state: Steal or", "Reach, then Hit, Bust or Unlucky,", "then each pick's graph; Table;", "selected picks chart; classes ranked"]),
+    ("History: Drafts", ["Board by the draft's state: Steal or", "Reach, then Hit, Bust or Unlucky,", "then each pick's graph; Table;", "selected picks chart; classes ranked;", "Keeper Eligible (redraft)"]),
+    ("Managers: Club Page", ["Drafts tab: one Manager's picks;", "gold KE badge on keeper-eligible", "Players in the roster (redraft)"]),
+    ("How Drafts Are Graded", ["The grades in words, per league kind"]),
 ]
 
 RUNS = [

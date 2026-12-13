@@ -48,7 +48,7 @@ OUTPUTS = [
 ]
 
 FEATURES = [
-    ("How Pick Values Work", ["Group table with ranges, total WAR", "and season WAR charts, value by", "slot, method and source credits;", "on the classic site and at /next/"]),
+    ("How Pick Values Work", ["Group table with ranges, total WAR", "and season WAR charts, value by", "slot, method and source credits"]),
 ]
 
 RUNS = [

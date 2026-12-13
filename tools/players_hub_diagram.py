@@ -52,7 +52,7 @@ FEATURES = [
 
 RUNS = [
     ("Build", "python -m ffapp build (and every cold run's export) writes the hub files after the awards file"),
-    ("Page", "/next/players.html reads the hub index and the picked season's file; Positions loads its file when opened"),
+    ("Page", "players.html reads the hub index and the picked season's file; Positions loads its file when opened"),
     ("Check", "tests/layout/test_next_players.py measures every piece of text on the page at seven widths (text fit)"),
 ]
 
@@ -61,7 +61,7 @@ COLS = [
     ("2. WHERE IT IS STORED", "Records in git", "g2", 270),
     ("3. HOW IT IS CALCULATED", "Every build", "g3", 290),
     ("4. WHAT IT PRODUCES", "Derived data, deployed with the site", "g4", 300),
-    ("5. WHERE IT SHOWS", "The Players tab at /next/", "g5", 280),
+    ("5. WHERE IT SHOWS", "The Players tab", "g5", 280),
 ]
 
 

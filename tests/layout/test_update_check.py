@@ -42,7 +42,7 @@ def open_counting(browser, base_url, relay_url, live_bundle=None):
             return route.fulfill(status=204, body="", headers=cors)
 
         page.route(f"{relay_url}/**", relay)
-    page.goto(f"{base_url}/index.html#dynasty")
+    page.goto(f"{base_url}/week.html?league=dynasty")
     page.wait_for_load_state("networkidle")
     return page, checks
 

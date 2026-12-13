@@ -4,11 +4,10 @@ Third-party scripts served from `site/vendor/`. They are never stamped inside (`
 
 | File | Library | Version | Licence | Used by |
 |---|---|---|---|---|
-| `chart.umd.js` | Chart.js | 4.4.1 | MIT | the current site's charts |
-| `d3.min.js` | D3 | 7.9.0 | ISC | the redesign at `/next/` (with Plot) |
-| `plot.umd.min.js` | Observable Plot | 0.6.16 | ISC | the redesign at `/next/` (`site/next/charts.js`) |
+| `d3.min.js` | D3 | 7.9.0 | ISC | the site's charts (with Plot) |
+| `plot.umd.min.js` | Observable Plot | 0.6.16 | ISC | the site's charts (`site/charts.js`) |
 
-Fonts for `/next/` are in `site/next/fonts/`, with their SIL Open Font License files.
+The site's fonts are in `site/fonts/`, with their SIL Open Font License files.
 
 ## D3 Licence
 

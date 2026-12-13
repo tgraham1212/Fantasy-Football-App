@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-copy="HDR-01">Taco Tuesdays at Chris Carter's</title>
+  <meta name="description" content="Monte Carlo forecasts for our Sleeper fantasy football leagues, updated after every week.">
+  <link rel="stylesheet" href="styles.css?v=__BUILD__">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1 data-copy="HDR-02">Taco Tuesdays at Chris Carter's</h1>
+      <p data-copy="HDR-03" class="sub">Monte Carlo Forecast & Statistics for Fantasy Football</p>
+    </div>
+    <nav class="leagues" id="league-switcher" aria-label="League"></nav>
+    <div class="refresh" id="refresh-box" hidden>
+      <button type="button" class="nav-link refresh-btn" id="refresh-btn">Refresh Data</button>
+      <span class="refresh-note" id="refresh-note" aria-live="polite"></span>
+    </div>
+    <button class="theme" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span aria-hidden="true">&#9680;</span>
+    </button>
+  </header>
+
+  <main id="main" hidden>
+    <nav class="subtabs" id="subtabs" aria-label="Page">
+      <button type="button" data-page="predictions" aria-pressed="true">Forecasts</button>
+      <button type="button" data-page="games" aria-pressed="false">Games</button>
+      <button type="button" data-page="positions" aria-pressed="false">Positions</button>
+      <button type="button" data-page="managers" aria-pressed="false">Managers</button>
+      <button type="button" data-page="war" aria-pressed="false">Player WAR</button>
+      <button type="button" data-page="league" aria-pressed="false">League</button>
+    </nav>
+
+    <div id="page-predictions">
+    <section class="card summary">
+      <h2 id="league-title"></h2>
+      <p class="fresh" id="freshness"></p>
+      <p data-copy="PRED-01" class="explain">Every remaining week is simulated 10,000 times using each team's current roster, the real schedule, Sleeper's player projections and how far real scores have strayed from projections in the past. The playoffs and losers bracket are played out with the league's actual rules. These are forecasts, not certainties: a team at 70% misses roughly three times in ten.</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2 data-copy="PRED-02">End of Season Forecast</h2>
+        <p data-copy="PRED-03" class="hint">Click a header to sort, a row to highlight it in the charts below; hover a % for the change from last week.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Forecast table">
+        <table id="odds-table">
+          <thead>
+            <tr class="group-row">
+              <td colspan="4" class="group-blank"></td>
+              <th colspan="4" scope="colgroup" class="group">Playoff Forecast</th>
+            </tr>
+            <tr class="head-row">
+              <th scope="col" class="col-elo" data-col="elo"><button type="button" class="sort"><span>ELO</span></button></th>
+              <th scope="col" class="col-elo-change" data-col="elo_change"><button type="button" class="sort"><span>1-week<br>change</span></button></th>
+              <th scope="col" class="col-owner" data-col="owner"><button type="button" class="sort"><span>Manager</span></button></th>
+              <th scope="col" class="num col-proj" data-col="proj"><button type="button" class="sort"><span>Projected<br>record</span></button></th>
+              <th scope="col" class="num col-chance" data-col="bottom"><button type="button" class="sort" id="bottom-head"><span>Avoid<br>Loser's Bye</span></button></th>
+              <th scope="col" class="num col-chance" data-col="playoffs"><button type="button" class="sort"><span>Make<br>playoffs</span></button></th>
+              <th scope="col" class="num col-chance" data-col="bye"><button type="button" class="sort"><span>First-round<br>bye</span></button></th>
+              <th scope="col" class="num col-chance" data-col="title"><button type="button" class="sort"><span>Win<br>championship</span></button></th>
+            </tr>
+          </thead>
+          <tbody id="odds-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div class="metrics" id="metric-switcher" role="group" aria-label="Chart metric"></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="odds-chart" role="img" aria-label="Line chart of each team's chances after each week of the season"></canvas>
+      </div>
+      <p class="hint" id="chart-note"></p>
+    </section>
+
+    <section class="card" id="rating-card">
+      <div class="card-head">
+        <div class="metrics" id="rating-metric" role="group" aria-label="Rating series"></div>
+      </div>
+      <div class="chart-wrap" id="rating-wrap">
+        <canvas id="rating-chart" role="img" aria-label="Line chart of each manager's rating after every regular-season week since the league began"></canvas>
+      </div>
+      <div class="metrics small range-row" id="rating-range" role="group" aria-label="Time range"></div>
+      <p class="hint" id="rating-note"></p>
+    </section>
+    </div>
+
+    <div id="page-games" hidden>
+      <section class="card summary">
+        <div class="card-head">
+          <h2 id="games-title"></h2>
+          <div class="week-control" id="games-controls">
+            <button type="button" class="step" id="games-prev" aria-label="Previous week">&#8249;</button>
+            <select id="games-week" aria-label="Week"></select>
+            <button type="button" class="step" id="games-next" aria-label="Next week">&#8250;</button>
+          </div>
+        </div>
+        <p class="explain" id="games-note"></p>
+        <p data-copy="GAME-01" class="explain" id="games-unavailable" hidden>Games are not yet available for this league: the game forecasts have not been exported.</p>
+      </section>
+      <div id="games-content" hidden>
+        <div id="games-grid"></div>
+      </div>
+    </div>
+
+    <div id="page-positions" hidden>
+      <section class="card summary">
+        <div class="card-head">
+          <h2 data-copy="POS-01" id="positions-title">Positional Rankings</h2>
+          <div class="switchers" id="positions-controls">
+            <label class="select-label">Season
+              <select id="positions-season" aria-label="Season"></select>
+            </label>
+          </div>
+        </div>
+        <p class="explain" id="positions-note"></p>
+        <p data-copy="POS-02" class="hint" id="positions-key">Each dot is a rostered player at his points per game. The dotted line is the position's replacement level from Player WAR. A dotted outline marks a taxi-squad player, and a red cross marks a player who is out (Out, Doubtful, IR, PUP, suspended, not active or did not report). Hover or tap a dot for the player.</p>
+        <p data-copy="POS-03" class="explain" id="positions-unavailable" hidden>Positional rankings are not yet available for this league: the site data has not been exported.</p>
+      </section>
+      <div id="positions-content" hidden>
+        <div class="pos-grid" id="positions-grid"></div>
+      </div>
+    </div>
+
+    <div id="page-managers" hidden>
+      <div class="mgr-picker" id="mgr-picker">
+        <label class="mgr-picker-label" for="mgr-select">Manager</label>
+        <button type="button" class="mgr-step" id="mgr-prev" aria-label="Previous manager">&#8249;</button>
+        <select id="mgr-select" aria-label="Manager"></select>
+        <button type="button" class="mgr-step" id="mgr-next" aria-label="Next manager">&#8250;</button>
+      </div>
+      <p data-copy="MGR-02" class="explain" id="mgr-unavailable" hidden>Manager pages are not yet available for this league: the site data has not been exported.</p>
+      <div class="mgr" id="mgr-content" hidden></div>
+    </div>
+
+    <div id="page-war" hidden>
+      <section class="card summary">
+        <div class="card-head">
+          <h2 id="war-title"></h2>
+          <div class="switchers" id="war-controls">
+            <label class="select-label">Season
+              <select id="war-season" aria-label="Season"></select>
+            </label>
+            <div class="metrics" id="war-mode" role="group" aria-label="All-Time view" hidden>
+              <button type="button" data-mode="seasons" aria-pressed="true">Seasons</button>
+              <button type="button" data-mode="career" aria-pressed="false">Career</button>
+            </div>
+          </div>
+        </div>
+        <p class="explain" id="war-note"></p>
+        <p data-copy="WAR-01" class="explain" id="war-unavailable" hidden>WAR is not yet available for this league: the start-percentage snapshots and WAR files have not been exported.</p>
+      </section>
+
+      <div id="war-content" hidden>
+        <div class="war-grid" id="war-grid"></div>
+
+        <section class="card" id="war-how">
+          <div class="card-head"><h2 data-copy="WAR-02">How WAR is calculated</h2></div>
+          <svg class="flow" viewBox="0 0 960 250" role="img" aria-labelledby="flow-title" preserveAspectRatio="xMidYMid meet">
+          <title id="flow-title">How WAR is calculated: start percentage to consensus lineup, slot means and spread, replacement cut, weekly win chance, season sum, minus the replacement baseline</title>
+          <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <g class="boxes">
+            <rect x="10" y="20" width="210" height="70" rx="10"/><text x="115" y="48" text-anchor="middle">ESPN start %</text><text x="115" y="70" text-anchor="middle" class="small">each player, weekly (yearly up to 2026)</text>
+            <rect x="260" y="20" width="210" height="70" rx="10"/><text x="365" y="48" text-anchor="middle">Consensus lineup</text><text x="365" y="70" text-anchor="middle" class="small">most-started fill 12 × slots, then flex</text>
+            <rect x="510" y="20" width="210" height="70" rx="10"/><text x="615" y="48" text-anchor="middle">Slot means + spread</text><text x="615" y="70" text-anchor="middle" class="small">season averages of starters' points</text>
+            <rect x="760" y="20" width="190" height="70" rx="10"/><text x="855" y="48" text-anchor="middle">Replacement cut</text><text x="855" y="70" text-anchor="middle" class="small">next 3 past the cut, averaged</text>
+            <rect x="135" y="160" width="210" height="70" rx="10"/><text x="240" y="188" text-anchor="middle">Weekly win chance</text><text x="240" y="210" text-anchor="middle" class="small">Φ((score − slot mean) ÷ spread)</text>
+            <rect x="385" y="160" width="210" height="70" rx="10"/><text x="490" y="188" text-anchor="middle">Expected wins</text><text x="490" y="210" text-anchor="middle" class="small">weeks 1–14; missed = replacement</text>
+            <rect x="635" y="160" width="210" height="70" rx="10"/><text x="740" y="188" text-anchor="middle">WAR</text><text x="740" y="210" text-anchor="middle" class="small">minus the replacement baseline</text>
+          </g>
+          <g class="arrows" fill="none" stroke="currentColor" stroke-width="2" marker-end="url(#arrow)">
+            <path d="M220 55 H258"/><path d="M470 55 H508"/><path d="M720 55 H758"/>
+            <path d="M615 90 V125 H240 V158"/><path d="M855 90 V125 H560 V158"/>
+            <path d="M345 195 H383"/><path d="M595 195 H633"/>
+          </g>
+        </svg>
+          <ol class="steps">
+            <li data-copy="WAR-03"><strong>Start percentage.</strong> ESPN publishes the share of its leagues starting each player. Seasons up to 2026 have one frozen value per player; from 2027 the value is captured every week.</li>
+            <li data-copy="WAR-04"><strong>Consensus lineup.</strong> Each week the most-started players with a game fill every position's starting slots for 12 teams, then the most-started leftover RB, WR and TE fill the flex.</li>
+            <li data-copy="WAR-05"><strong>Slot means and spread.</strong> Over the season, each slot's average points and variance from those lineups. The opponent is a normal distribution: mean = sum of slot means, spread = square root of the summed variances.</li>
+            <li data-copy="WAR-06"><strong>Replacement cut.</strong> The three most-started players past each position's cut are that week's replacement players; their season average is the replacement level.</li>
+            <li data-copy="WAR-07"><strong>Weekly win probability.</strong> A player's week is their actual points in a lineup whose other slots sit at the slot means, so the win probability is the share of the opponent distribution below the league mean plus (score − slot mean). A week with no game played takes the replacement level; a game played for zero counts as zero.</li>
+            <li data-copy="WAR-08"><strong>Expected wins and WAR.</strong> Win probabilities sum over regular-season weeks 1 to 14. WAR subtracts what a replacement-level player would earn every week, so a replacement season is exactly 0.</li>
+          </ol>
+          <div id="war-walkthrough" class="walkthrough" hidden></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="page-league" hidden>
+      <div class="lg-bar">
+        <div class="lg-tabs" id="lg-tabs" role="group" aria-label="League sections">
+          <button type="button" data-lg-tab="records" aria-pressed="true">Records</button>
+          <button type="button" data-lg-tab="schedule" aria-pressed="false">Strength of Schedule</button>
+          <button type="button" data-lg-tab="draft" aria-pressed="false">Draft</button>
+          <button type="button" data-lg-tab="preseason" aria-pressed="false">Preseason</button>
+          <button type="button" data-lg-tab="trades" aria-pressed="false">Trades</button>
+        </div>
+        <div class="lg-views" id="lg-views" role="group" aria-label="Records view">
+          <button type="button" data-lg-view="managers" aria-pressed="true">Managers</button>
+          <button type="button" data-lg-view="players" aria-pressed="false">Players</button>
+        </div>
+        <div class="sos-controls" id="sos-controls" hidden>
+          <div class="lg-views" id="sos-views" role="group" aria-label="Strength of Schedule view">
+            <button type="button" data-sos-view="ranks" aria-pressed="true">Weekly Ranks</button>
+            <button type="button" data-sos-view="swap" aria-pressed="false">Schedule Swap</button>
+          </div>
+          <label class="sos-season"><span data-copy="LG-49">Season</span> <select id="sos-season"></select></label>
+        </div>
+        <div class="dr-controls" id="dr-controls" hidden>
+          <div class="lg-views" id="dr-views" role="group" aria-label="Draft view">
+            <button type="button" data-dr-view="board" aria-pressed="true">Board</button>
+            <button type="button" data-dr-view="table" aria-pressed="false">Table</button>
+          </div>
+          <div class="lg-views" id="dr-grades" role="group" aria-label="Grade shown on the board">
+            <button type="button" data-dr-grade="day" aria-pressed="true">Draft Day</button>
+            <button type="button" data-dr-grade="results" aria-pressed="false">Results</button>
+          </div>
+          <label class="sos-season"><span data-copy="LG-66">Season</span> <select id="dr-season"></select></label>
+        </div>
+        <div class="dr-controls" id="ps-controls" hidden>
+          <label class="sos-season"><span data-copy="LG-105">Season</span> <select id="ps-season"></select></label>
+        </div>
+        <div class="dr-controls" id="tr-controls" hidden>
+          <div class="lg-views" id="tr-views" role="group" aria-label="Trades view">
+            <button type="button" data-tr-view="rankings" aria-pressed="true">Rankings</button>
+            <button type="button" data-tr-view="history" aria-pressed="false">History</button>
+          </div>
+          <label class="sos-season tr-filter"><span data-copy="LG-125">Season</span> <select id="tr-season"></select></label>
+          <label class="sos-season tr-filter"><span data-copy="LG-126">Manager</span> <select id="tr-manager"></select></label>
+          <label class="sos-season tr-filter"><span data-copy="LG-231">Sort</span> <select id="tr-sort"></select></label>
+        </div>
+      </div>
+      <p data-copy="LG-01" class="explain card" id="lg-unavailable" hidden>League records are not yet available for this league: its records file has not been exported.</p>
+      <div id="lg-managers" class="lg-stack">
+        <section class="card lg-section" id="lg-champions"><h2 data-copy="LG-02">Champions</h2><div class="lg-body"></div></section>
+        <section class="card lg-section" id="lg-standings"><h2 data-copy="LG-03">All-Time Standings</h2><div class="lg-body"></div></section>
+        <section class="card lg-section" id="lg-weekly"><h2 data-copy="LG-04">Weekly Records</h2><div class="lg-body"></div></section>
+        <section class="card lg-section" id="lg-season"><h2 data-copy="LG-05">Season Records</h2><div class="lg-body"></div><p data-copy="LG-06" class="hint lg-star" hidden>* Current season, so far</p></section>
+      </div>
+      <div id="lg-players" class="lg-grid" hidden>
+        <section class="card lg-pcard" data-card="best_games" aria-labelledby="lg-p1"><h2 id="lg-p1" data-copy="LG-07">Best Games</h2><div class="lg-body"></div></section>
+        <section class="card lg-pcard" data-card="bench_games" aria-labelledby="lg-p2"><h2 id="lg-p2" data-copy="LG-08">Best Bench Games</h2><div class="lg-body"></div></section>
+        <section class="card lg-pcard" data-card="career" aria-labelledby="lg-p3"><h2 id="lg-p3" data-copy="LG-09">Career Scoring</h2><div class="lg-body"></div></section>
+        <section class="card lg-pcard" data-card="championships" aria-labelledby="lg-p4"><h2 id="lg-p4" data-copy="LG-10">Championships</h2><div class="lg-body"></div></section>
+      </div>
+      <div id="sos-page" class="lg-stack" hidden>
+        <p data-copy="LG-50" class="explain card" id="sos-unavailable" hidden>Strength of Schedule is not yet available for this league: its schedule file has not been exported.</p>
+        <section class="card lg-section sos-card" id="sos-ranks" aria-labelledby="sos-ranks-h">
+          <h2 id="sos-ranks-h" data-copy="LG-51">Weekly Ranks</h2>
+          <div class="table-wrap sos-wrap" tabindex="0" role="region" aria-labelledby="sos-ranks-h"></div>
+          <p class="hint sos-note" data-copy="LG-52">Each cell: the opponent's points (top), their rank among all teams that week (middle) and the opponent (bottom). Season, Played and Upcoming average those ranks; the lowest average is the hardest schedule.</p>
+        </section>
+        <section class="card lg-section sos-card" id="sos-swap" aria-labelledby="sos-swap-h" hidden>
+          <div class="sos-head">
+            <h2 id="sos-swap-h" data-copy="LG-53">Schedule Swap</h2>
+            <div class="sos-legend" id="sos-legend"><span data-copy="LG-54">Wins against your own schedule:</span>
+              <span class="sos-key"><span class="sos-swatch s1"></span><span data-copy="LG-55">2+ fewer</span></span>
+              <span class="sos-key"><span class="sos-swatch s2"></span><span data-copy="LG-56">Up to 2 fewer</span></span>
+              <span class="sos-key"><span class="sos-swatch s3"></span><span data-copy="LG-57">Up to 2 more</span></span>
+              <span class="sos-key"><span class="sos-swatch s4"></span><span data-copy="LG-58">2+ more</span></span>
+              <span class="sos-key"><span class="sos-swatch own"></span><span data-copy="LG-59">Your own schedule</span></span>
+            </div>
+          </div>
+          <div class="table-wrap sos-wrap" tabindex="0" role="region" aria-labelledby="sos-swap-h"></div>
+          <p class="hint sos-note" data-copy="LG-60">Each row is one Manager's weekly scores played against every Manager's schedule; forecast weeks count each game's win probability. Index = average wins across all schedules minus wins on your own; the highest index is the hardest schedule.</p>
+        </section>
+      </div>
+      <div id="dr-page" class="lg-stack" hidden>
+        <p data-copy="LG-67" class="explain card" id="dr-unavailable" hidden>The Draft tab is not yet available for this league: its draft file has not been exported.</p>
+        <section class="card lg-section" id="dr-draft" aria-labelledby="dr-draft-h">
+          <h2 id="dr-draft-h"></h2>
+          <div class="table-wrap dr-wrap" id="dr-board" tabindex="0" role="region" aria-labelledby="dr-draft-h"></div>
+          <div class="dr-tablebox" id="dr-table" hidden>
+            <div class="table-wrap dr-wrap dr-wide" tabindex="0" role="region" aria-labelledby="dr-draft-h"></div>
+            <ul class="dr-list"></ul>
+          </div>
+          <div class="dr-legend" id="dr-legend">
+            <span class="dr-key" data-grade="day"><span class="dr-badge steal" data-copy="LG-68">Steal</span><span class="dr-badge reach" data-copy="LG-69">Reach</span><span data-copy="LG-70">against ADP</span></span>
+            <span class="dr-key" data-grade="results"><span class="dr-badge hit" data-copy="LG-71">Hit</span><span class="dr-badge bust" data-copy="LG-72">Bust</span><span data-copy="LG-73">against slot WAR</span></span>
+            <span class="dr-key" data-grade="results"><span class="dr-badge unlucky" data-copy="LG-74">Unlucky</span><span data-copy="LG-75">missed most of his team's games</span></span>
+            <span class="dr-key" data-grade="day results"><svg width="13" height="11" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3h6M5 1l2 2-2 2M9 7H3M5 5L3 7l2 2" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span data-copy="LG-76">a traded pick, with the Manager who made it</span></span>
+          </div>
+          <p class="hint dr-note" id="dr-note-redraft" data-copy="LG-77">Draft Day compares each pick with the Player's ADP: a steal went a full round (12 picks) or more after his ADP, a reach as far before, though the best running back or wide receiver left at his position is never a reach. Results compares his WAR that season with what the picks around that spot have averaged in this league (Slot WAR): a hit beat it by 0.75 WAR or more, a bust fell as far short. Unlucky: he played fewer than half of his team's games. Keepers are not graded on Draft Day.</p>
+          <p class="hint dr-note" id="dr-note-rookie" data-copy="LG-78" hidden>Draft Day compares each pick with the Player's ADP rank among this draft's Players: a steal went half a round (6 picks) or more after it, a reach as far before, though the best running back or wide receiver left at his position is never a reach. Results compares his WAR over his first three seasons, on every roster, with what picks in that round and third of the round are expected to have earned by then, from the pick values (shown as Slot WAR): a hit beat it by 1.0 WAR or more, a bust fell as far short. Unlucky: he played fewer than half of his team's games.</p>
+        </section>
+        <section class="card lg-section dr-mgrs" id="dr-managers" aria-labelledby="dr-managers-h">
+          <div class="sos-head">
+            <h2 id="dr-managers-h" data-copy="LG-79">Managers</h2>
+            <div class="lg-views" id="dr-span" role="group" aria-label="Managers summary span">
+              <button type="button" data-dr-span="draft" aria-pressed="true">This Draft</button>
+              <button type="button" data-dr-span="all" aria-pressed="false">All Drafts</button>
+            </div>
+          </div>
+          <div class="table-wrap dr-mgr-table" tabindex="0" role="region" aria-labelledby="dr-managers-h"></div>
+          <ul class="dr-list dr-mgr-list"></ul>
+          <p class="hint dr-note" data-copy="LG-80">Averages per graded pick: Steal/Reach in draft positions, Hit/Bust in WAR against each pick's Slot WAR. WAR is the total for the Manager's picks. Each pick counts for the Manager who made it.</p>
+        </section>
+        <section class="card lg-section dr-keepers" id="dr-keepers" aria-labelledby="dr-keepers-h" hidden>
+          <h2 id="dr-keepers-h"></h2>
+          <div class="table-wrap dr-ke-table" tabindex="0" role="region" aria-labelledby="dr-keepers-h"></div>
+          <ul class="dr-list dr-ke-list"></ul>
+          <p class="hint dr-note" data-copy="LG-96">A Player can be kept when the Manager drafted him and he stayed on that roster through the championship week. His price is a pick one round higher than he was drafted in, so first-round picks can't be kept. A Player kept this season costs a first-round pick to keep again, and can't be kept a third season running.</p>
+          <p class="hint dr-note" id="dr-keepers-provisional" data-copy="LG-97" hidden>The season is still being played: this list is eligible so far, and a drop or trade before the championship week ends a Player's eligibility.</p>
+        </section>
+      </div>
+      <div id="ps-page" class="lg-stack" hidden>
+        <p data-copy="LG-106" class="explain card" id="ps-unavailable" hidden>The Preseason tab is not yet available for this league: its preseason file has not been exported.</p>
+        <section class="card lg-section" id="ps-card" aria-labelledby="ps-h">
+          <h2 id="ps-h"></h2>
+          <div class="table-wrap ps-wide" tabindex="0" role="region" aria-labelledby="ps-h"></div>
+          <ul class="dr-list ps-list"></ul>
+          <div class="ps-key" id="ps-key">
+            <span class="ps-keyitem"><span class="ps-grade g-a" aria-hidden="true">A</span><span data-copy="LG-107">Title Contender: title 15%+</span></span>
+            <span class="ps-keyitem"><span class="ps-grade g-b" aria-hidden="true">B</span><span data-copy="LG-108">Playoff Team: playoffs 65%+ or title 11%+</span></span>
+            <span class="ps-keyitem"><span class="ps-grade g-c" aria-hidden="true">C</span><span data-copy="LG-109">Playoff Bubble: playoffs 35–65%</span></span>
+            <span class="ps-keyitem"><span class="ps-grade g-d" aria-hidden="true">D</span><span data-copy="LG-110">Unlikely Playoffs: playoffs under 35%</span></span>
+            <span class="ps-keyitem"><span class="ps-grade g-f" aria-hidden="true">F</span><span data-copy="LG-111">Last Place: last place 20%+</span></span>
+          </div>
+          <p class="hint dr-note" data-copy="LG-112">The preseason Forecast is made once, when the draft is complete: each team's drafted roster plays the real schedule 10,000 times, every Player valued from his preseason projected stat line under this league's scoring. In every simulated week any Player can miss the game at his position's injury rate (about 1 in 10), and the best healthy bench Player fills in, so depth counts. Wins Saved: the Forecast wins a team's bench saves over the season. A + or − marks a team near the top or bottom of its band.</p>
+          <p class="hint dr-note" id="ps-redraft-note" data-copy="LG-113" hidden>Draft Strength ranks each team by its preseason points per week, its draft on paper. In this league, preseason strength has not lined up with how seasons went so far: in-season injuries, moves and luck have mattered more than the draft.</p>
+        </section>
+      </div>
+      <div id="tr-page" class="lg-stack" hidden>
+        <p data-copy="LG-127" class="explain card" id="tr-unavailable" hidden>The Trades tab is not yet available for this league: its trades file has not been exported.</p>
+        <section class="card lg-section" id="tr-history" aria-labelledby="tr-history-h" hidden>
+          <div class="sos-head">
+            <h2 id="tr-history-h" data-copy="LG-128">Trade History</h2>
+            <span class="hint" id="tr-count"></span>
+          </div>
+          <ul class="tr-rows" id="tr-rows" tabindex="0" role="region" aria-labelledby="tr-history-h"></ul>
+          <p class="hint" id="tr-none" data-copy="LG-129" hidden>No trades match these filters.</p>
+        </section>
+        <section class="card lg-section" id="tr-rankings" aria-labelledby="tr-rankings-h">
+          <div class="sos-head">
+            <h2 id="tr-rankings-h" data-copy="LG-130">Trade Rankings</h2>
+            <span class="hint" data-copy="LG-131">All seasons · Net = what a Manager got minus the mean of what the other sides got · Even = within 0.5 WAR · Choose a Manager to see their trades</span>
+          </div>
+          <div class="tr-sups" id="tr-sups"></div>
+          <div class="table-wrap tr-wide" tabindex="0" role="region" aria-labelledby="tr-rankings-h"></div>
+          <ul class="dr-list tr-rank-list"></ul>
+          <div class="hint dr-note" id="tr-method">
+            <p data-copy="LG-132">Every value is WAR for the team that got the asset, while it was on that team, counted the way the Managers page's Moves card counts it. Initial WAR adds up what a side got in the trade. Full Chain WAR adds the Initial WAR of every later trade the Manager made with those assets, and with what those brought back, all the way down; each later trade gets full credit from every chain that leads to it, so chains can count the same Player more than once.</p>
+            <p data-copy="LG-133">A side wins a trade when its Initial WAR beats every other side's by 0.5 WAR or more; a smaller gap is even. A pick kept to its draft counts as the Player taken with it. A pick not used yet counts its pick value, so it moves as the draft order and the Forecast change; <a href="pick-values.html">How Pick Values Work</a> explains the values. Redraft picks not used yet count the average slot WAR of their round from the Draft tab.</p>
+          </div>
+        </section>
+        <section class="card lg-section tr-panel" id="tr-panel" aria-labelledby="tr-panel-h" hidden>
+          <div class="tr-panel-head">
+            <div class="lg-views" id="tr-panel-views" role="group" aria-label="Trade panel view">
+              <button type="button" data-tr-panel="trade" aria-pressed="true">Trade</button>
+              <button type="button" data-tr-panel="tree" aria-pressed="false">Tree</button>
+            </div>
+            <h2 id="tr-panel-h" class="tr-title"></h2>
+            <p class="hint" id="tr-panel-sub"></p>
+          </div>
+          <div id="tr-trade"></div>
+          <div id="tr-tree" hidden></div>
+        </section>
+      </div>
+    </div>
+
+    <dialog id="lg-dialog" aria-labelledby="lg-dialog-title">
+      <div class="dialog-head">
+        <div><h2 id="lg-dialog-title"></h2><p class="hint" id="lg-dialog-sub"></p></div>
+        <button type="button" class="close" id="lg-dialog-close" aria-label="Close">&#x2715;</button>
+      </div>
+      <p class="hint lg-dialog-note" id="lg-dialog-note" hidden data-copy="LG-47">Each week your score plays all 11 other teams, so beating 8 of them counts as 8/11 of a win, and luck is actual wins minus those fractions.</p>
+      <p class="hint lg-dialog-note" id="lg-dialog-lineup-note" hidden data-copy="LG-48">Your starters' points minus what starting your roster's highest Sleeper projections would have scored; following the projections scores 0.</p>
+      <div class="dialog-table lg-dialog-body" id="lg-dialog-body" tabindex="0" role="region" aria-label="Top 25"></div>
+    </dialog>
+
+    <dialog id="war-dialog" aria-labelledby="war-dialog-title">
+      <div class="dialog-head">
+        <h2 id="war-dialog-title"></h2>
+        <button type="button" class="close" id="war-dialog-close" aria-label="Close">&#x2715;</button>
+      </div>
+      <p data-copy="WAR-09" class="hint">Click a header to sort; click again to flip. # is the WAR rank.</p>
+      <div class="table-wrap dialog-table" tabindex="0" role="region" aria-label="Full list"><table id="war-full" class="plain war full"></table></div>
+    </dialog>
+  </main>
+
+  <p data-copy="MSG-08" class="status" id="status">Loading&hellip;</p>
+
+  <footer>
+    <p data-copy="HDR-04">Data from the Sleeper API. Projections by Rotowire via Sleeper. Refreshed daily. <a href="calibration.html">How Good Are These Forecasts?</a> · <a href="pick-values.html">How Pick Values Work</a></p>
+  </footer>
+
+  <script src="vendor/chart.umd.js?v=__BUILD__"></script>
+  <script type="module" src="app.js?v=__BUILD__"></script>
+</body>
+</html>

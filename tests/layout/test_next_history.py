@@ -1,4 +1,4 @@
-"""History at /next/ (history-page 4.14 and children; next-history-a design.md).
+"""History (history-page 4.14 and children; next-history-a design.md).
 
 Each test serves the league's real files, edited into one History state where needed
 (tests/layout/history_states.py), and checks what History draws from them. Expected values are worked out
@@ -14,7 +14,7 @@ WIDE, PHONE = 1280, 390
 
 
 def open_history(open_page, query: str = "", width: int = WIDE, state: str = "now", league: str = LEAGUE):
-    page, _ = open_page(f"next/history.html?league={league}{query}", width)
+    page, _ = open_page(f"history.html?league={league}{query}", width)
     install_history(page, state if league == LEAGUE else "now")
     return page
 
@@ -152,7 +152,7 @@ def test_most_titles(open_page):
 def test_former_manager_address(open_page):
     """4.14.5: the former Manager card's address opens that Manager's club page in the shown league."""
     uid = "795789754338783232"                                              # held a dynasty roster in 2022 only
-    page, _ = open_page(f"next/history.html?league={LEAGUE}&manager={uid}", WIDE)
+    page, _ = open_page(f"history.html?league={LEAGUE}&manager={uid}", WIDE)
     page.wait_for_selector(f"body[data-managers-ready='{LEAGUE}-{uid}-overview']", state="attached", timeout=15000)
     assert "managers.html" in page.url and f"league={LEAGUE}" in page.url and f"manager={uid}" in page.url
     assert "is-former" in page.locator("#mg-club").get_attribute("class")
