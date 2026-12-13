@@ -552,7 +552,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="978" y="2746">Each hot run&#x27;s bundle SHALL carry each</text>
 <text class="rtext" x="978" y="2760">league&#x27;s leaders file rebuilt with the stat</text>
 <text class="rtext" x="978" y="2774">lines the run read.</text>
-<text class="spec" x="978" y="2807">live-refresh · proposed</text>
+<text class="spec" x="978" y="2807">live-refresh</text>
 <rect class="req" x="660" y="2830" width="260" height="118" rx="3"/>
 <rect class="hdr" x="660.7" y="2830.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="790.0" y="2843" text-anchor="middle">«requirement»</text>
@@ -939,7 +939,7 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <text class="rtext" x="1908" y="8304">leaders file holding for each played week of</text>
 <text class="rtext" x="1908" y="8318">the current season and for the season so far</text>
 <text class="rtext" x="1908" y="8332">the 5 Players with the most points at each…</text>
-<text class="spec" x="1908" y="8351">league-leaders · proposed</text>
+<text class="spec" x="1908" y="8351">league-leaders</text>
 <path class="trace" d="M1120.0,2814 V2832 H2030.0 V8240" marker-end="url(#openg)"/>
 <rect class="ext" x="2210" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="2210.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
@@ -1131,161 +1131,161 @@ text { font-family: 'Segoe UI', system-ui, sans-serif; }
 <rect class="ext" x="8100" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="8100.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="8230.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="8230.0" y="8268" text-anchor="middle"><tspan class="rid">6.5</tspan><tspan class="rname" dx="6">Weekly schedule stored</tspan></text>
-<text class="rtext" x="8108" y="8290">For the current season, the system SHALL</text>
-<text class="rtext" x="8108" y="8304">store, per NFL week, every game&#x27;s home and</text>
-<text class="rtext" x="8108" y="8318">away team, kickoff time in UTC, state</text>
-<text class="rtext" x="8108" y="8332">(scheduled, in progress or final) and both…</text>
-<text class="spec" x="8108" y="8351">nfl-schedule</text>
-<path class="trace" d="M8230.0,8240 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="8230.0" y="8268" text-anchor="middle"><tspan class="rid">9.9.12.6</tspan><tspan class="rname" dx="6">Strip follows live updates</tspan></text>
+<text class="rtext" x="8108" y="8290">The strip SHALL take its lists from the newest</text>
+<text class="rtext" x="8108" y="8304">data the page has, the live bundle included,</text>
+<text class="rtext" x="8108" y="8318">and redraw when a live update arrives without</text>
+<text class="rtext" x="8108" y="8332">restarting its pass.</text>
+<text class="spec" x="8108" y="8351">next-site</text>
+<path class="trace" d="M8230.0,8240 V2822 H1080.0 V2814" marker-end="url(#openg)"/>
 <rect class="ext" x="8410" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="8410.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="8540.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="8540.0" y="8268" text-anchor="middle"><tspan class="rid">6.5.4</tspan><tspan class="rname" dx="6">Scoreboard failures</tspan></text>
-<text class="rtext" x="8418" y="8290">A failing scoreboard request, or one in an</text>
-<text class="rtext" x="8418" y="8304">unexpected shape, SHALL leave the stored</text>
-<text class="rtext" x="8418" y="8318">schedule unchanged, the step reporting the</text>
-<text class="rtext" x="8418" y="8332">failure.</text>
+<text x="8540.0" y="8268" text-anchor="middle"><tspan class="rid">6.5</tspan><tspan class="rname" dx="6">Weekly schedule stored</tspan></text>
+<text class="rtext" x="8418" y="8290">For the current season, the system SHALL</text>
+<text class="rtext" x="8418" y="8304">store, per NFL week, every game&#x27;s home and</text>
+<text class="rtext" x="8418" y="8318">away team, kickoff time in UTC, state</text>
+<text class="rtext" x="8418" y="8332">(scheduled, in progress or final) and both…</text>
 <text class="spec" x="8418" y="8351">nfl-schedule</text>
-<path class="trace" d="M8540.0,8240 V7785 H770.0 V7772" marker-end="url(#openg)"/>
+<path class="trace" d="M8540.0,8240 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="8720" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="8720.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="8850.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="8850.0" y="8268" text-anchor="middle"><tspan class="rid">7.8</tspan><tspan class="rname" dx="6">Calibration on demand</tspan></text>
-<text class="rtext" x="8728" y="8290">Calibration SHALL run as its own command,</text>
-<text class="rtext" x="8728" y="8304">outside the cold run.</text>
-<text class="spec" x="8728" y="8351">odds-calibration</text>
-<path class="trace" d="M8850.0,8240 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="8850.0" y="8268" text-anchor="middle"><tspan class="rid">6.5.4</tspan><tspan class="rname" dx="6">Scoreboard failures</tspan></text>
+<text class="rtext" x="8728" y="8290">A failing scoreboard request, or one in an</text>
+<text class="rtext" x="8728" y="8304">unexpected shape, SHALL leave the stored</text>
+<text class="rtext" x="8728" y="8318">schedule unchanged, the step reporting the</text>
+<text class="rtext" x="8728" y="8332">failure.</text>
+<text class="spec" x="8728" y="8351">nfl-schedule</text>
+<path class="trace" d="M8850.0,8240 V7790 H770.0 V7772" marker-end="url(#openg)"/>
 <rect class="ext" x="9030" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9030.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="9160.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="9160.0" y="8268" text-anchor="middle"><tspan class="rid">6.8.3</tspan><tspan class="rname" dx="6">Bio save schedule</tspan></text>
-<text class="rtext" x="9038" y="8290">The bios SHALL be saved from the Player list</text>
-<text class="rtext" x="9038" y="8304">the refresh already downloads, at most once in</text>
-<text class="rtext" x="9038" y="8318">each 7 days.</text>
-<text class="spec" x="9038" y="8351">player-bios</text>
+<text x="9160.0" y="8268" text-anchor="middle"><tspan class="rid">7.8</tspan><tspan class="rname" dx="6">Calibration on demand</tspan></text>
+<text class="rtext" x="9038" y="8290">Calibration SHALL run as its own command,</text>
+<text class="rtext" x="9038" y="8304">outside the cold run.</text>
+<text class="spec" x="9038" y="8351">odds-calibration</text>
 <path class="trace" d="M9160.0,8240 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="9340" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9340.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="9470.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="9470.0" y="8268" text-anchor="middle"><tspan class="rid">6.8.4</tspan><tspan class="rname" dx="6">Bio save failure</tspan></text>
-<text class="rtext" x="9348" y="8290">A refresh that cannot read the Player list</text>
-<text class="rtext" x="9348" y="8304">SHALL leave the stored bios unchanged and</text>
-<text class="rtext" x="9348" y="8318">report the failure in its run report.</text>
+<text x="9470.0" y="8268" text-anchor="middle"><tspan class="rid">6.8.3</tspan><tspan class="rname" dx="6">Bio save schedule</tspan></text>
+<text class="rtext" x="9348" y="8290">The bios SHALL be saved from the Player list</text>
+<text class="rtext" x="9348" y="8304">the refresh already downloads, at most once in</text>
+<text class="rtext" x="9348" y="8318">each 7 days.</text>
 <text class="spec" x="9348" y="8351">player-bios</text>
 <path class="trace" d="M9470.0,8240 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="9650" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9650.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="9780.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="9780.0" y="8268" text-anchor="middle"><tspan class="rid">6.4.4</tspan><tspan class="rname" dx="6">Stats source failures</tspan></text>
-<text class="rtext" x="9658" y="8290">A failing source, or a response in an</text>
-<text class="rtext" x="9658" y="8304">unexpected shape, SHALL leave every stored</text>
-<text class="rtext" x="9658" y="8318">stat unchanged, the run reporting the failure.</text>
-<text class="spec" x="9658" y="8351">player-stats</text>
-<path class="trace" d="M9780.0,8240 V7656 H770.0 V7638" marker-end="url(#openg)"/>
+<text x="9780.0" y="8268" text-anchor="middle"><tspan class="rid">6.8.4</tspan><tspan class="rname" dx="6">Bio save failure</tspan></text>
+<text class="rtext" x="9658" y="8290">A refresh that cannot read the Player list</text>
+<text class="rtext" x="9658" y="8304">SHALL leave the stored bios unchanged and</text>
+<text class="rtext" x="9658" y="8318">report the failure in its run report.</text>
+<text class="spec" x="9658" y="8351">player-bios</text>
+<path class="trace" d="M9780.0,8240 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="9960" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="9960.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10090.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="10090.0" y="8268" text-anchor="middle"><tspan class="rid">1.1.11</tspan><tspan class="rname" dx="6">Simulation time</tspan></text>
-<text class="rtext" x="9968" y="8290">A full-season simulation of 10,000 runs SHALL</text>
-<text class="rtext" x="9968" y="8304">finish within 60 seconds.</text>
-<text class="spec" x="9968" y="8351">playoff-odds-simulation</text>
-<path class="trace" d="M10090.0,8240 V276 H150.0 V268" marker-end="url(#openg)"/>
+<text x="10090.0" y="8268" text-anchor="middle"><tspan class="rid">6.4.4</tspan><tspan class="rname" dx="6">Stats source failures</tspan></text>
+<text class="rtext" x="9968" y="8290">A failing source, or a response in an</text>
+<text class="rtext" x="9968" y="8304">unexpected shape, SHALL leave every stored</text>
+<text class="rtext" x="9968" y="8318">stat unchanged, the run reporting the failure.</text>
+<text class="spec" x="9968" y="8351">player-stats</text>
+<path class="trace" d="M10090.0,8240 V7646 H770.0 V7638" marker-end="url(#openg)"/>
 <rect class="ext" x="10270" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10270.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10400.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="10400.0" y="8268" text-anchor="middle"><tspan class="rid">3.1.12</tspan><tspan class="rname" dx="6">Data swapped in place</tspan></text>
-<text class="rtext" x="10278" y="8290">When newer site data arrives while the</text>
-<text class="rtext" x="10278" y="8304">Positions sub-tab is open, the page SHALL</text>
-<text class="rtext" x="10278" y="8318">redraw from it, keeping the selected season.</text>
-<text class="spec" x="10278" y="8351">positional-rankings-page</text>
+<text x="10400.0" y="8268" text-anchor="middle"><tspan class="rid">1.1.11</tspan><tspan class="rname" dx="6">Simulation time</tspan></text>
+<text class="rtext" x="10278" y="8290">A full-season simulation of 10,000 runs SHALL</text>
+<text class="rtext" x="10278" y="8304">finish within 60 seconds.</text>
+<text class="spec" x="10278" y="8351">playoff-odds-simulation</text>
 <path class="trace" d="M10400.0,8240 V281 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="10580" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10580.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="10710.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="10710.0" y="8268" text-anchor="middle"><tspan class="rid">3.5.5.1</tspan><tspan class="rname" dx="6">Refreshed by the cold run</tspan></text>
-<text class="rtext" x="10588" y="8290">Every cold run SHALL rewrite the current</text>
-<text class="rtext" x="10588" y="8304">season&#x27;s replacement file.</text>
-<text class="spec" x="10588" y="8351">replacement-level</text>
+<text x="10710.0" y="8268" text-anchor="middle"><tspan class="rid">3.1.12</tspan><tspan class="rname" dx="6">Data swapped in place</tspan></text>
+<text class="rtext" x="10588" y="8290">When newer site data arrives while the</text>
+<text class="rtext" x="10588" y="8304">Positions sub-tab is open, the page SHALL</text>
+<text class="rtext" x="10588" y="8318">redraw from it, keeping the selected season.</text>
+<text class="spec" x="10588" y="8351">positional-rankings-page</text>
 <path class="trace" d="M10710.0,8240 V286 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="10890" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="10890.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11020.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="11020.0" y="8268" text-anchor="middle"><tspan class="rid">1.6.16</tspan><tspan class="rname" dx="6">Season live updates</tspan></text>
-<text class="rtext" x="10898" y="8290">When the update check brings newer data,</text>
-<text class="rtext" x="10898" y="8304">Season SHALL redraw with it within 2 seconds,</text>
-<text class="rtext" x="10898" y="8318">keeping the scroll position, the chosen season</text>
-<text class="rtext" x="10898" y="8332">and any opened row.</text>
-<text class="spec" x="10898" y="8351">season-page</text>
-<path class="trace" d="M11020.0,8240 V3626 H460.0 V3618" marker-end="url(#openg)"/>
+<text x="11020.0" y="8268" text-anchor="middle"><tspan class="rid">3.5.5.1</tspan><tspan class="rname" dx="6">Refreshed by the cold run</tspan></text>
+<text class="rtext" x="10898" y="8290">Every cold run SHALL rewrite the current</text>
+<text class="rtext" x="10898" y="8304">season&#x27;s replacement file.</text>
+<text class="spec" x="10898" y="8351">replacement-level</text>
+<path class="trace" d="M11020.0,8240 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="11200" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11200.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11330.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="11330.0" y="8268" text-anchor="middle"><tspan class="rid">6.2.8.2</tspan><tspan class="rname" dx="6">Transactions failure</tspan></text>
-<text class="rtext" x="11208" y="8290">A failed transactions fetch SHALL keep the</text>
-<text class="rtext" x="11208" y="8304">files stored last time, with a warning naming</text>
-<text class="rtext" x="11208" y="8318">the league and season, while the sync and the</text>
-<text class="rtext" x="11208" y="8332">cold run carry on.</text>
-<text class="spec" x="11208" y="8351">sleeper-league-sync</text>
-<path class="trace" d="M11330.0,8240 V7785 H770.0 V7772" marker-end="url(#openg)"/>
+<text x="11330.0" y="8268" text-anchor="middle"><tspan class="rid">1.6.16</tspan><tspan class="rname" dx="6">Season live updates</tspan></text>
+<text class="rtext" x="11208" y="8290">When the update check brings newer data,</text>
+<text class="rtext" x="11208" y="8304">Season SHALL redraw with it within 2 seconds,</text>
+<text class="rtext" x="11208" y="8318">keeping the scroll position, the chosen season</text>
+<text class="rtext" x="11208" y="8332">and any opened row.</text>
+<text class="spec" x="11208" y="8351">season-page</text>
+<path class="trace" d="M11330.0,8240 V3631 H460.0 V3618" marker-end="url(#openg)"/>
 <rect class="ext" x="11510" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11510.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11640.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="11640.0" y="8268" text-anchor="middle"><tspan class="rid">6.2.9.2</tspan><tspan class="rname" dx="6">Draft failure</tspan></text>
-<text class="rtext" x="11518" y="8290">A failed draft fetch SHALL keep the files</text>
-<text class="rtext" x="11518" y="8304">stored last time, with a warning naming the</text>
-<text class="rtext" x="11518" y="8318">league and season, while the sync and the cold</text>
-<text class="rtext" x="11518" y="8332">run carry on.</text>
+<text x="11640.0" y="8268" text-anchor="middle"><tspan class="rid">6.2.8.2</tspan><tspan class="rname" dx="6">Transactions failure</tspan></text>
+<text class="rtext" x="11518" y="8290">A failed transactions fetch SHALL keep the</text>
+<text class="rtext" x="11518" y="8304">files stored last time, with a warning naming</text>
+<text class="rtext" x="11518" y="8318">the league and season, while the sync and the</text>
+<text class="rtext" x="11518" y="8332">cold run carry on.</text>
 <text class="spec" x="11518" y="8351">sleeper-league-sync</text>
 <path class="trace" d="M11640.0,8240 V7790 H770.0 V7772" marker-end="url(#openg)"/>
 <rect class="ext" x="11820" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="11820.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="11950.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="11950.0" y="8268" text-anchor="middle"><tspan class="rid">6.2.10.1</tspan><tspan class="rname" dx="6">ADP failure</tspan></text>
-<text class="rtext" x="11828" y="8290">A failed ADP fetch SHALL leave the season&#x27;s</text>
-<text class="rtext" x="11828" y="8304">ADP unstored, with a warning naming the</text>
-<text class="rtext" x="11828" y="8318">season, while the sync and the cold run carry</text>
-<text class="rtext" x="11828" y="8332">on.</text>
+<text x="11950.0" y="8268" text-anchor="middle"><tspan class="rid">6.2.9.2</tspan><tspan class="rname" dx="6">Draft failure</tspan></text>
+<text class="rtext" x="11828" y="8290">A failed draft fetch SHALL keep the files</text>
+<text class="rtext" x="11828" y="8304">stored last time, with a warning naming the</text>
+<text class="rtext" x="11828" y="8318">league and season, while the sync and the cold</text>
+<text class="rtext" x="11828" y="8332">run carry on.</text>
 <text class="spec" x="11828" y="8351">sleeper-league-sync</text>
 <path class="trace" d="M11950.0,8240 V7780 H770.0 V7772" marker-end="url(#openg)"/>
 <rect class="ext" x="12130" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12130.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12260.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="12260.0" y="8268" text-anchor="middle"><tspan class="rid">6.7.3</tspan><tspan class="rname" dx="6">Snapshot source failures</tspan></text>
-<text class="rtext" x="12138" y="8290">A failing ESPN request, or one in an</text>
-<text class="rtext" x="12138" y="8304">unexpected shape, SHALL leave every stored</text>
-<text class="rtext" x="12138" y="8318">snapshot as it was, the run reporting the</text>
-<text class="rtext" x="12138" y="8332">failure.</text>
-<text class="spec" x="12138" y="8351">start-percentage-snapshots</text>
+<text x="12260.0" y="8268" text-anchor="middle"><tspan class="rid">6.2.10.1</tspan><tspan class="rname" dx="6">ADP failure</tspan></text>
+<text class="rtext" x="12138" y="8290">A failed ADP fetch SHALL leave the season&#x27;s</text>
+<text class="rtext" x="12138" y="8304">ADP unstored, with a warning naming the</text>
+<text class="rtext" x="12138" y="8318">season, while the sync and the cold run carry</text>
+<text class="rtext" x="12138" y="8332">on.</text>
+<text class="spec" x="12138" y="8351">sleeper-league-sync</text>
 <path class="trace" d="M12260.0,8240 V7785 H770.0 V7772" marker-end="url(#openg)"/>
 <rect class="ext" x="12440" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12440.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12570.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="12570.0" y="8268" text-anchor="middle"><tspan class="rid">4.7.19.1</tspan><tspan class="rname" dx="6">Trending failure</tspan></text>
-<text class="rtext" x="12448" y="8290">A failed trending fetch SHALL skip that step</text>
-<text class="rtext" x="12448" y="8304">with a warning while the rest of the cold run</text>
-<text class="rtext" x="12448" y="8318">completes.</text>
-<text class="spec" x="12448" y="8351">team-news</text>
-<path class="trace" d="M12570.0,8240 V286 H150.0 V268" marker-end="url(#openg)"/>
+<text x="12570.0" y="8268" text-anchor="middle"><tspan class="rid">6.7.3</tspan><tspan class="rname" dx="6">Snapshot source failures</tspan></text>
+<text class="rtext" x="12448" y="8290">A failing ESPN request, or one in an</text>
+<text class="rtext" x="12448" y="8304">unexpected shape, SHALL leave every stored</text>
+<text class="rtext" x="12448" y="8318">snapshot as it was, the run reporting the</text>
+<text class="rtext" x="12448" y="8332">failure.</text>
+<text class="spec" x="12448" y="8351">start-percentage-snapshots</text>
+<path class="trace" d="M12570.0,8240 V7790 H770.0 V7772" marker-end="url(#openg)"/>
 <rect class="ext" x="12750" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="12750.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="12880.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="12880.0" y="8268" text-anchor="middle"><tspan class="rid">2.12.4</tspan><tspan class="rname" dx="6">Live updates</tspan></text>
-<text class="rtext" x="12758" y="8290">When the update check brings newer data, the</text>
-<text class="rtext" x="12758" y="8304">page SHALL redraw with it within 2 seconds,</text>
-<text class="rtext" x="12758" y="8318">keeping the open game and the scroll position.</text>
-<text class="spec" x="12758" y="8351">week-page</text>
-<path class="trace" d="M12880.0,8240 V3626 H460.0 V3618" marker-end="url(#openg)"/>
+<text x="12880.0" y="8268" text-anchor="middle"><tspan class="rid">4.7.19.1</tspan><tspan class="rname" dx="6">Trending failure</tspan></text>
+<text class="rtext" x="12758" y="8290">A failed trending fetch SHALL skip that step</text>
+<text class="rtext" x="12758" y="8304">with a warning while the rest of the cold run</text>
+<text class="rtext" x="12758" y="8318">completes.</text>
+<text class="spec" x="12758" y="8351">team-news</text>
+<path class="trace" d="M12880.0,8240 V276 H150.0 V268" marker-end="url(#openg)"/>
 <rect class="ext" x="13060" y="8240" width="260" height="118" rx="3"/>
 <rect class="exthdr" x="13060.7" y="8240.7" width="258.6" height="34" rx="2.5"/>
 <text class="ster" x="13190.0" y="8253" text-anchor="middle">«requirement»</text>
-<text x="13190.0" y="8268" text-anchor="middle"><tspan class="rid">9.9.12.6</tspan><tspan class="rname" dx="6">Strip follows live updates</tspan></text>
-<text class="rtext" x="13068" y="8290">The strip SHALL take its lists from the newest</text>
-<text class="rtext" x="13068" y="8304">data the page has, the live bundle included,</text>
-<text class="rtext" x="13068" y="8318">and redraw when a live update arrives without</text>
-<text class="rtext" x="13068" y="8332">restarting its pass.</text>
-<text class="spec" x="13068" y="8351">next-site · proposed</text>
-<path class="trace" d="M13190.0,8240 V2827 H1080.0 V2814" marker-end="url(#openg)"/>
+<text x="13190.0" y="8268" text-anchor="middle"><tspan class="rid">2.12.4</tspan><tspan class="rname" dx="6">Live updates</tspan></text>
+<text class="rtext" x="13068" y="8290">When the update check brings newer data, the</text>
+<text class="rtext" x="13068" y="8304">page SHALL redraw with it within 2 seconds,</text>
+<text class="rtext" x="13068" y="8318">keeping the open game and the scroll position.</text>
+<text class="spec" x="13068" y="8351">week-page</text>
+<path class="trace" d="M13190.0,8240 V3631 H460.0 V3618" marker-end="url(#openg)"/>
 <path class="derive" d="M40,8458 H86" marker-end="url(#open)"/><text class="lg" x="96" y="8462">«deriveReqt»: primary parent (sets the ID)</text>
 <path class="trace" d="M360,8458 H406" marker-end="url(#openg)"/><text class="lg" x="416" y="8462">«trace»: extra parent</text>
 <path class="verify" d="M680,8458 H726" marker-end="url(#openv)"/><text class="lg" x="736" y="8462">«verify»: test, inspection or analysis</text>
