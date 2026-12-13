@@ -265,8 +265,9 @@ def leaders_file(league: str = LEAGUE) -> dict:
 
 
 def test_top_players(open_page):
-    """2.12.7.6 and 2.12.7.6.1: the week's top 3 at each position of the leaders file, with points and the
-    Manager's name, Bench or Free agent; beside the season table at 1280 px, under it at 390 px."""
+    """2.12.7.6, 2.12.7.6.1 and 2.12.7.6.2: the week's top 3 at each position of the leaders file, with points and
+    the Manager's name, Bench or Free agent; beside the season table at 1280 px, under it at 390 px, in the
+    right margin at 2340 px."""
     data = leaders_file("redraft")
     rows = data["weeks"]["13"]
     names = {str(t["user_id"]): t["display_name"] for t in league_file("redraft")["teams"] if t.get("user_id")}
@@ -294,6 +295,15 @@ def test_top_players(open_page):
     table, rail = box(wide, "#week-recap .season-table"), box(wide, "#week-recap .top-players")
     assert rail["x"] >= table["x"] + table["width"] and abs(rail["y"] - table["y"]) <= 2, "beside the table"
     assert 270 <= rail["width"] <= 290, rail
+    huge = open_week(open_page, 2340, 13, league="redraft")
+    table, rail = box(huge, "#week-recap .season-table"), box(huge, "#week-recap .top-players")
+    column = box(huge, "main")
+    edge = column["x"] + column["width"] - 32  # the column's content edge, inside main's 32 px padding
+    assert rail["x"] >= edge and abs(rail["y"] - table["y"]) <= 2, "in the margin, level with the table"
+    assert table["x"] + table["width"] >= edge - 2, "the table takes the column's full width"
+    games = box(huge, ".week-panes")
+    assert games["y"] < rail["y"] + rail["height"], "the games start under the table, not under the list"
+    assert huge.evaluate("document.documentElement.scrollWidth") <= 2340, "the page never scrolls sideways"
     phone = open_week(open_page, 390, 13, league="redraft")
     table, rail = box(phone, "#week-recap .season-table"), box(phone, "#week-recap .top-players")
     assert rail["y"] >= table["y"] + table["height"], "under the table"

@@ -654,6 +654,17 @@ Below 1000 px the recap SHALL show the top Players of 2.12.7.6 under the season 
 - **WHEN** a visitor opens week 13 at 390 px
 - **THEN** the top Players sit under the season table and the page does not scroll sideways
 
+### Requirement: 2.12.7.6.2 Top Players in the margin
+At 1960 px and wider the recap SHALL show the top Players of 2.12.7.6 in the right margin outside the 1400 px page column, level with the season table, with the season table at the column's full width.
+
+**Rationale:** Owner 2026-12-13: beside the table inside the column, the taller list pushed the games down; a wide window has room for it in the margin.
+**Traces to:** 2.12.7.6
+**Verified by:** Test: `tests/layout/test_next_week_final.py::test_top_players`
+
+#### Scenario: 2340 px
+- **WHEN** a visitor opens week 13 at 2340 px
+- **THEN** the top Players sit right of the page column, level with the season table, the games start under the season table and the page does not scroll sideways
+
 ### Requirement: 2.12.8 Tug of war win bar
 The win bar of each game card and game view SHALL show the two Managers' colours meeting at the win probability, with a knot where they meet, a mark at 50%, and each Manager's name and percentage at its end.
 
