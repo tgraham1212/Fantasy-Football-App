@@ -1300,7 +1300,7 @@
    "RB"
   ],
   "first_name": "Dylan",
-  "last_modified": 1797260902749,
+  "last_modified": 1797296948478,
   "last_name": "Laube",
   "opponent": "LAC",
   "player_id": "11574",
@@ -1336,6 +1336,7 @@
    "rush_fd": 1.0,
    "rush_lng": 2.0,
    "rush_rec_yd": 8.0,
+   "rush_yac": 1.0,
    "rush_yd": 2.0,
    "rush_ypa": 2.0,
    "st_snp": 20.0,
@@ -3717,7 +3718,7 @@
    "RB"
   ],
   "first_name": "Omarion",
-  "last_modified": 1797293347820,
+  "last_modified": 1797296948601,
   "last_name": "Hampton",
   "opponent": "LV",
   "player_id": "12507",
@@ -3758,7 +3759,7 @@
    "rush_td_lng": 4.0,
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
-   "rush_yac": 33.0,
+   "rush_yac": 35.0,
    "rush_yd": 52.0,
    "rush_ypa": 3.25,
    "tm_def_snp": 85.0,
@@ -4126,7 +4127,7 @@
    "RB"
   ],
   "first_name": "Ashton",
-  "last_modified": 1797293347631,
+  "last_modified": 1797296948449,
   "last_name": "Jeanty",
   "opponent": "LAC",
   "player_id": "12527",
@@ -4180,7 +4181,7 @@
    "rush_rz_att": 1.0,
    "rush_tkl_loss": 4.0,
    "rush_tkl_loss_yd": -14.0,
-   "rush_yac": 28.0,
+   "rush_yac": 34.0,
    "rush_yd": 54.0,
    "rush_ypa": 3.38,
    "tm_def_snp": 58.0,
@@ -5493,7 +5494,7 @@
    "RB"
   ],
   "first_name": "Mike",
-  "last_modified": 1797289746014,
+  "last_modified": 1797296948485,
   "last_name": "Washington Jr.",
   "opponent": "LAC",
   "player_id": "13305",
@@ -5517,7 +5518,7 @@
    "rush_lng": 21.0,
    "rush_rec_yd": 58.0,
    "rush_rz_att": 2.0,
-   "rush_yac": 14.0,
+   "rush_yac": 17.0,
    "rush_yd": 58.0,
    "rush_ypa": 7.25,
    "tm_def_snp": 58.0,
@@ -8963,7 +8964,7 @@
    "RB"
   ],
   "first_name": "Josh",
-  "last_modified": 1797293339955,
+  "last_modified": 1797296939361,
   "last_name": "Jacobs",
   "opponent": "BUF",
   "player_id": "5850",
@@ -9007,7 +9008,7 @@
    "rush_td_lng": 3.0,
    "rush_tkl_loss": 1.0,
    "rush_tkl_loss_yd": -1.0,
-   "rush_yac": 5.0,
+   "rush_yac": 11.0,
    "rush_yd": 76.0,
    "rush_ypa": 4.0,
    "tm_def_snp": 65.0,
@@ -14457,6 +14458,29 @@
   },
   "team": "IND"
  },
+ "JAX": {
+  "company": "sportradar",
+  "date": "2026-12-14",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "first_name": "Jacksonville",
+  "last_modified": 1797297387916,
+  "last_name": "Jaguars",
+  "opponent": "PIT",
+  "player_id": "JAX",
+  "position": "DEF",
+  "stats": {
+   "fan_pts_allow_def": 10.0,
+   "gp": 1.0,
+   "pts_allow_0": 1.0,
+   "pts_half_ppr": 10.0,
+   "pts_ppr": 10.0,
+   "pts_std": 10.0,
+   "yds_allow_0_100": 1.0
+  },
+  "team": "JAX"
+ },
  "KC": {
   "company": "sportradar",
   "date": "2026-12-13",
@@ -15070,6 +15094,29 @@
    "yds_allow_350_399": 1.0
   },
   "team": "PHI"
+ },
+ "PIT": {
+  "company": "sportradar",
+  "date": "2026-12-14",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "first_name": "Pittsburgh",
+  "last_modified": 1797297387934,
+  "last_name": "Steelers",
+  "opponent": "JAX",
+  "player_id": "PIT",
+  "position": "DEF",
+  "stats": {
+   "fan_pts_allow_def": 10.0,
+   "gp": 1.0,
+   "pts_allow_0": 1.0,
+   "pts_half_ppr": 10.0,
+   "pts_ppr": 10.0,
+   "pts_std": 10.0,
+   "yds_allow_0_100": 1.0
+  },
+  "team": "PIT"
  },
  "SEA": {
   "company": "sportradar",
