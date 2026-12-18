@@ -219,6 +219,8 @@ class Schedule:
 # run uploads it to the relay when its hash changes.
 
 SUMMARY_FILE = "schedule_summary.json"
+# Sleeper league statuses while games are still being played: the regular season, then the playoffs
+PLAYING_STATUSES = ("in_season", "post_season")
 
 
 def last_run_path(store: Store):
@@ -245,15 +247,16 @@ def schedule_summary(store: Store, league_keys, state: dict | None) -> dict:
     """What the relay's clock needs: whether it is the off-season, and every stored game of the
     current and next NFL week with its kickoff (epoch ms), slate (its kickoff time) and state.
 
-    Off-season: no configured league's latest stored season is in season (Sleeper's league status
-    ``in_season``). Without Sleeper's NFL state the summary carries no games.
+    Off-season: no configured league's latest stored season is still being played (Sleeper's league
+    status ``in_season`` in the regular season, ``post_season`` in the playoffs; refresh-scheduling
+    5.1's modes). Without Sleeper's NFL state the summary carries no games.
     """
     statuses = []
     for key in league_keys:
         seasons = store.seasons(key)
         league = store.read_league(key, seasons[-1]) if seasons else None
         statuses.append(str((league or {}).get("status") or ""))
-    offseason = "in_season" not in statuses
+    offseason = not any(status in PLAYING_STATUSES for status in statuses)
     season = str((state or {}).get("season") or "")
     week = int((state or {}).get("week") or 0)
     games = []

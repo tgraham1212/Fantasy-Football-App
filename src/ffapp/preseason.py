@@ -128,7 +128,7 @@ def under_way(league: dict) -> bool:
     """The season has played a week (an in-season backfill), so no season line is preseason any more."""
     from ffapp.odds import completed_weeks
 
-    return league.get("status") == "in_season" and completed_weeks(league) > 0
+    return league.get("status") in ("in_season", "post_season") and completed_weeks(league) > 0  # post_season: the playoffs
 
 
 def preseason_values(store: Store, client, league: dict, season: str, players: dict[str, dict]) -> Values:

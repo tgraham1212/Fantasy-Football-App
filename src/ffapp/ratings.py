@@ -59,7 +59,7 @@ class LeagueResults:
         return set(self.roster_now)
 
 
-POST_DRAFT_STATUSES = ("in_season", "complete")
+POST_DRAFT_STATUSES = ("in_season", "post_season", "complete")  # post_season: Sleeper's status during the playoffs
 
 
 def vacant_id(season: str, roster_id: int) -> str:

@@ -38,6 +38,19 @@ def test_offseason_when_no_league_is_in_season(seeded_store):
     assert summary["offseason"] is True and summary["games"] == []
 
 
+def test_playoffs_are_in_season(seeded_store):
+    """Sleeper marks a league post_season once its playoffs start; its games still need the live clock."""
+    league = seeded_store.read_league("dynasty", "2026")
+    seeded_store.write_season("dynasty", seeded_store.read_season("dynasty", "2026"))
+    path = seeded_store.season_dir("dynasty", "2026") / "league.json"
+    from ffapp.store import write_json
+
+    write_json(path, {**league, "status": "post_season"})
+    refresh_schedule(client(), seeded_store)
+    summary = schedule_summary(seeded_store, ["dynasty"], client().state())
+    assert summary["offseason"] is False and summary["games"]
+
+
 def test_summary_written_only_reports_a_change_once(seeded_store):
     refresh_schedule(client(), seeded_store)
     summary = schedule_summary(seeded_store, ["dynasty"], client().state())
