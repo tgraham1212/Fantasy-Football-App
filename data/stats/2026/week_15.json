@@ -7210,6 +7210,39 @@
   },
   "team": "LAR"
  },
+ "1466": {
+  "company": "sportradar",
+  "date": "2026-12-21",
+  "fantasy_positions": [
+   "TE"
+  ],
+  "first_name": "Travis",
+  "last_modified": 1797902322150,
+  "last_name": "Kelce",
+  "opponent": "NE",
+  "player_id": "1466",
+  "position": "TE",
+  "stats": {
+   "bonus_rec_te": 1.0,
+   "gms_active": 1.0,
+   "gp": 1.0,
+   "h1_rec_yd": 6.0,
+   "pts_half_ppr": 1.1,
+   "pts_ppr": 1.6,
+   "pts_std": 0.6,
+   "q1_rec_yd": 6.0,
+   "rec": 1.0,
+   "rec_5_9": 1.0,
+   "rec_lng": 6.0,
+   "rec_tgt": 1.0,
+   "rec_yar": 6.0,
+   "rec_yd": 6.0,
+   "rec_ypr": 6.0,
+   "rec_ypt": 6.0,
+   "rush_rec_yd": 6.0
+  },
+  "team": "KC"
+ },
  "1479": {
   "company": "sportradar",
   "date": "2026-12-17",
@@ -8233,6 +8266,40 @@
    "tm_st_snp": 21.0
   },
   "team": "SEA"
+ },
+ "4046": {
+  "company": "sportradar",
+  "date": "2026-12-21",
+  "fantasy_positions": [
+   "QB"
+  ],
+  "first_name": "Patrick",
+  "last_modified": 1797902322128,
+  "last_name": "Mahomes",
+  "opponent": "NE",
+  "player_id": "4046",
+  "position": "QB",
+  "stats": {
+   "cmp_pct": 50.0,
+   "gms_active": 1.0,
+   "gp": 1.0,
+   "gs": 1.0,
+   "h1_pass_yd": 6.0,
+   "pass_att": 2.0,
+   "pass_cmp": 1.0,
+   "pass_inc": 1.0,
+   "pass_lng": 6.0,
+   "pass_rtg": 56.3,
+   "pass_rush_yd": 6.0,
+   "pass_yd": 6.0,
+   "pass_ypa": 3.0,
+   "pass_ypc": 6.0,
+   "pts_half_ppr": 0.24,
+   "pts_ppr": 0.24,
+   "pts_std": 0.24,
+   "q1_pass_yd": 6.0
+  },
+  "team": "KC"
  },
  "4066": {
   "company": "sportradar",
@@ -12748,6 +12815,37 @@
   },
   "team": "LAR"
  },
+ "8151": {
+  "company": "sportradar",
+  "date": "2026-12-21",
+  "fantasy_positions": [
+   "RB"
+  ],
+  "first_name": "Kenneth",
+  "last_modified": 1797902247333,
+  "last_name": "Walker III",
+  "opponent": "NE",
+  "player_id": "8151",
+  "position": "RB",
+  "stats": {
+   "gms_active": 1.0,
+   "gp": 1.0,
+   "h1_rush_yd": -3.0,
+   "pass_rush_yd": -3.0,
+   "pts_half_ppr": -0.3,
+   "pts_ppr": -0.3,
+   "pts_std": -0.3,
+   "q1_rush_yd": -3.0,
+   "rush_att": 1.0,
+   "rush_lng": -3.0,
+   "rush_rec_yd": -3.0,
+   "rush_tkl_loss": 1.0,
+   "rush_tkl_loss_yd": -3.0,
+   "rush_yd": -3.0,
+   "rush_ypa": -3.0
+  },
+  "team": "KC"
+ },
  "8154": {
   "company": "sportradar",
   "date": "2026-12-20",
@@ -13664,7 +13762,7 @@
    "RB"
   ],
   "first_name": "Jahmyr",
-  "last_modified": 1797865745874,
+  "last_modified": 1797901747475,
   "last_name": "Gibbs",
   "opponent": "MIN",
   "player_id": "9221",
@@ -13715,6 +13813,7 @@
    "rush_td_lng": 57.0,
    "rush_tkl_loss": 2.0,
    "rush_tkl_loss_yd": -2.0,
+   "rush_yac": -10.0,
    "rush_yd": 133.0,
    "rush_ypa": 5.12,
    "tm_def_snp": 71.0,
@@ -15554,6 +15653,29 @@
   },
   "team": "JAX"
  },
+ "KC": {
+  "company": "sportradar",
+  "date": "2026-12-21",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "first_name": "Kansas City",
+  "last_modified": 1797902194059,
+  "last_name": "Chiefs",
+  "opponent": "NE",
+  "player_id": "KC",
+  "position": "DEF",
+  "stats": {
+   "fan_pts_allow_def": 10.0,
+   "gp": 1.0,
+   "pts_allow_0": 1.0,
+   "pts_half_ppr": 10.0,
+   "pts_ppr": 10.0,
+   "pts_std": 10.0,
+   "yds_allow_0_100": 1.0
+  },
+  "team": "KC"
+ },
  "LAC": {
   "company": "sportradar",
   "date": "2026-12-17",
@@ -15842,6 +15964,40 @@
    "yds_allow_200_299": 1.0
   },
   "team": "MIN"
+ },
+ "NE": {
+  "company": "sportradar",
+  "date": "2026-12-21",
+  "fantasy_positions": [
+   "DEF"
+  ],
+  "first_name": "New England",
+  "last_modified": 1797902352726,
+  "last_name": "Patriots",
+  "opponent": "KC",
+  "player_id": "NE",
+  "position": "DEF",
+  "stats": {
+   "def_3_and_out": 1.0,
+   "def_forced_punts": 1.0,
+   "fan_pts_allow": 1.54,
+   "fan_pts_allow_def": 10.0,
+   "fan_pts_allow_qb": 0.24,
+   "fan_pts_allow_rb": -0.3,
+   "fan_pts_allow_te": 1.6,
+   "gp": 1.0,
+   "penalty": 1.0,
+   "pts_allow_0": 1.0,
+   "pts_half_ppr": 10.0,
+   "pts_ppr": 10.0,
+   "pts_std": 10.0,
+   "tkl": 2.0,
+   "tkl_loss": 1.0,
+   "tkl_solo": 2.0,
+   "yds_allow": 3.0,
+   "yds_allow_0_100": 1.0
+  },
+  "team": "NE"
  },
  "NO": {
   "company": "sportradar",
