@@ -33,12 +33,12 @@
         19,
         20,
         22,
-        24,
+        23,
         29,
         29,
-        34,
-        32,
         35,
+        31,
+        36,
         36,
         36,
         35,
@@ -47,7 +47,7 @@
         37,
         38,
         36,
-        37,
+        36,
         26,
         31,
         27,
@@ -61,9 +61,9 @@
         14,
         11,
         11,
-        8,
         9,
-        7,
+        9,
+        8,
         7,
         6,
         4,
@@ -148,7 +148,7 @@
       "width": 2.0
      },
      "key": "winners-r2-m3",
-     "margin_mean": 15.186,
+     "margin_mean": 15.195,
      "margin_sd": 30.624,
      "match": 3,
      "place": null,
@@ -212,7 +212,7 @@
        ],
        "mean": 121.67,
        "roster_id": 1,
-       "win_prob": 0.6884
+       "win_prob": 0.6885
       },
       {
        "lineup": [
@@ -267,7 +267,7 @@
        ],
        "mean": 106.48,
        "roster_id": 5,
-       "win_prob": 0.3116
+       "win_prob": 0.3115
       }
      ]
     },
@@ -279,7 +279,7 @@
        [
         4,
         2,
-        2,
+        3,
         2,
         5,
         5,
@@ -291,41 +291,40 @@
         16,
         18,
         22,
-        21,
-        28,
+        22,
+        27,
         24,
         27,
         29,
         35,
         36,
         34,
-        37,
-        35,
+        36,
+        36,
         37,
         38,
         39,
-        37,
+        36,
         36,
         33,
-        32,
-        31,
-        29,
-        27,
+        33,
+        30,
+        30,
+        26,
         23,
-        24,
+        25,
         19,
         20,
-        17,
+        18,
         15,
-        15,
+        14,
         11,
-        11,
-        11,
+        12,
+        10,
         8,
         8,
         8,
         5,
-        3,
         4,
         4,
         3,
@@ -333,6 +332,7 @@
         3,
         2,
         2,
+        1,
         1,
         5
        ],
@@ -345,7 +345,7 @@
         5,
         7,
         8,
-        10,
+        11,
         12,
         14,
         14,
@@ -401,7 +401,7 @@
       "width": 2.0
      },
      "key": "winners-r2-m4",
-     "margin_mean": -0.376,
+     "margin_mean": -0.428,
      "margin_sd": 30.943,
      "match": 4,
      "place": null,
@@ -418,7 +418,7 @@
          "QB",
          "9758",
          "QB",
-         17.2
+         17.1
         ],
         [
          "RB",
@@ -463,9 +463,9 @@
          8.1
         ]
        ],
-       "mean": 114.37,
+       "mean": 114.32,
        "roster_id": 3,
-       "win_prob": 0.499
+       "win_prob": 0.4983
       },
       {
        "lineup": [
@@ -520,7 +520,7 @@
        ],
        "mean": 114.74,
        "roster_id": 9,
-       "win_prob": 0.501
+       "win_prob": 0.5017
       }
      ]
     },
@@ -596,20 +596,20 @@
         9,
         11,
         11,
-        14,
+        13,
         16,
         17,
         18,
-        23,
+        24,
         25,
         30,
         28,
         33,
-        34,
+        33,
         32,
         37,
-        41,
-        37,
+        40,
+        38,
         41,
         42,
         36,
@@ -623,17 +623,17 @@
         23,
         22,
         17,
-        20,
+        19,
         18,
-        16,
+        15,
         14,
-        10,
+        11,
         10,
         9,
         10,
         6,
         7,
-        6,
+        5,
         4,
         4,
         3,
@@ -648,7 +648,7 @@
       "width": 2.0
      },
      "key": "winners-r2-m5",
-     "margin_mean": -1.709,
+     "margin_mean": -1.721,
      "margin_sd": 30.073,
      "match": 5,
      "place": 5,
@@ -712,7 +712,7 @@
        ],
        "mean": 96.32,
        "roster_id": 6,
-       "win_prob": 0.4757
+       "win_prob": 0.4755
       },
       {
        "lineup": [
@@ -765,9 +765,9 @@
          8.1
         ]
        ],
-       "mean": 98.03,
+       "mean": 98.04,
        "roster_id": 11,
-       "win_prob": 0.5243
+       "win_prob": 0.5245
       }
      ]
     }
@@ -779,7 +779,7 @@
    "games": [
     {
      "bracket": "winners",
-     "frequency": 0.346,
+     "frequency": 0.3465,
      "hist": {
       "shares": [
        [
@@ -1044,7 +1044,7 @@
     },
     {
      "bracket": "winners",
-     "frequency": 0.346,
+     "frequency": 0.3465,
      "hist": {
       "shares": [
        [
@@ -1299,7 +1299,7 @@
    "kind": "playoff"
   }
  },
- "generated_at": "2026-12-22T09:30:57+00:00",
+ "generated_at": "2026-12-22T10:34:57+00:00",
  "league_key": "dynasty",
  "model": {
   "drift": {
@@ -1362,7 +1362,7 @@
   {
    "bye": 1.0,
    "display_name": "Sean",
-   "final": 0.6884,
+   "final": 0.6885,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -1400,7 +1400,7 @@
   {
    "bye": 0.0,
    "display_name": "Kyle",
-   "final": 0.501,
+   "final": 0.5017,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -1431,14 +1431,14 @@
    "stakes": null,
    "team_name": "Christian Mingle",
    "ties": 0,
-   "title": 0.2306,
+   "title": 0.2311,
    "user_id": "740075424440332288",
    "wins": 9
   },
   {
    "bye": 1.0,
    "display_name": "zagaplooza",
-   "final": 0.499,
+   "final": 0.4983,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -1469,14 +1469,14 @@
    "stakes": null,
    "team_name": "Jerry Jones",
    "ties": 0,
-   "title": 0.1999,
+   "title": 0.1995,
    "user_id": "996990298775420928",
    "wins": 10
   },
   {
    "bye": 0.0,
    "display_name": "Cory",
-   "final": 0.3116,
+   "final": 0.3115,
    "last": 0.0,
    "losers_bracket": 0.0,
    "losers_title": 0.0,
@@ -1507,7 +1507,7 @@
    "stakes": null,
    "team_name": "The Kuppets",
    "ties": 0,
-   "title": 0.1283,
+   "title": 0.1282,
    "user_id": "739284972489293824",
    "wins": 8
   },
