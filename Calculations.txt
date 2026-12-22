@@ -50,6 +50,11 @@ Sections
  29. Weekly recap
  30. What each game is worth
  31. WAR by roster and club score
+ 32. Season awards
+ 33. Players hub measures
+ 34. Player profile measures
+ 35. Player journey and record against Managers
+ 36. Leaders
 
 
 ================================================================
@@ -1498,7 +1503,9 @@ Assumptions and decisions:
     one club score cannot tell five average seasons from two great ones. Until then the tier was
     the highest club score cutoff reached (dynasty 6.0 / 3.0 / 1.5, redraft 4.0 / 2.5 / 1.5,
     chosen 2026-11-29), which gave dynasty 29 Legends, 49 Icons and 73 Favorites and redraft 26,
-    57 and 112. The season rules give TIERCOUNTS. Legends are meant to be rare.
+    57 and 112. The season rules give dynasty 14 Legends, 30 Icons and 34 Favorites and
+    redraft 9, 12 and 38 (tools/club_tiers_analysis.py, data through 2026 week 15). Legends are
+    meant to be rare.
   - Elite is the top third of the starting spots, not a flat rank or a flat WAR (owner,
     2026-12-08): a flat number is unfair to tight ends.
   - A long stay above zero WAR is a Favorite and never an Icon by itself; the one-elite-season
