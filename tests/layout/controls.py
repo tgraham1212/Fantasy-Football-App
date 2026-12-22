@@ -88,6 +88,13 @@ def _next_sheet(page):
         page.wait_for_timeout(300)
 
 
+def _leaders_turning(page):
+    """Home with the leaders strip turning between the week's and the season's lists, whatever the day
+    (tests/layout/leaders_states.py): its label is a button only then (next-site 9.9.12.1.1)."""
+    from tests.layout.leaders_states import install_turning  # imports this module, so loaded late
+    install_turning(page)
+
+
 def _home(state):
     """Home in one of its states (home-page 2.14; tests/layout/home_states.py)."""
     def setup(page):
@@ -134,7 +141,7 @@ def _season(state):
 
 VIEWS = {
     # the redesign (next-site 9.9): six tab pages, the Week stepper's season sheet
-    "next-home": View("next-home", f"index.html?league={LEAGUE}"),
+    "next-home": View("next-home", f"index.html?league={LEAGUE}", _leaders_turning),
     "next-week": View("next-week", f"week.html?league={LEAGUE}"),
     "next-season": View("next-season", f"season.html?league={LEAGUE}"),
     # Managers (manager-club-page 4.16): the wall, a club page's two tabs, a former Manager, an unknown Manager

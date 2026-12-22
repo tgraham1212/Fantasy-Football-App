@@ -119,9 +119,12 @@ The page keeps showing it until a newer bundle or newer static files arrive.
 The cold run never reads the live bundle. It takes the truth from Sleeper and ESPN.
 
 A cold run and a code deploy never run at once: the cold run and the code-push workflow's deploy job
-share the `refresh-odds` concurrency group. The code push's tests (the non-browser tests and the browser
-layout check in parallel shards, `.github/workflows/site.yml`) sit outside the group, so a push's tests
-never hold up a cold run.
+share the `refresh-odds` concurrency group. A cold run that waits in that queue (or a daily run GitHub
+starts hours late) checks out `main` as it stands when the job starts, not the commit current when it
+was queued: from the older commit it would rebuild records the run before it had already replaced, and
+its push would fail on the conflict (`tests/test_workflows.py`). The code push's tests (the non-browser
+tests and the browser layout check in parallel shards, `.github/workflows/site.yml`) sit outside the
+group, so a push's tests never hold up a cold run.
 
 ## Where Data Lives
 
@@ -225,6 +228,7 @@ builds it, after fetching new data.
 | A hot run fails | The previous bundle stays. The next minute's clock starts another hot run |
 | Sleeper's stats cannot be read in a hot run | The run carries on with the stats the last cold run stored and notes it in its log; scores and Forecasts are not affected, stat lines are up to 15 minutes old |
 | A cold run fails | Nothing is committed or deployed. The previous site and build cache stay; the next cold run tries again |
+| GitHub Pages refuses or times out a deploy | The run fails, but any changed records are already committed; the next cold run deploys them (GitHub server errors on 2026-12-11 and 2026-12-13) |
 | The bundle is older than the static files | The page ignores it |
 | KV's daily write limit is reached | Hot runs stop writing until the limit resets at 00:00 UTC; cold runs carry on |
 

@@ -19,7 +19,7 @@ A Player's name on any page opens his profile.
   - `site/medals.js`: the honour medals' drawings;
   - `site/names.js`: draws every Player name on the site and turns it into a link to the profile.
 - **Runs:** `python -m ffapp build`, and the export at the end of every cold run, write `site/data/<league>/players/p/<id>.json` and `site/data/<league>/players/names.json`.
-- **Tests:** `tests/test_player_profile.py` covers each measure and the export; `tests/test_player_journey.py` covers the journey and the record against Managers; `tests/layout/test_next_player.py` covers the page and its text fit, using `tests/layout/player_states.py`; `tests/layout/test_next_player_tabs.py` covers the three later tabs; `tests/layout/test_next_player_links.py` covers the name links.
+- **Tests:** `tests/test_player_profile.py` covers each measure and the export; `tests/test_player_journey.py` covers the journey and the record against Managers; `tests/layout/test_next_player.py` covers the page and its text fit, using `tests/layout/player_states.py` (the top bar's slot is checked as the page names it, Bench, IR slot, Taxi squad or In the lineup at, so the test holds whichever slot the Player has this week); `tests/layout/test_next_player_tabs.py` covers the three later tabs; `tests/layout/test_next_player_links.py` covers the name links.
 - **Check on the built files:** `python -X utf8 tools/player_profile_check.py` compares every Player's journey with the weekly rosters and every started game with the Game Log (section 8).
 
 ## Diagram

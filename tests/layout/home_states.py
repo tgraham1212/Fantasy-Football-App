@@ -49,6 +49,12 @@ def stakes_for(playoffs: float) -> tuple[float, float]:
     return round(min(1.0, playoffs + 0.12), 4), round(max(0.0, playoffs - 0.12), 4)
 
 
+def board_week() -> int:
+    """The week the "board" state shows: the current one, held at the last regular-season week, because in the
+    playoffs Home draws the playoffs state instead (2.14.8) and the board's Playoff Forecast chart is gone."""
+    return min(_read(f"{LEAGUE}/games/index.json")["current"], _read(f"{LEAGUE}.json")["regular_season_weeks"])
+
+
 def ahead_week() -> int:
     """The week the "ahead" state looks at: the next one, held at the last regular-season week, because a playoff
     week has no stakes and no look-ahead stories (2.14.5.1)."""
@@ -66,7 +72,7 @@ def league_with_stakes(week: int) -> dict:
 def files_for(state: str) -> dict[str, dict]:
     """Data path (under data/) -> edited JSON for one Home state."""
     if state == "board":
-        current = _read(f"{LEAGUE}/games/index.json")["current"]
+        current = board_week()
         return {f"{LEAGUE}/games/index.json": _index_at(current), f"{LEAGUE}/games/week_{current:02d}.json": _week(current, "in_progress")}
     if state == "ahead":
         current = ahead_week()

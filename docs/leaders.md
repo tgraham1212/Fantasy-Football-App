@@ -16,7 +16,7 @@ shows. The formula is in `Calculations.txt`. "Calc N" in the diagram and below m
 - **Tests:**
   - `tests/test_leaders.py`: the file, the startable positions, free agents, where a leader was and ties;
   - `tests/test_hot.py`: the bundle carries the file (`test_bundle_carries_the_leaders`);
-  - `tests/layout/test_next_leaders.py`: the strip on every page, the turn from week to season, before kickoff, pause and stop, the label, reduced motion, the dots and tooltips, and live updates;
+  - `tests/layout/test_next_leaders.py`: the strip on every page, the turn from week to season, before kickoff, pause and stop, the label, reduced motion, the dots and tooltips, and live updates. The built file turns between two lists only from a week's first kickoff to its last game, so these tests and the Home row of the control check serve it with the week under way (`tests/layout/leaders_states.py`; before Thursday the latest week's rows stand in);
   - `tests/layout/test_next_week_final.py`: the recap's top Players (`test_top_players`) and the season table's columns kept in view (`test_season_table`).
 
 ## Diagram

@@ -125,7 +125,9 @@ def test_top_bar(open_page):
     own = page.locator(".pf-own").inner_text()
     assert name_of()[me["manager"]] in own and me["team_name"] in own
     now = " ".join(page.locator(".pf-now").inner_text().split())
-    assert f"Week {me['now']['week'] + 1}" in now and (me["now"]["status"] or "Healthy") in now and (me["now"]["slot"] or "") in now
+    slot = me["now"]["slot"]   # the page names the slot (site/player-text.js slots, inLineup), whichever it is this week
+    where = {"bench": "Bench", "ir": "IR slot", "taxi": "Taxi squad"}.get(slot, f"In the lineup at {slot}") if slot else ""
+    assert f"Week {me['now']['week'] + 1}" in now and (me["now"]["status"] or "Healthy") in now and where in now
     free = next(n["id"] for n in names() if (p := profile(n["id"]))["manager"] is None and current() in p["seasons"])
     assert "Free agent" in open_player(open_page, free).locator(".pf-own").inner_text()
 

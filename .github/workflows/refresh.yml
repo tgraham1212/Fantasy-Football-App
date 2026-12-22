@@ -49,7 +49,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # The newest main, not the commit current when the run was queued: a run that waited behind
+      # another cold run (or a late daily schedule) would rebuild from records that run has already
+      # replaced, and its push would conflict with them (runs 47703433011, 50699450265, 51127163544).
       - uses: actions/checkout@v5
+        with:
+          ref: main
 
       - uses: actions/setup-python@v6
         with:

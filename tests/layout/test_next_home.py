@@ -11,7 +11,7 @@ import copy
 import json
 
 from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
-from tests.layout.home_states import ahead_week, files_for, install_home, league_with_stakes, scoreboard, stakes_for
+from tests.layout.home_states import ahead_week, board_week, files_for, install_home, league_with_stakes, scoreboard, stakes_for
 
 WIDE = 1280
 PATH = f"index.html?league={LEAGUE}"
@@ -22,7 +22,9 @@ def read(rel: str) -> dict:
 
 
 def current_week() -> int:
-    return read(f"{LEAGUE}/games/index.json")["current"]
+    """The board state's week (home_states.board_week): the real current week, or the last regular-season
+    week once the playoffs have begun."""
+    return board_week()
 
 
 def latest_recap() -> dict:
@@ -226,6 +228,7 @@ def test_look_ahead_storylines(open_page):
     for t in league["teams"]:
         if t["roster_id"] == target["roster_id"]:
             t["stakes"] = {"week": n, "opponent": 0, "win": 0.9, "loss": 0.3}
+            t["playoffs"] = 0.5   # a bubble team, so the next-games story has a row even once every team is in or out
     page, _, _ = home(open_page, "ahead", extra={f"{LEAGUE}.json": league})
     first = page.locator('[data-story="stakes"] .stake-row').first.inner_text()
     assert target["display_name"] in first and "90% with a win, 30% with a loss" in first

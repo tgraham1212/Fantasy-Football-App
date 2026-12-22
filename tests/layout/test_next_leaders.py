@@ -1,7 +1,8 @@
 """The leaders strip on every page (next-site 9.9.12 to 9.9.12.6; site/leaders.js).
 
-The strip reads site/data/<league>/leaders.json (league-leaders 6.4.3.1). Expected names come from the same
-file; edited copies are served through page.route for the before-kickoff case. Passes are driven through the
+The strip reads site/data/<league>/leaders.json (league-leaders 6.4.3.1). The built file turns between two lists
+only while a week is under way, so every test serves it in that state (tests/layout/leaders_states.py) and takes
+its expected names from the file it served; the before-kickoff test serves its own copy with the week not started. Passes are driven through the
 Web Animations API (an animation's currentTime and finish()), so no test waits out a 40-second pass.
 """
 
@@ -14,6 +15,7 @@ import pytest
 
 from tests.layout.conftest import ENGINES
 from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.leaders_states import install_turning, route_turning, turning_leaders
 
 WIDE = 1280
 PAGES = ("index.html", "week.html", "season.html", "managers.html", "players.html", "history.html")
@@ -21,7 +23,8 @@ ANIM = "() => document.getAnimations().find((a) => a.effect && a.effect.target &
 
 
 def leaders(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "leaders.json").read_text(encoding="utf-8"))
+    """The leaders file as the tests serve it: the built one with the current week under way."""
+    return turning_leaders(league)
 
 
 def league_file(league: str = LEAGUE) -> dict:
@@ -30,6 +33,7 @@ def league_file(league: str = LEAGUE) -> dict:
 
 def open_strip(open_page, width: int = WIDE, path: str = "index.html", relay=None):
     page, relay = open_page(f"{path}?league={LEAGUE}", width, relay)
+    install_turning(page)
     page.wait_for_selector(".ld-strip", timeout=15000)
     return page, relay
 
@@ -95,7 +99,6 @@ def test_strip_on_every_page(open_page):
 def test_week_then_season(open_page, engine):
     """9.9.12.1: the week's list, then the season's, then the week's again, at 80 px a second (+/-10)."""
     data = leaders()
-    assert data["started"], "the built data's current week has kicked off"
     page, _ = open_strip(open_page)
     first = strip_state(page)
     assert first["label"] == f"Week {data['current_week']} leaders"
@@ -192,6 +195,7 @@ def test_label_switches_the_list(open_page):
 def test_still_under_reduced_motion(open_page):
     """9.9.12.4: with reduced motion nothing moves or turns; the list scrolls by hand; the label still switches."""
     page, _ = open_page(f"index.html?league={LEAGUE}", WIDE)
+    route_turning(page)
     page.emulate_media(reduced_motion="reduce")
     page.reload()
     page.wait_for_selector(".ld-strip", timeout=15000)

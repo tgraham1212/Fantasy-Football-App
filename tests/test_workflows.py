@@ -44,6 +44,13 @@ def test_cold_run_has_no_gate_or_test_suite_and_deploys_on_change():
     assert triggers["schedule"] == [{"cron": "0 11 * * *"}], "only the daily fallback is scheduled on GitHub"
 
 
+def test_cold_run_starts_from_the_newest_main():
+    """A queued cold run checks out main as it stands when the job starts, not the commit current when the
+    run was queued, so it never rebuilds records an earlier run has replaced and its push never conflicts."""
+    checkout = next(s for s in steps("refresh.yml", "refresh") if str(s.get("uses", "")).startswith("actions/checkout"))
+    assert (checkout.get("with") or {}).get("ref") == "main"
+
+
 def expanded_steps(name, job):
     """A job's steps with any local composite action (uses: ./.github/actions/<x>) replaced by its own steps."""
     out = []
