@@ -8,12 +8,13 @@ week. The layout tests and the gallery script (tools/games_states_gallery.py) bo
 from __future__ import annotations
 
 import copy
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 import json
 from pathlib import Path
 
 from ffapp.card_states import DOC_NAMES, GAMES_OVER, STATES, impact_ranked
 from ffapp.games_export import key_players
+from tests.layout.snapshot import site_data, snapshot_now
 
 ROOT = Path(__file__).resolve().parents[2]
 LEAGUE = "dynasty"
@@ -53,7 +54,7 @@ EXPECT = {
 
 
 def template() -> dict:
-    return json.loads((ROOT / "site" / "data" / LEAGUE / "games" / f"week_{TEMPLATE_WEEK:02d}.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / LEAGUE / "games" / f"week_{TEMPLATE_WEEK:02d}.json").read_text(encoding="utf-8"))
 
 
 def _rows(team: dict) -> list[dict]:
@@ -227,7 +228,7 @@ def fixture_week() -> dict:
 
 def scoreboard(state: str, minutes_ago: float = 1.0) -> dict:
     """An NFL scoreboard block (next-site 9.9.9.2) read ``minutes_ago`` before now, every game in ``state``."""
-    at = datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)
+    at = snapshot_now() - timedelta(minutes=minutes_ago)
     games = [{"away": "NYJ", "home": "NE", "kickoff_utc": "2026-11-29T18:00:00+00:00", "state": state},
              {"away": "GB", "home": "DET", "kickoff_utc": "2026-11-29T21:25:00+00:00", "state": "scheduled"}]
     return {"fetched_at": at.isoformat(timespec="seconds"), "games": games}

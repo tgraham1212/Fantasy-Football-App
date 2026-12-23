@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 from ffapp.sleeper import SleeperClient, SleeperError
 from ffapp.store import Store
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -153,7 +154,7 @@ def refresh_schedule(client: SleeperClient, store: Store, *, all_weeks: bool = F
             report.errors.append(f"week {w}: {exc}")
             log.error("schedule %s week %s failed: %s", season, w, exc)
             return report
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    now = clock.stamp()
     for w, parsed in fetched.items():
         store.write_nfl_week(season, w, {"season": season, "week": w, "fetched_at": now, **parsed})
         report.written.append((season, w))

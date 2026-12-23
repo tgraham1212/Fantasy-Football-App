@@ -19,11 +19,11 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 
 from ffapp.projections import seasons_in_scope
 from ffapp.sleeper import SleeperClient, SleeperError
 from ffapp.store import Store
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -107,7 +107,7 @@ def snapshot_payload(season: str, week: int | None, players: dict[str, dict]) ->
     return {
         "season": str(season),
         "week": week,
-        "captured_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "captured_at": clock.stamp(),
         "players": players,
     }
 

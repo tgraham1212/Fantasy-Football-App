@@ -12,7 +12,8 @@ import json
 
 import pytest
 
-from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
+from tests.layout.controls import LEAGUE, fixed1
+from tests.layout.snapshot import site_data
 
 WIDE = 1280
 PHONES = (360, 390, 414, 440)
@@ -20,7 +21,7 @@ POSITIONS = ["QB", "RB", "WR", "TE", "K", "DEF"]
 
 
 def read(name: str) -> dict:
-    return json.loads((SITE_DATA / name).read_text(encoding="utf-8"))
+    return json.loads((site_data() / name).read_text(encoding="utf-8"))
 
 
 def signed(v: float, digits: int = 2) -> str:

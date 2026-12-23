@@ -21,11 +21,11 @@ import json
 import re
 import statistics
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
 from ffapp.pick_values import HISTORY_SEASONS, SLOTS, rookie_order_path
 from ffapp.store import Store, write_json
+from ffapp import clock
 
 CACHE = Path(".cache") / "third-party"
 PAGE_URL = "https://mizelle.net/mfl/{year}/"
@@ -129,7 +129,7 @@ def write_rookie_order(base: Store, cache: Path = CACHE, years=HISTORY_SEASONS) 
         classes[str(year)] = dlf_order(player_arr(page_path(cache, year).read_text(encoding="utf-8")), mfl_ids)
     record = {
         "source": SOURCE,
-        "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "built_at": clock.stamp(),
         "classes": classes,
         "flagged": [{"class": y, "slot": s["slot"], "name": s["name"]} for y, slots in classes.items() for s in slots if not s["sleeper_id"]],
     }

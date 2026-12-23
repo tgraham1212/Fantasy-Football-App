@@ -1,29 +1,35 @@
 """The Week tab's finished weeks and playoff weeks (week-page 2.12.3, 2.12.7 and 2.12.6.1):
 the recap above the games, the results row above a full-width game, and the playoff bracket. Runs on
-the built site data; the "being written", champion and second-bracket cases serve edited copies of
-real files through page.route."""
+the playoffs snapshot (layout-checks 9.4.6.1: round 1, week 15, final; round 2 next), so the bracket is a
+finished one; the "being written", champion and second-bracket cases serve edited copies of its files
+through page.route."""
 
 from __future__ import annotations
 
 import copy
 import json
 
-from tests.layout.controls import FINAL_WEEK, LEAGUE, SITE_DATA
+import pytest
+
+from tests.layout.controls import FINAL_WEEK, LEAGUE
+from tests.layout.snapshot import site_data
+
+pytestmark = pytest.mark.phase("playoffs")
 
 RECAP_WEEK = 11   # the week whose recap has a League record (the lowest score)
 PLAYOFF_WEEK = 15
 
 
 def recap_file(week: int, league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "recaps" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "recaps" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
 
 
 def week_file(week: int, league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
 
 
 def league_file(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / f"{league}.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / f"{league}.json").read_text(encoding="utf-8"))
 
 
 def open_week(open_page, width: int, week: int, league: str = LEAGUE, extra: str = ""):
@@ -66,7 +72,7 @@ def test_results_row_above_the_game(open_page):
     page.evaluate("window.scrollTo(0, document.getElementById('game-view').getBoundingClientRect().top + window.scrollY + 600)")
     page.wait_for_timeout(300)
     assert -1 <= box(page, "#game-list")["y"] <= 1, "the row stays in view while the game scrolls"
-    live = open_week(open_page, 1280, json.loads((SITE_DATA / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))["current"])
+    live = open_week(open_page, 1280, json.loads((site_data() / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))["current"])
     lst, gv = box(live, "#game-list"), box(live, "#game-view")
     assert lst["x"] + lst["width"] <= gv["x"], "a live week keeps the two panes"
 
@@ -162,8 +168,8 @@ def test_season_table(open_page):
     ranks = {c.get_attribute("data-rank"): c.get_attribute("class") for c in page.locator("#week-recap td.st-cell").all()}
     assert "heat-b3" in ranks["1"] and "heat-w3" in ranks[str(len(recap["season_table"]))], "blue for the most, red for the fewest"
     # each regular-season week still to play is a dashed cell naming the opponent, from schedule.json (1.6.6)
-    entry = json.loads((SITE_DATA / LEAGUE / "schedule.json").read_text(encoding="utf-8"))["seasons"][str(recap["season"])]
-    names = {str(t["user_id"]): t["display_name"] for t in json.loads((SITE_DATA / f"{LEAGUE}.json").read_text(encoding="utf-8"))["teams"]}
+    entry = json.loads((site_data() / LEAGUE / "schedule.json").read_text(encoding="utf-8"))["seasons"][str(recap["season"])]
+    names = {str(t["user_id"]): t["display_name"] for t in json.loads((site_data() / f"{LEAGUE}.json").read_text(encoding="utf-8"))["teams"]}
     for week, wide in ((RECAP_WEEK, page), (3, open_week(open_page, 1280, 3))):
         later = [w for w in entry["weeks"] if w > week]
         assert later, "the fixture season has weeks after this one"
@@ -261,7 +267,7 @@ def test_second_bracket(open_page):
 
 
 def leaders_file(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "leaders.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "leaders.json").read_text(encoding="utf-8"))
 
 
 def test_top_players(open_page):

@@ -33,11 +33,11 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from statistics import mean
 
 from ffapp.managers import managers_for_league, roster_owners
 from ffapp.store import Store
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -572,7 +572,7 @@ def draft_export(store: Store, config, league_key: str, trades: dict | None = No
     managers = managers_for_league(store, league_key)
     return {
         "league_key": league_key,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "latest": seasons[-1] if seasons else None,
         "rules": {k: rules[k] for k in ("kind", "steal", "hit", "slots", "window", "expected")},
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "logo": m.logo, "avatar": m.avatar, "current": m.current}

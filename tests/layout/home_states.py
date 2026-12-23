@@ -10,19 +10,20 @@ from __future__ import annotations
 
 import copy
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import timedelta
 
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE
+from tests.layout.snapshot import site_data, snapshot_now
 
 STATES = ("board", "ahead", "preseason", "playoffs", "offseason")
 
 
 def _read(rel: str) -> dict:
-    return json.loads((SITE_DATA / rel).read_text(encoding="utf-8"))
+    return json.loads((site_data() / rel).read_text(encoding="utf-8"))
 
 
 def scoreboard(state: str, minutes_ago: float = 1.0) -> dict:
-    at = datetime.now(timezone.utc) - timedelta(minutes=minutes_ago)
+    at = snapshot_now() - timedelta(minutes=minutes_ago)
     games = [{"away": "NYJ", "home": "NE", "kickoff_utc": "2026-11-29T18:00:00+00:00", "state": state},
              {"away": "GB", "home": "DET", "kickoff_utc": "2026-11-29T21:25:00+00:00", "state": "scheduled"}]
     return {"fetched_at": at.isoformat(timespec="seconds"), "games": games}

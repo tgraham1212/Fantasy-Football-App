@@ -22,11 +22,11 @@ Output: ``site/data/<league>/roster-war.json`` (derived, written by the build).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 
 from ffapp.bracket import BracketRules
 from ffapp.odds import completed_weeks, regular_season_range
 from ffapp.store import SeasonData, Store
+from ffapp import clock
 
 # Chosen by the owner on 2026-12-08 from tools/club_tiers_analysis.py (Calculations.txt section 31; rule
 # set B). Dynasty keeps Players for years, so a long stay and a Legend ask for more there.
@@ -345,4 +345,4 @@ def roster_war_export(store: Store, league_key: str) -> dict | None:
     names = {u: m.name for u, m in managers_for_league(store, league_key).items()}
     body = roster_war(seasons, weekly_war(store, league_key), held, started_weeks(store, league_key), names,
                       TIER_RULES.get(league_key, DEFAULT_RULES), spots)
-    return {"league_key": league_key, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), **body}
+    return {"league_key": league_key, "generated_at": clock.stamp(), **body}

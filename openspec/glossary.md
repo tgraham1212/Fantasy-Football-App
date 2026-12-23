@@ -104,6 +104,8 @@ Style is APA, with title case for titles and headings.
 - **Relay:** the Cloudflare Worker that starts refreshes, sets the refresh mode and serves the live bundle to the site.
 - **Supported browsers:** Chrome, Safari, Edge and Firefox on desktop; Chrome and Safari on phones.
 - **Phone widths:** the widths the layout check tests: 360, 390, 414 and 440 px, plus 768, 1000 and 1280 px.
+- **Season phase:** the part of the season the stored records show (preseason, regular season, playoffs or post-season), decided by each league's `league.json` and matchups, never by the date.
+- **Layout snapshot:** the built site data of one season phase, made from records pinned at one commit with the clock fixed to one moment, checked in as `tests/layout/snapshots/<phase>.tar.gz` and served to the layout check.
 - **Maintainer:** the person who runs the project and approves its changes; not a league member (those are Managers).
 - **Need:** a top-level requirement (level 0) in the `needs` spec, stating what the app is for.
 - **Primary parent:** the first parent in a requirement's Traces to line, which its ID is numbered under.

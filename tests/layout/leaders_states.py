@@ -11,11 +11,12 @@ from __future__ import annotations
 import copy
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE
+from tests.layout.snapshot import site_data
 
 
 def built_leaders(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "leaders.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "leaders.json").read_text(encoding="utf-8"))
 
 
 def turning_leaders(league: str = LEAGUE) -> dict:

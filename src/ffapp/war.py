@@ -25,7 +25,6 @@ from __future__ import annotations
 import logging
 import math
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
 
 from ffapp.config import Config
@@ -35,6 +34,7 @@ from ffapp.league import FLEX_ELIGIBLE, resolve_settings, starter_slots
 from ffapp.odds import regular_season_range
 from ffapp.stats import actual_points, played
 from ffapp.store import SeasonData, Store, read_json, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -430,7 +430,7 @@ def build_war(store: Store, config: Config, league_key: str, season: str) -> dic
     return {
         "league_key": league_key,
         "season": season,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "cut": mode,
         "through_week": weeks[-1] if weeks else 0,
         "weeks": weeks,

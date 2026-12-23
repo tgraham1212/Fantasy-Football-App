@@ -9,7 +9,8 @@ from __future__ import annotations
 import copy
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
+from tests.layout.controls import LEAGUE, fixed1
+from tests.layout.snapshot import site_data
 from tests.layout.season_states import _schedule, install_season, read, season
 
 WIDE = 1280

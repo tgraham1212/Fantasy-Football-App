@@ -18,7 +18,8 @@ import json
 import re
 
 from tests.layout.conftest import WIDE_FONT
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE
+from tests.layout.snapshot import site_data
 
 STATES = ("now", "longest", "nodata")
 LONG_PLAYER = "Marquez Valdes-Scantling"   # 24 characters, the longest stored Player name
@@ -28,7 +29,7 @@ WIDE_BY = 10.0                             # added to every WAR and score: "13.3
 
 
 def read(rel: str) -> dict:
-    return json.loads((SITE_DATA / rel).read_text(encoding="utf-8"))
+    return json.loads((site_data() / rel).read_text(encoding="utf-8"))
 
 
 def hub_index(league: str = LEAGUE) -> dict:

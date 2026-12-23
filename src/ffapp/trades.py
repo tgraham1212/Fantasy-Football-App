@@ -26,6 +26,7 @@ from datetime import datetime, timezone
 from statistics import mean
 
 from ffapp.store import Store
+from ffapp import clock
 
 EVEN_MARGIN = 0.5          # 4.13.6: a smaller Initial gap is an even trade
 PARTNER_MIN_TRADES = 3     # 4.13.8: most one-sided partners need at least this many trades
@@ -378,7 +379,7 @@ def trades_export(store: Store, config, league_key: str) -> dict:
 
     return {
         "league_key": league_key,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "trees": carry,
         "pick_values_built": model is not None if carry else None,
         "even_margin": EVEN_MARGIN,

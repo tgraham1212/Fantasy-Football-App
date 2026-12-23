@@ -20,15 +20,16 @@ from pathlib import Path
 from dataclasses import dataclass, field
 from typing import Callable
 
+from tests.layout.snapshot import site_data  # the frozen data the layout check serves (9.4.6)
+
 LEAGUE = "dynasty"
-SITE_DATA = Path(__file__).resolve().parents[2] / "site" / "data"  # what the layout check serves
 FINAL_WEEK = 10  # a finished week
 
 
 def _first_game_key(week: int) -> str:
     """The key of a game in the league's week file (the Week page's ?game= address)."""
     try:
-        payload = json.loads((SITE_DATA / LEAGUE / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
+        payload = json.loads((site_data() / LEAGUE / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
         return payload["games"][0]["key"]
     except (OSError, KeyError, IndexError, ValueError):
         return "1-2"
@@ -51,6 +52,7 @@ class View:
     name: str
     path: str
     setup: Callable | None = None  # extra steps after the page loads
+    phase: str = "regular-season"  # the season phase whose frozen data the view is opened on (layout-checks 9.4.6.1)
 
 
 def _method_ready(page):
@@ -64,13 +66,13 @@ RETIRED = "TateFM"  # a dynasty manager who left after 2023, by Sleeper account 
 def shown_name(account: str, league: str = "dynasty") -> str:
     """The name the site shows for a Sleeper account (manager-history 4.5.13): the Manager directory's name,
     found through the account name the Manager file keeps beside it."""
-    managers = json.loads((Path(__file__).resolve().parents[2] / "site" / "data" / league / "managers.json").read_text(encoding="utf-8"))["managers"]
+    managers = json.loads((site_data() / league / "managers.json").read_text(encoding="utf-8"))["managers"]
     return next(m["name"] for m in managers if m.get("sleeper_name") == account)
 
 
 def account_id(account: str, league: str = "dynasty") -> str:
     """The Sleeper user id of an account name."""
-    managers = json.loads((Path(__file__).resolve().parents[2] / "site" / "data" / league / "managers.json").read_text(encoding="utf-8"))["managers"]
+    managers = json.loads((site_data() / league / "managers.json").read_text(encoding="utf-8"))["managers"]
     return next(m["user_id"] for m in managers if m.get("sleeper_name") == account)
 CLUB_MANAGER = "780972667925991424"    # the club page of the layout check: a dynasty Manager with titles, a rival, IR and taxi slots
 RETIRED_ID = "740044489435017216"  # TateFM's Sleeper id: a former Manager (the Record Book's Manager filter; the grey club page)
@@ -179,7 +181,7 @@ VIEWS = {
     "next-week-game": View("next-week-game", f"week.html?league={LEAGUE}&week={FINAL_WEEK}&game={NEXT_GAME}"),
     # a finished week: the recap above the games (week-page 2.12.7); a playoff week: the bracket (2.12.6.1)
     "next-week-final": View("next-week-final", f"week.html?league={LEAGUE}&week={FINAL_WEEK}"),
-    "next-week-playoffs": View("next-week-playoffs", f"week.html?league={LEAGUE}&week=15"),
+    "next-week-playoffs": View("next-week-playoffs", f"week.html?league={LEAGUE}&week=15", phase="playoffs"),  # round 1 final
     # Home in each of its states (home-page 2.14.1, 2.14.7 to 2.14.9)
     "next-home-board": View("next-home-board", f"index.html?league={LEAGUE}", _home("board")),
     "next-home-ahead": View("next-home-ahead", f"index.html?league={LEAGUE}", _home("ahead")),
@@ -339,7 +341,7 @@ def live_bundle(site_data: Path, league: str, week: int, label: str, generated_a
 
 def new_bundle(page, relay, ctx):
     """The hot run writes a newer live bundle: the page swaps it in place."""
-    relay.live = live_bundle(SITE_DATA, LEAGUE, FINAL_WEEK, "Week 10 (live)")
+    relay.live = live_bundle(site_data(), LEAGUE, FINAL_WEEK, "Week 10 (live)")
     _trigger_check(page)
 
 

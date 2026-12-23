@@ -8,15 +8,15 @@ import re
 
 import pytest
 
-from tests.layout.controls import SITE_DATA
+from tests.layout.snapshot import ROOT, SITE, site_data
 
-SRC = SITE_DATA.parent.parent / "src" / "ffapp" / "recap.py"
-TEXT_JS = SITE_DATA.parent / "recap-text.js"
+SRC = ROOT / "src" / "ffapp" / "recap.py"
+TEXT_JS = SITE / "recap-text.js"
 BAD = re.compile(r"undefined|NaN|null|\[object|: ,|, \.|\$\{")
 
 
 def recap_files(league: str) -> list[dict]:
-    folder = SITE_DATA / league / "recaps"
+    folder = site_data() / league / "recaps"
     index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
     return [json.loads((folder / w["file"]).read_text(encoding="utf-8")) for w in index["weeks"]]
 

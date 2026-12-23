@@ -10,9 +10,9 @@ changes how WAR, WPA or the awards are worked out. Formulas: Calculations.txt se
 from __future__ import annotations
 
 import statistics
-from datetime import datetime, timezone
 
 from ffapp.awards import mvp_scores, pool_sizes
+from ffapp import clock
 
 CURVE_POSITIONS = ("QB", "RB", "WR", "TE")
 CURVE_MIN_GAMES = 8        # games in a season for it to count towards an age curve (3.8.11.3)
@@ -218,7 +218,7 @@ def hub_export(store, config, league_key: str, games: dict | None = None, manage
         return None
     bios = (store.read_bios() or {}).get("players") or {}
     totals = {**history_totals(store, league_key, scoring, set(stored_players)), **stored_players}
-    index = {"league_key": league_key, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    index = {"league_key": league_key, "generated_at": clock.stamp(),
              "seasons": sorted(files), "current": sorted(files)[-1],
              "managers": {str(m.get("user_id")): {"name": m.get("name"), "colour": m.get("colour"), "current": bool(m.get("current"))}
                           for m in (managers or {}).get("managers") or []},

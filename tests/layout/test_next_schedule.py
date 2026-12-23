@@ -8,14 +8,15 @@ from __future__ import annotations
 
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
+from tests.layout.controls import LEAGUE, fixed1
+from tests.layout.snapshot import site_data
 
 WIDE = 1280
 PHONE = 390
 
 
 def schedule(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "schedule.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "schedule.json").read_text(encoding="utf-8"))
 
 
 def current() -> str:
@@ -24,14 +25,14 @@ def current() -> str:
 
 def team_names(league: str = LEAGUE) -> dict[str, str]:
     """The name the site shows for each Manager: the league file's directory name, else the schedule file's."""
-    teams = json.loads((SITE_DATA / f"{league}.json").read_text(encoding="utf-8"))["teams"]
+    teams = json.loads((site_data() / f"{league}.json").read_text(encoding="utf-8"))["teams"]
     names = {k: v["name"] for k, v in schedule(league)["managers"].items()}
     names.update({str(t["user_id"]): t["display_name"] for t in teams})
     return names
 
 
 def colour_slots(league: str = LEAGUE) -> dict[str, str | None]:
-    teams = json.loads((SITE_DATA / f"{league}.json").read_text(encoding="utf-8"))["teams"]
+    teams = json.loads((site_data() / f"{league}.json").read_text(encoding="utf-8"))["teams"]
     return {str(t["user_id"]): t.get("colour") for t in teams}
 
 

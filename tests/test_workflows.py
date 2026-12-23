@@ -78,8 +78,9 @@ def test_every_workflow_carries_the_same_rebuilt_paths():
     expected = {f"data/{p}" for p in DERIVED_PATHS} | {"site/data"}
     assert cache_paths("refresh.yml", "refresh") == expected
     assert cache_paths("hot.yml", "hot") == expected
-    for job in ("unit", "layout", "deploy"):
+    for job in ("unit", "deploy"):
         assert cache_paths("site.yml", job) == expected, f"site.yml {job}"
+    assert cache_paths("site.yml", "layout") == set(), "the layout shards read the frozen snapshots, not site/data"
 
 
 def test_site_tests_run_every_layout_shard():
@@ -114,3 +115,62 @@ def test_gitignore_matches_the_rebuilt_paths():
 def test_cold_run_holds_same_day_tallies_before_committing():
     commit = next(s for s in steps("refresh.yml", "refresh") if s.get("id") == "commit")["run"]
     assert commit.index("git add data") < commit.index("python -m ffapp hold-tallies") < commit.index("git diff --cached --quiet")
+
+
+def test_layout_shards_build_no_site_data():
+    """layout-checks 9.4.6: the shards serve the checked-in snapshots, so they neither build nor restore site/data;
+    the unit job fetches the snapshots' pinned record commits by hash for the structure check (9.4.6.3)."""
+    layout = expanded_steps("site.yml", "layout")
+    assert not any("ffapp build" in text(s) or "ffapp export" in text(s) or "actions/cache" in text(s) for s in layout)
+    unit = steps("site.yml", "unit")
+    fetch = [i for i, s in enumerate(unit) if "git fetch" in text(s) and "phases.json" in text(s)]
+    test = [i for i, s in enumerate(unit) if "pytest" in text(s)]
+    assert fetch and test and fetch[0] < test[0], "the pinned commits are fetched before the unit tests"
+
+
+def test_passing_deploy_moves_the_deployed_branch():
+    """refresh-scheduling 5.6.3.1: after a successful publish the deploy job, and only it, force-moves site-deployed
+    to the deployed commit; no step runs it on failure."""
+    deploy = load("site.yml")["jobs"]["deploy"]
+    assert deploy["permissions"]["contents"] == "write"
+    assert {"pages", "id-token"} <= set(deploy["permissions"]), "the job keeps its Pages permissions"
+    run = deploy["steps"]
+    marks = [i for i, s in enumerate(run) if "refs/heads/site-deployed" in text(s)]
+    assert len(marks) == 1, "one step moves site-deployed"
+    mark = run[marks[0]]
+    assert "git push origin HEAD:refs/heads/site-deployed --force" in mark["run"]
+    publish = max(i for i, s in enumerate(run) if "deploy-pages" in text(s))
+    assert marks[0] > publish, "the branch moves after the publish"
+    assert "if" not in mark and not mark.get("continue-on-error"), "it runs only when every step before it passed"
+    for name in ("refresh.yml", "hot.yml"):
+        assert "refs/heads/site-deployed" not in (WORKFLOWS / name).read_text(encoding="utf-8"), name
+
+
+def test_refresh_and_hot_runs_use_the_deployed_code():
+    """refresh-scheduling 5.6.3: the cold and hot runs check main out at the root (records, workflow, commit) and
+    site-deployed into deployed/, link deployed/data to the root's records and run every ffapp step from deployed/;
+    a missing site-deployed fails the run (no fallback to main). The build cache paths stay at the root, the same
+    in every workflow, with deployed/site/data linked to the root's site/data."""
+    for name, job in (("refresh.yml", "refresh"), ("hot.yml", "hot")):
+        spec = load(name)["jobs"][job]
+        assert spec["defaults"]["run"]["working-directory"] == "deployed", name
+        run = spec["steps"]
+        checkouts = [s for s in run if str(s.get("uses", "")).startswith("actions/checkout")]
+        assert len(checkouts) == 2 and "path" not in (checkouts[0].get("with") or {}), name
+        deployed = checkouts[1]["with"]
+        assert deployed["ref"] == "site-deployed" and deployed["path"] == "deployed", name
+        assert not checkouts[1].get("continue-on-error") and "if" not in checkouts[1], f"{name}: no fallback to main"
+        link = next(s for s in run if "ln -s" in str(s.get("run", "")))["run"]
+        assert "rm -rf data" in link and "ln -s ../data data" in link and "ln -s ../../site/data site/data" in link, name
+        assert run.index(next(s for s in run if "ln -s" in str(s.get("run", "")))) < run.index(
+            next(s for s in run if "pip install" in str(s.get("run", "")))), f"{name}: link before install"
+        for step in run:
+            body = str(step.get("run", ""))
+            if step.get("working-directory") not in (None, "deployed"):
+                # hold-tallies works on the root's git index and reads no code-dependent files
+                assert "python -m ffapp" not in body.replace("python -m ffapp hold-tallies", ""), f"{name}: {step.get('name')} runs ffapp at the root"
+                assert step.get("id") == "commit", f"{name}: only the commit step runs at the root"
+    commit = next(s for s in steps("refresh.yml", "refresh") if s.get("id") == "commit")
+    assert commit["working-directory"] == "." and "git add data" in commit["run"]
+    upload = next(s for s in steps("refresh.yml", "refresh") if "upload-pages-artifact" in str(s.get("uses", "")))
+    assert upload["with"]["path"] == "deployed/site"

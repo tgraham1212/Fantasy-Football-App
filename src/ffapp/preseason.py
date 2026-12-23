@@ -21,7 +21,6 @@ import logging
 import re
 import zlib
 from dataclasses import dataclass
-from datetime import datetime, timezone
 
 import numpy as np
 
@@ -34,6 +33,7 @@ from ffapp.scoring import projected_points
 from ffapp.simulate import SimInputs, simulate, summarize
 from ffapp.standings import pairings
 from ffapp.store import SeasonData, Store, read_json, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -410,7 +410,7 @@ def make_forecast(store: Store, client, config, league_key: str, season: str, no
         })
     teams.sort(key=lambda t: -t["title"])
     return {
-        "league_key": league_key, "season": season, "made_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "league_key": league_key, "season": season, "made_at": clock.stamp(),
         "runs": runs, "seed": seed, "absence": ABSENCE, "slots": slots, "replacement": levels,
         "values": dict(sorted(values.per_game.items())), "sources": dict(sorted(values.source.items())),
         "unmatched": [{"id": pid, "name": f"{players[pid]['first']} {players[pid]['last']}".strip(), "position": players[pid]["position"]}
@@ -482,7 +482,7 @@ def preseason_export(store: Store, config, league_key: str) -> dict:
     managers = managers_for_league(store, league_key)
     return {
         "league_key": league_key,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "latest": max(seasons) if seasons else None,
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "logo": m.logo, "avatar": m.avatar, "current": m.current}
                      for u, m in managers.items()},

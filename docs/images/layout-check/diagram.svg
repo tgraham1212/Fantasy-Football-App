@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1594 627.0" width="1594" height="627.0" role="img" aria-labelledby="lc-t" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<style>
+.grp { stroke-width: 1.5; } .g1 { fill: #efeeeb; stroke: #8c8a84; } .g2 { fill: #eef1f6; stroke: #93a0b8; }
+.g3 { fill: #fbf2e1; stroke: #c08a2c; } .g4 { fill: #e8f0fb; stroke: #4f7cc0; } .g5 { fill: #e8f5ea; stroke: #4f9a5c; }
+.gl { font-weight: 700; font-size: 13px; letter-spacing: 0.06em; fill: #4c5058; }
+.gs { font-size: 11.5px; fill: #4c5058; }
+.st { fill: #ffffff; stroke: #2b2f36; stroke-width: 1.4; } .st.rebuilt { stroke-dasharray: 5 3; }
+.stt { font-weight: 700; font-size: 12.5px; fill: #14161a; } .sd { font-size: 11.5px; fill: #4c5058; }
+.ref { font-size: 10.5px; font-weight: 700; fill: #b4530b; font-family: ui-monospace, Consolas, monospace; }
+.path { font-size: 11px; fill: #2b2f36; font-family: ui-monospace, Consolas, monospace; }
+.e { fill: none; stroke: #2b2f36; stroke-width: 1.5; } .ah { fill: #2b2f36; }
+.lg { font-size: 12.5px; fill: #2b2f36; } .lgn { font-weight: 800; }
+</style>
+<rect width="1594" height="627.0" fill="#ffffff"/>
+<title id="lc-t">How the layout check gets its data: pinned records, the frozen build, the archive, the served copy and the checks that read it</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="ah"/></marker></defs>
+<text x="24" y="34" class="gl" text-anchor="start">HOW THE LAYOUT CHECK GETS ITS DATA</text>
+<rect x="24" y="64" width="270" height="411.0" rx="10" class="grp g1"/>
+<text x="38" y="88" class="gl" text-anchor="start">1. WHERE IT COMES FROM</text>
+<text x="38" y="106" class="gs" text-anchor="start">Records, a moment and the code</text>
+<rect x="36" y="122" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="142" class="stt" text-anchor="start">Pinned Records</text>
+<text x="48" y="159.5" class="sd" text-anchor="start">data/ at each phase&#x27;s commit,</text>
+<text x="48" y="175.0" class="sd" text-anchor="start">taken from git history</text>
+<rect x="36" y="195.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="215.0" class="stt" text-anchor="start">Fixed Time</text>
+<text x="48" y="232.5" class="sd" text-anchor="start">The moment just after the</text>
+<text x="48" y="248.0" class="sd" text-anchor="start">records&#x27; commit</text>
+<rect x="36" y="268.0" width="246" height="61.0" rx="8" class="st"/>
+<text x="48" y="288.0" class="stt" text-anchor="start">Today&#x27;s Code</text>
+<text x="48" y="305.5" class="sd" text-anchor="start">The build and the site code</text>
+<text x="48" y="321.0" class="sd" text-anchor="start">of the commit under test</text>
+<rect x="328" y="64" width="270" height="411.0" rx="10" class="grp g2"/>
+<text x="342" y="88" class="gl" text-anchor="start">2. WHERE IT IS STORED</text>
+<text x="342" y="106" class="gs" text-anchor="start">Checked in; replaced only by a rebuild</text>
+<rect x="340" y="122" width="246" height="76.5" rx="8" class="st"/>
+<text x="352" y="142" class="stt" text-anchor="start">Phase List</text>
+<text x="352" y="159.5" class="path" text-anchor="start">tests/layout/snapshots/</text>
+<text x="352" y="175.0" class="sd" text-anchor="start">phases.json: commit, fixed</text>
+<text x="352" y="190.5" class="sd" text-anchor="start">time and note per phase</text>
+<rect x="340" y="210.5" width="246" height="76.5" rx="8" class="st"/>
+<text x="352" y="230.5" class="stt" text-anchor="start">Phase Snapshots</text>
+<text x="352" y="248.0" class="path" text-anchor="start">tests/layout/snapshots/</text>
+<text x="352" y="263.5" class="sd" text-anchor="start">&lt;phase&gt;.tar.gz: the built site</text>
+<text x="352" y="279.0" class="sd" text-anchor="start">data, about 5 MB each</text>
+<rect x="632" y="64" width="290" height="411.0" rx="10" class="grp g3"/>
+<text x="646" y="88" class="gl" text-anchor="start">3. HOW A SNAPSHOT IS MADE</text>
+<text x="646" y="106" class="gs" text-anchor="start">In this order; the check reruns 1-2</text>
+<rect x="644" y="122" width="266" height="61.0" rx="8" class="st rebuilt"/>
+<text x="656" y="142" class="stt" text-anchor="start">Extract</text>
+<text x="656" y="159.5" class="sd" text-anchor="start">git archive &lt;commit&gt; data</text>
+<text x="656" y="175.0" class="sd" text-anchor="start">into a temporary folder</text>
+<rect x="644" y="201.0" width="266" height="76.5" rx="8" class="st rebuilt"/>
+<text x="656" y="221.0" class="stt" text-anchor="start">Build</text>
+<text x="656" y="238.5" class="sd" text-anchor="start">ffapp build with the clock fixed</text>
+<text x="656" y="254.0" class="sd" text-anchor="start">(FFAPP_NOW); seed from league,</text>
+<text x="656" y="269.5" class="sd" text-anchor="start">season and week</text>
+<path d="M777.0 184.0 V198.0" class="e" marker-end="url(#a)"/>
+<rect x="644" y="295.5" width="266" height="76.5" rx="8" class="st"/>
+<text x="656" y="315.5" class="stt" text-anchor="start">Archive</text>
+<text x="656" y="333.0" class="sd" text-anchor="start">Names sorted, times zeroed,</text>
+<text x="656" y="348.5" class="sd" text-anchor="start">fixed owner: same files,</text>
+<text x="656" y="364.0" class="sd" text-anchor="start">same bytes</text>
+<path d="M777.0 278.5 V292.5" class="e" marker-end="url(#a)"/>
+<rect x="644" y="390.0" width="266" height="61.0" rx="8" class="st rebuilt"/>
+<text x="656" y="410.0" class="stt" text-anchor="start">Structure Check</text>
+<text x="656" y="427.5" class="sd" text-anchor="start">Today&#x27;s build of the same records:</text>
+<text x="656" y="443.0" class="sd" text-anchor="start">same files and key paths?</text>
+<path d="M777.0 373.0 V387.0" class="e" marker-end="url(#a)"/>
+<rect x="956" y="64" width="300" height="411.0" rx="10" class="grp g4"/>
+<text x="970" y="88" class="gl" text-anchor="start">4. WHAT THE CHECK SERVES</text>
+<text x="970" y="106" class="gs" text-anchor="start">Made per test session, then deleted</text>
+<rect x="968" y="122" width="276" height="76.5" rx="8" class="st rebuilt"/>
+<text x="980" y="142" class="stt" text-anchor="start">Site Copy per Phase</text>
+<text x="980" y="159.5" class="sd" text-anchor="start">Site code + the phase&#x27;s snapshot</text>
+<text x="980" y="175.0" class="sd" text-anchor="start">as site/data, stamped as a</text>
+<text x="980" y="190.5" class="sd" text-anchor="start">deploy stamps it</text>
+<rect x="968" y="210.5" width="276" height="61.0" rx="8" class="st rebuilt"/>
+<text x="980" y="230.5" class="stt" text-anchor="start">Local Server per Phase</text>
+<text x="980" y="248.0" class="sd" text-anchor="start">Started on first use; browser</text>
+<text x="980" y="263.5" class="sd" text-anchor="start">clock fixed to the phase&#x27;s time</text>
+<rect x="1290" y="64" width="280" height="411.0" rx="10" class="grp g5"/>
+<text x="1304" y="88" class="gl" text-anchor="start">5. WHERE IT IS USED</text>
+<text x="1304" y="106" class="gs" text-anchor="start">The check, the deploy, the live runs</text>
+<rect x="1302" y="122" width="256" height="61.0" rx="8" class="st"/>
+<text x="1314" y="142" class="stt" text-anchor="start">Layout Check</text>
+<text x="1314" y="159.5" class="sd" text-anchor="start">Every page, width and browser;</text>
+<text x="1314" y="175.0" class="sd" text-anchor="start">axe-core, WCAG 2.2 AA</text>
+<rect x="1302" y="195.0" width="256" height="61.0" rx="8" class="st"/>
+<text x="1314" y="215.0" class="stt" text-anchor="start">Site Deploy</text>
+<text x="1314" y="232.5" class="sd" text-anchor="start">8 shards + unit job; deploys</text>
+<text x="1314" y="248.0" class="sd" text-anchor="start">only when both pass</text>
+<rect x="1302" y="268.0" width="256" height="45.5" rx="8" class="st"/>
+<text x="1314" y="288.0" class="stt" text-anchor="start">site-deployed Branch</text>
+<text x="1314" y="305.5" class="sd" text-anchor="start">The code cold and hot runs use</text>
+<path d="M297 269.5 H324" class="e" marker-end="url(#a)"/>
+<path d="M601 269.5 H628" class="e" marker-end="url(#a)"/>
+<path d="M925 269.5 H952" class="e" marker-end="url(#a)"/>
+<path d="M1259 269.5 H1286" class="e" marker-end="url(#a)"/>
+<rect x="26" y="494.0" width="22" height="13" rx="3" class="st"/>
+<text x="56" y="505.0" class="lg" text-anchor="start">Kept in git</text>
+<rect x="366" y="494.0" width="22" height="13" rx="3" class="st rebuilt"/>
+<text x="396" y="505.0" class="lg" text-anchor="start">Made during a run, then thrown away</text>
+<text x="1570" y="505.0" class="ref" text-anchor="end">No calculation: Calculations.txt is unchanged</text>
+<text x="24" y="531.0" class="lg"><tspan class="lgn">Snapshot:</tspan> python -m ffapp layout-snapshot &lt;phase&gt; [--pin &lt;commit&gt;] writes tests/layout/snapshots/&lt;phase&gt;.tar.gz</text>
+<text x="24" y="555.0" class="lg"><tspan class="lgn">Check:</tspan> python -m ffapp layout-snapshot &lt;phase&gt; --check (in CI: tests/test_layout_snapshots.py, unit job)</text>
+<text x="24" y="579.0" class="lg"><tspan class="lgn">Layout:</tspan> python -X utf8 tools/layout_run.py locally; 8 shards in the Site deploy (.github/workflows/site.yml)</text>
+</svg>

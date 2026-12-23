@@ -10,7 +10,8 @@ import math
 import copy
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA, fixed1
+from tests.layout.controls import LEAGUE, fixed1
+from tests.layout.snapshot import site_data
 from tests.layout.home_states import ahead_week, board_week, files_for, install_home, league_with_stakes, scoreboard, stakes_for
 
 WIDE = 1280
@@ -18,7 +19,7 @@ PATH = f"index.html?league={LEAGUE}"
 
 
 def read(rel: str) -> dict:
-    return json.loads((SITE_DATA / rel).read_text(encoding="utf-8"))
+    return json.loads((site_data() / rel).read_text(encoding="utf-8"))
 
 
 def current_week() -> int:

@@ -11,13 +11,14 @@ from __future__ import annotations
 import copy
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE
+from tests.layout.snapshot import site_data
 
 STATES = ("regular", "preseason", "locked", "playoffs", "complete", "past", "predraft")
 
 
 def read(rel: str) -> dict:
-    return json.loads((SITE_DATA / rel).read_text(encoding="utf-8"))
+    return json.loads((site_data() / rel).read_text(encoding="utf-8"))
 
 
 def season() -> str:

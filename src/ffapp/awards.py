@@ -27,9 +27,9 @@ from __future__ import annotations
 import math
 import statistics
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 
 from ffapp.league import FLEX_ELIGIBLE as FLEX_SLOTS
+from ffapp import clock
 
 MVP_POSITIONS = ("QB", "RB", "WR", "TE")
 ROOKIE_TEAM_SLOTS = ("QB", "RB", "RB", "WR", "WR", "TE")
@@ -515,5 +515,5 @@ def awards_export(store, config, league_key: str, roster_war: dict | None = None
         history[inp.season] = inp.players
     if not seasons:
         return None
-    return {"league_key": league_key, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    return {"league_key": league_key, "generated_at": clock.stamp(),
             "seasons": seasons, "players": honours(seasons)}

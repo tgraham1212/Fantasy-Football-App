@@ -12,6 +12,7 @@ from pathlib import Path
 from ffapp.config import DEFAULT_CONFIG_PATH, Config, ConfigError, load_config
 from ffapp.sleeper import SleeperClient
 from ffapp.store import DEFAULT_DATA_ROOT, Store
+from ffapp import clock
 
 COMMANDS = ("sync", "projections", "stats", "schedule", "snapshot", "ratings", "replacement", "war", "simulate", "games", "verify-brackets", "export", "refresh", "build", "hot", "site-hash", "hold-tallies", "calibrate", "stamp-site", "site-copy")
 log = logging.getLogger("ffapp")
@@ -81,6 +82,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("hold-tallies", help="After git add: unstage ESPN tallies already committed today (UTC), so git keeps one a day")
     stamp = sub.add_parser("stamp-site", help="Before a deploy: stamp script and stylesheet URLs with the site code fingerprint and write version.json")
     stamp.add_argument("--site", type=Path, default=Path("site"), help="site directory (default site/)")
+    snap = sub.add_parser("layout-snapshot", help="Build a season phase's frozen site data for the layout check from its pinned records (docs/layout-check.md)")
+    snap.add_argument("phase", help="the phase in tests/layout/snapshots/phases.json (regular-season, playoffs, ...)")
+    snap.add_argument("--check", action="store_true", help="build afresh and compare key structure with the checked-in snapshot instead of writing it")
+    snap.add_argument("--pin", metavar="COMMIT", help="pin the phase to this records commit (and its commit time) before building")
+    snap.add_argument("--note", help="with --pin: a note saying what the phase holds")
+    snap.add_argument("--root", type=Path, default=Path("."), help="project root (default .)")
     copy = sub.add_parser("site-copy", help="Regenerate site-copy.txt from the site code; --check reports drift and pending edits; --apply writes confirmed edits into the code")
     mode = copy.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="report what is out of sync and exit non-zero if anything is")
@@ -493,7 +500,7 @@ def cmd_refresh(ctx: Context) -> int:
 
     from ffapp.schedule import write_last_run
 
-    started = datetime.now(timezone.utc)  # stored only once the run succeeds, so a failed run changes nothing
+    started = clock.now()  # stored only once the run succeeds, so a failed run changes nothing
     ctx.args.refresh_started = started  # the export step publishes it as the site's "Updated" time
     skipped: list[str] = []
     mode = getattr(ctx.args, "mode", "full")
@@ -519,8 +526,9 @@ def cmd_build(ctx: Context) -> int:
     """Rebuild every derived file offline from the committed records (a fresh clone, a lost cache)."""
     if not (ctx.store.root / "refresh" / "last_run.json").exists() and getattr(ctx.args, "refresh_started", None) is None:
         # No run on record (the file is rebuilt, not committed): the data is as of its last commit,
-        # so the page can still tell an older live bundle from a newer one.
-        ctx.args.refresh_started = last_commit_time(ctx.store.root)
+        # so the page can still tell an older live bundle from a newer one. A layout snapshot fixes the
+        # clock at its records commit's time, which is that same moment (docs/layout-check.md).
+        ctx.args.refresh_started = clock.fixed_time() or last_commit_time(ctx.store.root)
     for name, handler in BUILD_STEPS:
         print(f"== {name}")
         code = handler(ctx)
@@ -659,6 +667,9 @@ def main(argv: Sequence[str] | None = None, client: SleeperClient | None = None)
         return cmd_hold_tallies(args)
     if args.command == "site-copy":  # needs no league config
         return cmd_site_copy(args)
+    if args.command == "layout-snapshot":  # builds in its own process from pinned records
+        from ffapp.layout_snapshot import run
+        return run(args)
     try:
         ctx = Context(args, client)
     except ConfigError as exc:

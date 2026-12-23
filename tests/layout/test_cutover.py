@@ -12,7 +12,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from tests.layout.controls import SITE_DATA
+from tests.layout.snapshot import site_data
 
 WIDTH = 1280
 LEAGUES = ("dynasty", "redraft")
@@ -71,9 +71,9 @@ def test_classic_addresses_forward(open_page, league, hash_rest, file, query):
 
 
 def _a_manager(league: str) -> dict:
-    index = json.loads((SITE_DATA / "index.json").read_text(encoding="utf-8"))
+    index = json.loads((site_data() / "index.json").read_text(encoding="utf-8"))
     entry = next(l for l in index["leagues"] if l["key"] == league)
-    return json.loads((SITE_DATA / entry["managers"]["file"]).read_text(encoding="utf-8"))["managers"][0]
+    return json.loads((site_data() / entry["managers"]["file"]).read_text(encoding="utf-8"))["managers"][0]
 
 
 @pytest.mark.parametrize("league", LEAGUES)

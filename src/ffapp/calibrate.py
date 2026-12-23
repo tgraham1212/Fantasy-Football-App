@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import logging
 from collections.abc import Iterator
-from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -33,6 +32,7 @@ from ffapp.scoring import record_points
 from ffapp.simulate import SimInputs, SimResult
 from ffapp.standings import TeamRecord, pairings, regular_season_records, seeds
 from ffapp.store import SeasonData, Store, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -500,7 +500,7 @@ def build_report(
     drift_diagnostic: dict[str, dict] | None = None,
 ) -> dict:
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "runs": runs,
         "seed": seed,
         "residual_scale": scale,

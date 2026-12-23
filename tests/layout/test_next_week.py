@@ -12,7 +12,8 @@ from decimal import ROUND_HALF_UP, Decimal
 import pytest
 
 from tests.layout.conftest import engine_cases
-from tests.layout.controls import FINAL_WEEK, LEAGUE, NEXT_GAME, SITE_DATA
+from tests.layout.controls import FINAL_WEEK, LEAGUE, NEXT_GAME
+from tests.layout.snapshot import site_data
 from ffapp.card_states import GAMES_OVER
 from tests.layout.game_states import BENCH_CLOCK, EDGE_LINE, FIXTURE_WEEK, PLAYING_CLOCK, STATES, changed_week, fixture_week, open_next_states, ruled_out, scoreboard
 from tests.layout.test_layout import open_view
@@ -21,11 +22,11 @@ WIDE = 1280
 
 
 def week_file(week: int, league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "games" / f"week_{week:02d}.json").read_text(encoding="utf-8"))
 
 
 def games_index(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "games" / "index.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "games" / "index.json").read_text(encoding="utf-8"))
 
 
 def closest(games: list[dict]) -> list[str]:

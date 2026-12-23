@@ -11,11 +11,12 @@ mode) store nothing, since their stored forecast is not current. See docs/refres
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from ffapp.odds import current_season
 from ffapp.schedule import parse_iso
 from ffapp.store import Store
+from ffapp import clock
 
 
 def final_slates(nfl_week: dict | None) -> list[str]:
@@ -31,7 +32,7 @@ RECENT = timedelta(hours=8)
 
 def capture_slates(store: Store, league_key: str, now: datetime | None = None) -> list[str]:
     """Store the live forecast for every newly final slate of the live week; returns their keys."""
-    now = now or datetime.now(timezone.utc)
+    now = now or clock.now()
     season = current_season(store, league_key)
     live = store.read_live(league_key, season) if season else None
     week = ((live or {}).get("live") or {}).get("week")

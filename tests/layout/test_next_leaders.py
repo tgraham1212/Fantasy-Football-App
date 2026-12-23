@@ -14,7 +14,8 @@ import json
 import pytest
 
 from tests.layout.conftest import ENGINES
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE
+from tests.layout.snapshot import site_data
 from tests.layout.leaders_states import install_turning, route_turning, turning_leaders
 
 WIDE = 1280
@@ -28,7 +29,7 @@ def leaders(league: str = LEAGUE) -> dict:
 
 
 def league_file(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / f"{league}.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / f"{league}.json").read_text(encoding="utf-8"))
 
 
 def open_strip(open_page, width: int = WIDE, path: str = "index.html", relay=None):

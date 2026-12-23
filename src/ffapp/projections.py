@@ -21,6 +21,7 @@ from datetime import datetime, timezone
 from ffapp.scoring import PRECOMPUTED_KEYS
 from ffapp.sleeper import SleeperClient, SleeperError
 from ffapp.store import Store
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -170,7 +171,7 @@ def upsert_week(store: Store, season: str, week: int, rows: list[dict], *, futur
     to_mark = [pid for pid in sorted(without_total - set(incoming)) if pid in stored and not is_withdrawn(stored[pid])]
     if to_mark:
         played = played_ids(store.read_stats(season, week))
-        stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        stamp = (now or clock.now()).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         for pid in to_mark:
             if pid not in played:
                 merged[pid] = {**stored[pid], WITHDRAWN: stamp}

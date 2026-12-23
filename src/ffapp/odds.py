@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import zlib
-from datetime import datetime, timezone
+from datetime import datetime
 
 from ffapp.bracket import BracketRules
 from ffapp.config import Config
@@ -20,6 +20,7 @@ from ffapp.scoring import record_points
 from ffapp.simulate import SimInputs, SimResult, game_stakes, simulate, summarize, upcoming_pairings
 from ffapp.standings import pairings, regular_season_records, seed_order
 from ffapp.store import SeasonData, Store, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -300,7 +301,7 @@ def simulate_as_of(
         "league_key": league_key,
         "season": data.season,
         "as_of_week": as_of,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "runs": runs,
         "seed": seed,
         "residual_scale": float(getattr(noise, "scale", 1.0)),
@@ -380,14 +381,14 @@ def simulate_league(
     data = store.read_season(league_key, season)
     as_of = completed_weeks(data.league)
     drift = estimate_for_league(store, config, league_key)
-    write_json(model_path(store, league_key), {**drift.to_dict(), "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    write_json(model_path(store, league_key), {**drift.to_dict(), "generated_at": clock.stamp()})
     payloads = []
     if backfill_season:
         for earlier in range(0, as_of):
             noise = build_pools(store, config, exclude_after=(season, earlier))
             payloads.append(run_as_of(store, config, league_key, data, earlier, current=False, noise=noise, runs=runs, seed=seed, drift=drift))
     noise = build_pools(store, config)
-    now = now or datetime.now(timezone.utc)
+    now = now or clock.now()
     week = live_week(store, data, as_of, now)
     live = LiveContext(week=week, at=now) if week is not None else None
     payloads.append(run_as_of(store, config, league_key, data, as_of, current=True, noise=noise, runs=runs, seed=seed, drift=drift, live=live))

@@ -7,8 +7,8 @@ See Calculations.txt section 29 and docs/recap.md.
 """
 
 from __future__ import annotations
+from ffapp import clock
 
-from datetime import datetime, timezone
 
 # ---- score constants (Calculations.txt section 29) -----------------------------------------------
 UPSET_SPAN = 0.5           # upset: (0.5 - p) / 0.5
@@ -391,7 +391,7 @@ def week_recap(n: int, weeks: dict[int, dict], records: dict, forecasts: dict[in
     lead, stories = pick_stories(found, names)
     return {
         "league_key": league_key, "season": season, "week": n, "label": weeks[n].get("label"), "playoffs": bool(weeks[n].get("playoffs")),
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "lead": lead, "stories": stories, "findings": found,
         "awards": (lambda six: six + player_record_awards(n, weeks, records, season, users,
                                                            next((a for a in six if a["kind"] == "best_player"), None)))(awards(n, weeks, records, season, users)),

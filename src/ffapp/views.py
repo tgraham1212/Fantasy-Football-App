@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import copy
 import zlib
-from datetime import datetime, timezone
+from datetime import datetime
 
 import numpy as np
 
@@ -34,6 +34,7 @@ from ffapp.schedule import Schedule
 from ffapp.scoring import record_points
 from ffapp.simulate import starter_score
 from ffapp.store import SeasonData, Store
+from ffapp import clock
 
 
 def entries_by_team(log_by_key: dict) -> dict[int, list[dict]]:
@@ -282,7 +283,7 @@ def live_actual_view(store: Store, data: SeasonData, week: int, stored: dict, ro
     """The live week's Actual view: the live Forecast's games re-simulated with the starters each manager set
     (no model picks, no free-agent fills). WPA and points so far are the live Forecast's: its locked starters
     are the same ones."""
-    now = now or datetime.now(timezone.utc)
+    now = now or clock.now()
     projections = store.read_projections(data.season, week)
     schedule = Schedule(store, data.season)
     games = (stored.get("forecast") or {}).get("games", [])

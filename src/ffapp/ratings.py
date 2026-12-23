@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +29,7 @@ from openskill.models import PlackettLuce
 
 from ffapp.config import Config, RatingsConfig
 from ffapp.store import Store, read_json, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -255,7 +255,7 @@ def build_ratings(store: Store, config: Config, league_key: str) -> dict:
         }
     return {
         "league_key": league_key,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "parameters": {
             "model": "openskill.PlackettLuce",
             "revert": params.revert,

@@ -76,9 +76,10 @@ def test_pages_deploy_at_the_root():
         html = (SITE / page).read_text(encoding="utf-8")
         for ref in ("tokens.css?v=__BUILD__", "shell.css?v=__BUILD__", "shell.js?v=__BUILD__"):
             assert ref in html, f"{page} does not load {ref}"
-    for wf in ("refresh.yml", "site.yml"):
+    # the cold run publishes the site folder of the deployed code it runs from (refresh-scheduling 5.6.3)
+    for wf, folder in (("refresh.yml", "deployed/site"), ("site.yml", "site")):
         text = (ROOT / ".github" / "workflows" / wf).read_text(encoding="utf-8")
-        assert re.search(r"upload-pages-artifact@v\d+[\s\S]*?path:\s*site\s*$", text, re.M), f"{wf} no longer uploads site/"
+        assert re.search(r"upload-pages-artifact@v\d+[\s\S]*?path:\s*" + re.escape(folder) + r"\s*$", text, re.M), f"{wf} no longer uploads {folder}/"
 
 
 def test_pages_open_to_search():

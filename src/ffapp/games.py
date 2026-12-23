@@ -36,6 +36,7 @@ from ffapp.schedule import Schedule
 from ffapp.scoring import record_points
 from ffapp.standings import pairings
 from ffapp.store import SeasonData, Store
+from ffapp import clock
 
 # stored with each week's views: the rule its lineup choices follow (views.py, Calculations.txt section 11);
 # update_games recomputes the lineup choices of weeks stored under another rule
@@ -405,7 +406,7 @@ def live_views(views: dict) -> bool:
 def update_games(store: Store, config: Config, league_key: str, *, now: datetime | None = None, force_records: bool = False) -> list[int]:
     """Append log entries for the current week, refresh later weeks' forecasts and write records for
     final weeks; returns weeks written. Later weeks are logged once they become the current week."""
-    now = now or datetime.now(timezone.utc)
+    now = now or clock.now()
     season = current_season(store, league_key)
     if season is None:
         return []

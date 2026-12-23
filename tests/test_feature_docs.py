@@ -80,6 +80,11 @@ FEATURE_DOCS = {
         "diagram": "tools/recap_diagram.py",
         "code": ("src/ffapp/recap.py", "site/recap-text.js"),
     },
+    "layout-check.md": {
+        "diagram": "tools/layout_check_diagram.py",
+        "code": ("tests/layout/conftest.py", "tests/layout/snapshot.py", "src/ffapp/layout_snapshot.py", "src/ffapp/clock.py",
+                 "tools/layout_run.py", "tests/test_layout_snapshots.py", ".github/workflows/site.yml"),
+    },
     "refresh-modes.md": {
         "diagram": "tools/refresh_modes_diagram.py",
         "code": ("relay/worker.js", ".github/workflows/hot.yml", ".github/workflows/refresh.yml", "site/updates.js"),

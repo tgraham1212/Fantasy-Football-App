@@ -6,9 +6,10 @@ Checks that need no browser are in tests/test_next_site.py."""
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
-from tests.layout.controls import LEAGUE, SITE_DATA, VIEWS
+from tests.layout.controls import LEAGUE, VIEWS
+from tests.layout.snapshot import site_data, snapshot_now
 from tests.layout.game_states import fixture_week, open_next_states, scoreboard
 from tests.layout.test_layout import open_view
 
@@ -89,8 +90,8 @@ def _chips(page):
 def test_timeline_chips(open_page):
     """9.9.7: one chip each for the Draft, the Preseason, every regular week and every playoff week,
     past, current and future marked, and the current week Live while its games are played."""
-    league = json.loads((SITE_DATA / f"{LEAGUE}.json").read_text(encoding="utf-8"))
-    games = json.loads((SITE_DATA / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))
+    league = json.loads((site_data() / f"{LEAGUE}.json").read_text(encoding="utf-8"))
+    games = json.loads((site_data() / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))
     page, relay, ctx = open_view(open_page, "next-week", 1280)
     chips = _chips(page)
     assert len(chips) == 2 + league["regular_season_weeks"] + len(league["playoff_weeks"]), chips
@@ -102,7 +103,7 @@ def test_timeline_chips(open_page):
         want = "is-past" if week < current else "is-current" if week == current else "is-future"
         assert want in chip["cls"], (week, chip)
     week_file = next(w["file"] for w in games["weeks"] if w["week"] == current)
-    nfl = json.loads((SITE_DATA / LEAGUE / "games" / week_file).read_text(encoding="utf-8")).get("nfl") or {}
+    nfl = json.loads((site_data() / LEAGUE / "games" / week_file).read_text(encoding="utf-8")).get("nfl") or {}
     playing = scoreboard_live(nfl)
     if current <= league["regular_season_weeks"]:
         assert ("Live" in regular[current - 1]["text"]) == playing, (nfl.get("fetched_at"), regular[current - 1])
@@ -117,7 +118,7 @@ def scoreboard_live(nfl: dict) -> bool:
     at = nfl.get("fetched_at")
     if not at or not any(g.get("state") == "in_progress" for g in nfl.get("games") or []):
         return False
-    return datetime.now(timezone.utc) - datetime.fromisoformat(at) <= timedelta(minutes=10)
+    return snapshot_now() - datetime.fromisoformat(at) <= timedelta(minutes=10)
 
 
 def _with_scoreboard(page, nfl: dict, path: str = "week.html"):
@@ -186,11 +187,11 @@ def test_live_bundle_reaches_next(open_page):
     """5.3.4: the pages read the live bundle: a bundle making week 10 the
     current week with games being played marks week 10 Live on the timeline."""
     week_file = f"{LEAGUE}/games/week_10.json"
-    games_index = json.loads((SITE_DATA / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))
+    games_index = json.loads((site_data() / LEAGUE / "games" / "index.json").read_text(encoding="utf-8"))
     games_index["current"] = 10
     for w in games_index["weeks"]:
         w["kind"] = "final" if w["week"] < 10 else "current" if w["week"] == 10 else "upcoming"
-    week = json.loads((SITE_DATA / week_file).read_text(encoding="utf-8"))
+    week = json.loads((site_data() / week_file).read_text(encoding="utf-8"))
     for g in week["games"]:
         g["state"] = "scoring"
     week["nfl"] = scoreboard("in_progress")  # the bundle's scoreboard drives Live (9.9.9)
@@ -198,7 +199,7 @@ def test_live_bundle_reaches_next(open_page):
     relay.live = {
         "generated_at": "2099-01-01T00:00:00+00:00",
         "games": {"2099-01-KC@BUF": "in_progress"},
-        "files": {f"{LEAGUE}.json": json.loads((SITE_DATA / f"{LEAGUE}.json").read_text(encoding="utf-8")),
+        "files": {f"{LEAGUE}.json": json.loads((site_data() / f"{LEAGUE}.json").read_text(encoding="utf-8")),
                   f"{LEAGUE}/games/index.json": games_index, week_file: week},
     }
     page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")

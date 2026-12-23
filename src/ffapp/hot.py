@@ -22,12 +22,13 @@ import shutil
 import subprocess
 import tempfile
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 
 from ffapp.config import Config
 from ffapp.sleeper import SleeperClient, SleeperError
 from ffapp.store import Store, read_json
+from ffapp import clock
 
 BUNDLE_VERSION = 1
 
@@ -163,7 +164,7 @@ def run_hot(client: SleeperClient, config: Config, data_root: Path, *, runs: int
     from ffapp.odds import simulate_league
     from ffapp.schedule import refresh_schedule
 
-    now = now or datetime.now(timezone.utc)
+    now = now or clock.now()
     try:
         state = client.state()
     except SleeperError as exc:

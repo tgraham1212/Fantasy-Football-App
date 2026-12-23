@@ -3,7 +3,8 @@ name: Hot refresh
 # The hot run (docs/refresh-modes.md): this week's live scores, forecast and game cards as one
 # bundle, uploaded to the refresh relay's KV store. Started by the relay's clock (back to back
 # during games, every 15 minutes in season otherwise) and by the Refresh Data button. It never
-# commits, pushes or deploys.
+# commits, pushes or deploys. Like the cold run, it runs the code of the last passing Site deploy
+# (site-deployed, in deployed/) against main's records (refresh-scheduling 5.6.3).
 on:
   workflow_dispatch:
 
@@ -20,14 +21,35 @@ jobs:
   hot:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # Every run step works in deployed/ unless it says otherwise.
+    defaults:
+      run:
+        working-directory: deployed
     steps:
       - uses: actions/checkout@v5
+
+      # The code of the last passing Site deploy (refresh-scheduling 5.6.3), never main's untested code.
+      # No fallback: if site-deployed is missing this step fails and so does the run.
+      - uses: actions/checkout@v5
+        with:
+          ref: site-deployed
+          path: deployed
 
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: deployed/pyproject.toml
+
+      # Run the deployed code against main's records: deployed/data is the root's data/ (records in, records
+      # and rebuilt data out) and deployed/site/data the root's site/data, so the build cache paths stay the
+      # same in every workflow (tests/test_workflows.py).
+      - name: Link the deployed code to main's records
+        run: |
+          rm -rf data
+          ln -s ../data data
+          mkdir -p ../site/data
+          ln -s ../../site/data site/data
 
       - name: Install
         run: pip install -e .

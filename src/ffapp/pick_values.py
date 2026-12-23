@@ -22,13 +22,13 @@ import json
 import random
 import statistics
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 
 from ffapp.config import Config
 from ffapp.espn import normalise
 from ffapp.scoring import PRECOMPUTED_KEYS
 from ffapp.store import SeasonData, Store, read_json, write_json
+from ffapp import clock
 
 LEAGUE = "dynasty"
 HISTORY_SEASONS = tuple(str(y) for y in range(2013, 2022))
@@ -340,7 +340,7 @@ def build_model(orders: dict[str, dict], war: dict[str, dict[str, float]], throu
                       "best": {"name": best["name"], "class": best["class"], "war": round(sum(best["war"]), 2)} if best else None})
     flagged = [{"class": r["class"], "slot": r["slot"], "name": r["name"]} for r in rows if not r["sleeper_id"]]
     return {
-        "built_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "built_at": clock.stamp(),
         "through_season": through,
         "classes": {c: {"source": o["source"], "picks": len(o["slots"])} for c, o in sorted(orders.items()) if c <= through},
         "window": WINDOW,

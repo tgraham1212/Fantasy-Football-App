@@ -62,13 +62,13 @@ TRANSITIONS = [
 HOT = [
     ("Clock", ["Each minute the Worker", "works out the mode; is", "a hot run due?"]),
     ("Already running?", ["Yes: skip this minute.", "No: start one."]),
-    ("Restore inputs", ["The latest cold run's", "build cache (ratings,", "projections, WAR...)"]),
+    ("Restore inputs", ["site-deployed's code; the", "latest cold run's build", "cache (ratings, WAR...)"]),
     ("Live data", ["Current-week matchups", "and the NFL scoreboard"]),
     ("Simulate + cards", ["Live week, 10,000 runs;", "this week's game cards"]),
     ("One KV write", ["Bundle: forecasts, cards,", "leaders, game status, time"]),
 ]
 COLD = [
-    ("Trigger", ["15 min, slate final,", "daily, or /refresh"]),
+    ("Trigger", ["15 min, slate final,", "daily, or /refresh;", "site-deployed's code"]),
     ("Full sync", ["Rosters, moves, stats,", "projections, schedule"]),
     ("Records", ["Game log, slate forecasts,", "scored weeks, frozen", "projections"]),
     ("Rebuild derived", ["Ratings, replacement,", "WAR, site export"]),

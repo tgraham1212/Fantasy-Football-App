@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import json
 import logging
-from datetime import datetime, timezone
 from pathlib import Path
 
 from ffapp.config import Config
@@ -22,6 +21,7 @@ from ffapp.league import FLEX_ELIGIBLE, resolve_settings
 from ffapp.scoring import record_points
 from ffapp.stats import actual_points
 from ffapp.store import SeasonData, Store, read_json, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -189,7 +189,7 @@ def build_replacement(
         "top_n": n,
         "prior_weeks": k,
         "settings_signature": signature,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "weeks": {str(w): weeks[w] for w in sorted(weeks)},
         "season_values": season,
     }

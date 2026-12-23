@@ -19,13 +19,13 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from statistics import mean
 
 from ffapp.bracket import BracketRules, played_bracket
 from ffapp.managers import managers_for_league, roster_owners
 from ffapp.odds import completed_weeks, final_seed_order, regular_season_range
 from ffapp.store import SeasonData, Store
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -205,7 +205,7 @@ def schedule_export(store: Store, config, league_key: str) -> dict:
             seasons[season] = entry
     return {
         "league_key": league_key,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "current_season": max(seasons) if seasons else None,
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "logo": m.logo, "avatar": m.avatar, "current": m.current}
                      for u, m in managers.items()},

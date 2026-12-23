@@ -52,7 +52,7 @@ OVERFLOW_JS = """(inside) => {
 
 def open_view(open_page, view_name: str, width: int):
     view = VIEWS[view_name]
-    page, relay = open_page(view.path, width)
+    page, relay = open_page(view.path, width, phase=view.phase)
     if view.setup:
         view.setup(page)
     return page, relay, {"setup": view.setup or (lambda p: None)}
@@ -169,10 +169,11 @@ def test_data_swap_keeps_the_visitors_place(open_page):
 
 def test_live_bundle_swap_keeps_the_visitors_place(open_page):
     """5.3.4: a newer live bundle is laid over the deployed files and the open week redraws in place."""
-    from tests.layout.controls import FINAL_WEEK, LEAGUE, SITE_DATA, _trigger_check, live_bundle
+    from tests.layout.controls import FINAL_WEEK, LEAGUE, _trigger_check, live_bundle
+    from tests.layout.snapshot import site_data
     page, relay, ctx = open_view(open_page, "next-week-final", 1280)
     url = page.url
-    relay.live = live_bundle(SITE_DATA, LEAGUE, FINAL_WEEK, "Week 10 (live)")
+    relay.live = live_bundle(site_data(), LEAGUE, FINAL_WEEK, "Week 10 (live)")
     _trigger_check(page)
     assert _title(page) == "Week 10 (live)", "the page shows the bundle's copy"
     assert page.url == url
@@ -181,10 +182,11 @@ def test_live_bundle_swap_keeps_the_visitors_place(open_page):
 def test_older_bundle_and_relay_down_are_ignored(open_page):
     """5.3.4.1, 11.1.1: a bundle older than the deployed files is ignored, and the page keeps what it shows
     when the relay cannot be reached."""
-    from tests.layout.controls import FINAL_WEEK, LEAGUE, SITE_DATA, _trigger_check, live_bundle
+    from tests.layout.controls import FINAL_WEEK, LEAGUE, _trigger_check, live_bundle
+    from tests.layout.snapshot import site_data
     page, relay, ctx = open_view(open_page, "next-week-final", 1280)
     shown = _title(page)
-    relay.live = live_bundle(SITE_DATA, LEAGUE, FINAL_WEEK, "Week 10 (old)", generated_at="2000-01-01T00:00:00+00:00")
+    relay.live = live_bundle(site_data(), LEAGUE, FINAL_WEEK, "Week 10 (old)", generated_at="2000-01-01T00:00:00+00:00")
     _trigger_check(page)
     assert _title(page) == shown, "a bundle older than the deployed data is ignored"
     relay.live = "abort"

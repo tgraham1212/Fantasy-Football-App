@@ -14,13 +14,15 @@ than a Worker has.
 
 - **Mode and timing:** `relay/worker.js` (`mode()`, and `tick()`, which the cron trigger runs each minute).
 - **Runs:** `.github/workflows/hot.yml` (`python -m ffapp hot`) and `.github/workflows/refresh.yml`
-  (`python -m ffapp refresh`).
+  (`python -m ffapp refresh`). Both run the code of the last passing Site deploy, the `site-deployed`
+  branch, against `main`'s records (see "Which Code Runs").
 - **Page side:** `site/updates.js` checks `version.json`, `data/index.json` and the relay's live bundle
   and lays a newer bundle over the deployed files ([next-site.md](next-site.md)). The Refresh Data button
   was retired with the cutover (2026-12-13; its code is kept in `archive/classic-site/`). The relay still
   answers `POST /refresh` and `GET /status`, but no page calls them.
 - **Tests:** `relay/worker.test.mjs` (every mode and transition, `/refresh`), `tests/test_hot.py` (the
-  bundle), `tests/test_storage_tiers.py` (what is committed and what is rebuilt).
+  bundle), `tests/test_storage_tiers.py` (what is committed and what is rebuilt), `tests/test_workflows.py`
+  (which code each run uses, what it commits and deploys).
 
 ## Diagram
 
@@ -81,7 +83,8 @@ the site in Live.
    in progress 20 minutes after it was created counts as stuck and is passed over (`STUCK_MINUTES` in
    `relay/worker.js`; a hot job stops itself at 10 minutes). Otherwise it starts
    `hot.yml`.
-3. **Restore inputs:** the job checks out `main` and restores the latest cold run's build cache: ratings,
+3. **Restore inputs:** the job checks out `main` for the records and `site-deployed` for the code (see
+   "Which Code Runs"), and restores the latest cold run's build cache: ratings,
    replacement levels, WAR, future-week projections and the exported site. If the cache is missing, it
    rebuilds them offline from the committed records (about 20 seconds more).
 4. **Live data:** current-week matchups, the NFL scoreboard and the week's Player stats from Sleeper
@@ -104,7 +107,8 @@ The page keeps showing it until a newer bundle or newer static files arrive.
 ## One Cold Run
 
 1. **Trigger:** every 15 minutes in Quiet and Live, a slate going final, the daily run, or a call to the
-   relay's `POST /refresh`.
+   relay's `POST /refresh`. The job checks out `main` for the records and `site-deployed` for the code
+   (see "Which Code Runs").
 2. **Full sync:** rosters, transactions, stats, projections, the NFL schedule, injury statuses and the
    start-percentage snapshot.
 3. **Records:** this week's game log entries; in Live, the forecast of each slate that went final; the
@@ -125,6 +129,26 @@ was queued: from the older commit it would rebuild records the run before it had
 its push would fail on the conflict (`tests/test_workflows.py`). The code push's tests (the non-browser
 tests and the browser layout check in parallel shards, `.github/workflows/site.yml`) sit outside the
 group, so a push's tests never hold up a cold run.
+
+## Which Code Runs
+
+The cold and hot runs run the code of the last code push whose tests passed and whose deploy finished,
+never `main`'s newest code (refresh-scheduling 5.6.3). Without this rule a cold run would publish a code
+push before its layout check had finished, or after it had failed (it did on 2026-12-23).
+
+- **The marker:** the Site deploy's last step (`.github/workflows/site.yml`) moves the `site-deployed`
+  branch to the commit it published. Only a run whose tests and publish passed reaches that step. The
+  branch is a pointer: nobody works on it.
+- **Two checkouts:** each run checks out `main` at the root (the records, the workflow files and the commit
+  step) and `site-deployed` into `deployed/`. It replaces `deployed/data` with a link to the root's `data/`
+  and links `deployed/site/data` to the root's `site/data`, then installs and runs `ffapp` from `deployed/`.
+  The build cache paths stay at the root, the same in every workflow, so the Site deploy and the hot runs
+  still find the cold run's cache. The cold run commits `data/` at the root and publishes `deployed/site`.
+- **No fallback:** if `site-deployed` is missing the checkout fails and so does the run. Falling back to
+  `main` would quietly reopen the gap.
+- **Not gated:** the workflow files themselves take effect from `main` as soon as they are pushed. The
+  league config is gated: the runs read `config/leagues.yaml` from `deployed/`, so a league added to it
+  goes live with the deploy that carries it.
 
 ## Where Data Lives
 
@@ -227,6 +251,8 @@ builds it, after fetching new data.
 | A hot run sticks in GitHub's queue | After 20 minutes the Worker passes it over and starts the next hot run |
 | A hot run fails | The previous bundle stays. The next minute's clock starts another hot run |
 | Sleeper's stats cannot be read in a hot run | The run carries on with the stats the last cold run stored and notes it in its log; scores and Forecasts are not affected, stat lines are up to 15 minutes old |
+| A code push's tests fail | Its deploy does not run and `site-deployed` stays where it was: the cold and hot runs carry on with the last passing code, and the push goes live with the next push that passes |
+| `site-deployed` is missing | Every cold and hot run fails at its second checkout. Recreate it at the commit the live site runs (the live `version.json` fingerprint equals `python -m ffapp site-hash` of that commit) |
 | A cold run fails | Nothing is committed or deployed. The previous site and build cache stay; the next cold run tries again |
 | GitHub Pages refuses or times out a deploy | The run fails, but any changed records are already committed; the next cold run deploys them (GitHub server errors on 2026-12-11 and 2026-12-13) |
 | The bundle is older than the static files | The page ignores it |
@@ -235,7 +261,7 @@ builds it, after fetching new data.
 ## Keeping This Document Current
 
 - Change this document, the diagram's generator and the specs together whenever a mode, a trigger, a
-  cadence, a run's steps or a data tier changes.
+  cadence, a run's steps, a data tier or the code a run uses changes.
 - `tests/test_storage_tiers.py` fails when a path listed under "Rebuilt, Never Committed" is tracked by git,
   or when the build from committed records alone does not produce the site.
 - Review "Limits and Budgets" when Cloudflare, GitHub or Sleeper change their allowances, and at the start

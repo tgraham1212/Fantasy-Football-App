@@ -12,13 +12,13 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import datetime, timezone
 
 from ffapp.bracket import BracketRules
 from ffapp.managers import (
     bracket_places, managers_for_league, roster_bench_points, roster_owners, roster_weeks, season_complete, weekly_war,
 )
 from ffapp.store import SeasonData, Store
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -675,7 +675,7 @@ def records_export(store: Store, config, league_key: str, lineup: dict[tuple[str
     players["season_war"], players["career_war"] = season_war, career_war
     return {
         "league_key": league_key,
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "generated_at": clock.stamp(),
         "toilet_bowl": ctx.toilet_bowl,
         "current_season": ctx.current,
         "managers": {u: {"name": m.name, "team_name": m.team_names.get(m.last), "logo": m.logo, "avatar": m.avatar, "current": m.current}

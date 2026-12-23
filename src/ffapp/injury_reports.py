@@ -20,10 +20,11 @@ import csv
 import io
 import logging
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from ffapp.sleeper import SleeperClient, SleeperError
 from ffapp.store import Store, read_json, write_json
+from ffapp import clock
 
 log = logging.getLogger(__name__)
 
@@ -104,7 +105,7 @@ def due(store: Store, season: str, current: bool, now: datetime) -> bool:
 
 def sync_reports(client: SleeperClient, store: Store, seasons: list[str], current: str | None, now: datetime | None = None) -> ReportsRun:
     """Fetch and store each due season's injury reports; a failure keeps the stored file (6.6.5.2)."""
-    now = now or datetime.now(timezone.utc)
+    now = now or clock.now()
     run = ReportsRun()
     for season in sorted(s for s in seasons if int(s) >= FIRST_SEASON):
         if not due(store, season, season == current, now):

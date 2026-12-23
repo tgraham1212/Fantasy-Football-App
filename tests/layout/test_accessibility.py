@@ -26,7 +26,7 @@ TARGET = 48  # px, Material Design 3 touch target
 
 def _open(open_page, view, width):
     v = VIEWS[view]
-    page, relay = open_page(v.path, width)
+    page, relay = open_page(v.path, width, phase=v.phase)
     if v.setup:
         v.setup(page)
     return page

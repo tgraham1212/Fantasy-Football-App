@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import json
 
-from tests.layout.controls import LEAGUE, SITE_DATA
+from tests.layout.controls import LEAGUE
+from tests.layout.snapshot import site_data
 from tests.layout.test_next_schedule import colour_slots, ordinal, tone_var
 
 WIDE = 1280
@@ -17,11 +18,11 @@ DONE = "2025"
 
 
 def preseason(league: str = LEAGUE) -> dict:
-    return json.loads((SITE_DATA / league / "preseason.json").read_text(encoding="utf-8"))
+    return json.loads((site_data() / league / "preseason.json").read_text(encoding="utf-8"))
 
 
 def names(league: str = LEAGUE) -> dict[str, str]:
-    teams = json.loads((SITE_DATA / f"{league}.json").read_text(encoding="utf-8"))["teams"]
+    teams = json.loads((site_data() / f"{league}.json").read_text(encoding="utf-8"))["teams"]
     out = {k: v["name"] for k, v in preseason(league)["managers"].items()}
     out.update({str(t["user_id"]): t["display_name"] for t in teams})
     return out
