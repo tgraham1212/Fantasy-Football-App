@@ -23,7 +23,7 @@
 
 - [x] 4.1 Run the unit tests (`python -X utf8 -m pytest tests -q --ignore=tests/layout`). Verify: they pass.
 - [x] 4.2 Run the bracket layout tests and the Week page's playoff views by name: `tests/layout/test_next_week_final.py` (`test_championship_bracket`, `test_bracket_game_opens_the_game`, `test_second_bracket`, `test_title_line_and_champion`), `tests/layout/test_next_season.py::test_past_bracket`, and the control and accessibility rows for `next-week-playoffs`. Verify: they pass on today's data. The Season page tests that fail because the live data is past the regular season are left to the separate test-data change, and listed in the report.
-- [ ] 4.3 After the push and the next cold run, open week 15 on the live site in both leagues: seeds beside every team, both byes in round 1, and a bracket game on the Season page opening that game on the Week page. Verify: screenshots attached to the report.
+- [x] 4.3 After the push and the next cold run, open week 15 on the live site in both leagues: seeds beside every team, both byes in round 1, and a bracket game on the Season page opening that game on the Week page. Verify: screenshots attached to the report.
 
 ## Workflow follow-up
 

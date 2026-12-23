@@ -64,3 +64,18 @@ both leagues (no disagreements). Dynasty week 16: `winners-r2-m3` [1, 4], `winne
   is a playoff week, the page lists its games by group (Semifinals, then the 5th-place game) and sorts within each,
   while the test expects one sort across all games. It failed the same way in the 2026-12-22 17:05 run, before this
   change, and passed on 2026-12-13 in the regular season. It goes to the separate test-data change.
+
+## Live Check (Task 4.3), 2026-12-23
+
+The push (32c3f884) went live through the cold refresh at 14:02 UTC; the live `week.css` carries the Top Players
+fix. The separate site deploy stopped at its layout check on the same 10 calendar-bound failures as the run of
+2026-12-22 17:05, before this change (Season page tests, `test_position_dot_note` and
+`test_games_sorted_closest_first`), for the test-data change. Checked with Chrome at 1280 px on fantasyfoosball.net:
+
+- Dynasty week 15: `winners-r1-m1` seeds 4 v 5 (Cory 94.9, gonzas 83.9) and `winners-r1-m2` seeds 3 v 6 (Kyle 136.9,
+  Z28kid86 132.8); byes for seed 1 (Sean) and seed 2 (zagaplooza) in the bracket and the game list.
+- Redraft week 15: winners 4 v 5 (Tim, Shannon) and 3 v 6 (Nick L, Kristen), byes Cory and Nick T; toilet bowl
+  4 v 5 (Scott, Micaela) and 6 v 3 (Jake, Kyle), byes Richie and Dan.
+- The dynasty Season page has 2 week 15 bracket links; `winners-r1-m1` opens
+  `week.html?week=15&game=winners-r1-m1&league=dynasty` with that game's card open.
+- Screenshots were sent to the owner with the report (not kept in git).
