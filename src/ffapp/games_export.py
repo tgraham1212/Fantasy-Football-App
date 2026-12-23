@@ -10,14 +10,16 @@ players, the full lineup with names, and who is expected not to play. Each card 
 
 from __future__ import annotations
 
-from ffapp.bracket import BracketRules
+import logging
+
+from ffapp.bracket import BracketRules, bracket_game, played_bracket
 from ffapp.card_states import GAMES_OVER, POSITION_ORDER, card_state, impact_ranked
 from ffapp.config import Config
 from ffapp.games import game_key, roster_groups, season_weeks
 from ffapp.injuries import not_playing
 from ffapp.league import resolve_settings
 from ffapp.live import clock_label, player_team
-from ffapp.odds import completed_weeks, current_season
+from ffapp.odds import completed_weeks, current_season, final_seed_order
 from ffapp.schedule import Schedule
 from ffapp.scoring import record_points
 from ffapp.stat_lines import stat_line
@@ -27,6 +29,8 @@ FLEX_KEY = ("RB", "WR", "TE")
 IMPACT_STATES = (*GAMES_OVER, "final")   # key players ranked by win probability added; full lineup in the Model view
 EMPTY_SLOTS = {"0", "", "None"}
 GROUP_ORDER = {"bench": 0, "ir": 1, "taxi": 2}
+
+log = logging.getLogger(__name__)
 
 
 def week_groups(recorded: dict | None, current: dict, final: bool, settings: dict) -> tuple[dict, bool]:
@@ -144,6 +148,20 @@ def scoreboard(store: Store, season: str, week: int) -> dict | None:
     return {"fetched_at": nfl.get("fetched_at"), "games": games}
 
 
+def bracket_fields(g: dict, played: dict, round_no: int) -> dict:
+    """A finished playoff game's bracket key, round, match, place and seeds from the played bracket
+    (week-files 2.2.4), seeds in the game's own team order. The stored record keeps only a pair key, and
+    the key the game had while its week was live is the one links use. An unmatched game keeps its fields."""
+    ids = [int(t["roster_id"]) for t in g["teams"]]
+    found = bracket_game(played, round_no, *ids)
+    if found is None:
+        log.warning("playoff game %s in round %s is not in Sleeper's bracket; written without its seeds", g.get("key"), round_no)
+        return {}
+    seed_of = dict(zip(found["teams"], found["seeds"]))
+    return {"key": found["key"], "bracket": found["bracket"], "round": found["round"], "match": found["match"],
+            "place": found["place"], "seeds": [seed_of[rid] for rid in ids]}
+
+
 def games_export(store: Store, config: Config, league_key: str, owners: dict[int, dict]) -> dict | None:
     """``{"index": ..., "weeks": {week: payload}}`` for the current season, or None without game files."""
     season = current_season(store, league_key)
@@ -159,6 +177,7 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
     current_groups = roster_groups(data.rosters)
     weeks_out: dict[int, dict] = {}
     index_weeks = []
+    played = None  # the played bracket, worked out once the first finished playoff week needs it
     for week in season_weeks(data.league):
         stored = store.read_games(league_key, season, week)
         if not stored:
@@ -168,6 +187,9 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
         if not block:
             continue
         kind = "final" if final else "current" if week == as_of + 1 else "upcoming"
+        finished_playoffs = final and week >= rules.playoff_week_start
+        if finished_playoffs and played is None:
+            played = played_bracket(rules, data.winners_bracket, data.losers_bracket, final_seed_order(data))
         names = player_names(store, season, week)
         projections = store.read_projections(season, week)
         out_ids = frozenset(pid for pid, rec in projections.items() if rec.get("withdrawn_at"))  # ruled out (6.3.6)
@@ -300,7 +322,9 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
 
         games = []
         for g in block["games"]:
-            pair = game_key(*(t["roster_id"] for t in g["teams"]))
+            pair = game_key(*(t["roster_id"] for t in g["teams"]))  # lineup views stay looked up by pair
+            if finished_playoffs:
+                g = {**g, **bracket_fields(g, played, week - rules.playoff_week_start + 1)}
             pair_views = stored_views.get(pair) if (final or live_week) else None
             actual_scores = g.get("actual")
             state = card_state_of(g, pair_views)
@@ -348,9 +372,14 @@ def games_export(store: Store, config: Config, league_key: str, owners: dict[int
                     "teams": views[default]["teams"],
                 }
             )
+        week_byes = block.get("byes") or []
+        if finished_playoffs and week == rules.playoff_week_start and not week_byes:
+            # the record keeps no byes: the brackets this league's weeks carry (week-files 2.2.4.1)
+            carried = {"winners", "losers"} if rules.toilet_bowl else {"winners"}
+            week_byes = [{"roster_id": b["roster_id"], "bracket": b["bracket"], "seed": b["seed"]} for b in played["byes"] if b["bracket"] in carried]
         byes = [
             {**b, "display_name": owners.get(b["roster_id"], {}).get("display_name"), "team_name": owners.get(b["roster_id"], {}).get("team_name")}
-            for b in (block.get("byes") or [])
+            for b in week_byes
         ]
         weeks_out[week] = {
             "league_key": league_key,

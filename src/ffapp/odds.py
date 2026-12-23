@@ -18,7 +18,7 @@ from ffapp.noise import NoiseModel, build_pools
 from ffapp.replacement import rostered_for_week, rostered_now, weekly_level
 from ffapp.scoring import record_points
 from ffapp.simulate import SimInputs, SimResult, game_stakes, simulate, summarize, upcoming_pairings
-from ffapp.standings import pairings, regular_season_records
+from ffapp.standings import pairings, regular_season_records, seed_order
 from ffapp.store import SeasonData, Store, write_json
 
 log = logging.getLogger(__name__)
@@ -39,6 +39,13 @@ def regular_season_range(league: dict) -> range:
     settings = league.get("settings", {})
     start = int(settings.get("start_week") or 1)
     return range(start, BracketRules.from_league(league).playoff_week_start)
+
+
+def final_seed_order(data: SeasonData) -> list[int]:
+    """Roster IDs from the 1 seed down over the regular season's stored weeks: the playoff seeding
+    (Calculations sections 7 and 8)."""
+    weeks = [w for w in regular_season_range(data.league) if data.matchups.get(w)]
+    return seed_order(regular_season_records(data.matchups, weeks))
 
 
 def fixed_records(data: SeasonData, as_of: int):

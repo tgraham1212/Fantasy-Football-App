@@ -248,7 +248,8 @@ Assumptions and decisions:
 ================================================================
 Code:          src/ffapp/bracket.py
 Data sources:  Each league's Sleeper settings (playoff_seed_type, playoff_type, playoff
-               teams), the simulated standings.
+               teams), the simulated standings; for played rounds, Sleeper's stored
+               winners and losers brackets and the final regular-season standings.
 Depends on:    7
 Formula:
   Six-team bracket: round 1 seed 4 v 5 and seed 3 v 6, seeds 1 and 2 on byes;
@@ -259,8 +260,20 @@ Formula:
 In plain English:
   The playoffs and the losers bracket are played exactly the way each league's Sleeper
   settings play them, inside every simulated run.
+Played bracket (played_bracket, for real games already paired):
+  For each Sleeper bracket game with both teams set: key = <bracket>-r<round>-m<match>
+  (for example winners-r1-m1), round r, match m and place p (1, 3 or 5) from Sleeper's
+  bracket, and a seed beside each team. Seeds come from the final regular-season order
+  (section 7: most wins, ties as half, then points); within each bracket a seed is the
+  team's place in that bracket's seed list (winners: the top six; losers: seeds 7 to 12,
+  reversed for a toilet bowl). Byes: seeds 1 and 2 of each bracket. Sleeper's winner
+  (w, l) is never read, because it can lag a day behind the scores.
+  Used by the Season page's final bracket and by every finished playoff week's file,
+  so the two show the same keys and seeds.
 Assumptions and decisions:
   - Written to run on arrays so thousands of brackets are played at once.
+  - A finished playoff week's file keeps the bracket key its games had while the week was
+    live, so links to a game keep working once the week is final.
 
 
 ================================================================

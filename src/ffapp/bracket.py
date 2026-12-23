@@ -165,3 +165,37 @@ class BracketRules:
         return run_six_team_bracket(
             self.losers_seeds(seed_order), decide, reseed=self.reseed, advance_loser=self.toilet_bowl
         )
+
+
+def _roster(value) -> int | None:
+    return int(value) if isinstance(value, (int, float)) or (isinstance(value, str) and value.isdigit()) else None
+
+
+def played_bracket(rules: BracketRules, winners_entries: list[dict], losers_entries: list[dict], seed_order: Sequence) -> dict:
+    """The real bracket as Sleeper paired it (Calculations section 8): ``{"games": [...], "byes": [...]}``.
+
+    Each game with both teams set carries its key (``winners-r1-m1``), bracket, round, match, place (1, 3 or 5,
+    else None), its teams in Sleeper's order and a seed beside each team. Within a bracket a seed is the team's
+    place in that bracket's seed list from ``seed_order`` (the final regular-season order), as the Forecast
+    numbers them. ``byes`` holds seeds 1 and 2 of each bracket. Sleeper's winner (``w``, ``l``) is never read:
+    it can lag a day behind the scores. Used by the Season page bracket and the finished playoff week files,
+    so the two cannot show different seeds."""
+    games, byes = [], []
+    for name, entries, seed_list in (("winners", winners_entries, rules.winners_seeds(seed_order)),
+                                     ("losers", losers_entries, rules.losers_seeds(seed_order))):
+        seed_of = {rid: n + 1 for n, rid in enumerate(seed_list)}
+        byes.extend({"bracket": name, "seed": n + 1, "roster_id": seed_list[n]} for n in (0, 1) if n < len(seed_list))
+        for e in entries or []:
+            a, b = _roster(e.get("t1")), _roster(e.get("t2"))
+            if a is None or b is None:
+                continue
+            r, m = int(e.get("r") or 1), int(e.get("m") or 0)
+            games.append({"key": f"{name}-r{r}-m{m}", "bracket": name, "round": r, "match": m, "place": e.get("p"),
+                          "teams": [a, b], "seeds": [seed_of.get(a), seed_of.get(b)]})
+    return {"games": games, "byes": byes}
+
+
+def bracket_game(played: dict, round: int, a: int, b: int) -> dict | None:
+    """The played bracket's game in ``round`` between rosters ``a`` and ``b`` (either order), or None."""
+    pair = {int(a), int(b)}
+    return next((g for g in played["games"] if g["round"] == round and set(g["teams"]) == pair), None)

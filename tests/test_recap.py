@@ -118,6 +118,19 @@ def test_champion_finding():
     assert lead["user"] == "u1" and lead["kind"] == "champion"
 
 
+@pytest.mark.parametrize("toilet_bowl", [False, True], ids=["consolation", "toilet-bowl"])
+def test_champion_finding_from_an_exported_final_week(seeded_store, dynasty_config, toilet_bowl):
+    """2.13.1.7 on a real export: the week 17 file written once the final is scored (not a hand-built week)
+    still marks the final with place 1, so its recap names the champion."""
+    from tests.test_games_export import finished_playoffs
+
+    payload, winners, _ = finished_playoffs(seeded_store, dynasty_config, toilet_bowl=toilet_bowl)
+    users = {rid: f"u{rid}" for rid in range(1, 13)}
+    found = recap.week_findings(17, payload["weeks"], {}, users)
+    champs = kinds(found, "champion")
+    assert [f["users"] for f in champs] == [[users[winners[5]], users[winners[0]]]], "the 6 seed beat the 1 seed in the fixture"
+
+
 # ---- stories -------------------------------------------------------------------------------------
 
 def test_stories_grouped_by_manager():

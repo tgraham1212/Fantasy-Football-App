@@ -11,7 +11,9 @@ card look per state was retired with the cutover (2026-12-13); its code is kept 
   three states with every starter done (O1 to O3) as settled.
 - **Calculations:** `Calculations.txt`, section 22 (Game card states).
 - **Tests:** `tests/test_card_states.py` (every state and transition), `tests/layout/test_next_week.py`
-  (the Week page in every state), on the fixture week in `tests/layout/game_states.py`.
+  (the Week page in every state), on the fixture week in `tests/layout/game_states.py`. The bracket fields of
+  finished playoff weeks: `tests/test_games_export.py` (`test_final_playoff_week_keeps_its_bracket`,
+  `test_final_first_playoff_week_lists_the_byes`).
 
 ## Diagram
 
@@ -153,6 +155,19 @@ is measured from), in the order of the game's teams. A bench row of a Player who
 `clock`, the quarter and clock, as starter rows do. The Week page
 draws the kickoff ranges once both starting lineups are finished and shows the clock on bench and taxi rows
 ([next-site.md](next-site.md)).
+
+## Bracket Fields in Finished Playoff Weeks
+
+A playoff game keeps its bracket key (`winners-r1-m1`) from the live week to the finished week, so a link to
+it keeps opening it. A finished week is built from the stored record, which keeps only a pair key (`5-6`) and
+the bracket name. Each finished playoff week's games therefore get their key, `round`, `match`, `place` and
+`seeds` from `played_bracket()` in `src/ffapp/bracket.py` when the file is written (`bracket_fields()` in
+`src/ffapp/games_export.py`; Calculations section 8). Each game is matched to Sleeper's bracket by round and its
+two roster IDs, never by Sleeper's winner, which can lag a day. The seeds follow the game's own team order.
+The finished first playoff week also lists the byes, seeds 1 and 2 of each bracket the week carries: the
+championship bracket, plus the toilet bowl in a toilet-bowl league. The Season page's final bracket uses the
+same function, so the two pages show the same seeds. A game with no match in Sleeper's bracket keeps its pair
+key and has no seeds, and the build logs a warning (week-files 2.2.4 and 2.2.4.1).
 
 ## Gallery
 

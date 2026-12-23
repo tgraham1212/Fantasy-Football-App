@@ -1,6 +1,8 @@
 import json
 from datetime import datetime, timezone
 
+import pytest
+
 from ffapp.export import export_site
 from ffapp.games import update_games
 from ffapp.games_export import key_players, week_label
@@ -425,3 +427,100 @@ def test_starter_in_progress_carries_the_live_projection():
     assert out["GB"]["live_projected"] == 10.6
     assert out["4"]["live_projected"] == round(3.14 + 0.875 * 20.61, 2)
     assert "live_projected" not in out["2"] and "live_projected" not in out["3"]
+
+
+# --- finished playoff weeks keep their bracket (week-files 2.2.4, 2.2.4.1) ---
+
+def sleeper_bracket(seed_list):
+    """A Sleeper six-team bracket through the final, by seed: round 1 is 4 v 5 and 6 v 3; seeds 4 and 6 win."""
+    s = dict(enumerate(seed_list, start=1))
+    return [
+        {"r": 1, "m": 1, "t1": s[4], "t2": s[5], "w": None, "l": None},
+        {"r": 1, "m": 2, "t1": s[6], "t2": s[3], "w": None, "l": None},
+        {"r": 2, "m": 3, "t1": s[1], "t2": s[4], "w": None, "l": None},
+        {"r": 2, "m": 4, "t1": s[2], "t2": s[6], "w": None, "l": None},
+        {"r": 2, "m": 5, "p": 5, "t1": s[5], "t2": s[3], "w": None, "l": None},
+        {"r": 3, "m": 6, "p": 1, "t1": s[1], "t2": s[6], "w": None, "l": None},
+        {"r": 3, "m": 7, "p": 3, "t1": s[4], "t2": s[2], "w": None, "l": None},
+    ]
+
+
+def finished_playoffs(store, config, *, toilet_bowl, through=17):
+    """The fixture league with its playoff weeks 15 to ``through`` final: Sleeper's brackets seeded from the
+    stored regular season, and each week's stored record as ``record_from_log`` writes it (pair keys, no
+    round, match, place, seeds or byes), built from the record of a finished regular-season week.
+    Each record game lists Sleeper's ``t2`` team first, so seeds must follow the game's own team order.
+    Returns ``(games_export payload, winners seed list, losers seed list)``."""
+    import copy
+    from dataclasses import replace
+
+    from ffapp.games import game_key
+    from ffapp.games_export import games_export
+    from ffapp.odds import final_seed_order
+
+    prepare(store, config)
+    update_games(store, config, "dynasty", now=datetime(2026, 11, 19, 12, tzinfo=timezone.utc))
+    data = store.read_season("dynasty", "2026")
+    data.league["settings"].update(last_scored_leg=through, playoff_week_start=15, playoff_teams=6,
+                                   playoff_type=0 if toilet_bowl else 1)
+    rules = BracketRules.from_league(data.league)
+    order = final_seed_order(data)
+    winners, losers = rules.winners_seeds(order), rules.losers_seeds(order)
+    data = replace(data, winners_bracket=sleeper_bracket(winners), losers_bracket=sleeper_bracket(losers))
+    store.write_season("dynasty", data)
+    template = store.read_games("dynasty", "2026", AS_OF)["record"]
+    carried = [("winners", data.winners_bracket)] + ([("losers", data.losers_bracket)] if toilet_bowl else [])
+    for week in range(15, through + 1):
+        games = []
+        for name, entries in carried:
+            for e in entries:
+                if e["r"] != week - 14:
+                    continue
+                g = copy.deepcopy(template["games"][0])
+                g["teams"][0]["roster_id"], g["teams"][1]["roster_id"] = e["t2"], e["t1"]
+                g.update(key=game_key(e["t2"], e["t1"]), bracket=name, actual=[120.5, 98.25], winner=e["t2"])
+                games.append(g)
+        store.write_games("dynasty", "2026", week, {"record": {**template, "games": games}})
+    owners = {int(r["roster_id"]): {"display_name": f"Manager {r['roster_id']}", "team_name": None} for r in data.rosters}
+    return games_export(store, config, "dynasty", owners), winners, losers
+
+
+@pytest.mark.parametrize("toilet_bowl", [False, True], ids=["consolation", "toilet-bowl"])
+def test_final_playoff_week_keeps_its_bracket(seeded_store, dynasty_config, toilet_bowl):
+    """2.2.4: a finished playoff week's games carry the bracket key, round, match, place and seeds, each seed
+    beside its own team; the 5th place game carries place 5 and the final place 1."""
+    payload, winners, losers = finished_playoffs(seeded_store, dynasty_config, toilet_bowl=toilet_bowl)
+    weeks = payload["weeks"]
+    assert all(weeks[w]["kind"] == "final" for w in (15, 16, 17))
+
+    def by_key(week):
+        return {g["key"]: g for g in weeks[week]["games"]}
+
+    brackets = [("winners", winners)] + ([("losers", losers)] if toilet_bowl else [])
+    expected_keys = {15: ["r1-m1", "r1-m2"], 16: ["r2-m3", "r2-m4", "r2-m5"], 17: ["r3-m6", "r3-m7"]}
+    for week, keys in expected_keys.items():
+        assert sorted(by_key(week)) == sorted(f"{name}-{k}" for name, _ in brackets for k in keys), f"week {week}"
+    for name, seed_list in brackets:
+        m1 = by_key(15)[f"{name}-r1-m1"]
+        assert (m1["bracket"], m1["round"], m1["match"], m1["place"]) == (name, 1, 1, None)
+        assert [t["roster_id"] for t in m1["teams"]] == [seed_list[4], seed_list[3]] and m1["seeds"] == [5, 4], \
+            "each seed beside its own team"
+        assert by_key(15)[f"{name}-r1-m2"]["seeds"] == [3, 6]
+        assert by_key(16)[f"{name}-r2-m5"]["place"] == 5 and by_key(16)[f"{name}-r2-m3"]["seeds"] == [4, 1]
+        final = by_key(17)[f"{name}-r3-m6"]
+        assert (final["round"], final["match"], final["place"], final["seeds"]) == (3, 6, 1, [6, 1])
+        assert final["winner"] == seed_list[5] and final["state"] == "final"
+
+
+@pytest.mark.parametrize("toilet_bowl", [False, True], ids=["consolation", "toilet-bowl"])
+def test_final_first_playoff_week_lists_the_byes(seeded_store, dynasty_config, toilet_bowl):
+    """2.2.4.1: once the first playoff week is final its file lists seeds 1 and 2 of the championship bracket,
+    and of the toilet bowl in a toilet-bowl league only; later playoff weeks list none."""
+    payload, winners, losers = finished_playoffs(seeded_store, dynasty_config, toilet_bowl=toilet_bowl, through=16)
+    byes = payload["weeks"][15]["byes"]
+    expected = [("winners", 1, winners[0]), ("winners", 2, winners[1])]
+    if toilet_bowl:
+        expected += [("losers", 1, losers[0]), ("losers", 2, losers[1])]
+    assert [(b["bracket"], b["seed"], b["roster_id"]) for b in byes] == expected
+    assert all(b["display_name"] == f"Manager {b['roster_id']}" for b in byes)
+    assert payload["weeks"][16]["byes"] == []

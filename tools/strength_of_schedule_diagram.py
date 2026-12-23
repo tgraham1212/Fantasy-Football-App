@@ -38,7 +38,7 @@ CALCS = [
     ("Weeks", "Calc 24", "", ["Regular season only; played weeks from", "the matchups, upcoming weeks (and one", "in progress) from the latest Forecast"], False),
     ("Weekly Ranks", "Calc 24", "", ["Rank every team by points each week;", "average the opponents' ranks over", "played, upcoming and all weeks"], False),
     ("Schedule Swap", "Calc 24", "", ["Each Manager's scores against every", "schedule (substituting when it meets", "them); upcoming games at win shares;", "Index = average wins - own wins"], False),
-    ("Final Playoff Bracket", "", "", ["Finished seasons only: stored brackets", "with seeds, playoff points, winners", "and places, in the week-file shape"], False),
+    ("Final Playoff Bracket", "", "", ["Finished seasons only: played_bracket()", "keys and seeds (shared with the week", "files), playoff points and winners"], False),
 ]
 
 OUTPUTS = [

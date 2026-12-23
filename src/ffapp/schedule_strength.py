@@ -22,10 +22,9 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from statistics import mean
 
-from ffapp.bracket import BracketRules
+from ffapp.bracket import BracketRules, played_bracket
 from ffapp.managers import managers_for_league, roster_owners
-from ffapp.odds import completed_weeks, regular_season_range
-from ffapp.standings import regular_season_records, seed_order
+from ffapp.odds import completed_weeks, final_seed_order, regular_season_range
 from ffapp.store import SeasonData, Store
 
 log = logging.getLogger(__name__)
@@ -155,42 +154,34 @@ def season_export(data: SeasonData, owners: dict[int, str], forecast: dict | Non
 
 def season_bracket(data: SeasonData, owners: dict[int, str], names: dict[str, str]) -> dict | None:
     """Each finished season's playoff games from the stored brackets (4.10.5): the subset of a playoff
-    week file the bracket drawing reads. Seeds follow the regular-season order, as Sleeper seeds them;
-    in each bracket a seed is the team's place in that bracket's seed list, as in the Forecast's games.
+    week file the bracket drawing reads. Keys, seeds and byes come from ``played_bracket()``, the same
+    function the finished playoff week files use; this adds each team's points and the game's winner.
     None until the championship final has a winner."""
     final = next((g for g in data.winners_bracket if g.get("p") == 1 and _roster(g.get("w")) is not None), None)
     if final is None:
         return None
     rules = BracketRules.from_league(data.league)
-    weeks = [w for w in regular_season_range(data.league) if data.matchups.get(w)]
-    order = seed_order(regular_season_records(data.matchups, weeks))
+    played = played_bracket(rules, data.winners_bracket, data.losers_bracket, final_seed_order(data))
     points = {w: {int(r["roster_id"]): float(r.get("points") or 0.0) for r in data.matchups.get(w) or []}
               for w in range(rules.playoff_week_start, rules.playoff_week_start + rules.rounds)}
+    winner_of = {(g["bracket"], int(g.get("r") or 1), int(g.get("m") or 0)): _roster(g.get("w"))
+                 for name, entries in (("winners", data.winners_bracket), ("losers", data.losers_bracket))
+                 for g in ({**e, "bracket": name} for e in entries or [])}
 
     def team(rid: int, week: int) -> dict:
         user = owners.get(rid)
         return {"roster_id": rid, "user": user, "display_name": names.get(user, str(rid)), "actual": round(points.get(week, {}).get(rid, 0.0), 2)}
 
     out: dict[int, dict] = {w: {"week": w, "games": [], "byes": []} for w in points}
-    for name, entries, seed_list in (("winners", data.winners_bracket, rules.winners_seeds(order)),
-                                     ("losers", data.losers_bracket, rules.losers_seeds(order))):
-        seed_of = {rid: n + 1 for n, rid in enumerate(seed_list)}
-        for n in (0, 1):
-            if n < len(seed_list):
-                rid = seed_list[n]
-                out[rules.playoff_week_start]["byes"].append({"bracket": name, "seed": n + 1, "roster_id": rid,
-                                                             "display_name": names.get(owners.get(rid), str(rid))})
-        for g in entries:
-            a, b = _roster(g.get("t1")), _roster(g.get("t2"))
-            if a is None or b is None:
-                continue
-            r = int(g.get("r") or 1)
-            week = rules.week_for_round(r)
-            out.setdefault(week, {"week": week, "games": [], "byes": []})["games"].append({
-                "key": f"{name}-r{r}-m{int(g.get('m') or 0)}", "bracket": name, "round": r, "match": int(g.get("m") or 0),
-                "place": g.get("p"), "seeds": [seed_of.get(a), seed_of.get(b)], "teams": [team(a, week), team(b, week)],
-                "winner": _roster(g.get("w")),
-            })
+    out[rules.playoff_week_start]["byes"] = [{**b, "display_name": names.get(owners.get(b["roster_id"]), str(b["roster_id"]))}
+                                             for b in played["byes"]]
+    for g in played["games"]:
+        week = rules.week_for_round(g["round"])
+        out.setdefault(week, {"week": week, "games": [], "byes": []})["games"].append({
+            "key": g["key"], "bracket": g["bracket"], "round": g["round"], "match": g["match"], "place": g["place"],
+            "seeds": g["seeds"], "teams": [team(rid, week) for rid in g["teams"]],
+            "winner": winner_of.get((g["bracket"], g["round"], g["match"])),
+        })
     return {"toilet_bowl": rules.toilet_bowl, "weeks": [out[w] for w in sorted(out) if out[w]["games"]]}
 
 

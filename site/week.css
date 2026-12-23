@@ -354,7 +354,7 @@
 .tp-list { list-style: none; margin: 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 4px; }
 .tp-row { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 0 8px; align-items: baseline; }
 .tp-rk { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.tp-nm { font-size: 14px; min-width: 0; }
+.tp-nm { font-size: 14px; line-height: 24px; min-width: 0; }   /* a 24 px target for the Player page link (WCAG 2.2 2.5.8), as .mgn below */
 .tp-pt { font-weight: 700; font-variant-numeric: tabular-nums; }
 .tp-by { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 12px; color: var(--ink-2); }
 .tp-by .who { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
