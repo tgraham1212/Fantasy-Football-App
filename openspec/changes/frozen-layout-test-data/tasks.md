@@ -35,9 +35,9 @@
 
 ## 6. Push and Watch
 
-- [ ] 6.1 When the owner asks to push (design Migration Plan steps 1 and 2): fetch; confirm the commit the live site runs (the live `version.json` fingerprint equals `python -m ffapp site-hash` of that commit's `site/`); create `site-deployed` there; then push the change. Verify: `site-deployed` exists on GitHub at that commit before the push lands.
-- [ ] 6.2 Watch the Site deploy of the push. Verify: it passes, its run time is 20 minutes or less (record it in the `layout-checks` inspection row for 9.4.3.2), and `site-deployed` then points at the pushed commit.
-- [ ] 6.3 Watch the next cold run and hot run. Verify: their logs show `ffapp` running from `deployed/` and the records committed at the root; the live `version.json` fingerprint matches `site-deployed`'s.
+- [x] 6.1 When the owner asks to push (design Migration Plan steps 1 and 2): fetch; confirm the commit the live site runs (the live `version.json` fingerprint equals `python -m ffapp site-hash` of that commit's `site/`); create `site-deployed` there; then push the change. Verify: `site-deployed` exists on GitHub at that commit before the push lands.
+- [x] 6.2 Watch the Site deploy of the push. Verify: it passes, its run time is 20 minutes or less (record it in the `layout-checks` inspection row for 9.4.3.2), and `site-deployed` then points at the pushed commit.
+- [x] 6.3 Watch the next cold run and hot run. Verify: their logs show `ffapp` running from `deployed/` and the records committed at the root; the live `version.json` fingerprint matches `site-deployed`'s.
 - [ ] 6.4 Show the gate holds (Migration Plan step 3, 5.6.3's demonstration): start a cold run by hand while a later push's Site deploy tests are still running. Verify: after that cold run the live `version.json` still carries the previous deploy's fingerprint, and the new one appears only after the deploy passes; record both times in the `refresh-scheduling` inspection row.
 
 ## 7. Post-Season and the Week-Apart Check

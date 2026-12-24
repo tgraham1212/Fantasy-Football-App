@@ -59,3 +59,18 @@ paths stay at the root instead and `deployed/site/data` links to the root's `sit
 - **Unit tests:** one failure, `tests/test_next_site.py::test_pages_deploy_at_the_root`, which expected the cold
   run to upload `site`; it now uploads `deployed/site`, the deployed code's whole site folder. The test now expects
   that path for the cold run.
+
+## First Runs on GitHub (Tasks 6.2 and 6.3), 2026-12-23
+
+- **Site deploy of the push** (run 51384859129, commit 0fe93982): passed. The tests ran from 16:42:15 to 16:53:23
+  UTC (11:08; the longest shard, #2, took 11:07) and the whole run, deploy included, took 12:30. `site-deployed`
+  then pointed at 0fe93982. The shards built no site data and served the checked-in snapshots.
+- **Cold runs:** 30 between the push and 00:20 UTC; 29 passed. The one failure (run 51403328969, 18:11 UTC)
+  stopped at Sleeper's API: `HTTP 404 from https://api.sleeper.app/v1/league/...` on the dynasty history walk,
+  after the redraft sync had run; the next run passed. Run 51469197792 checked out `site-deployed` into
+  `deployed/`, installed `ffapp` from there (`Obtaining file:///.../deployed`), committed the records at the root
+  (`b2c5edc9..13fca9a4 main -> main`), uploaded `deployed/site` with `--dereference` and deployed. The live
+  `data/index.json` then carried that run's `last_refresh` (2026-12-24T00:03:22Z).
+- **Hot runs:** 29 of 29 passed, each with the same checkout, link and install from `deployed/`.
+- **Live fingerprint:** `version.json` reads `{"code": "33487eb899"}`, equal to the fingerprint of
+  `site-deployed`'s `site/` (this change touched no site code, so the fingerprint did not move).
